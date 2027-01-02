@@ -1,0 +1,120 @@
+{
+  "id": "supine_hypotensive_syndrome",
+  "name": "Supine hypotensive syndrome of pregnancy",
+  "hyTerms": [
+    "Blood pressure lying flat and on the left side",
+    "Fetal heart monitoring",
+    "Bleeding",
+    "Pulmonary embolism",
+    "Simple faint",
+    "Anaphylaxis",
+    "High spinal block",
+    "Turn to the left side",
+    "Left tilt or push the womb to the left",
+    "Fluids and vasopressor after a spinal block"
+  ],
+  "aliases": [
+    "aortocaval compression syndrome",
+    "supine hypotension syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics / Anaesthesia",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kember and others. Maternal posture-physiology interactions in human pregnancy. Frontiers in Physiology, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Faint, sweaty or sick when lying flat in late pregnancy",
+      "Better within moments of turning to the left",
+      "Affects about 5 to 10 percent in the third trimester"
+    ],
+    "pathophysiology": "The womb presses the vena cava, so less blood returns to the heart.",
+    "additionalDifferentials": [
+      "Bleeding",
+      "Pulmonary embolism",
+      "Simple faint",
+      "Anaphylaxis",
+      "High spinal block"
+    ],
+    "additionalInvestigations": [
+      "Blood pressure lying flat and on the left side: Systolic falls 15 to 30 mmHg, or pulse rises by 20",
+      "Fetal heart monitoring"
+    ],
+    "redFlags": [
+      "No quick recovery on the left side: look for bleeding, embolism or sepsis"
+    ],
+    "prognosis": "Harmless if the position is changed.",
+    "pitfalls": [
+      "Lying a pregnant woman flat for a scan or after a spinal block",
+      "Doing CPR in late pregnancy without moving the womb to the left"
+    ],
+    "management": [
+      "Turn to the left side: Relieves it",
+      "Left tilt or push the womb to the left",
+      "Fluids and vasopressor after a spinal block"
+    ],
+    "references": [
+      "Kember and others. Maternal posture-physiology interactions in human pregnancy. Frontiers in Physiology, 2024. https://www.frontiersin.org/articles/10.3389/fphys.2024.1370079/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kember and others. Maternal posture-physiology interactions in human pregnancy. Frontiers in Physiology, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/articles/10.3389/fphys.2024.1370079/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "supine_hypotensive_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood pressure lying flat and on the left side",
+          "cells": [
+            {
+              "text": "Systolic falls 15 to 30 mmHg, or pulse rises by 20"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "supine_hypotensive_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Turn to the left side",
+          "cells": [
+            {
+              "text": "Relieves it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

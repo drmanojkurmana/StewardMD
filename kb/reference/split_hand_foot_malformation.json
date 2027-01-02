@@ -1,0 +1,143 @@
+{
+  "id": "split_hand_foot_malformation",
+  "name": "Split-hand/foot malformation",
+  "hyTerms": [
+    "X-rays of hands, feet and shins",
+    "Chromosome microarray",
+    "TP63 gene test",
+    "Hearing test",
+    "EEC syndrome",
+    "Symbrachydactyly",
+    "Amniotic band sequence",
+    "Ulnar or radial ray defect",
+    "Hand therapy",
+    "Surgery to close the cleft or free the thumb",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "ectrodactyly",
+    "lobster-claw deformity",
+    "SHFM"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics / Orthopaedics",
+  "specialty": "Medical Genetics / Hand Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sowinska-Seidler A, Socha M, Jamsheer A. Split-hand/foot malformation. Journal of Applied Genetics, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Central finger or toe missing, with a deep V-shaped gap",
+      "Severity differs between limbs and between relatives",
+      "About 1 in 18,000 births",
+      "Some also have deafness, missing shin bones or a syndrome"
+    ],
+    "pathophysiology": "The middle of the limb bud fails. Known causes: changes at 7q21, 10q24 duplication, TP63, BHLHA9 duplication and WNT10B.",
+    "additionalDifferentials": [
+      "EEC syndrome",
+      "Symbrachydactyly",
+      "Amniotic band sequence",
+      "Ulnar or radial ray defect"
+    ],
+    "additionalInvestigations": [
+      "X-rays of hands, feet and shins",
+      "Chromosome microarray: Finds 10q24, 17p13.3 and 7q21 changes",
+      "TP63 gene test: Changed in about 10 to 16 percent of isolated cases",
+      "Hearing test: 7q21 form"
+    ],
+    "redFlags": [
+      "Cleft lip, dry skin and blocked tear ducts: EEC syndrome"
+    ],
+    "prognosis": "Hand function is often surprisingly good.",
+    "pitfalls": [
+      "Promising low risk to a family, since carriers can look normal"
+    ],
+    "management": [
+      "Hand therapy",
+      "Surgery to close the cleft or free the thumb",
+      "Genetic counselling: A cause is found in about half"
+    ],
+    "references": [
+      "Sowinska-Seidler A, Socha M, Jamsheer A. Split-hand/foot malformation. Journal of Applied Genetics, 2014. https://link.springer.com/article/10.1007/s13353-013-0178-5"
+    ],
+    "crossLinks": [
+      "ectrodactyly_ectodermal_dysplasia_clefting"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sowinska-Seidler A, Socha M, Jamsheer A. Split-hand/foot malformation. Journal of Applied Genetics, 2014",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s13353-013-0178-5"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "split_hand_foot_malformation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome microarray",
+          "cells": [
+            {
+              "text": "Finds 10q24, 17p13.3 and 7q21 changes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TP63 gene test",
+          "cells": [
+            {
+              "text": "Changed in about 10 to 16 percent of isolated cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "7q21 form"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "split_hand_foot_malformation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "A cause is found in about half"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

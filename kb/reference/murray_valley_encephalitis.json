@@ -1,0 +1,137 @@
+{
+  "id": "murray_valley_encephalitis",
+  "name": "Murray Valley encephalitis",
+  "hyTerms": [
+    "Virus or antibody tests on blood and spinal fluid",
+    "Brain MRI",
+    "Lumbar puncture",
+    "Herpes simplex encephalitis",
+    "Japanese encephalitis",
+    "Kunjin virus disease",
+    "Bacterial meningitis",
+    "Hospital and intensive care",
+    "Aciclovir until herpes is excluded",
+    "Bite avoidance"
+  ],
+  "aliases": [
+    "Australian encephalitis",
+    "MVE virus infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases / Neurology",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Murray Valley encephalitis fact sheet. NSW Health (updated 21 November 2022)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever, headache and confusion after mosquito bites in Australia or New Guinea",
+      "Most infected people never feel ill",
+      "Water birds carry the virus, so risk rises after floods"
+    ],
+    "pathophysiology": "A flavivirus spread by Culex mosquitoes. It does not pass between people.",
+    "additionalDifferentials": [
+      "Herpes simplex encephalitis",
+      "Japanese encephalitis",
+      "Kunjin virus disease",
+      "Bacterial meningitis"
+    ],
+    "additionalInvestigations": [
+      "Virus or antibody tests on blood and spinal fluid: Confirms",
+      "Brain MRI",
+      "Lumbar puncture"
+    ],
+    "redFlags": [
+      "Seizures, stiff neck, drowsiness or weakness"
+    ],
+    "prognosis": "Severe disease can kill or leave lasting nervous system damage.",
+    "pitfalls": [
+      "Waiting for results before giving aciclovir"
+    ],
+    "management": [
+      "Hospital and intensive care: No specific antiviral",
+      "Aciclovir until herpes is excluded",
+      "Bite avoidance: No vaccine"
+    ],
+    "references": [
+      "Murray Valley encephalitis fact sheet. NSW Health (updated 21 November 2022). https://www.health.nsw.gov.au/Infectious/factsheets/Pages/murray-valley-encephalitis.aspx",
+      "Overview of Arbovirus, Arenavirus, and Filovirus Infections. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/infectious-diseases/arboviruses-arenaviridae-and-filoviridae/overview-of-arbovirus-arenavirus-and-filovirus-infections"
+    ],
+    "crossLinks": [
+      "japanese_encephalitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Murray Valley encephalitis fact sheet. NSW Health (updated 21 November 2022)",
+      "kind": "web",
+      "url": "https://www.health.nsw.gov.au/Infectious/factsheets/Pages/murray-valley-encephalitis.aspx"
+    },
+    {
+      "id": "c2",
+      "label": "Overview of Arbovirus, Arenavirus, and Filovirus Infections. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/infectious-diseases/arboviruses-arenaviridae-and-filoviridae/overview-of-arbovirus-arenavirus-and-filovirus-infections"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "murray_valley_encephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Virus or antibody tests on blood and spinal fluid",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "murray_valley_encephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hospital and intensive care",
+          "cells": [
+            {
+              "text": "No specific antiviral"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bite avoidance",
+          "cells": [
+            {
+              "text": "No vaccine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

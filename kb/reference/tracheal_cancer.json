@@ -1,0 +1,149 @@
+{
+  "id": "tracheal_cancer",
+  "name": "Tracheal tumours",
+  "hyTerms": [
+    "Spirometry with flow-volume loop",
+    "CT of neck and chest",
+    "Bronchoscopy with biopsy",
+    "Asthma",
+    "COPD",
+    "Vocal cord dysfunction",
+    "Tracheal stenosis after intubation",
+    "Goitre",
+    "Surgical removal",
+    "Radiotherapy",
+    "Laser, stent or cryotherapy"
+  ],
+  "aliases": [
+    "tracheal cancer",
+    "primary tracheal carcinoma"
+  ],
+  "class": "neoplastic",
+  "system": "Respiratory / Oncology",
+  "specialty": "Respiratory Medicine / Thoracic Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tracheal Tumors. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Adult with new wheeze or stridor that does not respond to asthma treatment",
+      "Coughing blood suggests squamous cancer",
+      "Slow wheeze suggests adenoid cystic cancer"
+    ],
+    "pathophysiology": "Squamous cell, adenoid cystic and mucoepidermoid cancers are the main types. Papilloma is the commonest harmless one.",
+    "additionalDifferentials": [
+      "Asthma",
+      "COPD",
+      "Vocal cord dysfunction",
+      "Tracheal stenosis after intubation",
+      "Goitre"
+    ],
+    "additionalInvestigations": [
+      "Spirometry with flow-volume loop",
+      "CT of neck and chest: Site and spread",
+      "Bronchoscopy with biopsy: Confirms"
+    ],
+    "redFlags": [
+      "Stridor at rest",
+      "Large amounts of blood"
+    ],
+    "prognosis": "About 75 percent with adenoid cystic cancer live 5 years. Return after surgery is common.",
+    "pitfalls": [
+      "Years of inhalers without a CT"
+    ],
+    "management": [
+      "Surgical removal: Best chance of cure",
+      "Radiotherapy: After surgery, or if it cannot be removed",
+      "Laser, stent or cryotherapy: Opens a blocked airway"
+    ],
+    "references": [
+      "Tracheal Tumors. Merck Manual Professional, 2026. https://www.merckmanuals.com/en-ca/professional/oncology/tumors-of-the-lungs/tracheal-tumors"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tracheal Tumors. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/en-ca/professional/oncology/tumors-of-the-lungs/tracheal-tumors"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tracheal_cancer-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of neck and chest",
+          "cells": [
+            {
+              "text": "Site and spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bronchoscopy with biopsy",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tracheal_cancer-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgical removal",
+          "cells": [
+            {
+              "text": "Best chance of cure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "After surgery, or if it cannot be removed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laser, stent or cryotherapy",
+          "cells": [
+            {
+              "text": "Opens a blocked airway"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

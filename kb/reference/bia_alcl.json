@@ -1,0 +1,149 @@
+{
+  "id": "bia_alcl",
+  "name": "Breast implant-associated anaplastic large cell lymphoma",
+  "hyTerms": [
+    "Ultrasound",
+    "Fluid sent for cytology, CD30 and ALK",
+    "PET-CT",
+    "Infection",
+    "Implant rupture",
+    "Capsular contracture",
+    "Breast cancer",
+    "Remove implant and whole capsule",
+    "Chemotherapy or brentuximab, sometimes radiotherapy",
+    "No routine removal",
+    "Report the case"
+  ],
+  "aliases": [
+    "BIA-ALCL"
+  ],
+  "class": "neoplastic",
+  "system": "Haematology / Breast Surgery",
+  "specialty": "Breast Surgery / Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Questions and Answers about Breast Implant-Associated Anaplastic Large Cell Lymphoma. FDA (23 October 2019)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Swelling or fluid around a breast implant years after surgery",
+      "Textured implants carry the highest risk",
+      "It is a T-cell lymphoma of the scar capsule, not breast cancer"
+    ],
+    "pathophysiology": "Long-term inflammation around a textured surface is thought to drive T cells to turn cancerous.",
+    "additionalDifferentials": [
+      "Infection",
+      "Implant rupture",
+      "Capsular contracture",
+      "Breast cancer"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound",
+      "Fluid sent for cytology, CD30 and ALK: Key test; send fresh fluid",
+      "PET-CT"
+    ],
+    "redFlags": [
+      "Any late swelling more than a year after implants",
+      "Lump or enlarged armpit nodes"
+    ],
+    "prognosis": "Very good when it is removed whole at an early stage.",
+    "pitfalls": [
+      "Draining the fluid without testing it",
+      "Removing implants from well people out of fear"
+    ],
+    "management": [
+      "Remove implant and whole capsule: Main treatment",
+      "Chemotherapy or brentuximab, sometimes radiotherapy: Some patients",
+      "No routine removal: People without symptoms",
+      "Report the case: Device safety registry"
+    ],
+    "references": [
+      "Questions and Answers about Breast Implant-Associated Anaplastic Large Cell Lymphoma. FDA (23 October 2019). https://www.fda.gov/medical-devices/breast-implants/breast-implant-associated-anaplastic-large-cell-lymphoma-bia-alcl"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Questions and Answers about Breast Implant-Associated Anaplastic Large Cell Lymphoma. FDA (23 October 2019)",
+      "kind": "web",
+      "url": "https://www.fda.gov/medical-devices/breast-implants/breast-implant-associated-anaplastic-large-cell-lymphoma-bia-alcl"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bia_alcl-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluid sent for cytology, CD30 and ALK",
+          "cells": [
+            {
+              "text": "Key test; send fresh fluid"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bia_alcl-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove implant and whole capsule",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy or brentuximab, sometimes radiotherapy",
+          "cells": [
+            {
+              "text": "Some patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No routine removal",
+          "cells": [
+            {
+              "text": "People without symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Report the case",
+          "cells": [
+            {
+              "text": "Device safety registry"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

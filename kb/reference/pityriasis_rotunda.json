@@ -1,0 +1,129 @@
+{
+  "id": "pityriasis_rotunda",
+  "name": "Pityriasis rotunda",
+  "hyTerms": [
+    "History, examination, blood tests and imaging",
+    "Fungal scraping",
+    "Skin biopsy",
+    "Tinea corporis",
+    "Leprosy",
+    "Nummular eczema",
+    "Mycosis fungoides",
+    "Pityriasis versicolor",
+    "Treat the underlying disease",
+    "Retinoid, salicylic acid or lactic acid on the skin"
+  ],
+  "aliases": [
+    "pityriasis circinata",
+    "tinea circinata of Toyama"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pityriasis rotunda. DermNet (modified 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Perfectly round, sharp-edged scaly patches on trunk, buttocks and thighs",
+      "Darker than the skin around on dark skin, lighter on pale skin",
+      "Type I: over 60, linked with liver or stomach cancer",
+      "Type II: under 40, runs in families, no disease link"
+    ],
+    "pathophysiology": "Cause unknown. It may be a form of acquired or inherited ichthyosis.",
+    "additionalDifferentials": [
+      "Tinea corporis",
+      "Leprosy",
+      "Nummular eczema",
+      "Mycosis fungoides",
+      "Pityriasis versicolor"
+    ],
+    "additionalInvestigations": [
+      "History, examination, blood tests and imaging: Search for internal disease or cancer in type I",
+      "Fungal scraping",
+      "Skin biopsy"
+    ],
+    "redFlags": [
+      "Weight loss, jaundice or belly swelling"
+    ],
+    "prognosis": "Usually lifelong, but it can clear when the internal disease is treated.",
+    "pitfalls": [
+      "Repeated antifungals without a positive test"
+    ],
+    "management": [
+      "Treat the underlying disease: Patches can clear",
+      "Retinoid, salicylic acid or lactic acid on the skin: Eases scale"
+    ],
+    "references": [
+      "Pityriasis rotunda. DermNet (modified 2024). https://dermnetnz.org/topics/pityriasis-rotunda"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pityriasis rotunda. DermNet (modified 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/pityriasis-rotunda"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pityriasis_rotunda-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History, examination, blood tests and imaging",
+          "cells": [
+            {
+              "text": "Search for internal disease or cancer in type I"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pityriasis_rotunda-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the underlying disease",
+          "cells": [
+            {
+              "text": "Patches can clear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Retinoid, salicylic acid or lactic acid on the skin",
+          "cells": [
+            {
+              "text": "Eases scale"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

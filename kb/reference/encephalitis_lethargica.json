@@ -1,0 +1,109 @@
+{
+  "id": "encephalitis_lethargica",
+  "name": "Encephalitis lethargica",
+  "hyTerms": [
+    "Brain MRI",
+    "Spinal fluid",
+    "NMDA receptor and other autoimmune antibodies",
+    "Copper tests and toxicology",
+    "NMDA receptor encephalitis",
+    "Herpes simplex encephalitis",
+    "Autoimmune basal ganglia encephalitis",
+    "Neuroleptic malignant syndrome",
+    "Japanese encephalitis",
+    "Aciclovir until herpes is excluded",
+    "Immune treatment",
+    "Levodopa for parkinsonism",
+    "Intensive care support"
+  ],
+  "aliases": [
+    "von Economo disease",
+    "sleeping sickness epidemic of 1917 to 1927"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Foley PB. Encephalitis lethargica and the influenza virus. II. Journal of Neural Transmission, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever, deep sleepiness and double vision",
+      "Parkinsonism or eye-rolling spells months to years later",
+      "Behaviour change in children",
+      "Mostly a disease of the epidemic around 1918, and rare today"
+    ],
+    "pathophysiology": "Cause never proved. Inflammation hit the midbrain and basal ganglia. A modern case is usually an autoimmune encephalitis.",
+    "additionalDifferentials": [
+      "NMDA receptor encephalitis",
+      "Herpes simplex encephalitis",
+      "Autoimmune basal ganglia encephalitis",
+      "Neuroleptic malignant syndrome",
+      "Japanese encephalitis"
+    ],
+    "additionalInvestigations": [
+      "Brain MRI",
+      "Spinal fluid: Mild rise in cells",
+      "NMDA receptor and other autoimmune antibodies",
+      "Copper tests and toxicology"
+    ],
+    "redFlags": [
+      "Falling consciousness",
+      "Poor breathing"
+    ],
+    "prognosis": "About 40 percent died in the early European outbreaks. Many survivors had lasting parkinsonism.",
+    "pitfalls": [
+      "Using this name without testing for treatable autoimmune disease"
+    ],
+    "management": [
+      "Aciclovir until herpes is excluded",
+      "Immune treatment",
+      "Levodopa for parkinsonism",
+      "Intensive care support"
+    ],
+    "references": [
+      "Foley PB. Encephalitis lethargica and the influenza virus. II. Journal of Neural Transmission, 2009. https://link.springer.com/article/10.1007/s00702-009-0295-9"
+    ],
+    "crossLinks": [
+      "oculogyric_crisis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Foley PB. Encephalitis lethargica and the influenza virus. II. Journal of Neural Transmission, 2009",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s00702-009-0295-9"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "encephalitis_lethargica-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Spinal fluid",
+          "cells": [
+            {
+              "text": "Mild rise in cells"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

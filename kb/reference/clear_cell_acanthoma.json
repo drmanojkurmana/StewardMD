@@ -1,0 +1,124 @@
+{
+  "id": "clear_cell_acanthoma",
+  "name": "Clear cell acanthoma",
+  "hyTerms": [
+    "Dermoscopy",
+    "Skin biopsy",
+    "Pyogenic granuloma",
+    "Bowen disease",
+    "Amelanotic melanoma",
+    "Basal cell carcinoma",
+    "Seborrhoeic keratosis",
+    "Simple excision"
+  ],
+  "aliases": [
+    "Degos acanthoma",
+    "pale cell acanthoma"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Clear cell acanthoma. DermNet (modified 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Single shiny blood-red to brown dome on the lower leg of an older adult",
+      "Thin scale sticks to its edge like a wafer",
+      "Bleeds or weeps when the scale is lifted"
+    ],
+    "pathophysiology": "Harmless growth of skin cells full of glycogen. The cause is unknown.",
+    "additionalDifferentials": [
+      "Pyogenic granuloma",
+      "Bowen disease",
+      "Amelanotic melanoma",
+      "Basal cell carcinoma",
+      "Seborrhoeic keratosis"
+    ],
+    "additionalInvestigations": [
+      "Dermoscopy: Dot vessels lined up like strings of pearls",
+      "Skin biopsy: Clear, glycogen-filled cells"
+    ],
+    "redFlags": [
+      "Fast growth or ulcer: biopsy"
+    ],
+    "prognosis": "Can stay the same for years and does not turn into cancer as far as the reference states.",
+    "pitfalls": [
+      "Missing an amelanotic melanoma"
+    ],
+    "management": [
+      "Simple excision: Cures it"
+    ],
+    "references": [
+      "Clear cell acanthoma. DermNet (modified 2024). https://dermnetnz.org/topics/clear-cell-acanthoma"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Clear cell acanthoma. DermNet (modified 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/clear-cell-acanthoma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "clear_cell_acanthoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dermoscopy",
+          "cells": [
+            {
+              "text": "Dot vessels lined up like strings of pearls"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Clear, glycogen-filled cells"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "clear_cell_acanthoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Simple excision",
+          "cells": [
+            {
+              "text": "Cures it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

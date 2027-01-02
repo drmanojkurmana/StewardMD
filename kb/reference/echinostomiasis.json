@@ -1,0 +1,118 @@
+{
+  "id": "echinostomiasis",
+  "name": "Echinostomiasis",
+  "hyTerms": [
+    "Stool microscopy",
+    "Blood count",
+    "Adult worm",
+    "Fasciolopsiasis",
+    "Fascioliasis",
+    "Clonorchiasis",
+    "Strongyloidiasis",
+    "Praziquantel",
+    "Cook snails, fish and amphibians"
+  ],
+  "aliases": [
+    "Echinostoma infection",
+    "intestinal echinostome fluke infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases / Gastroenterology",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Echinostomiasis. CDC DPDx (reviewed 25 June 2019)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Belly pain and diarrhoea after raw snails, clams, fish or frogs in East or South-East Asia",
+      "High eosinophils are usual",
+      "Light infection has no symptoms"
+    ],
+    "pathophysiology": "Small flukes with a collar of spines attach to the small bowel and cause inflammation and ulcers.",
+    "additionalDifferentials": [
+      "Fasciolopsiasis",
+      "Fascioliasis",
+      "Clonorchiasis",
+      "Strongyloidiasis"
+    ],
+    "additionalInvestigations": [
+      "Stool microscopy: Large eggs, easily confused with Fasciola",
+      "Blood count: Eosinophils",
+      "Adult worm: Needed to name the species"
+    ],
+    "redFlags": [
+      "Severe belly pain or swelling: perforation",
+      "Marked anaemia or weight loss"
+    ],
+    "prognosis": "Very good with treatment. Rare deaths followed heavy infection.",
+    "pitfalls": [
+      "Reading the eggs as Fasciola and looking for liver disease"
+    ],
+    "management": [
+      "Praziquantel",
+      "Cook snails, fish and amphibians"
+    ],
+    "references": [
+      "Echinostomiasis. CDC DPDx (reviewed 25 June 2019). https://www.cdc.gov/dpdx/echinostomiasis/index.html"
+    ],
+    "crossLinks": [
+      "fasciolopsiasis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Echinostomiasis. CDC DPDx (reviewed 25 June 2019)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/dpdx/echinostomiasis/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "echinostomiasis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Stool microscopy",
+          "cells": [
+            {
+              "text": "Large eggs, easily confused with Fasciola"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Eosinophils"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adult worm",
+          "cells": [
+            {
+              "text": "Needed to name the species"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

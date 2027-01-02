@@ -1,0 +1,135 @@
+{
+  "id": "sudden_arrhythmic_death_syndrome",
+  "name": "Sudden arrhythmic death syndrome",
+  "hyTerms": [
+    "Expert heart pathology and stored blood for gene tests",
+    "Resting and exercise ECG of close relatives",
+    "Echocardiogram",
+    "Sodium channel blocker test",
+    "Hypertrophic cardiomyopathy",
+    "Myocarditis",
+    "Coronary anomaly",
+    "Epilepsy death",
+    "Drug poisoning",
+    "Refer all first-degree relatives",
+    "Treat the cause found",
+    "Repeat screening in children",
+    "Bereavement support"
+  ],
+  "aliases": [
+    "SADS",
+    "autopsy-negative sudden death"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Inherited Cardiac Conditions",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The investigation of sudden arrhythmic death syndrome (SADS). Frontiers in Physiology, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Young person found dead, with a normal autopsy and toxicology",
+      "The patients are now the relatives",
+      "A cause is found in about a quarter to a half of families"
+    ],
+    "pathophysiology": "Faulty heart ion channels: long QT, Brugada, CPVT or early repolarisation. Early cardiomyopathy can be missed at autopsy.",
+    "additionalDifferentials": [
+      "Hypertrophic cardiomyopathy",
+      "Myocarditis",
+      "Coronary anomaly",
+      "Epilepsy death",
+      "Drug poisoning"
+    ],
+    "additionalInvestigations": [
+      "Expert heart pathology and stored blood for gene tests: EDTA blood or frozen tissue",
+      "Resting and exercise ECG of close relatives: Long QT, CPVT",
+      "Echocardiogram: Cardiomyopathy",
+      "Sodium channel blocker test: Brugada syndrome"
+    ],
+    "redFlags": [
+      "Relative with fainting in exercise, stress or sleep"
+    ],
+    "prognosis": "Relatives found to have a cause can be treated and lives saved.",
+    "pitfalls": [
+      "No blood kept at autopsy",
+      "Screening relatives with a resting ECG only"
+    ],
+    "management": [
+      "Refer all first-degree relatives",
+      "Treat the cause found",
+      "Repeat screening in children",
+      "Bereavement support"
+    ],
+    "references": [
+      "The investigation of sudden arrhythmic death syndrome (SADS). Frontiers in Physiology, 2013. https://www.frontiersin.org/articles/10.3389/fphys.2013.00199/full"
+    ],
+    "crossLinks": [
+      "long_qt_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The investigation of sudden arrhythmic death syndrome (SADS). Frontiers in Physiology, 2013",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/articles/10.3389/fphys.2013.00199/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sudden_arrhythmic_death_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Expert heart pathology and stored blood for gene tests",
+          "cells": [
+            {
+              "text": "EDTA blood or frozen tissue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Resting and exercise ECG of close relatives",
+          "cells": [
+            {
+              "text": "Long QT, CPVT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Cardiomyopathy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sodium channel blocker test",
+          "cells": [
+            {
+              "text": "Brugada syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

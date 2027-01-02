@@ -1,0 +1,148 @@
+{
+  "id": "dysplasia_epiphysealis_hemimelica",
+  "name": "Dysplasia epiphysealis hemimelica",
+  "hyTerms": [
+    "X-ray",
+    "MRI",
+    "CT",
+    "Osteochondroma",
+    "Synovial chondromatosis",
+    "Parosteal osteosarcoma",
+    "Septic arthritis sequel",
+    "Watch",
+    "Surgical removal",
+    "Correct leg alignment"
+  ],
+  "aliases": [
+    "Trevor disease",
+    "tarsoepiphyseal aclasis"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics",
+  "specialty": "Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Arealis and others. Trevor's Disease: A Literature Review regarding Classification, Treatment, and Prognosis, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child of 2 to 8 with a bony lump on one side of the ankle, knee or wrist",
+      "Three times commoner in boys",
+      "Affects one half of the joint end and almost always one side of the body"
+    ],
+    "pathophysiology": "Extra cartilage grows from part of the end of a bone. It looks like an osteochondroma under the microscope, but it is not inherited.",
+    "additionalDifferentials": [
+      "Osteochondroma",
+      "Synovial chondromatosis",
+      "Parosteal osteosarcoma",
+      "Septic arthritis sequel"
+    ],
+    "additionalInvestigations": [
+      "X-ray: Irregular bony lumps at the bone end",
+      "MRI: Cartilage and the joint surface",
+      "CT: Bone detail before surgery"
+    ],
+    "redFlags": [
+      "Fast growth or night pain"
+    ],
+    "prognosis": "Good. Outcome is best when one joint is involved.",
+    "pitfalls": [
+      "Biopsy alone without imaging, since it looks the same as osteochondroma"
+    ],
+    "management": [
+      "Watch: No symptoms",
+      "Surgical removal: Common treatment",
+      "Correct leg alignment"
+    ],
+    "references": [
+      "Arealis and others. Trevor's Disease: A Literature Review regarding Classification, Treatment, and Prognosis, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4094880"
+    ],
+    "crossLinks": [
+      "osteochondroma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Arealis and others. Trevor's Disease: A Literature Review regarding Classification, Treatment, and Prognosis, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4094880"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dysplasia_epiphysealis_hemimelica-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray",
+          "cells": [
+            {
+              "text": "Irregular bony lumps at the bone end"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Cartilage and the joint surface"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Bone detail before surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dysplasia_epiphysealis_hemimelica-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch",
+          "cells": [
+            {
+              "text": "No symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical removal",
+          "cells": [
+            {
+              "text": "Common treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "alopecia_mucinosa",
+  "name": "Alopecia mucinosa",
+  "hyTerms": [
+    "Skin biopsy",
+    "Mycosis fungoides, follicular type",
+    "Alopecia areata",
+    "Discoid lupus",
+    "Tinea capitis",
+    "Seborrhoeic dermatitis",
+    "Wait",
+    "Steroid, dapsone, minocycline or light treatment",
+    "Treat the lymphoma"
+  ],
+  "aliases": [
+    "follicular mucinosis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Alopecia mucinosa. DermNet (modified May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dry red patch with grouped bumps and hair loss on face, neck or scalp",
+      "In children and young adults it usually clears in 2 months to 2 years",
+      "In people over 40, think of skin lymphoma"
+    ],
+    "pathophysiology": "Mucin collects in the hair follicle. The cause is unknown in the primary form.",
+    "additionalDifferentials": [
+      "Mycosis fungoides, follicular type",
+      "Alopecia areata",
+      "Discoid lupus",
+      "Tinea capitis",
+      "Seborrhoeic dermatitis"
+    ],
+    "additionalInvestigations": [
+      "Skin biopsy: Mucin in follicles; look for lymphoma cells"
+    ],
+    "redFlags": [
+      "Many, spreading or lasting patches: repeat biopsy for lymphoma"
+    ],
+    "prognosis": "10 to 30 percent are linked with cutaneous T-cell lymphoma.",
+    "pitfalls": [
+      "One negative biopsy taken as final in an older adult"
+    ],
+    "management": [
+      "Wait: Childhood form often clears alone",
+      "Steroid, dapsone, minocycline or light treatment: Limited success",
+      "Treat the lymphoma: Secondary form"
+    ],
+    "references": [
+      "Alopecia mucinosa. DermNet (modified May 2024). https://dermnetnz.org/topics/alopecia-mucinosa"
+    ],
+    "crossLinks": [
+      "mycosis_fungoides"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Alopecia mucinosa. DermNet (modified May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/alopecia-mucinosa"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alopecia_mucinosa-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Mucin in follicles; look for lymphoma cells"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alopecia_mucinosa-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wait",
+          "cells": [
+            {
+              "text": "Childhood form often clears alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid, dapsone, minocycline or light treatment",
+          "cells": [
+            {
+              "text": "Limited success"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the lymphoma",
+          "cells": [
+            {
+              "text": "Secondary form"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

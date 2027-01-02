@@ -1,0 +1,124 @@
+{
+  "id": "tinea_imbricata",
+  "name": "Tinea imbricata",
+  "hyTerms": [
+    "Skin scraping and culture",
+    "Tinea corporis",
+    "Erythema annulare centrifugum",
+    "Erythema gyratum repens",
+    "Ichthyosis",
+    "Terbinafine or griseofulvin by mouth",
+    "Keratolytic ointment such as Whitfield's",
+    "Treat household members"
+  ],
+  "aliases": [
+    "Tokelau",
+    "Trichophyton concentricum infection"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / Tropical Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tinea imbricata or Tokelau. International Journal of Dermatology, 2004",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rings within rings of scale over large areas of the body",
+      "Seen in remote Pacific, South-East Asian and Latin American communities",
+      "Keeps coming back"
+    ],
+    "pathophysiology": "Trichophyton concentricum passes from person to person. Humidity, family and immune factors raise risk.",
+    "additionalDifferentials": [
+      "Tinea corporis",
+      "Erythema annulare centrifugum",
+      "Erythema gyratum repens",
+      "Ichthyosis"
+    ],
+    "additionalInvestigations": [
+      "Skin scraping and culture: Supports the clinical look"
+    ],
+    "redFlags": [
+      "Infected sores"
+    ],
+    "prognosis": "Long-lasting, with a high chance of relapse.",
+    "pitfalls": [
+      "Cream alone for widespread disease"
+    ],
+    "management": [
+      "Terbinafine or griseofulvin by mouth: Best results",
+      "Keratolytic ointment such as Whitfield's: With tablets",
+      "Treat household members"
+    ],
+    "references": [
+      "Tinea imbricata or Tokelau. International Journal of Dermatology, 2004. https://pubmed.ncbi.nlm.nih.gov/15230889/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tinea imbricata or Tokelau. International Journal of Dermatology, 2004",
+      "kind": "web",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15230889/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tinea_imbricata-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin scraping and culture",
+          "cells": [
+            {
+              "text": "Supports the clinical look"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tinea_imbricata-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Terbinafine or griseofulvin by mouth",
+          "cells": [
+            {
+              "text": "Best results"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keratolytic ointment such as Whitfield's",
+          "cells": [
+            {
+              "text": "With tablets"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

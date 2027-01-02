@@ -1,0 +1,150 @@
+{
+  "id": "pulmonary_agenesis",
+  "name": "Pulmonary agenesis",
+  "hyTerms": [
+    "Chest X-ray",
+    "CT of chest",
+    "Echocardiogram",
+    "Bronchoscopy",
+    "Lung collapse from a blocked bronchus",
+    "Diaphragmatic hernia",
+    "Lung removal in the past",
+    "Scimitar syndrome",
+    "Treat infections early and vaccinate",
+    "Repair of windpipe or heart",
+    "Long-term follow-up"
+  ],
+  "aliases": [
+    "lung agenesis",
+    "unilateral lung agenesis"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory / Paediatrics",
+  "specialty": "Paediatric Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Unilateral Lung Agenesis: A Systematic Review. Diagnostics, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White-out of one side of the chest with the heart pulled over",
+      "Can show as breathing failure at birth, repeated infection or nothing at all",
+      "Heart defects in about 40 percent and bone defects in about 30 percent"
+    ],
+    "pathophysiology": "One lung, its bronchus and vessels fail to form in early pregnancy. About 1 to 2 in 10,000 births.",
+    "additionalDifferentials": [
+      "Lung collapse from a blocked bronchus",
+      "Diaphragmatic hernia",
+      "Lung removal in the past",
+      "Scimitar syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chest X-ray: First clue",
+      "CT of chest: Confirms and shows vessels",
+      "Echocardiogram: Heart defect",
+      "Bronchoscopy: Narrow windpipe in about a fifth"
+    ],
+    "redFlags": [
+      "Noisy breathing or blue spells: windpipe pressed or narrow"
+    ],
+    "prognosis": "Worse when the right lung is missing or the heart is abnormal. Some people live a normal adult life.",
+    "pitfalls": [
+      "Putting in a chest drain for a collapsed lung"
+    ],
+    "management": [
+      "Treat infections early and vaccinate",
+      "Repair of windpipe or heart: Selected",
+      "Long-term follow-up"
+    ],
+    "references": [
+      "Unilateral Lung Agenesis: A Systematic Review. Diagnostics, 2025. https://www.mdpi.com/2075-4418/15/17/2272"
+    ],
+    "crossLinks": [
+      "vacterl_association"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Unilateral Lung Agenesis: A Systematic Review. Diagnostics, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2075-4418/15/17/2272"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pulmonary_agenesis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest X-ray",
+          "cells": [
+            {
+              "text": "First clue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of chest",
+          "cells": [
+            {
+              "text": "Confirms and shows vessels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defect"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bronchoscopy",
+          "cells": [
+            {
+              "text": "Narrow windpipe in about a fifth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pulmonary_agenesis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Repair of windpipe or heart",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

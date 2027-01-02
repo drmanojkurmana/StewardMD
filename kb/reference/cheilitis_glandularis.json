@@ -1,0 +1,158 @@
+{
+  "id": "cheilitis_glandularis",
+  "name": "Cheilitis glandularis",
+  "hyTerms": [
+    "Press the lip",
+    "Biopsy",
+    "Actinic cheilitis",
+    "Granulomatous cheilitis",
+    "Mucocele",
+    "Angioedema",
+    "Factitious cheilitis",
+    "Stop smoking and use sunblock lip balm",
+    "Steroid on or into the lip",
+    "Antibiotic",
+    "Surgery"
+  ],
+  "aliases": [
+    "glandular cheilitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Oral Medicine",
+  "specialty": "Oral Medicine / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Glandular cheilitis. DermNet (modified May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Swollen, pouting lower lip with pinpoint holes that leak saliva when pressed",
+      "Older men with sun exposure or smoking, mostly",
+      "Secondary infection brings pus and ulcers"
+    ],
+    "pathophysiology": "Minor salivary glands of the lip become large and inflamed. Sun, lip biting and smoking are linked.",
+    "additionalDifferentials": [
+      "Actinic cheilitis",
+      "Granulomatous cheilitis",
+      "Mucocele",
+      "Angioedema",
+      "Factitious cheilitis"
+    ],
+    "additionalInvestigations": [
+      "Press the lip: Saliva or pus from tiny openings",
+      "Biopsy: Large glands; do it for any lump or ulcer"
+    ],
+    "redFlags": [
+      "Ulcer or hard lump: squamous cell carcinoma"
+    ],
+    "prognosis": "Long-lasting. Cancer can arise, above all with sun and smoking.",
+    "pitfalls": [
+      "Calling it dry lips and missing cancer"
+    ],
+    "management": [
+      "Stop smoking and use sunblock lip balm: Key advice",
+      "Steroid on or into the lip: Inflammation",
+      "Antibiotic: Infection",
+      "Surgery: Suspicious nodules or severe disease"
+    ],
+    "references": [
+      "Glandular cheilitis. DermNet (modified May 2024). https://dermnetnz.org/topics/glandular-cheilitis"
+    ],
+    "crossLinks": [
+      "actinic_cheilitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Glandular cheilitis. DermNet (modified May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/glandular-cheilitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cheilitis_glandularis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Press the lip",
+          "cells": [
+            {
+              "text": "Saliva or pus from tiny openings"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Large glands; do it for any lump or ulcer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cheilitis_glandularis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop smoking and use sunblock lip balm",
+          "cells": [
+            {
+              "text": "Key advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid on or into the lip",
+          "cells": [
+            {
+              "text": "Inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Suspicious nodules or severe disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

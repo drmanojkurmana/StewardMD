@@ -1,0 +1,172 @@
+{
+  "id": "neonatal_severe_hyperparathyroidism",
+  "name": "Neonatal severe hyperparathyroidism",
+  "hyTerms": [
+    "Calcium and parathyroid hormone",
+    "X-rays",
+    "Urine calcium",
+    "CASR gene test and parents' calcium",
+    "Williams syndrome",
+    "Subcutaneous fat necrosis",
+    "Mother with low calcium",
+    "Hypophosphatasia",
+    "Non-accidental injury",
+    "Fluids into a vein",
+    "Cinacalcet, tried early",
+    "Bisphosphonate",
+    "Removal of all parathyroid glands"
+  ],
+  "aliases": [
+    "NSHPT",
+    "CASR-related neonatal hyperparathyroidism"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology / Neonatology",
+  "specialty": "Paediatric Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gannon AW, Monk HM, Levine MA. Cinacalcet Monotherapy in Neonatal Severe Hyperparathyroidism. Journal of Clinical Endocrinology and Metabolism, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Floppy newborn with poor breathing, rib fractures and very high calcium",
+      "Parathyroid hormone is very high",
+      "Parents often have mild, harmless high calcium"
+    ],
+    "pathophysiology": "Loss of the calcium-sensing receptor (CASR), mostly of both copies. The gland cannot tell that calcium is high.",
+    "additionalDifferentials": [
+      "Williams syndrome",
+      "Subcutaneous fat necrosis",
+      "Mother with low calcium",
+      "Hypophosphatasia",
+      "Non-accidental injury"
+    ],
+    "additionalInvestigations": [
+      "Calcium and parathyroid hormone: Both very high",
+      "X-rays: Thin bones and fractures",
+      "Urine calcium: Low for the blood level",
+      "CASR gene test and parents' calcium: Confirms"
+    ],
+    "redFlags": [
+      "Pauses in breathing, drowsiness or dehydration"
+    ],
+    "prognosis": "Dangerous without treatment. Cinacalcet has controlled some babies for the long term.",
+    "pitfalls": [
+      "Calling the fractures abuse without a calcium test"
+    ],
+    "management": [
+      "Fluids into a vein",
+      "Cinacalcet, tried early: Can work fast, above all with one changed copy",
+      "Bisphosphonate: Conventional treatment",
+      "Removal of all parathyroid glands: Conventional treatment"
+    ],
+    "references": [
+      "Gannon AW, Monk HM, Levine MA. Cinacalcet Monotherapy in Neonatal Severe Hyperparathyroidism. Journal of Clinical Endocrinology and Metabolism, 2014. https://academic.oup.com/jcem/article/100/2/342/2836138"
+    ],
+    "crossLinks": [
+      "familial_hypocalciuric_hypercalcemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gannon AW, Monk HM, Levine MA. Cinacalcet Monotherapy in Neonatal Severe Hyperparathyroidism. Journal of Clinical Endocrinology and Metabolism, 2014",
+      "kind": "web",
+      "url": "https://academic.oup.com/jcem/article/100/2/342/2836138"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neonatal_severe_hyperparathyroidism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Calcium and parathyroid hormone",
+          "cells": [
+            {
+              "text": "Both very high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-rays",
+          "cells": [
+            {
+              "text": "Thin bones and fractures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine calcium",
+          "cells": [
+            {
+              "text": "Low for the blood level"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CASR gene test and parents' calcium",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neonatal_severe_hyperparathyroidism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cinacalcet, tried early",
+          "cells": [
+            {
+              "text": "Can work fast, above all with one changed copy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bisphosphonate",
+          "cells": [
+            {
+              "text": "Conventional treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal of all parathyroid glands",
+          "cells": [
+            {
+              "text": "Conventional treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

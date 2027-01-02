@@ -1,0 +1,141 @@
+{
+  "id": "eosinophilic_pustular_folliculitis",
+  "name": "Eosinophilic pustular folliculitis",
+  "hyTerms": [
+    "Skin biopsy",
+    "HIV test and CD4 count",
+    "Blood count and IgE",
+    "Bacterial folliculitis",
+    "Malassezia folliculitis",
+    "Acne",
+    "Scabies",
+    "Demodex folliculitis",
+    "Antiretroviral treatment",
+    "Indomethacin",
+    "Steroid or tacrolimus on the skin",
+    "Light treatment, dapsone or isotretinoin"
+  ],
+  "aliases": [
+    "Ofuji disease",
+    "eosinophilic folliculitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Eosinophilic folliculitis. DermNet (modified 2025)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very itchy bumps and pustules on face, scalp, neck and upper trunk",
+      "Three groups: Japanese adults, advanced HIV, and infants",
+      "Antibiotics do not help"
+    ],
+    "pathophysiology": "Eosinophils gather around hair follicles. The trigger is unknown; mites and yeasts have been blamed.",
+    "additionalDifferentials": [
+      "Bacterial folliculitis",
+      "Malassezia folliculitis",
+      "Acne",
+      "Scabies",
+      "Demodex folliculitis"
+    ],
+    "additionalInvestigations": [
+      "Skin biopsy: Eosinophils in and around follicles",
+      "HIV test and CD4 count: HIV form appears below about 300",
+      "Blood count and IgE: Eosinophils and IgE may be high"
+    ],
+    "redFlags": [
+      "New diagnosis in an adult: test for HIV or other immune failure"
+    ],
+    "prognosis": "Comes and goes. The HIV form improves as the immune system recovers.",
+    "pitfalls": [
+      "Repeated antibiotics without a biopsy"
+    ],
+    "management": [
+      "Antiretroviral treatment: HIV form",
+      "Indomethacin",
+      "Steroid or tacrolimus on the skin",
+      "Light treatment, dapsone or isotretinoin"
+    ],
+    "references": [
+      "Eosinophilic folliculitis. DermNet (modified 2025). https://dermnetnz.org/topics/eosinophilic-pustular-folliculitis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Eosinophilic folliculitis. DermNet (modified 2025)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/eosinophilic-pustular-folliculitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "eosinophilic_pustular_folliculitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Eosinophils in and around follicles"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV test and CD4 count",
+          "cells": [
+            {
+              "text": "HIV form appears below about 300"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count and IgE",
+          "cells": [
+            {
+              "text": "Eosinophils and IgE may be high"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "eosinophilic_pustular_folliculitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antiretroviral treatment",
+          "cells": [
+            {
+              "text": "HIV form"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

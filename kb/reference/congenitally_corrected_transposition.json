@@ -1,0 +1,167 @@
+{
+  "id": "congenitally_corrected_transposition",
+  "name": "Congenitally corrected transposition of the great arteries",
+  "hyTerms": [
+    "Echocardiogram",
+    "ECG",
+    "Cardiac MRI",
+    "Chest X-ray",
+    "Ordinary transposition",
+    "Dilated cardiomyopathy",
+    "Acquired complete heart block",
+    "Mitral regurgitation",
+    "Lifelong specialist follow-up",
+    "Pacemaker",
+    "Repair of linked defects",
+    "Double switch operation",
+    "Heart failure care, ICD or transplant"
+  ],
+  "aliases": [
+    "ccTGA",
+    "L-transposition of the great arteries",
+    "levo-transposition"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenitally Corrected Transposition of the Great Arteries. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Ventricles and great arteries are both switched, so blood still flows the right way",
+      "The weaker right ventricle pumps to the body and fails in adult life",
+      "Heart block can come at any age",
+      "Loud single second heart sound"
+    ],
+    "pathophysiology": "The heart tube loops the wrong way. Most people also have a VSD, pulmonary stenosis or an Ebstein-like valve.",
+    "additionalDifferentials": [
+      "Ordinary transposition",
+      "Dilated cardiomyopathy",
+      "Acquired complete heart block",
+      "Mitral regurgitation"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: Key test",
+      "ECG: Heart block, Q waves on the right side, WPW",
+      "Cardiac MRI: Right ventricle function",
+      "Chest X-ray"
+    ],
+    "redFlags": [
+      "Fainting or very slow pulse",
+      "New breathlessness or swelling"
+    ],
+    "prognosis": "About half have a failing systemic ventricle by age 30.",
+    "pitfalls": [
+      "Calling it mitral regurgitation with cardiomyopathy",
+      "Long gaps in follow-up"
+    ],
+    "management": [
+      "Lifelong specialist follow-up",
+      "Pacemaker: Heart block",
+      "Repair of linked defects",
+      "Double switch operation: Considered in childhood",
+      "Heart failure care, ICD or transplant: Selected adults"
+    ],
+    "references": [
+      "Congenitally Corrected Transposition of the Great Arteries. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/congenitally-corrected-transposition-of-the-great-arteries"
+    ],
+    "crossLinks": [
+      "complete_heart_block"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenitally Corrected Transposition of the Great Arteries. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/congenitally-corrected-transposition-of-the-great-arteries"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenitally_corrected_transposition-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Key test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Heart block, Q waves on the right side, WPW"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac MRI",
+          "cells": [
+            {
+              "text": "Right ventricle function"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenitally_corrected_transposition-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pacemaker",
+          "cells": [
+            {
+              "text": "Heart block"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Double switch operation",
+          "cells": [
+            {
+              "text": "Considered in childhood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart failure care, ICD or transplant",
+          "cells": [
+            {
+              "text": "Selected adults"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

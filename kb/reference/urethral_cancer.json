@@ -1,0 +1,146 @@
+{
+  "id": "urethral_cancer",
+  "name": "Urethral cancer",
+  "hyTerms": [
+    "Cystourethroscopy with biopsy",
+    "MRI or CT of pelvis and chest",
+    "Urethral stricture",
+    "Urethral caruncle",
+    "Prolapse",
+    "Diverticulum",
+    "Bladder cancer",
+    "Local excision, laser or radiotherapy",
+    "Major surgery with chemotherapy and radiotherapy",
+    "Close follow-up"
+  ],
+  "aliases": [
+    "primary urethral carcinoma"
+  ],
+  "class": "neoplastic",
+  "system": "Urology",
+  "specialty": "Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Urethral Cancer. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Person over 50 with a stricture that returns, blood or a lump",
+      "Women: blood in urine, then trouble passing urine",
+      "Mostly squamous or urothelial cancer"
+    ],
+    "pathophysiology": "Some cases are linked with HPV. The cancer spreads early to nearby tissue and groin or pelvic nodes.",
+    "additionalDifferentials": [
+      "Urethral stricture",
+      "Urethral caruncle",
+      "Prolapse",
+      "Diverticulum",
+      "Bladder cancer"
+    ],
+    "additionalInvestigations": [
+      "Cystourethroscopy with biopsy: Confirms",
+      "MRI or CT of pelvis and chest: Stage"
+    ],
+    "redFlags": [
+      "Cannot pass urine",
+      "Hard groin nodes"
+    ],
+    "prognosis": "Over 60 percent live 5 years with distal cancer, but 10 to 20 percent with proximal cancer.",
+    "pitfalls": [
+      "Repeated dilatation of a stricture without a biopsy"
+    ],
+    "management": [
+      "Local excision, laser or radiotherapy: Small distal tumours",
+      "Major surgery with chemotherapy and radiotherapy: Large or proximal tumours",
+      "Close follow-up: More than half recur"
+    ],
+    "references": [
+      "Urethral Cancer. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/genitourinary-disorders/genitourinary-cancers/urethral-cancer"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Urethral Cancer. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/genitourinary-cancers/urethral-cancer"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "urethral_cancer-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Cystourethroscopy with biopsy",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT of pelvis and chest",
+          "cells": [
+            {
+              "text": "Stage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "urethral_cancer-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Local excision, laser or radiotherapy",
+          "cells": [
+            {
+              "text": "Small distal tumours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Major surgery with chemotherapy and radiotherapy",
+          "cells": [
+            {
+              "text": "Large or proximal tumours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Close follow-up",
+          "cells": [
+            {
+              "text": "More than half recur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

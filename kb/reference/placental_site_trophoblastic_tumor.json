@@ -1,0 +1,160 @@
+{
+  "id": "placental_site_trophoblastic_tumor",
+  "name": "Placental site trophoblastic tumour",
+  "hyTerms": [
+    "hCG",
+    "Ultrasound and MRI of pelvis",
+    "Biopsy with stains",
+    "CT of chest and brain imaging",
+    "Choriocarcinoma",
+    "Epithelioid trophoblastic tumour",
+    "Retained placenta",
+    "Placental site nodule",
+    "Hysterectomy",
+    "Platinum-based combination chemotherapy",
+    "Fertility-sparing surgery"
+  ],
+  "aliases": [
+    "PSTT"
+  ],
+  "class": "neoplastic",
+  "system": "Gynaecology / Oncology",
+  "specialty": "Gynaecological Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A Review on the Pathogenesis and Clinical Management of Placental Site Trophoblastic Tumors. Frontiers in Oncology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bleeding or missed periods months to years after a pregnancy, with only slightly raised hCG",
+      "Mass in the womb wall",
+      "hCG does not follow tumour size, unlike choriocarcinoma"
+    ],
+    "pathophysiology": "Cancer of the cells that anchor the placenta (intermediate trophoblast).",
+    "additionalDifferentials": [
+      "Choriocarcinoma",
+      "Epithelioid trophoblastic tumour",
+      "Retained placenta",
+      "Placental site nodule"
+    ],
+    "additionalInvestigations": [
+      "hCG: Mildly raised",
+      "Ultrasound and MRI of pelvis: Mass in the muscle",
+      "Biopsy with stains: hPL strongly positive, p63 negative",
+      "CT of chest and brain imaging"
+    ],
+    "redFlags": [
+      "Coughing blood",
+      "Seizure or headache: brain spread",
+      "Heavy bleeding"
+    ],
+    "prognosis": "About 90 percent live 10 years in stage I, and about half with spread. A gap of over 2 years since pregnancy is a bad sign.",
+    "pitfalls": [
+      "Treating it as low-risk gestational disease with methotrexate alone"
+    ],
+    "management": [
+      "Hysterectomy: Stage I, main treatment",
+      "Platinum-based combination chemotherapy: Spread or high risk",
+      "Fertility-sparing surgery: Selected women in expert centres"
+    ],
+    "references": [
+      "A Review on the Pathogenesis and Clinical Management of Placental Site Trophoblastic Tumors. Frontiers in Oncology, 2019. https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2019.00937/full"
+    ],
+    "crossLinks": [
+      "choriocarcinoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A Review on the Pathogenesis and Clinical Management of Placental Site Trophoblastic Tumors. Frontiers in Oncology, 2019",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2019.00937/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "placental_site_trophoblastic_tumor-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "hCG",
+          "cells": [
+            {
+              "text": "Mildly raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound and MRI of pelvis",
+          "cells": [
+            {
+              "text": "Mass in the muscle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy with stains",
+          "cells": [
+            {
+              "text": "hPL strongly positive, p63 negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "placental_site_trophoblastic_tumor-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hysterectomy",
+          "cells": [
+            {
+              "text": "Stage I, main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Platinum-based combination chemotherapy",
+          "cells": [
+            {
+              "text": "Spread or high risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fertility-sparing surgery",
+          "cells": [
+            {
+              "text": "Selected women in expert centres"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

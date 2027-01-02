@@ -1,0 +1,142 @@
+{
+  "id": "small_bowel_adenocarcinoma",
+  "name": "Small bowel adenocarcinoma",
+  "hyTerms": [
+    "CT with contrast or CT enteroclysis",
+    "Capsule endoscopy",
+    "Enteroscopy with biopsy",
+    "Mismatch repair test",
+    "Crohn disease",
+    "Small bowel lymphoma",
+    "Neuroendocrine tumour",
+    "GIST",
+    "Adhesions",
+    "Surgical removal with nodes",
+    "Chemotherapy",
+    "Stent or bypass"
+  ],
+  "aliases": [
+    "duodenal adenocarcinoma",
+    "small intestine cancer"
+  ],
+  "class": "neoplastic",
+  "system": "Gastroenterology / Oncology",
+  "specialty": "Gastroenterology / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Small-Bowel Tumors. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Vague belly pain, iron deficiency or blockage with normal gastroscopy and colonoscopy",
+      "Most arise in the duodenum or upper jejunum",
+      "In Crohn disease it arises lower down, in inflamed loops"
+    ],
+    "pathophysiology": "Cancer from the small bowel lining. Crohn disease, coeliac disease, Lynch syndrome and familial polyposis raise risk.",
+    "additionalDifferentials": [
+      "Crohn disease",
+      "Small bowel lymphoma",
+      "Neuroendocrine tumour",
+      "GIST",
+      "Adhesions"
+    ],
+    "additionalInvestigations": [
+      "CT with contrast or CT enteroclysis: First imaging",
+      "Capsule endoscopy: Finds lesions, above all bleeding ones",
+      "Enteroscopy with biopsy: Confirms",
+      "Mismatch repair test"
+    ],
+    "redFlags": [
+      "Vomiting with a swollen belly",
+      "Black stools with faintness"
+    ],
+    "prognosis": "Often found late because early disease is silent.",
+    "pitfalls": [
+      "Stopping at two normal endoscopies in unexplained iron deficiency"
+    ],
+    "management": [
+      "Surgical removal with nodes: Main treatment",
+      "Chemotherapy",
+      "Stent or bypass"
+    ],
+    "references": [
+      "Small-Bowel Tumors. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/gastrointestinal-disorders/tumors-of-the-gastrointestinal-tract/small-bowel-tumors"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Small-Bowel Tumors. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/tumors-of-the-gastrointestinal-tract/small-bowel-tumors"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "small_bowel_adenocarcinoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT with contrast or CT enteroclysis",
+          "cells": [
+            {
+              "text": "First imaging"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Capsule endoscopy",
+          "cells": [
+            {
+              "text": "Finds lesions, above all bleeding ones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Enteroscopy with biopsy",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "small_bowel_adenocarcinoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgical removal with nodes",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

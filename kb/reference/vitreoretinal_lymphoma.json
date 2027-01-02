@@ -1,0 +1,170 @@
+{
+  "id": "vitreoretinal_lymphoma",
+  "name": "Vitreoretinal lymphoma",
+  "hyTerms": [
+    "Vitreous biopsy with cytology and MYD88 test",
+    "Interleukin 10 in eye fluid",
+    "Brain MRI",
+    "Lumbar puncture",
+    "Chronic uveitis",
+    "Sarcoidosis",
+    "Eye syphilis or tuberculosis",
+    "Viral retinitis",
+    "Methotrexate and rituximab into the eye",
+    "High-dose methotrexate into a vein",
+    "Radiotherapy to the eye",
+    "Stem cell transplant or ibrutinib"
+  ],
+  "aliases": [
+    "primary intraocular lymphoma",
+    "ocular lymphoma masquerade"
+  ],
+  "class": "neoplastic",
+  "system": "Ophthalmology / Haematology",
+  "specialty": "Ophthalmology / Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Review article on vitreoretinal lymphoma. International Journal of Retina and Vitreous, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Older adult with blurred sight and floaters called uveitis that keeps returning after steroids",
+      "Cells in the vitreous and creamy spots under the retina",
+      "Brain lymphoma is present or follows in many"
+    ],
+    "pathophysiology": "Nearly always a diffuse large B-cell lymphoma, hidden from the immune system inside the eye.",
+    "additionalDifferentials": [
+      "Chronic uveitis",
+      "Sarcoidosis",
+      "Eye syphilis or tuberculosis",
+      "Viral retinitis"
+    ],
+    "additionalInvestigations": [
+      "Vitreous biopsy with cytology and MYD88 test: MYD88 L265P in 60 to 80 percent",
+      "Interleukin 10 in eye fluid: Supports, but is not proof",
+      "Brain MRI: At diagnosis, then every 3 months for 2 years",
+      "Lumbar puncture"
+    ],
+    "redFlags": [
+      "Headache, confusion, weakness or seizures"
+    ],
+    "prognosis": "Return in eye or brain is common. Diagnosis takes more than a year on average.",
+    "pitfalls": [
+      "Steroids for weeks before the biopsy, which hide the cells"
+    ],
+    "management": [
+      "Methotrexate and rituximab into the eye: One eye",
+      "High-dose methotrexate into a vein: Both eyes or brain",
+      "Radiotherapy to the eye: If other treatment fails",
+      "Stem cell transplant or ibrutinib: Return or resistant disease"
+    ],
+    "references": [
+      "Review article on vitreoretinal lymphoma. International Journal of Retina and Vitreous, 2018. https://link.springer.com/article/10.1186/s40942-018-0120-4"
+    ],
+    "crossLinks": [
+      "primary_cns_lymphoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Review article on vitreoretinal lymphoma. International Journal of Retina and Vitreous, 2018",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s40942-018-0120-4"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vitreoretinal_lymphoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Vitreous biopsy with cytology and MYD88 test",
+          "cells": [
+            {
+              "text": "MYD88 L265P in 60 to 80 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Interleukin 10 in eye fluid",
+          "cells": [
+            {
+              "text": "Supports, but is not proof"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain MRI",
+          "cells": [
+            {
+              "text": "At diagnosis, then every 3 months for 2 years"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vitreoretinal_lymphoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Methotrexate and rituximab into the eye",
+          "cells": [
+            {
+              "text": "One eye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-dose methotrexate into a vein",
+          "cells": [
+            {
+              "text": "Both eyes or brain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy to the eye",
+          "cells": [
+            {
+              "text": "If other treatment fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stem cell transplant or ibrutinib",
+          "cells": [
+            {
+              "text": "Return or resistant disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

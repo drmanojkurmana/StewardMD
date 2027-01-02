@@ -1,0 +1,134 @@
+{
+  "id": "anaplastic_astrocytoma",
+  "name": "Anaplastic astrocytoma (grade 3)",
+  "hyTerms": [
+    "Brain MRI with contrast",
+    "Surgery or biopsy with IDH, ATRX, 1p/19q and CDKN2A tests",
+    "Glioblastoma",
+    "Oligodendroglioma",
+    "Brain metastasis",
+    "Primary brain lymphoma",
+    "Abscess",
+    "Largest safe removal",
+    "Radiotherapy, then temozolomide",
+    "Seizure and swelling control",
+    "Rehabilitation and palliative support"
+  ],
+  "aliases": [
+    "astrocytoma, IDH-mutant, grade 3",
+    "grade III astrocytoma",
+    "malignant astrocytoma"
+  ],
+  "class": "neoplastic",
+  "system": "Neurology / Oncology",
+  "specialty": "Neuro-oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Anaplastic Astrocytoma. NORD, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Adult of 30 to 50 with a new seizure, headache or personality change",
+      "Can grow out of a lower-grade astrocytoma",
+      "NF1, Li-Fraumeni syndrome and tuberous sclerosis raise risk"
+    ],
+    "pathophysiology": "Fast-growing tumour of star-shaped support cells. Most adult cases have an IDH change.",
+    "additionalDifferentials": [
+      "Glioblastoma",
+      "Oligodendroglioma",
+      "Brain metastasis",
+      "Primary brain lymphoma",
+      "Abscess"
+    ],
+    "additionalInvestigations": [
+      "Brain MRI with contrast",
+      "Surgery or biopsy with IDH, ATRX, 1p/19q and CDKN2A tests: Confirms"
+    ],
+    "redFlags": [
+      "Drowsiness with vomiting: raised pressure",
+      "Nonstop seizure"
+    ],
+    "prognosis": "Better than glioblastoma, but it usually returns, often as grade 4.",
+    "pitfalls": [
+      "Stopping at the microscope without gene tests"
+    ],
+    "management": [
+      "Largest safe removal: First step",
+      "Radiotherapy, then temozolomide: Radiation, chemotherapy or both follow surgery",
+      "Seizure and swelling control",
+      "Rehabilitation and palliative support"
+    ],
+    "references": [
+      "Anaplastic Astrocytoma. NORD, 2017. https://rarediseases.org/rare-diseases/anaplastic-astrocytoma/"
+    ],
+    "crossLinks": [
+      "glioblastoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Anaplastic Astrocytoma. NORD, 2017",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/anaplastic-astrocytoma/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anaplastic_astrocytoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery or biopsy with IDH, ATRX, 1p/19q and CDKN2A tests",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anaplastic_astrocytoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Largest safe removal",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy, then temozolomide",
+          "cells": [
+            {
+              "text": "Radiation, chemotherapy or both follow surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

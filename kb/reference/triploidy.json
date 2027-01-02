@@ -1,0 +1,135 @@
+{
+  "id": "triploidy",
+  "name": "Triploidy",
+  "hyTerms": [
+    "Ultrasound",
+    "Chorionic villus sample or amniocentesis",
+    "hCG and blood pressure",
+    "Trisomy 18",
+    "Trisomy 13",
+    "Complete mole",
+    "Placental insufficiency",
+    "Support and bereavement care",
+    "Treat pre-eclampsia and deliver",
+    "hCG follow-up after a partial mole",
+    "Reassure on recurrence"
+  ],
+  "aliases": [
+    "triploid syndrome",
+    "69,XXX",
+    "69,XXY"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics / Obstetrics",
+  "specialty": "Fetal Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Triploidy. Cleveland Clinic (reviewed 30 September 2022)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very small fetus with a large head, or a placenta full of cysts",
+      "Joined fingers, heart, brain and kidney defects",
+      "Mother may get early severe pre-eclampsia",
+      "Most end in miscarriage"
+    ],
+    "pathophysiology": "One full extra set of chromosomes, usually from two sperm or from an egg that kept a set. It happens by chance.",
+    "additionalDifferentials": [
+      "Trisomy 18",
+      "Trisomy 13",
+      "Complete mole",
+      "Placental insufficiency"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Growth failure, defects, cystic placenta",
+      "Chorionic villus sample or amniocentesis: 69 chromosomes",
+      "hCG and blood pressure"
+    ],
+    "redFlags": [
+      "High blood pressure, headache or swelling before 20 weeks",
+      "Heavy bleeding"
+    ],
+    "prognosis": "Babies born alive nearly always die within days. Mosaic cases can live longer.",
+    "pitfalls": [
+      "No hCG follow-up after a partial mole"
+    ],
+    "management": [
+      "Support and bereavement care",
+      "Treat pre-eclampsia and deliver",
+      "hCG follow-up after a partial mole",
+      "Reassure on recurrence: Not linked to age or family"
+    ],
+    "references": [
+      "Triploidy. Cleveland Clinic (reviewed 30 September 2022). https://my.clevelandclinic.org/health/diseases/24229-triploidy"
+    ],
+    "crossLinks": [
+      "hydatidiform_mole"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Triploidy. Cleveland Clinic (reviewed 30 September 2022)",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24229-triploidy"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "triploidy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Growth failure, defects, cystic placenta"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chorionic villus sample or amniocentesis",
+          "cells": [
+            {
+              "text": "69 chromosomes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "triploidy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassure on recurrence",
+          "cells": [
+            {
+              "text": "Not linked to age or family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

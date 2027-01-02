@@ -1,0 +1,134 @@
+{
+  "id": "green_tobacco_sickness",
+  "name": "Green tobacco sickness",
+  "hyTerms": [
+    "Work history",
+    "Urine or blood cotinine",
+    "Cholinesterase level",
+    "Heat illness",
+    "Organophosphate poisoning",
+    "Gastroenteritis",
+    "Stop work, remove wet clothes and wash with soap and water",
+    "Water, rest and shade",
+    "Gloves, long sleeves and dry waterproof clothes"
+  ],
+  "aliases": [
+    "nicotine poisoning in tobacco harvesters"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Occupational Health",
+  "specialty": "Occupational Health / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Green Tobacco Sickness. Occupational Safety and Health Administration (US)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Nausea, vomiting, dizziness and headache during or hours after picking tobacco",
+      "Wet leaves make it far more likely",
+      "New workers and children are at most risk"
+    ],
+    "pathophysiology": "Nicotine passes through the skin from leaves wet with rain, dew or sweat.",
+    "additionalDifferentials": [
+      "Heat illness",
+      "Organophosphate poisoning",
+      "Gastroenteritis"
+    ],
+    "additionalInvestigations": [
+      "Work history: Enough in most cases",
+      "Urine or blood cotinine",
+      "Cholinesterase level"
+    ],
+    "redFlags": [
+      "Collapse, seizures, slow pulse or weak breathing"
+    ],
+    "prognosis": "Usually over in less than 24 hours.",
+    "pitfalls": [
+      "Treating as pesticide poisoning without asking about the crop"
+    ],
+    "management": [
+      "Stop work, remove wet clothes and wash with soap and water: Washing removes most nicotine",
+      "Water, rest and shade: Vomiting adds to heat illness",
+      "Gloves, long sleeves and dry waterproof clothes: Prevention"
+    ],
+    "references": [
+      "Green Tobacco Sickness. Occupational Safety and Health Administration (US). https://www.osha.gov/green-tobacco-sickness"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Green Tobacco Sickness. Occupational Safety and Health Administration (US)",
+      "kind": "web",
+      "url": "https://www.osha.gov/green-tobacco-sickness"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "green_tobacco_sickness-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Work history",
+          "cells": [
+            {
+              "text": "Enough in most cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "green_tobacco_sickness-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop work, remove wet clothes and wash with soap and water",
+          "cells": [
+            {
+              "text": "Washing removes most nicotine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Water, rest and shade",
+          "cells": [
+            {
+              "text": "Vomiting adds to heat illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gloves, long sleeves and dry waterproof clothes",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

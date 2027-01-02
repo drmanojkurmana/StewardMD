@@ -1,0 +1,109 @@
+{
+  "id": "onyong_nyong_fever",
+  "name": "O'nyong-nyong fever",
+  "hyTerms": [
+    "RT-PCR",
+    "Antibody tests",
+    "Malaria test",
+    "Chikungunya",
+    "Dengue",
+    "Malaria",
+    "Rubella",
+    "Measles",
+    "Rest, fluids and pain relief",
+    "Mosquito nets and repellent"
+  ],
+  "aliases": [
+    "o'nyong'nyong virus disease",
+    "ONNV infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Study of o'nyong-nyong fever in Uganda. Clinical Infectious Diseases, 1999;29:1243 to 1250 (abstract)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Outbreak of fever, joint pain and rash in East or Central Africa",
+      "Neck lymph nodes swell in nearly half, unlike chikungunya",
+      "Knees and ankles hurt most",
+      "Not fatal"
+    ],
+    "pathophysiology": "An alphavirus close to chikungunya, spread by Anopheles mosquitoes.",
+    "additionalDifferentials": [
+      "Chikungunya",
+      "Dengue",
+      "Malaria",
+      "Rubella",
+      "Measles"
+    ],
+    "additionalInvestigations": [
+      "RT-PCR: First three days",
+      "Antibody tests",
+      "Malaria test: Always"
+    ],
+    "redFlags": [
+      "High fever with drowsiness: malaria or another cause"
+    ],
+    "prognosis": "Joint pain lasts about 6 days, up to 3 weeks.",
+    "pitfalls": [
+      "Calling it malaria without a test"
+    ],
+    "management": [
+      "Rest, fluids and pain relief",
+      "Mosquito nets and repellent"
+    ],
+    "references": [
+      "Study of o'nyong-nyong fever in Uganda. Clinical Infectious Diseases, 1999;29:1243 to 1250 (abstract). https://www.ndm.ox.ac.uk/publications/80698"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Study of o'nyong-nyong fever in Uganda. Clinical Infectious Diseases, 1999;29:1243 to 1250 (abstract)",
+      "kind": "web",
+      "url": "https://www.ndm.ox.ac.uk/publications/80698"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "onyong_nyong_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "RT-PCR",
+          "cells": [
+            {
+              "text": "First three days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Malaria test",
+          "cells": [
+            {
+              "text": "Always"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

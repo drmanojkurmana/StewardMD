@@ -1,0 +1,133 @@
+{
+  "id": "fetal_valproate_syndrome",
+  "name": "Fetal valproate syndrome",
+  "hyTerms": [
+    "Medicine history",
+    "Detailed fetal ultrasound",
+    "Chromosome microarray",
+    "Development checks",
+    "Fetal hydantoin syndrome",
+    "Fetal alcohol spectrum disorder",
+    "Genetic syndromes with spina bifida",
+    "Avoid valproate in pregnancy",
+    "If no other choice, lowest dose and single medicine",
+    "Folic acid before and during pregnancy",
+    "Early therapy and surgery for defects"
+  ],
+  "aliases": [
+    "fetal valproate spectrum disorder",
+    "valproate embryopathy"
+  ],
+  "class": "non_infective",
+  "system": "Neonatology / Genetics",
+  "specialty": "Neonatology / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fetal Valproate Syndrome. NORD, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mother took valproate for epilepsy, mood or migraine in early pregnancy",
+      "Spina bifida, cleft, heart and limb defects",
+      "Folded inner eyelids, small upturned nose and thin upper lip",
+      "Later learning difficulty and autism"
+    ],
+    "pathophysiology": "Valproate disturbs early development. Higher doses and added antiseizure medicines raise the risk.",
+    "additionalDifferentials": [
+      "Fetal hydantoin syndrome",
+      "Fetal alcohol spectrum disorder",
+      "Genetic syndromes with spina bifida"
+    ],
+    "additionalInvestigations": [
+      "Medicine history: Diagnosis of exclusion",
+      "Detailed fetal ultrasound: Spine, heart, limbs",
+      "Chromosome microarray",
+      "Development checks"
+    ],
+    "redFlags": [
+      "Open spine defect",
+      "Floppy or jittery newborn with poor feeding"
+    ],
+    "prognosis": "Spina bifida is about 20 times more likely. Learning and attention problems are common.",
+    "pitfalls": [
+      "Stopping valproate suddenly in pregnancy",
+      "Prescribing valproate to a person who could become pregnant without a prevention plan"
+    ],
+    "management": [
+      "Avoid valproate in pregnancy: Main prevention",
+      "If no other choice, lowest dose and single medicine",
+      "Folic acid before and during pregnancy",
+      "Early therapy and surgery for defects"
+    ],
+    "references": [
+      "Fetal Valproate Syndrome. NORD, 2020. https://rarediseases.org/rare-diseases/fetal-valproate-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fetal Valproate Syndrome. NORD, 2020",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/fetal-valproate-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fetal_valproate_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Medicine history",
+          "cells": [
+            {
+              "text": "Diagnosis of exclusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Detailed fetal ultrasound",
+          "cells": [
+            {
+              "text": "Spine, heart, limbs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fetal_valproate_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Avoid valproate in pregnancy",
+          "cells": [
+            {
+              "text": "Main prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

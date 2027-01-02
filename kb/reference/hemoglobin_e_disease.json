@@ -1,0 +1,142 @@
+{
+  "id": "hemoglobin_e_disease",
+  "name": "Haemoglobin E disease",
+  "hyTerms": [
+    "Blood film",
+    "Haemoglobin electrophoresis or HPLC",
+    "Ferritin",
+    "Partner's blood count and HPLC",
+    "Iron deficiency",
+    "Beta thalassaemia trait",
+    "Alpha thalassaemia",
+    "Haemoglobin C disease",
+    "No treatment",
+    "Transfusion, and rarely spleen removal",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Hb E disease",
+    "homozygous haemoglobin E"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hemoglobin E Disease. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small red cells with mild or no anaemia in a person of South-East Asian or north-east Indian descent",
+      "Carriers are well",
+      "With beta thalassaemia it becomes a serious disease"
+    ],
+    "pathophysiology": "A beta globin change makes haemoglobin E in lower amounts, like a mild thalassaemia.",
+    "additionalDifferentials": [
+      "Iron deficiency",
+      "Beta thalassaemia trait",
+      "Alpha thalassaemia",
+      "Haemoglobin C disease"
+    ],
+    "additionalInvestigations": [
+      "Blood film: Many target cells",
+      "Haemoglobin electrophoresis or HPLC: Shows Hb E",
+      "Ferritin",
+      "Partner's blood count and HPLC"
+    ],
+    "redFlags": [
+      "Large spleen or severe anaemia: E with beta thalassaemia"
+    ],
+    "prognosis": "Very mild alone. E with beta-zero thalassaemia acts like thalassaemia intermedia or major.",
+    "pitfalls": [
+      "Long iron treatment for small red cells",
+      "No partner testing"
+    ],
+    "management": [
+      "No treatment: Most people",
+      "Transfusion, and rarely spleen removal: Severe E with beta thalassaemia",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Hemoglobin E Disease. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-hemolysis/hemoglobin-e-disease"
+    ],
+    "crossLinks": [
+      "beta_thalassemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hemoglobin E Disease. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-hemolysis/hemoglobin-e-disease"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hemoglobin_e_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film",
+          "cells": [
+            {
+              "text": "Many target cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin electrophoresis or HPLC",
+          "cells": [
+            {
+              "text": "Shows Hb E"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hemoglobin_e_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "Most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Transfusion, and rarely spleen removal",
+          "cells": [
+            {
+              "text": "Severe E with beta thalassaemia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

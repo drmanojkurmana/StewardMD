@@ -1,0 +1,191 @@
+{
+  "id": "pityriasis_amiantacea",
+  "name": "Pityriasis amiantacea",
+  "hyTerms": [
+    "Look at all the skin and nails",
+    "Hair and scale for fungus",
+    "Bacterial swab",
+    "Biopsy",
+    "Scalp psoriasis",
+    "Seborrhoeic dermatitis",
+    "Tinea capitis",
+    "Head lice",
+    "Lichen simplex",
+    "Oil to soften the scale",
+    "Salicylic acid, coal tar or sulphur product",
+    "Steroid on the scalp in short courses",
+    "Antifungal tablets",
+    "Antibiotic"
+  ],
+  "aliases": [
+    "tinea amiantacea",
+    "asbestos-like scalp scale"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pityriasis amiantacea. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Thick silver or yellow scale glued around tufts of scalp hair",
+      "It is a pattern, not a final diagnosis",
+      "Commoner in girls and young women"
+    ],
+    "pathophysiology": "Strong scaling from another scalp disease: psoriasis, seborrhoeic dermatitis, eczema or tinea capitis. Some cases have no cause.",
+    "additionalDifferentials": [
+      "Scalp psoriasis",
+      "Seborrhoeic dermatitis",
+      "Tinea capitis",
+      "Head lice",
+      "Lichen simplex"
+    ],
+    "additionalInvestigations": [
+      "Look at all the skin and nails: Finds psoriasis or eczema",
+      "Hair and scale for fungus: Tinea capitis",
+      "Bacterial swab: Crusting or pus",
+      "Biopsy: Rarely needed"
+    ],
+    "redFlags": [
+      "Boggy painful swelling: kerion",
+      "Scarring hair loss"
+    ],
+    "prognosis": "Cases without a cause often clear for good. Those from psoriasis or dermatitis return.",
+    "pitfalls": [
+      "Steroid only, without testing a child for tinea"
+    ],
+    "management": [
+      "Oil to soften the scale: Olive oil works well",
+      "Salicylic acid, coal tar or sulphur product: Reduces scale",
+      "Steroid on the scalp in short courses: Psoriasis or dermatitis",
+      "Antifungal tablets: Proven tinea",
+      "Antibiotic: Bacterial infection"
+    ],
+    "references": [
+      "Pityriasis amiantacea. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/pityriasis-amiantacea"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pityriasis amiantacea. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/pityriasis-amiantacea"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pityriasis_amiantacea-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at all the skin and nails",
+          "cells": [
+            {
+              "text": "Finds psoriasis or eczema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hair and scale for fungus",
+          "cells": [
+            {
+              "text": "Tinea capitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bacterial swab",
+          "cells": [
+            {
+              "text": "Crusting or pus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Rarely needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pityriasis_amiantacea-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oil to soften the scale",
+          "cells": [
+            {
+              "text": "Olive oil works well"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Salicylic acid, coal tar or sulphur product",
+          "cells": [
+            {
+              "text": "Reduces scale"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid on the scalp in short courses",
+          "cells": [
+            {
+              "text": "Psoriasis or dermatitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antifungal tablets",
+          "cells": [
+            {
+              "text": "Proven tinea"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Bacterial infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

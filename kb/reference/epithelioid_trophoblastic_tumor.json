@@ -1,0 +1,148 @@
+{
+  "id": "epithelioid_trophoblastic_tumor",
+  "name": "Epithelioid trophoblastic tumour",
+  "hyTerms": [
+    "hCG",
+    "Ultrasound",
+    "Biopsy with stains",
+    "CT of chest",
+    "Cervical squamous cell carcinoma",
+    "Placental site trophoblastic tumour",
+    "Choriocarcinoma",
+    "Hysterectomy",
+    "Combination chemotherapy",
+    "Long hCG follow-up"
+  ],
+  "aliases": [
+    "ETT"
+  ],
+  "class": "neoplastic",
+  "system": "Gynaecology / Oncology",
+  "specialty": "Gynaecological Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A Review on the Pathogenesis and Clinical Management of Placental Site Trophoblastic Tumors. Frontiers in Oncology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Abnormal bleeding years after a pregnancy with a low raised hCG",
+      "Mass in the lower womb or cervix, easily read as cervical squamous cancer",
+      "Rarest gestational trophoblastic tumour"
+    ],
+    "pathophysiology": "Cancer of the trophoblast cells of the membranes (chorionic type), outside the implantation site.",
+    "additionalDifferentials": [
+      "Cervical squamous cell carcinoma",
+      "Placental site trophoblastic tumour",
+      "Choriocarcinoma"
+    ],
+    "additionalInvestigations": [
+      "hCG: Mildly raised",
+      "Ultrasound: Bright mass with areas of dead tissue",
+      "Biopsy with stains: p63 positive, hPL negative or patchy",
+      "CT of chest"
+    ],
+    "redFlags": [
+      "Coughing blood",
+      "Heavy bleeding"
+    ],
+    "prognosis": "Good when it is confined to the womb. Chemotherapy often works poorly.",
+    "pitfalls": [
+      "Treating it as cervical cancer without an hCG test"
+    ],
+    "management": [
+      "Hysterectomy: Main treatment",
+      "Combination chemotherapy: Spread",
+      "Long hCG follow-up"
+    ],
+    "references": [
+      "A Review on the Pathogenesis and Clinical Management of Placental Site Trophoblastic Tumors. Frontiers in Oncology, 2019. https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2019.00937/full"
+    ],
+    "crossLinks": [
+      "choriocarcinoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A Review on the Pathogenesis and Clinical Management of Placental Site Trophoblastic Tumors. Frontiers in Oncology, 2019",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2019.00937/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "epithelioid_trophoblastic_tumor-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "hCG",
+          "cells": [
+            {
+              "text": "Mildly raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Bright mass with areas of dead tissue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy with stains",
+          "cells": [
+            {
+              "text": "p63 positive, hPL negative or patchy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "epithelioid_trophoblastic_tumor-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hysterectomy",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Combination chemotherapy",
+          "cells": [
+            {
+              "text": "Spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "pharc_syndrome",
+  "name": "PHARC syndrome",
+  "hyTerms": [
+    "Nerve conduction",
+    "Eye examination and electroretinogram",
+    "Audiogram",
+    "ABHD12 gene test",
+    "Phytanic acid",
+    "Refsum disease",
+    "Usher syndrome",
+    "Charcot-Marie-Tooth disease",
+    "Friedreich ataxia",
+    "Cataract surgery",
+    "Hearing aids or cochlear implant",
+    "Low-vision aids and physiotherapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "polyneuropathy, hearing loss, ataxia, retinitis pigmentosa and cataract",
+    "ABHD12-related disease"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Ophthalmology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Retinitis Pigmentosa, Hearing Loss, Ataxia, Cataract, and Polyneuropathy. Hereditary Ocular Diseases, University of Arizona",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "High arches and weak reflexes in childhood, then deafness, unsteadiness and night blindness",
+      "Cataract by the twenties or thirties",
+      "Thinking stays normal"
+    ],
+    "pathophysiology": "Autosomal recessive ABHD12 loss. Toxic fats build up in brain and nerve.",
+    "additionalDifferentials": [
+      "Refsum disease",
+      "Usher syndrome",
+      "Charcot-Marie-Tooth disease",
+      "Friedreich ataxia"
+    ],
+    "additionalInvestigations": [
+      "Nerve conduction: Demyelinating neuropathy",
+      "Eye examination and electroretinogram: Rod-cone disease, cataract",
+      "Audiogram",
+      "ABHD12 gene test: Confirms",
+      "Phytanic acid"
+    ],
+    "redFlags": [
+      "Falls in the dark",
+      "Fast loss of hearing"
+    ],
+    "prognosis": "Slowly worse over decades.",
+    "pitfalls": [
+      "Calling it Usher syndrome and not testing the nerves"
+    ],
+    "management": [
+      "Cataract surgery: Helps some",
+      "Hearing aids or cochlear implant",
+      "Low-vision aids and physiotherapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Retinitis Pigmentosa, Hearing Loss, Ataxia, Cataract, and Polyneuropathy. Hereditary Ocular Diseases, University of Arizona. https://disorders.eyes.arizona.edu/node/2117"
+    ],
+    "crossLinks": [
+      "refsum_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Retinitis Pigmentosa, Hearing Loss, Ataxia, Cataract, and Polyneuropathy. Hereditary Ocular Diseases, University of Arizona",
+      "kind": "web",
+      "url": "https://disorders.eyes.arizona.edu/node/2117"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pharc_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nerve conduction",
+          "cells": [
+            {
+              "text": "Demyelinating neuropathy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination and electroretinogram",
+          "cells": [
+            {
+              "text": "Rod-cone disease, cataract"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ABHD12 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pharc_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cataract surgery",
+          "cells": [
+            {
+              "text": "Helps some"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

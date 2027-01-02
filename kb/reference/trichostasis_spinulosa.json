@@ -1,0 +1,120 @@
+{
+  "id": "trichostasis_spinulosa",
+  "name": "Trichostasis spinulosa",
+  "hyTerms": [
+    "Dermoscopy",
+    "Microscopy in potassium hydroxide",
+    "Biopsy",
+    "Comedonal acne",
+    "Keratosis pilaris",
+    "Favre-Racouchot syndrome",
+    "Phrynoderma",
+    "Leave alone",
+    "Extraction or exfoliation",
+    "Retinoid or keratolytic cream",
+    "Hair removal laser"
+  ],
+  "aliases": [
+    "trichostasis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Trichostasis spinulosa. DermNet (reviewed January 2025)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dark dots like blackheads on the nose and face of older adults",
+      "Or itchy dark spiny bumps on trunk and arms in young adults",
+      "Each dot holds a tuft of tiny hairs"
+    ],
+    "pathophysiology": "Hairs that should be shed stay in the follicle with keratin. The cause is unknown.",
+    "additionalDifferentials": [
+      "Comedonal acne",
+      "Keratosis pilaris",
+      "Favre-Racouchot syndrome",
+      "Phrynoderma"
+    ],
+    "additionalInvestigations": [
+      "Dermoscopy",
+      "Microscopy in potassium hydroxide",
+      "Biopsy: Usually not needed"
+    ],
+    "redFlags": [
+      "Infection from scratching"
+    ],
+    "prognosis": "Harmless. It often comes back after treatment.",
+    "pitfalls": [
+      "Treating it as acne for months"
+    ],
+    "management": [
+      "Leave alone: Treatment is for looks only",
+      "Extraction or exfoliation",
+      "Retinoid or keratolytic cream",
+      "Hair removal laser"
+    ],
+    "references": [
+      "Trichostasis spinulosa. DermNet (reviewed January 2025). https://dermnetnz.org/topics/trichostasis-spinulosa"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Trichostasis spinulosa. DermNet (reviewed January 2025)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/trichostasis-spinulosa"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "trichostasis_spinulosa-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Usually not needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "trichostasis_spinulosa-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leave alone",
+          "cells": [
+            {
+              "text": "Treatment is for looks only"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

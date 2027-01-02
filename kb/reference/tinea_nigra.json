@@ -1,0 +1,134 @@
+{
+  "id": "tinea_nigra",
+  "name": "Tinea nigra",
+  "hyTerms": [
+    "Skin scraping",
+    "Dermoscopy",
+    "Biopsy",
+    "Acral melanoma",
+    "Naevus",
+    "Stain from silver nitrate or dye",
+    "Post-inflammatory pigment",
+    "Antifungal cream for 2 to 4 weeks"
+  ],
+  "aliases": [
+    "tinea nigra palmaris",
+    "superficial phaeohyphomycosis"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tinea nigra. DermNet (updated July 2020)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "One slowly growing brown or black patch on a palm or sole",
+      "No itch and hardly any scale",
+      "Warm climate and sweaty hands",
+      "Looks like melanoma, but scrapes off"
+    ],
+    "pathophysiology": "The brown soil mould Hortaea werneckii lives in the outer dead skin layer.",
+    "additionalDifferentials": [
+      "Acral melanoma",
+      "Naevus",
+      "Stain from silver nitrate or dye",
+      "Post-inflammatory pigment"
+    ],
+    "additionalInvestigations": [
+      "Skin scraping: Brown threads with cross-walls; black colonies within a week",
+      "Dermoscopy: Helps tell it from a melanocytic spot",
+      "Biopsy: If unsure"
+    ],
+    "redFlags": [
+      "Patch that does not clear or that has uneven colour: biopsy for melanoma"
+    ],
+    "prognosis": "Clears fully.",
+    "pitfalls": [
+      "Cutting it out as a melanoma without a scraping"
+    ],
+    "management": [
+      "Antifungal cream for 2 to 4 weeks: Usually clears it"
+    ],
+    "references": [
+      "Tinea nigra. DermNet (updated July 2020). https://dermnetnz.org/topics/tinea-nigra"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tinea nigra. DermNet (updated July 2020)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/tinea-nigra"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tinea_nigra-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin scraping",
+          "cells": [
+            {
+              "text": "Brown threads with cross-walls; black colonies within a week"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dermoscopy",
+          "cells": [
+            {
+              "text": "Helps tell it from a melanocytic spot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "If unsure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tinea_nigra-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antifungal cream for 2 to 4 weeks",
+          "cells": [
+            {
+              "text": "Usually clears it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

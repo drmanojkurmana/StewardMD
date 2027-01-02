@@ -1,0 +1,144 @@
+{
+  "id": "congenital_mesoblastic_nephroma",
+  "name": "Congenital mesoblastic nephroma",
+  "hyTerms": [
+    "Ultrasound, before or after birth",
+    "MRI",
+    "Blood pressure, calcium and renin",
+    "Histology after removal",
+    "Wilms tumour",
+    "Neuroblastoma",
+    "Multicystic dysplastic kidney",
+    "Hydronephrosis",
+    "Rhabdoid tumour",
+    "Removal of the kidney",
+    "Chemotherapy",
+    "TRK inhibitor for fusion-positive tumours",
+    "Scans for at least a year"
+  ],
+  "aliases": [
+    "Bolande tumour",
+    "fetal renal hamartoma"
+  ],
+  "class": "neoplastic",
+  "system": "Paediatric Oncology",
+  "specialty": "Paediatric Surgery / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zhang X and others. Prenatal diagnosis and postnatal management of congenital mesoblastic nephroma. Frontiers in Pediatrics, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Kidney lump in a newborn: the commonest kidney tumour at this age",
+      "Too much amniotic fluid before birth in some",
+      "High blood pressure and high calcium can occur"
+    ],
+    "pathophysiology": "Low-grade tumour of kidney support cells. The cellular type often has an ETV6-NTRK3 fusion.",
+    "additionalDifferentials": [
+      "Wilms tumour",
+      "Neuroblastoma",
+      "Multicystic dysplastic kidney",
+      "Hydronephrosis",
+      "Rhabdoid tumour"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound, before or after birth: Solid mass with a ring of vessels",
+      "MRI",
+      "Blood pressure, calcium and renin",
+      "Histology after removal: Classical, cellular or mixed"
+    ],
+    "redFlags": [
+      "Bleeding into the tumour or rupture",
+      "Severe high blood pressure"
+    ],
+    "prognosis": "About 95 percent live 5 years. About 4 percent return, mostly within a year.",
+    "pitfalls": [
+      "Starting chemotherapy for Wilms tumour in a newborn without surgery"
+    ],
+    "management": [
+      "Removal of the kidney: Curative in most",
+      "Chemotherapy: Return, stage III or higher, or late-onset cellular type",
+      "TRK inhibitor for fusion-positive tumours",
+      "Scans for at least a year"
+    ],
+    "references": [
+      "Zhang X and others. Prenatal diagnosis and postnatal management of congenital mesoblastic nephroma. Frontiers in Pediatrics, 2022. https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2022.1040304/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zhang X and others. Prenatal diagnosis and postnatal management of congenital mesoblastic nephroma. Frontiers in Pediatrics, 2022",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2022.1040304/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_mesoblastic_nephroma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound, before or after birth",
+          "cells": [
+            {
+              "text": "Solid mass with a ring of vessels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Histology after removal",
+          "cells": [
+            {
+              "text": "Classical, cellular or mixed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_mesoblastic_nephroma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Removal of the kidney",
+          "cells": [
+            {
+              "text": "Curative in most"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy",
+          "cells": [
+            {
+              "text": "Return, stage III or higher, or late-onset cellular type"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

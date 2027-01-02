@@ -1,0 +1,129 @@
+{
+  "id": "tinea_barbae",
+  "name": "Tinea barbae",
+  "hyTerms": [
+    "Plucked hairs and scrapings for microscopy and culture",
+    "Bacterial folliculitis",
+    "Sycosis barbae",
+    "Pseudofolliculitis barbae",
+    "Herpes simplex",
+    "Acne",
+    "Antifungal tablets",
+    "Antifungal cream",
+    "Vet check of animals"
+  ],
+  "aliases": [
+    "beard ringworm",
+    "barber's itch (fungal)"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tinea barbae. DermNet (modified June 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Farmer with a red, lumpy, pus-filled patch in the beard",
+      "Hairs pull out easily and without pain",
+      "Not very itchy or sore for how bad it looks",
+      "Caught from cattle or horses"
+    ],
+    "pathophysiology": "Animal ringworm fungi, mainly Trichophyton verrucosum and T. mentagrophytes, infect beard hairs.",
+    "additionalDifferentials": [
+      "Bacterial folliculitis",
+      "Sycosis barbae",
+      "Pseudofolliculitis barbae",
+      "Herpes simplex",
+      "Acne"
+    ],
+    "additionalInvestigations": [
+      "Plucked hairs and scrapings for microscopy and culture: Shows the fungus"
+    ],
+    "redFlags": [
+      "Spreading heat and fever",
+      "Widespread itchy rash during treatment: id reaction"
+    ],
+    "prognosis": "Clears with treatment. Deep kerion can scar.",
+    "pitfalls": [
+      "Repeated antibiotics with no fungal test",
+      "Steroid cream"
+    ],
+    "management": [
+      "Antifungal tablets: Terbinafine or itraconazole are usually needed",
+      "Antifungal cream: May be enough in mild cases",
+      "Vet check of animals"
+    ],
+    "references": [
+      "Tinea barbae. DermNet (modified June 2024). https://dermnetnz.org/topics/tinea-barbae"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tinea barbae. DermNet (modified June 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/tinea-barbae"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tinea_barbae-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Plucked hairs and scrapings for microscopy and culture",
+          "cells": [
+            {
+              "text": "Shows the fungus"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tinea_barbae-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antifungal tablets",
+          "cells": [
+            {
+              "text": "Terbinafine or itraconazole are usually needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antifungal cream",
+          "cells": [
+            {
+              "text": "May be enough in mild cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

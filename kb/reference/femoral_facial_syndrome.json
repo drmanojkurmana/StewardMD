@@ -1,0 +1,138 @@
+{
+  "id": "femoral_facial_syndrome",
+  "name": "Femoral-facial syndrome",
+  "hyTerms": [
+    "X-rays of legs, hips and spine",
+    "Kidney ultrasound and echocardiogram",
+    "Mother's glucose",
+    "Chromosome microarray",
+    "Caudal regression syndrome",
+    "Campomelic dysplasia",
+    "Proximal femoral focal deficiency",
+    "Airway and feeding care",
+    "Cleft repair",
+    "Leg lengthening, surgery or prosthesis",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "femoral hypoplasia-unusual facies syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Femoral Facial Syndrome. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short or missing thigh bones with cleft palate and a tiny jaw",
+      "Mother had diabetes in about a third",
+      "Upslanting eyes, long philtrum and thin upper lip"
+    ],
+    "pathophysiology": "Cause unknown. Most cases are single, and maternal diabetes is the clearest link.",
+    "additionalDifferentials": [
+      "Caudal regression syndrome",
+      "Campomelic dysplasia",
+      "Proximal femoral focal deficiency"
+    ],
+    "additionalInvestigations": [
+      "X-rays of legs, hips and spine: Short or absent femur",
+      "Kidney ultrasound and echocardiogram: Defects in some",
+      "Mother's glucose",
+      "Chromosome microarray: A few have a change at 2q37"
+    ],
+    "redFlags": [
+      "Noisy or hard breathing from a small jaw"
+    ],
+    "prognosis": "Thinking is usually normal. Airway and leg length shape the outlook.",
+    "pitfalls": [
+      "Forgetting to check the mother for diabetes"
+    ],
+    "management": [
+      "Airway and feeding care",
+      "Cleft repair",
+      "Leg lengthening, surgery or prosthesis: Team decision",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Femoral Facial Syndrome. NORD, 2024. https://rarediseases.org/rare-diseases/femoral-facial-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Femoral Facial Syndrome. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/femoral-facial-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "femoral_facial_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-rays of legs, hips and spine",
+          "cells": [
+            {
+              "text": "Short or absent femur"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney ultrasound and echocardiogram",
+          "cells": [
+            {
+              "text": "Defects in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome microarray",
+          "cells": [
+            {
+              "text": "A few have a change at 2q37"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "femoral_facial_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leg lengthening, surgery or prosthesis",
+          "cells": [
+            {
+              "text": "Team decision"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

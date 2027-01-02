@@ -1,0 +1,175 @@
+{
+  "id": "upper_tract_urothelial_carcinoma",
+  "name": "Upper tract urothelial carcinoma",
+  "hyTerms": [
+    "CT urogram",
+    "Cystoscopy and urine cytology",
+    "Ureteroscopy with biopsy",
+    "Mismatch repair test",
+    "Ureteric stone",
+    "Kidney cancer",
+    "Blood clot",
+    "Papillary necrosis",
+    "Urinary tuberculosis",
+    "Endoscopic, kidney-sparing treatment",
+    "Removal of kidney and ureter",
+    "Chemotherapy around surgery",
+    "Long follow-up of bladder and other side"
+  ],
+  "aliases": [
+    "cancer of the ureter",
+    "renal pelvis cancer",
+    "UTUC"
+  ],
+  "class": "neoplastic",
+  "system": "Urology",
+  "specialty": "Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Consultation on UTUC II Stockholm 2022. World Journal of Urology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blood in urine with flank pain in an older smoker",
+      "5 to 10 percent of urothelial cancers",
+      "Consider Lynch syndrome, above all under 60 or with bowel or womb cancer in the family"
+    ],
+    "pathophysiology": "Cancer of the lining of the renal pelvis or ureter. Smoking, aristolochic acid and Lynch syndrome raise risk.",
+    "additionalDifferentials": [
+      "Ureteric stone",
+      "Kidney cancer",
+      "Blood clot",
+      "Papillary necrosis",
+      "Urinary tuberculosis"
+    ],
+    "additionalInvestigations": [
+      "CT urogram: Main test",
+      "Cystoscopy and urine cytology: Bladder cancer at the same time",
+      "Ureteroscopy with biopsy: If imaging is unclear or kidney-sparing is planned",
+      "Mismatch repair test: Lynch syndrome"
+    ],
+    "redFlags": [
+      "Infected, blocked kidney",
+      "No urine with a single kidney"
+    ],
+    "prognosis": "About 60 percent are invasive at diagnosis. Grade and stage decide outcome.",
+    "pitfalls": [
+      "Accepting a normal cystoscopy as the end of a haematuria work-up"
+    ],
+    "management": [
+      "Endoscopic, kidney-sparing treatment: Low-risk tumours",
+      "Removal of kidney and ureter: High-risk tumours, ideally within 12 weeks",
+      "Chemotherapy around surgery",
+      "Long follow-up of bladder and other side: Recurrence is common"
+    ],
+    "references": [
+      "Consultation on UTUC II Stockholm 2022. World Journal of Urology, 2023. https://link.springer.com/article/10.1007/s00345-023-04530-9"
+    ],
+    "crossLinks": [
+      "bladder_cancer",
+      "lynch_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Consultation on UTUC II Stockholm 2022. World Journal of Urology, 2023",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s00345-023-04530-9"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "upper_tract_urothelial_carcinoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT urogram",
+          "cells": [
+            {
+              "text": "Main test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystoscopy and urine cytology",
+          "cells": [
+            {
+              "text": "Bladder cancer at the same time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ureteroscopy with biopsy",
+          "cells": [
+            {
+              "text": "If imaging is unclear or kidney-sparing is planned"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mismatch repair test",
+          "cells": [
+            {
+              "text": "Lynch syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "upper_tract_urothelial_carcinoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopic, kidney-sparing treatment",
+          "cells": [
+            {
+              "text": "Low-risk tumours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal of kidney and ureter",
+          "cells": [
+            {
+              "text": "High-risk tumours, ideally within 12 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long follow-up of bladder and other side",
+          "cells": [
+            {
+              "text": "Recurrence is common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

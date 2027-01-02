@@ -1,0 +1,184 @@
+{
+  "id": "oropouche_fever",
+  "name": "Oropouche fever",
+  "hyTerms": [
+    "RT-PCR on blood",
+    "IgM, then a fourfold rise in paired samples",
+    "Blood count, CRP and liver tests",
+    "Dengue and malaria tests",
+    "Dengue",
+    "Chikungunya",
+    "Zika",
+    "Malaria",
+    "Leptospirosis",
+    "Rest, fluids and paracetamol",
+    "Avoid aspirin and NSAIDs",
+    "Hospital care",
+    "Pregnancy counselling and bite avoidance"
+  ],
+  "aliases": [
+    "Oropouche virus disease",
+    "sloth fever"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Clinical Overview of Oropouche Virus Disease. CDC (reviewed 22 October 2026)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden fever with severe headache, aches and chills after travel to South or Central America or the Caribbean",
+      "Up to 60 percent relapse days to weeks later",
+      "Spread by biting midges",
+      "Can harm the unborn baby"
+    ],
+    "pathophysiology": "An orthobunyavirus spread mainly by biting midges, with some mosquito spread.",
+    "additionalDifferentials": [
+      "Dengue",
+      "Chikungunya",
+      "Zika",
+      "Malaria",
+      "Leptospirosis"
+    ],
+    "additionalInvestigations": [
+      "RT-PCR on blood: Early illness",
+      "IgM, then a fourfold rise in paired samples: From late in week one",
+      "Blood count, CRP and liver tests: Low white cells, mild liver changes",
+      "Dengue and malaria tests: Must be excluded"
+    ],
+    "redFlags": [
+      "Stiff neck, confusion or severe drowsiness",
+      "Weak legs: Guillain-Barré syndrome",
+      "Any bleeding",
+      "Pregnancy"
+    ],
+    "prognosis": "Most recover in under a week. Brain involvement occurs in up to 4 percent, and deaths are very rare.",
+    "pitfalls": [
+      "Giving aspirin or other anti-inflammatory medicines before dengue is excluded",
+      "Missing it because dengue tests are negative"
+    ],
+    "management": [
+      "Rest, fluids and paracetamol: No antiviral exists",
+      "Avoid aspirin and NSAIDs: Until dengue is excluded",
+      "Hospital care: Brain signs or bleeding",
+      "Pregnancy counselling and bite avoidance: Linked with fetal death and birth defects"
+    ],
+    "references": [
+      "Clinical Overview of Oropouche Virus Disease. CDC (reviewed 22 October 2026). https://www.cdc.gov/oropouche/hcp/clinical-overview/index.html"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Clinical Overview of Oropouche Virus Disease. CDC (reviewed 22 October 2026)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/oropouche/hcp/clinical-overview/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oropouche_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "RT-PCR on blood",
+          "cells": [
+            {
+              "text": "Early illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "IgM, then a fourfold rise in paired samples",
+          "cells": [
+            {
+              "text": "From late in week one"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, CRP and liver tests",
+          "cells": [
+            {
+              "text": "Low white cells, mild liver changes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dengue and malaria tests",
+          "cells": [
+            {
+              "text": "Must be excluded"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oropouche_fever-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest, fluids and paracetamol",
+          "cells": [
+            {
+              "text": "No antiviral exists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid aspirin and NSAIDs",
+          "cells": [
+            {
+              "text": "Until dengue is excluded"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Brain signs or bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy counselling and bite avoidance",
+          "cells": [
+            {
+              "text": "Linked with fetal death and birth defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

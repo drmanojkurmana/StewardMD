@@ -1,0 +1,170 @@
+{
+  "id": "papvr",
+  "name": "Partial anomalous pulmonary venous return",
+  "hyTerms": [
+    "Echocardiogram",
+    "Cardiac MRI",
+    "CT angiogram",
+    "Right heart catheter",
+    "Atrial septal defect",
+    "Scimitar syndrome",
+    "Idiopathic pulmonary hypertension",
+    "Total anomalous return",
+    "Watch",
+    "Surgery",
+    "Pulmonary hypertension medicine"
+  ],
+  "aliases": [
+    "PAPVR",
+    "partial anomalous pulmonary venous drainage",
+    "partial anomalous pulmonary venous connection"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Partial Anomalous Pulmonary Venous Return Presenting in Adults. Cureus, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Adult with breathlessness or a large right heart and no clear cause",
+      "Often comes with a secundum or sinus venosus atrial septal defect",
+      "One right lung vein into the superior vena cava is the usual form"
+    ],
+    "pathophysiology": "One or more, but not all, lung veins drain to the right atrium or a body vein. Blood circles back through the lungs.",
+    "additionalDifferentials": [
+      "Atrial septal defect",
+      "Scimitar syndrome",
+      "Idiopathic pulmonary hypertension",
+      "Total anomalous return"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: First test",
+      "Cardiac MRI: Shows veins and shunt size",
+      "CT angiogram: Clear anatomy, with radiation",
+      "Right heart catheter: Pressure and shunt"
+    ],
+    "redFlags": [
+      "Fainting, blue colour or falling oxygen: reversed shunt"
+    ],
+    "prognosis": "A single vein often causes no trouble. A large shunt can lead to pulmonary hypertension.",
+    "pitfalls": [
+      "Accepting a large right heart as idiopathic without imaging the veins"
+    ],
+    "management": [
+      "Watch: Small shunt without symptoms",
+      "Surgery: Symptoms with a shunt above 2 to 1, or repeated lung infection",
+      "Pulmonary hypertension medicine: Eisenmenger physiology, where surgery is unsafe"
+    ],
+    "references": [
+      "Partial Anomalous Pulmonary Venous Return Presenting in Adults. Cureus, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7331899/"
+    ],
+    "crossLinks": [
+      "atrial_septal_defect",
+      "scimitar_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Partial Anomalous Pulmonary Venous Return Presenting in Adults. Cureus, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7331899/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "papvr-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "First test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac MRI",
+          "cells": [
+            {
+              "text": "Shows veins and shunt size"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT angiogram",
+          "cells": [
+            {
+              "text": "Clear anatomy, with radiation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Right heart catheter",
+          "cells": [
+            {
+              "text": "Pressure and shunt"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "papvr-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch",
+          "cells": [
+            {
+              "text": "Small shunt without symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Symptoms with a shunt above 2 to 1, or repeated lung infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pulmonary hypertension medicine",
+          "cells": [
+            {
+              "text": "Eisenmenger physiology, where surgery is unsafe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "dirofilariasis",
+  "name": "Dirofilariasis",
+  "hyTerms": [
+    "Worm examined after removal",
+    "Chest CT",
+    "Blood count",
+    "Lung cancer",
+    "Tuberculoma",
+    "Onchocerciasis",
+    "Loiasis",
+    "Lipoma or cyst",
+    "Surgical removal",
+    "No medicine in most cases",
+    "Heartworm prevention for dogs"
+  ],
+  "aliases": [
+    "human heartworm infection",
+    "Dirofilaria repens infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dirofilariasis. CDC DPDx (reviewed 27 June 2019)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Round lung spot on an X-ray, found by chance and feared to be cancer",
+      "Or a tender lump under the skin or near the eye, sometimes with a moving worm",
+      "Dog worms spread by mosquitoes",
+      "Lung form is D. immitis; skin form is D. repens in Europe and Asia"
+    ],
+    "pathophysiology": "Dog or raccoon worm larvae enter through a mosquito bite. They cannot mature in people and die in a lung artery or under the skin.",
+    "additionalDifferentials": [
+      "Lung cancer",
+      "Tuberculoma",
+      "Onchocerciasis",
+      "Loiasis",
+      "Lipoma or cyst"
+    ],
+    "additionalInvestigations": [
+      "Worm examined after removal: Gives the diagnosis",
+      "Chest CT: Single coin-shaped spot",
+      "Blood count: Sometimes mild eosinophilia"
+    ],
+    "redFlags": [
+      "Worm in or near the eye"
+    ],
+    "prognosis": "Cured by removal.",
+    "pitfalls": [
+      "Long antiparasitic courses for a dead worm"
+    ],
+    "management": [
+      "Surgical removal",
+      "No medicine in most cases",
+      "Heartworm prevention for dogs"
+    ],
+    "references": [
+      "Dirofilariasis. CDC DPDx (reviewed 27 June 2019). https://www.cdc.gov/dpdx/dirofilariasis/index.html"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dirofilariasis. CDC DPDx (reviewed 27 June 2019)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/dpdx/dirofilariasis/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dirofilariasis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Worm examined after removal",
+          "cells": [
+            {
+              "text": "Gives the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest CT",
+          "cells": [
+            {
+              "text": "Single coin-shaped spot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Sometimes mild eosinophilia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

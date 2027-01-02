@@ -1,0 +1,135 @@
+{
+  "id": "lipoblastoma",
+  "name": "Lipoblastoma and lipoblastomatosis",
+  "hyTerms": [
+    "Ultrasound, then MRI",
+    "Biopsy or removal with PLAG1 test",
+    "Lipoma",
+    "Myxoid liposarcoma",
+    "Haemangioma",
+    "Lymphatic malformation",
+    "Fibrous hamartoma of infancy",
+    "Complete removal",
+    "Follow-up for at least 5 years"
+  ],
+  "aliases": [
+    "lipoblastomatosis",
+    "embryonal fat tumour"
+  ],
+  "class": "neoplastic",
+  "system": "Paediatric Surgery / Oncology",
+  "specialty": "Paediatric Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ameloot E and others. Update of Pediatric Lipomatous Lesions. Journal of Clinical Medicine, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Soft, painless, fast-growing lump in a child under 3",
+      "Trunk, arms or legs most often",
+      "Lipoblastomatosis is the spreading form without a clear edge"
+    ],
+    "pathophysiology": "Harmless tumour of fetal fat. Most have a PLAG1 gene rearrangement.",
+    "additionalDifferentials": [
+      "Lipoma",
+      "Myxoid liposarcoma",
+      "Haemangioma",
+      "Lymphatic malformation",
+      "Fibrous hamartoma of infancy"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound, then MRI: Nodule with a signal close to fat",
+      "Biopsy or removal with PLAG1 test: Tells it from myxoid liposarcoma"
+    ],
+    "redFlags": [
+      "Pressure on airway, nerve or spine"
+    ],
+    "prognosis": "Does not spread. Incomplete removal leads to return in 13 to 46 percent, up to 6 years later.",
+    "pitfalls": [
+      "Calling a fatty lump in a toddler a lipoma without imaging"
+    ],
+    "management": [
+      "Complete removal: Curative",
+      "Follow-up for at least 5 years: Late return"
+    ],
+    "references": [
+      "Ameloot E and others. Update of Pediatric Lipomatous Lesions. Journal of Clinical Medicine, 2022. https://www.mdpi.com/2077-0383/11/7/1938"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ameloot E and others. Update of Pediatric Lipomatous Lesions. Journal of Clinical Medicine, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/11/7/1938"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lipoblastoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound, then MRI",
+          "cells": [
+            {
+              "text": "Nodule with a signal close to fat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or removal with PLAG1 test",
+          "cells": [
+            {
+              "text": "Tells it from myxoid liposarcoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lipoblastoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Complete removal",
+          "cells": [
+            {
+              "text": "Curative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up for at least 5 years",
+          "cells": [
+            {
+              "text": "Late return"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

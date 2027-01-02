@@ -1,0 +1,141 @@
+{
+  "id": "etmr",
+  "name": "Embryonal tumour with multilayered rosettes",
+  "hyTerms": [
+    "MRI of brain and spine",
+    "Tissue with C19MC and LIN28A tests",
+    "Medulloblastoma",
+    "Atypical teratoid rhabdoid tumour",
+    "Ependymoma",
+    "Pineoblastoma",
+    "Largest safe removal",
+    "High-dose chemotherapy with stem cell rescue",
+    "Radiotherapy",
+    "Palliative care support"
+  ],
+  "aliases": [
+    "ETMR",
+    "ependymoblastoma",
+    "medulloepithelioma of the brain",
+    "ETANTR"
+  ],
+  "class": "neoplastic",
+  "system": "Neurology / Oncology",
+  "specialty": "Paediatric Neuro-oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Childhood Medulloblastoma and Other CNS Embryonal Tumors Treatment (PDQ). National Cancer Institute (updated 11 April 2025)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child of about 2 with a large brain tumour",
+      "Vomiting, large head, weakness or cranial nerve signs",
+      "Very aggressive"
+    ],
+    "pathophysiology": "Embryonal tumour that mostly has extra copies of the C19MC microRNA cluster. It joins several older names.",
+    "additionalDifferentials": [
+      "Medulloblastoma",
+      "Atypical teratoid rhabdoid tumour",
+      "Ependymoma",
+      "Pineoblastoma"
+    ],
+    "additionalInvestigations": [
+      "MRI of brain and spine",
+      "Tissue with C19MC and LIN28A tests: Confirms"
+    ],
+    "redFlags": [
+      "Raised pressure: drowsiness, vomiting or sunset eyes"
+    ],
+    "prognosis": "About 30 percent are alive at 2 years. Full removal, radiotherapy and high-dose chemotherapy help.",
+    "pitfalls": [
+      "Delay in a toddler who keeps vomiting without diarrhoea"
+    ],
+    "management": [
+      "Largest safe removal: Linked with longer survival",
+      "High-dose chemotherapy with stem cell rescue: Linked with longer survival",
+      "Radiotherapy: Linked with longer survival",
+      "Palliative care support"
+    ],
+    "references": [
+      "Childhood Medulloblastoma and Other CNS Embryonal Tumors Treatment (PDQ). National Cancer Institute (updated 11 April 2025). https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    ],
+    "crossLinks": [
+      "medulloblastoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Childhood Medulloblastoma and Other CNS Embryonal Tumors Treatment (PDQ). National Cancer Institute (updated 11 April 2025)",
+      "kind": "web",
+      "url": "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "etmr-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Tissue with C19MC and LIN28A tests",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "etmr-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Largest safe removal",
+          "cells": [
+            {
+              "text": "Linked with longer survival"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-dose chemotherapy with stem cell rescue",
+          "cells": [
+            {
+              "text": "Linked with longer survival"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Linked with longer survival"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

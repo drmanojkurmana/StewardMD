@@ -1,0 +1,122 @@
+{
+  "id": "des_exposure",
+  "name": "Diethylstilbestrol (DES) exposure",
+  "hyTerms": [
+    "Pelvic examination each year",
+    "Cervical and vaginal smear",
+    "Breast screening by age",
+    "Pelvic ultrasound or MRI",
+    "Other womb malformations",
+    "Vaginal adenosis without exposure",
+    "Cervical cancer",
+    "Yearly follow-up",
+    "High-risk pregnancy care",
+    "Fertility advice",
+    "Colposcopy and biopsy"
+  ],
+  "aliases": [
+    "DES syndrome",
+    "diethylstilbestrol syndrome",
+    "DES daughters"
+  ],
+  "class": "non_infective",
+  "system": "Gynaecology",
+  "specialty": "Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diethylstilbestrol (DES) Exposure and Cancer. National Cancer Institute (updated 31 January 2025)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mother took DES in pregnancy between about 1940 and the 1970s",
+      "Daughters: rare vaginal or cervical clear cell cancer, T-shaped womb, infertility and early birth",
+      "Sons: undescended testes and epididymal cysts"
+    ],
+    "pathophysiology": "An artificial oestrogen given to prevent miscarriage changed the growing reproductive tract.",
+    "additionalDifferentials": [
+      "Other womb malformations",
+      "Vaginal adenosis without exposure",
+      "Cervical cancer"
+    ],
+    "additionalInvestigations": [
+      "Pelvic examination each year",
+      "Cervical and vaginal smear: High-grade changes are twice as common",
+      "Breast screening by age",
+      "Pelvic ultrasound or MRI"
+    ],
+    "redFlags": [
+      "Abnormal vaginal bleeding or discharge"
+    ],
+    "prognosis": "Clear cell cancer affects about 1 in 1,000 exposed daughters. Early birth occurs in 53 percent against 18 percent.",
+    "pitfalls": [
+      "Not asking about exposure in a woman born before 1979"
+    ],
+    "management": [
+      "Yearly follow-up",
+      "High-risk pregnancy care",
+      "Fertility advice: Infertility in about a third",
+      "Colposcopy and biopsy"
+    ],
+    "references": [
+      "Diethylstilbestrol (DES) Exposure and Cancer. National Cancer Institute (updated 31 January 2025). https://www.cancer.gov/about-cancer/causes-prevention/risk/hormones/des-fact-sheet"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diethylstilbestrol (DES) Exposure and Cancer. National Cancer Institute (updated 31 January 2025)",
+      "kind": "web",
+      "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/hormones/des-fact-sheet"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "des_exposure-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Cervical and vaginal smear",
+          "cells": [
+            {
+              "text": "High-grade changes are twice as common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "des_exposure-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fertility advice",
+          "cells": [
+            {
+              "text": "Infertility in about a third"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

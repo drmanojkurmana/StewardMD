@@ -1,0 +1,143 @@
+{
+  "id": "diffuse_midline_glioma",
+  "name": "Diffuse midline glioma, H3 K27-altered",
+  "hyTerms": [
+    "Brain and spine MRI",
+    "Biopsy with H3 K27 test",
+    "Pilocytic astrocytoma",
+    "Brainstem encephalitis",
+    "Demyelination",
+    "Medulloblastoma",
+    "Brainstem abscess",
+    "Radiotherapy",
+    "Shunt",
+    "Clinical trial or targeted medicine",
+    "Palliative care from the start"
+  ],
+  "aliases": [
+    "diffuse intrinsic pontine glioma",
+    "DIPG",
+    "brainstem glioma, diffuse"
+  ],
+  "class": "neoplastic",
+  "system": "Neurology / Oncology",
+  "specialty": "Paediatric Neuro-oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diffuse Midline Gliomas. National Cancer Institute (updated 20 August 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child with double vision, crooked face and unsteady walk over a few weeks",
+      "Sits in the pons, thalamus or spinal cord",
+      "Always grade 4"
+    ],
+    "pathophysiology": "A change in histone H3 (K27M) keeps cells in a fetal, dividing state.",
+    "additionalDifferentials": [
+      "Pilocytic astrocytoma",
+      "Brainstem encephalitis",
+      "Demyelination",
+      "Medulloblastoma",
+      "Brainstem abscess"
+    ],
+    "additionalInvestigations": [
+      "Brain and spine MRI",
+      "Biopsy with H3 K27 test: Where safe; confirms"
+    ],
+    "redFlags": [
+      "Choking, poor breathing or drowsiness",
+      "Headache with vomiting: hydrocephalus"
+    ],
+    "prognosis": "Very serious. In the pons, most children live about a year.",
+    "pitfalls": [
+      "Trying to cut out a diffuse pons tumour"
+    ],
+    "management": [
+      "Radiotherapy: Follows surgery, or used alone if biopsy is too risky",
+      "Shunt: Hydrocephalus",
+      "Clinical trial or targeted medicine: No standard chemotherapy",
+      "Palliative care from the start"
+    ],
+    "references": [
+      "Diffuse Midline Gliomas. National Cancer Institute (updated 20 August 2024). https://www.cancer.gov/rare-brain-spine-tumor/tumors/diffuse-midline-gliomas"
+    ],
+    "crossLinks": [
+      "medulloblastoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diffuse Midline Gliomas. National Cancer Institute (updated 20 August 2024)",
+      "kind": "web",
+      "url": "https://www.cancer.gov/rare-brain-spine-tumor/tumors/diffuse-midline-gliomas"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diffuse_midline_glioma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Biopsy with H3 K27 test",
+          "cells": [
+            {
+              "text": "Where safe; confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diffuse_midline_glioma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Follows surgery, or used alone if biopsy is too risky"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Shunt",
+          "cells": [
+            {
+              "text": "Hydrocephalus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clinical trial or targeted medicine",
+          "cells": [
+            {
+              "text": "No standard chemotherapy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

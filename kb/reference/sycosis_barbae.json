@@ -1,0 +1,160 @@
+{
+  "id": "sycosis_barbae",
+  "name": "Folliculitis barbae and sycosis barbae",
+  "hyTerms": [
+    "Swab",
+    "Nose swab",
+    "Fungal test",
+    "Pseudofolliculitis barbae (ingrown hairs)",
+    "Tinea barbae",
+    "Herpes simplex",
+    "Eosinophilic pustular folliculitis",
+    "Follicular mycosis fungoides",
+    "Antiseptic or antibiotic on the skin",
+    "Antibiotic by mouth",
+    "Clear nasal carriage",
+    "Clean or disposable razor, or stop shaving"
+  ],
+  "aliases": [
+    "beard folliculitis",
+    "sycosis barbae"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Folliculitis barbae. DermNet (modified August 2026)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy or sore pustules around beard hairs, often after shaving",
+      "Sycosis barbae is the deep form, with abscesses, tracts and scars",
+      "Staphylococcus aureus is the usual cause"
+    ],
+    "pathophysiology": "Bacteria in shaved follicles. Carriage in the nose and dirty razors bring it back.",
+    "additionalDifferentials": [
+      "Pseudofolliculitis barbae (ingrown hairs)",
+      "Tinea barbae",
+      "Herpes simplex",
+      "Eosinophilic pustular folliculitis",
+      "Follicular mycosis fungoides"
+    ],
+    "additionalInvestigations": [
+      "Swab: Cases that do not settle",
+      "Nose swab: Repeated attacks",
+      "Fungal test: Exclude tinea barbae"
+    ],
+    "redFlags": [
+      "Spreading redness with fever",
+      "Deep painful lumps and scarring"
+    ],
+    "prognosis": "Mild cases clear in 1 to 2 weeks. Deep disease can scar and remove hair for good.",
+    "pitfalls": [
+      "Missing a fungal cause in a farmer"
+    ],
+    "management": [
+      "Antiseptic or antibiotic on the skin: Mild cases",
+      "Antibiotic by mouth: Widespread or stubborn",
+      "Clear nasal carriage: Repeated attacks",
+      "Clean or disposable razor, or stop shaving"
+    ],
+    "references": [
+      "Folliculitis barbae. DermNet (modified August 2026). https://dermnetnz.org/topics/folliculitis-barbae"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Folliculitis barbae. DermNet (modified August 2026)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/folliculitis-barbae"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sycosis_barbae-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Swab",
+          "cells": [
+            {
+              "text": "Cases that do not settle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nose swab",
+          "cells": [
+            {
+              "text": "Repeated attacks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fungal test",
+          "cells": [
+            {
+              "text": "Exclude tinea barbae"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "sycosis_barbae-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antiseptic or antibiotic on the skin",
+          "cells": [
+            {
+              "text": "Mild cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic by mouth",
+          "cells": [
+            {
+              "text": "Widespread or stubborn"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clear nasal carriage",
+          "cells": [
+            {
+              "text": "Repeated attacks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

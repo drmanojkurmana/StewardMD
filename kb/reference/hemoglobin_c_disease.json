@@ -1,0 +1,140 @@
+{
+  "id": "hemoglobin_c_disease",
+  "name": "Haemoglobin C disease",
+  "hyTerms": [
+    "Blood film",
+    "Haemoglobin electrophoresis or HPLC",
+    "Gallbladder ultrasound",
+    "Haemoglobin SC disease",
+    "Hereditary spherocytosis",
+    "Thalassaemia",
+    "Haemoglobin E disease",
+    "No specific treatment",
+    "Gallbladder removal",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Hb C disease",
+    "homozygous haemoglobin C"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hemoglobin C Disease. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mild long-standing anaemia with a large spleen in a person of West African descent",
+      "Gallstones are the main complication",
+      "Carriers are well, but C with S causes sickle disease"
+    ],
+    "pathophysiology": "A beta globin change makes haemoglobin that forms crystals, so red cells become stiff and short-lived.",
+    "additionalDifferentials": [
+      "Haemoglobin SC disease",
+      "Hereditary spherocytosis",
+      "Thalassaemia",
+      "Haemoglobin E disease"
+    ],
+    "additionalInvestigations": [
+      "Blood film: Target cells, spherocytes, rare crystals",
+      "Haemoglobin electrophoresis or HPLC: Shows Hb C",
+      "Gallbladder ultrasound: Gallstones"
+    ],
+    "redFlags": [
+      "Severe pain: SC disease",
+      "Fever with right upper belly pain"
+    ],
+    "prognosis": "Good. Clots in veins may be a little more common.",
+    "pitfalls": [
+      "Confusing CC disease with SC disease"
+    ],
+    "management": [
+      "No specific treatment: Transfusion is rarely needed",
+      "Gallbladder removal",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Hemoglobin C Disease. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/hematology/anemias-caused-by-hemolysis/hemoglobin-c-disease"
+    ],
+    "crossLinks": [
+      "sickle_cell_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hemoglobin C Disease. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-hemolysis/hemoglobin-c-disease"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hemoglobin_c_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film",
+          "cells": [
+            {
+              "text": "Target cells, spherocytes, rare crystals"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin electrophoresis or HPLC",
+          "cells": [
+            {
+              "text": "Shows Hb C"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gallbladder ultrasound",
+          "cells": [
+            {
+              "text": "Gallstones"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hemoglobin_c_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No specific treatment",
+          "cells": [
+            {
+              "text": "Transfusion is rarely needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

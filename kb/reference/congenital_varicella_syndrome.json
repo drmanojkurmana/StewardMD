@@ -1,0 +1,151 @@
+{
+  "id": "congenital_varicella_syndrome",
+  "name": "Congenital varicella syndrome",
+  "hyTerms": [
+    "Fetal ultrasound",
+    "PCR of any skin lesion",
+    "Eye examination and brain imaging",
+    "Congenital CMV",
+    "Congenital toxoplasmosis",
+    "Congenital rubella",
+    "Congenital herpes",
+    "Amniotic band sequence",
+    "Vaccinate before pregnancy",
+    "Aciclovir into a vein",
+    "Eye, limb and development care"
+  ],
+  "aliases": [
+    "fetal varicella syndrome",
+    "varicella embryopathy"
+  ],
+  "class": "infective",
+  "system": "Neonatology / Infection",
+  "specialty": "Neonatology / Fetal Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenital Varicella Syndrome. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Scars along one skin segment, a short thin limb, eye damage and brain damage",
+      "Mother had chickenpox at 8 to 20 weeks",
+      "Risk is only about 1 to 2 percent at the worst time"
+    ],
+    "pathophysiology": "Varicella virus infects the fetus and wakes as shingles in the womb, which destroys nerves and tissue.",
+    "additionalDifferentials": [
+      "Congenital CMV",
+      "Congenital toxoplasmosis",
+      "Congenital rubella",
+      "Congenital herpes",
+      "Amniotic band sequence"
+    ],
+    "additionalInvestigations": [
+      "Fetal ultrasound: Limb, brain and growth defects",
+      "PCR of any skin lesion: Confirms active virus",
+      "Eye examination and brain imaging"
+    ],
+    "redFlags": [
+      "Seizures or poor feeding in the newborn",
+      "Chickenpox in the mother from 5 days before to 2 days after birth"
+    ],
+    "prognosis": "About 30 percent of affected babies die in the first month. Early shingles is common in survivors.",
+    "pitfalls": [
+      "Telling every mother with chickenpox that the baby will be harmed",
+      "Checking immunity only after exposure"
+    ],
+    "management": [
+      "Vaccinate before pregnancy: Best prevention",
+      "Immune globulin for exposed, non-immune pregnant women and newborns: Within 96 hours if possible, up to 10 days",
+      "Aciclovir into a vein: Active disease in a newborn; does not undo damage",
+      "Eye, limb and development care"
+    ],
+    "references": [
+      "Congenital Varicella Syndrome. NORD, 2025. https://rarediseases.org/rare-diseases/congenital-varicella-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenital Varicella Syndrome. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/congenital-varicella-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_varicella_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Fetal ultrasound",
+          "cells": [
+            {
+              "text": "Limb, brain and growth defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR of any skin lesion",
+          "cells": [
+            {
+              "text": "Confirms active virus"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_varicella_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Vaccinate before pregnancy",
+          "cells": [
+            {
+              "text": "Best prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immune globulin for exposed, non-immune pregnant women and newborns",
+          "cells": [
+            {
+              "text": "Within 96 hours if possible, up to 10 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aciclovir into a vein",
+          "cells": [
+            {
+              "text": "Active disease in a newborn; does not undo damage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

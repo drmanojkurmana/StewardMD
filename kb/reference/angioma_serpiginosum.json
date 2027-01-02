@@ -1,0 +1,103 @@
+{
+  "id": "angioma_serpiginosum",
+  "name": "Angioma serpiginosum",
+  "hyTerms": [
+    "Dermoscopy",
+    "Skin biopsy",
+    "Pigmented purpuric dermatosis",
+    "Essential telangiectasia",
+    "Capillary malformation",
+    "Angiokeratoma circumscriptum",
+    "Reassure",
+    "Vascular laser"
+  ],
+  "aliases": [
+    "Hutchinson angioma serpiginosum"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Angioma serpiginosum. DermNet (modified 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tiny red dots in snake-like or ring patterns on a girl's leg or buttock",
+      "No bleeding, scale or colour change around them",
+      "90 percent are female and 80 percent start before age 20"
+    ],
+    "pathophysiology": "Widened small vessels in the upper skin. It may be inherited.",
+    "additionalDifferentials": [
+      "Pigmented purpuric dermatosis",
+      "Essential telangiectasia",
+      "Capillary malformation",
+      "Angiokeratoma circumscriptum"
+    ],
+    "additionalInvestigations": [
+      "Dermoscopy",
+      "Skin biopsy"
+    ],
+    "redFlags": [
+      "Dots that bleed or hurt: another diagnosis"
+    ],
+    "prognosis": "Spreads for months or years, then usually stops at puberty. Most patches stay for life.",
+    "pitfalls": [
+      "Tests for bleeding disorders or vasculitis"
+    ],
+    "management": [
+      "Reassure: No treatment needed",
+      "Vascular laser: For looks"
+    ],
+    "references": [
+      "Angioma serpiginosum. DermNet (modified 2024). https://dermnetnz.org/topics/angioma-serpiginosum"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Angioma serpiginosum. DermNet (modified 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/angioma-serpiginosum"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "angioma_serpiginosum-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassure",
+          "cells": [
+            {
+              "text": "No treatment needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vascular laser",
+          "cells": [
+            {
+              "text": "For looks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

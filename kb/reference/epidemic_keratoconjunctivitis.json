@@ -1,0 +1,151 @@
+{
+  "id": "epidemic_keratoconjunctivitis",
+  "name": "Epidemic keratoconjunctivitis",
+  "hyTerms": [
+    "Slit lamp",
+    "Adenovirus test",
+    "Bacterial conjunctivitis",
+    "Herpes simplex keratitis",
+    "Chlamydial conjunctivitis",
+    "Allergic conjunctivitis",
+    "Acute glaucoma",
+    "Cool compresses and artificial tears",
+    "Remove membranes",
+    "Short steroid drops",
+    "Hand washing, separate towels, time off work"
+  ],
+  "aliases": [
+    "adenoviral keratoconjunctivitis",
+    "EKC"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mystery Eye: Human Adenovirus and the Enigma of Epidemic Keratoconjunctivitis. Progress in Retinal and Eye Research, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Red, watering, gritty eye, then the other eye, with a tender node in front of the ear",
+      "Blurred sight and glare 2 to 3 weeks later from small corneal spots",
+      "Spreads fast through families and eye clinics"
+    ],
+    "pathophysiology": "Adenovirus, mainly species D types such as 8, 37 and 54, passes by hands, droplets and equipment.",
+    "additionalDifferentials": [
+      "Bacterial conjunctivitis",
+      "Herpes simplex keratitis",
+      "Chlamydial conjunctivitis",
+      "Allergic conjunctivitis",
+      "Acute glaucoma"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp: Follicles, membranes and corneal spots",
+      "Adenovirus test"
+    ],
+    "redFlags": [
+      "Fall in vision or strong light pain",
+      "Membranes on the lid lining",
+      "Contact lens wearer with pain"
+    ],
+    "prognosis": "Infectious for 10 to 14 days. Corneal spots fade in weeks, though some last for years.",
+    "pitfalls": [
+      "Antibiotic drops for every red eye",
+      "Steroid drops before herpes is excluded"
+    ],
+    "management": [
+      "Cool compresses and artificial tears: Supportive care",
+      "Remove membranes: Eye clinic",
+      "Short steroid drops: Poor sight from corneal spots, by an eye doctor",
+      "Hand washing, separate towels, time off work: Stops spread"
+    ],
+    "references": [
+      "Mystery Eye: Human Adenovirus and the Enigma of Epidemic Keratoconjunctivitis. Progress in Retinal and Eye Research, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC7302964"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mystery Eye: Human Adenovirus and the Enigma of Epidemic Keratoconjunctivitis. Progress in Retinal and Eye Research, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7302964"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "epidemic_keratoconjunctivitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp",
+          "cells": [
+            {
+              "text": "Follicles, membranes and corneal spots"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "epidemic_keratoconjunctivitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cool compresses and artificial tears",
+          "cells": [
+            {
+              "text": "Supportive care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove membranes",
+          "cells": [
+            {
+              "text": "Eye clinic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short steroid drops",
+          "cells": [
+            {
+              "text": "Poor sight from corneal spots, by an eye doctor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand washing, separate towels, time off work",
+          "cells": [
+            {
+              "text": "Stops spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

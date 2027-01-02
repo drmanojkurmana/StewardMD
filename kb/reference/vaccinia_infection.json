@@ -1,0 +1,138 @@
+{
+  "id": "vaccinia_infection",
+  "name": "Vaccinia infection and smallpox vaccine reactions",
+  "hyTerms": [
+    "PCR of a skin sample",
+    "ECG and troponin",
+    "Eye examination",
+    "HIV and immune tests",
+    "Mpox",
+    "Chickenpox",
+    "Eczema herpeticum",
+    "Cowpox",
+    "Bacterial infection",
+    "Vaccinia immune globulin",
+    "Tecovirimat, brincidofovir or cidofovir",
+    "Cover the site and wash hands",
+    "Urgent eye care"
+  ],
+  "aliases": [
+    "vaccinia",
+    "eczema vaccinatum",
+    "progressive vaccinia",
+    "generalised vaccinia"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Smallpox Vaccine Adverse Events. CDC (4 November 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Recent smallpox vaccine, or close contact with someone who had it, or laboratory work with the virus",
+      "Blisters that turn into pus spots, away from the vaccine site",
+      "Eczema makes severe spread more likely",
+      "A vaccine site that keeps growing and does not heal points to immune failure"
+    ],
+    "pathophysiology": "Live vaccinia virus spreads by touch, clothes or blood, until the scab falls off.",
+    "additionalDifferentials": [
+      "Mpox",
+      "Chickenpox",
+      "Eczema herpeticum",
+      "Cowpox",
+      "Bacterial infection"
+    ],
+    "additionalInvestigations": [
+      "PCR of a skin sample",
+      "ECG and troponin",
+      "Eye examination",
+      "HIV and immune tests"
+    ],
+    "redFlags": [
+      "Red painful eye or blurred sight",
+      "Fever with widespread spots in a person with eczema",
+      "Chest pain or breathlessness: myocarditis",
+      "Confusion or seizures"
+    ],
+    "prognosis": "Most spread to one other site heals alone. Eczema vaccinatum and progressive vaccinia can be fatal.",
+    "pitfalls": [
+      "Giving live replicating vaccine in pregnancy, eczema or weak immunity"
+    ],
+    "management": [
+      "Vaccinia immune globulin: First choice for severe spread",
+      "Tecovirimat, brincidofovir or cidofovir: Second line, with public health advice",
+      "Cover the site and wash hands: Until the scab falls",
+      "Urgent eye care: Eye involvement"
+    ],
+    "references": [
+      "Smallpox Vaccine Adverse Events. CDC (4 November 2024). https://www.cdc.gov/smallpox/hcp/vaccines/vaccine-adverse-events.html"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Smallpox Vaccine Adverse Events. CDC (4 November 2024)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/smallpox/hcp/vaccines/vaccine-adverse-events.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vaccinia_infection-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Vaccinia immune globulin",
+          "cells": [
+            {
+              "text": "First choice for severe spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tecovirimat, brincidofovir or cidofovir",
+          "cells": [
+            {
+              "text": "Second line, with public health advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cover the site and wash hands",
+          "cells": [
+            {
+              "text": "Until the scab falls"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent eye care",
+          "cells": [
+            {
+              "text": "Eye involvement"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

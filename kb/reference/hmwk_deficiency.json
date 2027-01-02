@@ -1,0 +1,154 @@
+{
+  "id": "hmwk_deficiency",
+  "name": "High-molecular-weight kininogen deficiency",
+  "hyTerms": [
+    "aPTT with mixing study",
+    "Factors VIII, IX, XI, XII and lupus anticoagulant",
+    "HMWK level",
+    "KNG1 gene test",
+    "Prekallikrein deficiency",
+    "Factor XII deficiency",
+    "Haemophilia",
+    "Heparin in the sample",
+    "Lupus anticoagulant",
+    "No treatment",
+    "Usual clot prevention after surgery",
+    "Alert card"
+  ],
+  "aliases": [
+    "Fitzgerald trait",
+    "Williams trait",
+    "KNG1 deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jiang T and others. Perioperative anesthesia management of high-molecular-weight kininogen deficiency. Frontiers in Medicine, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Extremely long aPTT found by chance, without bleeding",
+      "PT, fibrinogen and platelets are normal",
+      "About 1 in 8 million people"
+    ],
+    "pathophysiology": "Autosomal recessive KNG1 loss. This protein starts clotting in the tube, but the body does not need it.",
+    "additionalDifferentials": [
+      "Prekallikrein deficiency",
+      "Factor XII deficiency",
+      "Haemophilia",
+      "Heparin in the sample",
+      "Lupus anticoagulant"
+    ],
+    "additionalInvestigations": [
+      "aPTT with mixing study: Markedly long",
+      "Factors VIII, IX, XI, XII and lupus anticoagulant: Exclude others",
+      "HMWK level: Under 10 percent",
+      "KNG1 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Real bleeding: another cause"
+    ],
+    "prognosis": "Normal life. Operations go ahead safely in nearly all.",
+    "pitfalls": [
+      "Plasma before surgery just to correct the aPTT",
+      "Using aPTT to guide heparin"
+    ],
+    "management": [
+      "No treatment: Keep plasma on standby for surgery",
+      "Usual clot prevention after surgery",
+      "Alert card"
+    ],
+    "references": [
+      "Jiang T and others. Perioperative anesthesia management of high-molecular-weight kininogen deficiency. Frontiers in Medicine, 2026. https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1678906/full"
+    ],
+    "crossLinks": [
+      "prekallikrein_deficiency"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jiang T and others. Perioperative anesthesia management of high-molecular-weight kininogen deficiency. Frontiers in Medicine, 2026",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1678906/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hmwk_deficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "aPTT with mixing study",
+          "cells": [
+            {
+              "text": "Markedly long"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Factors VIII, IX, XI, XII and lupus anticoagulant",
+          "cells": [
+            {
+              "text": "Exclude others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HMWK level",
+          "cells": [
+            {
+              "text": "Under 10 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "KNG1 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hmwk_deficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "Keep plasma on standby for surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "metachondromatosis",
+  "name": "Metachondromatosis",
+  "hyTerms": [
+    "X-rays of hands, feet, hips and knees",
+    "PTPN11 gene test",
+    "Hip MRI",
+    "Hereditary multiple osteochondromas",
+    "Ollier disease",
+    "Maffucci syndrome",
+    "Trevor disease",
+    "Watch with selected imaging",
+    "Surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "PTPN11-related metachondromatosis"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Genetics",
+  "specialty": "Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Metachondromatosis: more than just multiple osteochondromas. Journal of Children's Orthopaedics, 2013 (abstract)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child with bony lumps on fingers and toes plus cartilage tumours inside bones",
+      "Lumps point toward the joint, unlike hereditary exostoses",
+      "They shrink or vanish by adult life"
+    ],
+    "pathophysiology": "Dominant loss of PTPN11 lets growth cartilage form in the wrong place.",
+    "additionalDifferentials": [
+      "Hereditary multiple osteochondromas",
+      "Ollier disease",
+      "Maffucci syndrome",
+      "Trevor disease"
+    ],
+    "additionalInvestigations": [
+      "X-rays of hands, feet, hips and knees: Osteochondromas and enchondromas",
+      "PTPN11 gene test: Confirms",
+      "Hip MRI: Hip pain: bone death"
+    ],
+    "redFlags": [
+      "Foot drop or numbness from pressure",
+      "Hip pain or limp: dead bone in the femoral head",
+      "Growth or pain after skeletal maturity"
+    ],
+    "prognosis": "Good. One chondrosarcoma has been reported.",
+    "pitfalls": [
+      "Early surgery for lumps that will shrink"
+    ],
+    "management": [
+      "Watch with selected imaging: Most lumps",
+      "Surgery: Nerve pressure or deformity",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Metachondromatosis: more than just multiple osteochondromas. Journal of Children's Orthopaedics, 2013 (abstract). https://pubmed.ncbi.nlm.nih.gov/24432109/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Metachondromatosis: more than just multiple osteochondromas. Journal of Children's Orthopaedics, 2013 (abstract)",
+      "kind": "web",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24432109/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "metachondromatosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-rays of hands, feet, hips and knees",
+          "cells": [
+            {
+              "text": "Osteochondromas and enchondromas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PTPN11 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hip MRI",
+          "cells": [
+            {
+              "text": "Hip pain: bone death"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "metachondromatosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch with selected imaging",
+          "cells": [
+            {
+              "text": "Most lumps"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Nerve pressure or deformity"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

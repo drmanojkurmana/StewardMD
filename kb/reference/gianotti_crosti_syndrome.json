@@ -1,0 +1,162 @@
+{
+  "id": "gianotti_crosti_syndrome",
+  "name": "Gianotti-Crosti syndrome",
+  "hyTerms": [
+    "No test in most children",
+    "Liver tests and hepatitis B test",
+    "Viral serology or PCR",
+    "Hand, foot and mouth disease",
+    "Papular urticaria",
+    "Scabies",
+    "Lichen planus",
+    "IgA vasculitis",
+    "Explain and wait",
+    "Mild steroid cream or emollient",
+    "Hepatitis follow-up"
+  ],
+  "aliases": [
+    "papular acrodermatitis of childhood",
+    "papulovesicular acrolocated syndrome"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Papular acrodermatitis of childhood. DermNet (updated September 2015)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child of 6 months to 12 years with even, firm red bumps on thighs, buttocks, outer arms, then face",
+      "The trunk is mostly clear",
+      "Usually not itchy, and the child is well",
+      "Fades in 2 to 8 weeks"
+    ],
+    "pathophysiology": "A skin reaction to a virus somewhere else in the body. Epstein-Barr virus is now the commonest. Hepatitis B was the first known cause.",
+    "additionalDifferentials": [
+      "Hand, foot and mouth disease",
+      "Papular urticaria",
+      "Scabies",
+      "Lichen planus",
+      "IgA vasculitis"
+    ],
+    "additionalInvestigations": [
+      "No test in most children: The look is enough",
+      "Liver tests and hepatitis B test: If the liver is large, or the child is at risk",
+      "Viral serology or PCR: Optional"
+    ],
+    "redFlags": [
+      "Jaundice or a large liver",
+      "Purple spots that do not fade on pressing with an unwell child"
+    ],
+    "prognosis": "Clears fully. Groin or armpit nodes can stay large for months. It rarely returns.",
+    "pitfalls": [
+      "Calling it an allergy and changing the diet",
+      "Forgetting hepatitis B in an unvaccinated child"
+    ],
+    "management": [
+      "Explain and wait: No specific treatment",
+      "Mild steroid cream or emollient: Only for itch",
+      "Hepatitis follow-up: If hepatitis B is found"
+    ],
+    "references": [
+      "Papular acrodermatitis of childhood. DermNet (updated September 2015). https://dermnetnz.org/topics/papular-acrodermatitis-of-childhood"
+    ],
+    "crossLinks": [
+      "hepatitis_b"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Papular acrodermatitis of childhood. DermNet (updated September 2015)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/papular-acrodermatitis-of-childhood"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gianotti_crosti_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "No test in most children",
+          "cells": [
+            {
+              "text": "The look is enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests and hepatitis B test",
+          "cells": [
+            {
+              "text": "If the liver is large, or the child is at risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Viral serology or PCR",
+          "cells": [
+            {
+              "text": "Optional"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gianotti_crosti_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and wait",
+          "cells": [
+            {
+              "text": "No specific treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mild steroid cream or emollient",
+          "cells": [
+            {
+              "text": "Only for itch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hepatitis follow-up",
+          "cells": [
+            {
+              "text": "If hepatitis B is found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

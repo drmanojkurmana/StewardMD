@@ -1,0 +1,139 @@
+{
+  "id": "gliomatosis_cerebri",
+  "name": "Gliomatosis cerebri",
+  "hyTerms": [
+    "Brain MRI",
+    "Biopsy with gene tests",
+    "Encephalitis",
+    "Primary brain lymphoma",
+    "Progressive multifocal leukoencephalopathy",
+    "Vasculitis",
+    "Leukodystrophy",
+    "Biopsy",
+    "Radiotherapy or temozolomide",
+    "Seizure control and palliative care"
+  ],
+  "aliases": [
+    "diffuse glioma involving three or more lobes"
+  ],
+  "class": "neoplastic",
+  "system": "Neurology / Oncology",
+  "specialty": "Neuro-oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gliomatosis Cerebri. National Cancer Institute (updated 20 August 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow change in thinking or personality, seizures and headache with a very widespread MRI change",
+      "Three or more lobes are involved",
+      "Now a growth pattern, no longer a diagnosis of its own"
+    ],
+    "pathophysiology": "Glioma cells spread along nerve tracts without forming one mass. Any diffuse glioma type can do it.",
+    "additionalDifferentials": [
+      "Encephalitis",
+      "Primary brain lymphoma",
+      "Progressive multifocal leukoencephalopathy",
+      "Vasculitis",
+      "Leukodystrophy"
+    ],
+    "additionalInvestigations": [
+      "Brain MRI: Change in three or more lobes",
+      "Biopsy with gene tests: Names the true tumour type"
+    ],
+    "redFlags": [
+      "Raised pressure: drowsiness and vomiting",
+      "Repeated seizures"
+    ],
+    "prognosis": "Poor: about 17 percent live 5 years.",
+    "pitfalls": [
+      "Treating it as encephalitis for months without a biopsy"
+    ],
+    "management": [
+      "Biopsy: Usually the only surgery",
+      "Radiotherapy or temozolomide: No standard plan",
+      "Seizure control and palliative care"
+    ],
+    "references": [
+      "Gliomatosis Cerebri. National Cancer Institute (updated 20 August 2024). https://www.cancer.gov/rare-brain-spine-tumor/tumors/gliomatosis-cerebri"
+    ],
+    "crossLinks": [
+      "glioblastoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gliomatosis Cerebri. National Cancer Institute (updated 20 August 2024)",
+      "kind": "web",
+      "url": "https://www.cancer.gov/rare-brain-spine-tumor/tumors/gliomatosis-cerebri"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gliomatosis_cerebri-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Brain MRI",
+          "cells": [
+            {
+              "text": "Change in three or more lobes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy with gene tests",
+          "cells": [
+            {
+              "text": "Names the true tumour type"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gliomatosis_cerebri-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Usually the only surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy or temozolomide",
+          "cells": [
+            {
+              "text": "No standard plan"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

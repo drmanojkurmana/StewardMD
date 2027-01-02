@@ -1,0 +1,159 @@
+{
+  "id": "sandfly_fever",
+  "name": "Sandfly fever and Toscana virus infection",
+  "hyTerms": [
+    "RT-PCR on spinal fluid or blood",
+    "Antibody tests",
+    "Lumbar puncture",
+    "Dengue",
+    "Enterovirus meningitis",
+    "West Nile virus disease",
+    "Malaria",
+    "Leptospirosis",
+    "Fluids, rest and pain relief",
+    "Intensive care",
+    "Treated nets, repellent and covering clothes"
+  ],
+  "aliases": [
+    "phlebotomus fever",
+    "pappataci fever",
+    "three-day fever",
+    "Toscana virus meningitis"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Toscana virus infection. ECDC (reviewed 15 December 2023)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Summer traveller to the Mediterranean with sudden fever, headache and aches",
+      "Starts 3 to 7 days after sandfly bites",
+      "Toscana virus causes meningitis and sometimes encephalitis"
+    ],
+    "pathophysiology": "Phleboviruses spread by female Phlebotomus sandflies from April to November, with a summer peak.",
+    "additionalDifferentials": [
+      "Dengue",
+      "Enterovirus meningitis",
+      "West Nile virus disease",
+      "Malaria",
+      "Leptospirosis"
+    ],
+    "additionalInvestigations": [
+      "RT-PCR on spinal fluid or blood: Early",
+      "Antibody tests: Neutralisation test is most specific",
+      "Lumbar puncture"
+    ],
+    "redFlags": [
+      "Stiff neck, confusion, seizures or weakness"
+    ],
+    "prognosis": "Nearly all recover. Rare cases are fatal or leave deafness or nerve damage.",
+    "pitfalls": [
+      "Not asking about summer travel in viral meningitis"
+    ],
+    "management": [
+      "Fluids, rest and pain relief: No specific treatment",
+      "Intensive care: Severe brain involvement",
+      "Treated nets, repellent and covering clothes: No vaccine"
+    ],
+    "references": [
+      "Toscana virus infection. ECDC (reviewed 15 December 2023). https://www.ecdc.europa.eu/en/toscana-virus-infection",
+      "Overview of Arbovirus, Arenavirus, and Filovirus Infections. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/infectious-diseases/arboviruses-arenaviridae-and-filoviridae/overview-of-arbovirus-arenavirus-and-filovirus-infections"
+    ],
+    "crossLinks": [
+      "west_nile_virus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Toscana virus infection. ECDC (reviewed 15 December 2023)",
+      "kind": "web",
+      "url": "https://www.ecdc.europa.eu/en/toscana-virus-infection"
+    },
+    {
+      "id": "c2",
+      "label": "Overview of Arbovirus, Arenavirus, and Filovirus Infections. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/infectious-diseases/arboviruses-arenaviridae-and-filoviridae/overview-of-arbovirus-arenavirus-and-filovirus-infections"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sandfly_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "RT-PCR on spinal fluid or blood",
+          "cells": [
+            {
+              "text": "Early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibody tests",
+          "cells": [
+            {
+              "text": "Neutralisation test is most specific"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "sandfly_fever-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids, rest and pain relief",
+          "cells": [
+            {
+              "text": "No specific treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intensive care",
+          "cells": [
+            {
+              "text": "Severe brain involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treated nets, repellent and covering clothes",
+          "cells": [
+            {
+              "text": "No vaccine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "pubic_lice",
+  "name": "Pubic lice",
+  "hyTerms": [
+    "Look with a magnifier",
+    "Sexually transmitted infection check",
+    "Scabies",
+    "Folliculitis",
+    "Seborrhoeic dermatitis",
+    "Head or body lice",
+    "Permethrin, malathion or pyrethrin on all hairy skin",
+    "Petroleum jelly or forceps for eyelashes",
+    "Treat sexual partners",
+    "Hot-wash clothes and bedding"
+  ],
+  "aliases": [
+    "crabs",
+    "phthiriasis",
+    "pediculosis pubis",
+    "Pthirus pubis infestation"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / Sexual Health",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pubic lice. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy groin with tiny crab-shaped lice and eggs on coarse hair",
+      "Blood specks on underwear",
+      "Can live in armpit, chest, beard and eyelash hair",
+      "Spread mainly by sex"
+    ],
+    "pathophysiology": "Phthirus pubis grips coarse hair and feeds on blood. Itch is a reaction to its saliva.",
+    "additionalDifferentials": [
+      "Scabies",
+      "Folliculitis",
+      "Seborrhoeic dermatitis",
+      "Head or body lice"
+    ],
+    "additionalInvestigations": [
+      "Look with a magnifier: Lice, nits and bite marks",
+      "Sexually transmitted infection check: Offer to all"
+    ],
+    "redFlags": [
+      "Lashes infested in a child: think of sexual abuse"
+    ],
+    "prognosis": "Clears with treatment of the patient and partners.",
+    "pitfalls": [
+      "Treating only one partner",
+      "Putting insecticide near the eyes"
+    ],
+    "management": [
+      "Permethrin, malathion or pyrethrin on all hairy skin: Repeat at 7 days",
+      "Petroleum jelly or forceps for eyelashes: Twice daily for at least 3 weeks with jelly",
+      "Treat sexual partners",
+      "Hot-wash clothes and bedding"
+    ],
+    "references": [
+      "Pubic lice. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/pubic-lice"
+    ],
+    "crossLinks": [
+      "scabies"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pubic lice. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/pubic-lice"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pubic_lice-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look with a magnifier",
+          "cells": [
+            {
+              "text": "Lice, nits and bite marks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sexually transmitted infection check",
+          "cells": [
+            {
+              "text": "Offer to all"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pubic_lice-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Permethrin, malathion or pyrethrin on all hairy skin",
+          "cells": [
+            {
+              "text": "Repeat at 7 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Petroleum jelly or forceps for eyelashes",
+          "cells": [
+            {
+              "text": "Twice daily for at least 3 weeks with jelly"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

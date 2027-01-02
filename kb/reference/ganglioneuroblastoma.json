@@ -1,0 +1,162 @@
+{
+  "id": "ganglioneuroblastoma",
+  "name": "Ganglioneuroblastoma",
+  "hyTerms": [
+    "MRI or CT",
+    "Urine catecholamines",
+    "mIBG scan",
+    "Tissue with MYCN test",
+    "Neuroblastoma",
+    "Ganglioneuroma",
+    "Phaeochromocytoma",
+    "Lymphoma",
+    "Wilms tumour",
+    "Surgery",
+    "Watch a small remnant",
+    "Neuroblastoma treatment"
+  ],
+  "aliases": [
+    "ganglioneuroblastoma, intermixed",
+    "ganglioneuroblastoma, nodular"
+  ],
+  "class": "neoplastic",
+  "system": "Paediatric Oncology",
+  "specialty": "Paediatric Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Decarolis B and others. Treatment and outcome of Ganglioneuroma and Ganglioneuroblastoma intermixed. BMC Cancer, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child of about 5 with a chest, belly or adrenal mass, often found by chance",
+      "Sits between neuroblastoma and harmless ganglioneuroma",
+      "Intermixed type does very well; nodular type can act like neuroblastoma"
+    ],
+    "pathophysiology": "Tumour of sympathetic nerve cells in which most, but not all, cells have matured.",
+    "additionalDifferentials": [
+      "Neuroblastoma",
+      "Ganglioneuroma",
+      "Phaeochromocytoma",
+      "Lymphoma",
+      "Wilms tumour"
+    ],
+    "additionalInvestigations": [
+      "MRI or CT: Mass; may enter the spine",
+      "Urine catecholamines: Raised in about a third",
+      "mIBG scan: Positive in about a third",
+      "Tissue with MYCN test: Type and risk"
+    ],
+    "redFlags": [
+      "Weak legs or bladder trouble: spinal cord pressure",
+      "Jerking eyes and limbs"
+    ],
+    "prognosis": "Excellent for the intermixed type: no tumour deaths in a large German series.",
+    "pitfalls": [
+      "Risky surgery to remove every last piece of an intermixed tumour"
+    ],
+    "management": [
+      "Surgery: Near-complete removal is enough in the intermixed type",
+      "Watch a small remnant: Most stay stable",
+      "Neuroblastoma treatment"
+    ],
+    "references": [
+      "Decarolis B and others. Treatment and outcome of Ganglioneuroma and Ganglioneuroblastoma intermixed. BMC Cancer, 2016. https://link.springer.com/article/10.1186/s12885-016-2513-9"
+    ],
+    "crossLinks": [
+      "neuroblastoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Decarolis B and others. Treatment and outcome of Ganglioneuroma and Ganglioneuroblastoma intermixed. BMC Cancer, 2016",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s12885-016-2513-9"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ganglioneuroblastoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI or CT",
+          "cells": [
+            {
+              "text": "Mass; may enter the spine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine catecholamines",
+          "cells": [
+            {
+              "text": "Raised in about a third"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "mIBG scan",
+          "cells": [
+            {
+              "text": "Positive in about a third"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tissue with MYCN test",
+          "cells": [
+            {
+              "text": "Type and risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ganglioneuroblastoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Near-complete removal is enough in the intermixed type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch a small remnant",
+          "cells": [
+            {
+              "text": "Most stay stable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

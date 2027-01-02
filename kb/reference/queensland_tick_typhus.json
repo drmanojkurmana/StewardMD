@@ -1,0 +1,139 @@
+{
+  "id": "queensland_tick_typhus",
+  "name": "Queensland tick typhus",
+  "hyTerms": [
+    "Antibody test, repeated",
+    "PCR of scab, skin or blood",
+    "Blood tests",
+    "Scrub typhus",
+    "Flinders Island spotted fever",
+    "Measles",
+    "Meningococcal disease",
+    "Sweet syndrome",
+    "Doxycycline at once on suspicion",
+    "Azithromycin",
+    "Tick checks and repellent"
+  ],
+  "aliases": [
+    "Rickettsia australis infection",
+    "Australian tick typhus"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Queensland tick typhus. Australian Journal of General Practice, June 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever, headache, widespread rash and a black scab at a tick bite",
+      "Bush or rural areas along the east coast of Australia",
+      "Starts 2 to 14 days after the bite"
+    ],
+    "pathophysiology": "Rickettsia australis, spread by ticks that feed on marsupials and rodents, infects small vessels.",
+    "additionalDifferentials": [
+      "Scrub typhus",
+      "Flinders Island spotted fever",
+      "Measles",
+      "Meningococcal disease",
+      "Sweet syndrome"
+    ],
+    "additionalInvestigations": [
+      "Antibody test, repeated: Positive only after about a week",
+      "PCR of scab, skin or blood: Best in days 1 to 5",
+      "Blood tests: Raised liver enzymes and CRP"
+    ],
+    "redFlags": [
+      "Breathlessness, confusion or low blood pressure"
+    ],
+    "prognosis": "Good with early treatment. Untreated disease can cause lung, brain and circulatory failure.",
+    "pitfalls": [
+      "Stopping treatment because the first antibody test is negative"
+    ],
+    "management": [
+      "Doxycycline at once on suspicion",
+      "Azithromycin: If doxycycline cannot be used",
+      "Tick checks and repellent"
+    ],
+    "references": [
+      "Queensland tick typhus. Australian Journal of General Practice, June 2018. https://www.racgp.org.au/AJGP/2018/June/Queensland-tick-typhus"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Queensland tick typhus. Australian Journal of General Practice, June 2018",
+      "kind": "web",
+      "url": "https://www.racgp.org.au/AJGP/2018/June/Queensland-tick-typhus"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "queensland_tick_typhus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibody test, repeated",
+          "cells": [
+            {
+              "text": "Positive only after about a week"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR of scab, skin or blood",
+          "cells": [
+            {
+              "text": "Best in days 1 to 5"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "Raised liver enzymes and CRP"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "queensland_tick_typhus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Azithromycin",
+          "cells": [
+            {
+              "text": "If doxycycline cannot be used"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
