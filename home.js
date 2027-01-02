@@ -2110,7 +2110,9 @@
   // Same clock/account source as greetLineV4(); guests get the line with no name.
   function greetHeroV4() {
     var f = acctFirstV4(), nm = f ? "Dr " + escV4(f) : "", p = greetPairV4();
-    return '<span class="hrf-greet-line">' + escV4(p.line) + '</span>' + (nm ? '<span class="hrf-greet-name">' + nm + '</span>' : '') + (p.note ? '<span class="hrf-greet-note">' + escV4(p.note) + '</span>' : '');
+    // No name on the account: the pool line's trailing comma ("Evening,") dangles. Drop it.
+    var line = nm ? p.line : String(p.line).replace(/,\s*$/, "");
+    return '<span class="hrf-greet-line">' + escV4(line) + '</span>' + (nm ? '<span class="hrf-greet-name">' + nm + '</span>' : '') + (p.note ? '<span class="hrf-greet-note">' + escV4(p.note) + '</span>' : '');
   }
   function tileV4(act, icon, tt, sub) {
     return '<button class="v4-tile" data-act="' + act + '" aria-label="' + tt + '"><span class="ic">' + svg(icon) + '</span><span class="tt">' + tt + '</span><span class="sub">' + sub + '</span></button>';
@@ -3325,6 +3327,9 @@
       s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "StewardMD");
       document.body.appendChild(s);
       document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.key === "Esc") && s.classList.contains("on")) { e.preventDefault(); closeSheet(); } });
+      // Visible close for every sheet (grabber/scrim/Escape alone left More/Admin with no
+      // obvious way out, and the Admin guest error with zero tappables).
+      s.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("[data-hv-close]")) closeSheet(); });
       // BUG-19: drag the sheet down (from the "—" grab handle / top) to dismiss it — iOS + Android.
       // Content-area touches only engage when scrolled to the top, so they never fight inner scrolling.
       // BUG (2026-08-22, WhatsApp report): the grab handle is a DEDICATED non-scrolling drag target
@@ -3355,7 +3360,7 @@
     return s;
   }
   var displayOnClose = null;
-  function openSheet(html) { displayOnClose = null; var s = sheetEl(); s.classList.remove("rds-hospital-sheet", "settings-display"); s.removeAttribute("aria-labelledby"); s.innerHTML = '<div class="hv-sheet-wrap"><div class="hv-grab"></div>' + html + '</div>'; s.scrollTop = 0; document.getElementById("hvScrim").classList.add("on"); s.classList.add("on"); document.body.classList.add("hv-sheet-open"); }
+  function openSheet(html) { displayOnClose = null; var s = sheetEl(); s.classList.remove("rds-hospital-sheet", "settings-display"); s.removeAttribute("aria-labelledby"); s.innerHTML = '<div class="hv-sheet-wrap"><div class="hv-grab"></div><button type="button" class="hv-sh-x" data-hv-close aria-label="Close">' + svg("close", "smd-ico") + '</button>' + html + '</div>'; s.scrollTop = 0; document.getElementById("hvScrim").classList.add("on"); s.classList.add("on"); document.body.classList.add("hv-sheet-open"); }
   function closeSheet() { var s = sheetEl(); s.classList.remove("on"); document.getElementById("hvScrim").classList.remove("on"); document.body.classList.remove("hv-sheet-open"); var after = displayOnClose; displayOnClose = null; if (after) after(); }
 
   // ---- Knowledge Units: header chip + progress panel ----
@@ -3764,7 +3769,15 @@
     var host = document.getElementById("aicBody"); if (!host) return;
     Promise.all([aiAdminFetch("/admin/model"), aiAdminFetch("/admin/ai-usage"), aiAdminFetch("/admin/limits"), aiAdminFetch("/admin/audit"), aiAdminFetch("/health"), aiAdminFetch("/admin/clientlog"), aiAdminFetch("/admin/config"), aiAdminFetch("/admin/analytics")]).then(function (res) {
       if (!host) return;
-      if (!res[0] && !res[1] && !res[2]) { host.innerHTML = '<div class="aic-err">Admin data unavailable. Owner sign-in required.</div>'; return; }
+      if (!res[0] && !res[1] && !res[2]) {
+        host.innerHTML = '<div class="aic-err">Admin data unavailable. Owner sign-in required.' +
+          '<div class="aic-btns" style="justify-content:center;margin-top:16px">' +
+          '<button type="button" class="aic-chip" id="aicRetry">Retry</button>' +
+          '<button type="button" class="aic-chip" data-hv-close>Close</button></div></div>';
+        var rb = host.querySelector("#aicRetry");
+        if (rb) rb.addEventListener("click", function () { host.innerHTML = '<div class="aic-load">Loading…</div>'; loadAiControl(); });
+        return;
+      }
       host.innerHTML = renderAiControl(res[0] || {}, res[1] || {}, res[2] || {}, (res[3] && res[3].audit) || [], res[4] || {}, (res[5] && res[5].errors) || [], (res[6] && res[6].config) || {}, res[7] || {});
       wireAiControl(host);
       mountSupportAdmin(host);
