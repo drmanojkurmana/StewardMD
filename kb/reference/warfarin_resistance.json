@@ -1,0 +1,81 @@
+{
+  "id": "warfarin_resistance",
+  "name": "Warfarin resistance",
+  "hyTerms": [
+    "Ask about missed doses, diet and medicines",
+    "Warfarin blood level",
+    "Factor II or X level",
+    "VKORC1 and CYP2C9 test",
+    "Poor adherence",
+    "High vitamin K intake",
+    "Drug interaction",
+    "Poor absorption",
+    "Another anticoagulant",
+    "Higher warfarin dose with close INR checks",
+    "Alert relatives before they start warfarin"
+  ],
+  "aliases": [
+    "coumarin resistance",
+    "VKORC1-related warfarin resistance"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Warfarin resistance, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "INR stays low in spite of high warfarin doses",
+      "Missed tablets, vitamin K in food and medicines are far commoner causes",
+      "True resistance is often inherited"
+    ],
+    "pathophysiology": "Dominant VKORC1 changes make the target less sensitive. Others clear the drug quickly.",
+    "additionalDifferentials": [
+      "Poor adherence",
+      "High vitamin K intake",
+      "Drug interaction",
+      "Poor absorption"
+    ],
+    "additionalInvestigations": [
+      "Ask about missed doses, diet and medicines: Rifampicin, carbamazepine, St John's wort",
+      "Warfarin blood level: Low: not taken or cleared fast. High with low INR: true resistance",
+      "Factor II or X level: Effect of warfarin",
+      "VKORC1 and CYP2C9 test: Selected"
+    ],
+    "redFlags": [
+      "New leg swelling, breathlessness or weakness: clot in spite of warfarin"
+    ],
+    "prognosis": "Fine once a working medicine is found.",
+    "pitfalls": [
+      "Raising the dose again and again without checking adherence",
+      "Stopping an enzyme-raising medicine without lowering warfarin"
+    ],
+    "management": [
+      "Another anticoagulant: Direct oral medicine or heparin if suitable",
+      "Higher warfarin dose with close INR checks: Partial resistance; needed for mechanical valves",
+      "Alert relatives before they start warfarin"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Warfarin resistance, 2018. https://medlineplus.gov/genetics/condition/warfarin-resistance/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Warfarin resistance, 2018",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/warfarin-resistance/"
+    }
+  ],
+  "valueTables": []
+}
