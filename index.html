@@ -74,7 +74,7 @@
 <!-- Refined clinical look for INNER screens only (never #homeV2; owner 2026-10-12). Class smd-refined on <html> is set below; localStorage smd_refined="0" turns it off. -->
 <link rel="stylesheet" href="/refined.css?v=rf1-noempty1">
 <!-- Native-app behaviour app-wide (no tap flash, no double-tap zoom, no selectable buttons, no page rubber-band). Owner 2026-10-16. localStorage smd_native_feel=0 turns it off. -->
-<link rel="stylesheet" href="/native-feel.css?v=nf1-calmfocus1-nosel1-and1"><link rel="stylesheet" href="/ui-refine.css?v=uir1"><link rel="stylesheet" href="/tablet-fit.css?v=tf6-ipad2"><link rel="stylesheet" href="/ipad-native.css?v=ipn1-uifix2"><link rel="stylesheet" href="/ipad-clinical.css?v=ipm2-dcnative2-uifix2"><link rel="stylesheet" href="/ipad-knowledge.css?v=ipm5-top1-uifix2"><link rel="stylesheet" href="/ipad-hospital.css?v=ipm2-uifix2"><link rel="stylesheet" href="/ipad-learning.css?v=ipm2-uifix2"><link rel="stylesheet" href="/ipad-specialty.css?v=ipm2-uifix2"><link rel="stylesheet" href="/ipad-care.css?v=ipm3-uifix2"><link rel="stylesheet" href="/ipad-account.css?v=ipm2-pfscroll1"><link rel="stylesheet" href="/ipad-turn.css?v=uifix3"><script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script><script>try{if(localStorage.getItem("smd_native_feel")==="0")document.documentElement.classList.add("no-native-feel")}catch(e){}</script><script>try{if(localStorage.getItem("smd_ui_refine")==="0")document.documentElement.classList.add("no-ui-refine")}catch(e){}</script>
+<link rel="stylesheet" href="/native-feel.css?v=nf1-calmfocus1-nosel1-and1"><link rel="stylesheet" href="/ui-refine.css?v=uir1"><link rel="stylesheet" href="/tablet-fit.css?v=tf6-ipad2"><link rel="stylesheet" href="/ipad-native.css?v=ipn1-uifix2"><link rel="stylesheet" href="/ipad-clinical.css?v=ipm2-dcnative2-uifix2"><link rel="stylesheet" href="/ipad-knowledge.css?v=ipm5-top1-uifix2"><link rel="stylesheet" href="/ipad-hospital.css?v=ipm2-uifix2-uifix3"><link rel="stylesheet" href="/ipad-learning.css?v=ipm2-uifix2"><link rel="stylesheet" href="/ipad-specialty.css?v=ipm2-uifix2"><link rel="stylesheet" href="/ipad-care.css?v=ipm3-uifix2"><link rel="stylesheet" href="/ipad-account.css?v=ipm2-pfscroll1"><link rel="stylesheet" href="/ipad-turn.css?v=uifix3"><script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script><script>try{if(localStorage.getItem("smd_native_feel")==="0")document.documentElement.classList.add("no-native-feel")}catch(e){}</script><script>try{if(localStorage.getItem("smd_ui_refine")==="0")document.documentElement.classList.add("no-ui-refine")}catch(e){}</script>
 <link rel="stylesheet" href="/motion.css?v=gold1-pf2">
 <link rel="stylesheet" href="/smd-tab-glide.css?v=tg9">
 <link rel="stylesheet" href="/liquid-header.css?v=lqh9">
@@ -121,7 +121,7 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
 <link rel="stylesheet" href="/thorex-screens.css?v=tx13-fr1-pf1-xend1">
 <link rel="stylesheet" href="/sknx-screens.css?v=sx18-calm-fr1-ns1">
 <link rel="stylesheet" href="/insulin.css?v=ins15-fr1-ipad1-ns1-gatefl1-ins10v2-uifix1">
-<link rel="stylesheet" href="/clinix.css?v=cxdarkcontrast1-cx20b927-prac1-osce2-skfind1-ipad2-ns1-nofab1-fu1-rdf2-pres1-rdf9-premtrans1-uifix1">
+<link rel="stylesheet" href="/clinix.css?v=cxdarkcontrast1-cx20b927-prac1-osce2-skfind1-ipad2-ns1-nofab1-fu1-rdf2-pres1-rdf9-premtrans1-uifix1-uifix3">
 <link rel="stylesheet" href="/surgx.css?v=sg9-bkenc-md1-ipad1-ipad2-allspec1-polish2-cxhome2-ns1-vid1-bold1-ipad3-sec2-atlas1-fs1-scribe5-sgxliv1-nostripe1-uifix1">
 <link rel="stylesheet" href="/pglog.css?v=pgl5-guestbar-quick1-fr1-easy1-pf1-ipad3-ns1-uifix2">
 <link rel="stylesheet" href="/cme.css?v=cme2">
@@ -133,7 +133,7 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
 <link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1-maikside1-uifix1">
 <link rel="stylesheet" href="/graphite-dark.css?v=black5-revert1">
 <!-- BEST SMDUI measurement layer: spacing/radius/type/touch tokens + Home/nav batch 1. See BEST-SMDUI.md. -->
-<link rel="stylesheet" href="/best-smdui.css?v=ddiicons1-icuv7bedmap1-cxdarkcontrast1-bestsmdui5-surgxgreen25-maikmesh1-rmdtutscroll1-maiknogreen1-maikplain1-uifix1-uifix2">
+<link rel="stylesheet" href="/best-smdui.css?v=ddiicons1-icuv7bedmap1-cxdarkcontrast1-bestsmdui5-surgxgreen25-maikmesh1-rmdtutscroll1-maiknogreen1-maikplain1-uifix1-uifix2-uifix3">
 <!-- Horizontal-slide lock: a device sub-pixel / vw / safe-area overflow was letting full-screen
      overlays scroll sideways, dragging the page and exposing the dark scrim on the right. Lock the
      horizontal axis on the app's scroll surfaces (vertical scroll kept). Nested horizontal scrollers
@@ -2533,7 +2533,7 @@ window.openExternal = function (u) {
 <script defer src="/img-compress.js?v=imgc1-fu36"></script>
 <script src="/drugs-safety.js?v=ddi10-1-uifix2" defer></script>
 <script src="/drug-mono-plus.js?v=monoplus2-drgcompact1-drg10v3-uifix1" defer></script>
-<script src="/api.js?v=piclast1-ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1-usprice1-drg10v3-sso3-refw1-uifix1" defer></script>
+<script src="/api.js?v=piclast1-ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1-usprice1-drg10v3-sso3-refw1-uifix1-uifix3" defer></script>
 <!-- Offline drug database (native + Pro only; no-op on web). Loads after api.js so it can
      route MEDAPI drug searches to the local SQLite copy when offline. -->
 <script src="/fflate.min.js" defer></script>
@@ -2824,7 +2824,7 @@ window.openExternal = function (u) {
 <script src="/swipe-actions.js?v=pm2-gest2" defer></script>
 <script src="/tab-bar.js?v=pm4-noind1" defer></script>
 <script src="/az-scrubber.js?v=pm2-ipad1-fold1-gest2-peek1-norip1" defer></script>
-<script src="/keyboard-aware.js?v=pm3-kbbar2" defer></script>
+<script src="/keyboard-aware.js?v=pm3-kbbar2-uifix3" defer></script>
 <script src="/screen-fit.js?v=fit1" defer></script>
 <script src="/blur-up.js?v=pm2" defer></script>
 <script src="/launch-morph.js?v=pm2" defer></script>
@@ -2964,7 +2964,7 @@ window.openExternal = function (u) {
      surgical decision engine has exactly one home and parity is structural.
      Content is NOT bundled - it is lazily fetched from /surgx/*.json on first open. -->
 <!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/surgx-flags.js?v=sg14-allopen3-media-img1-on2" defer></script>
-<script>/* smd_lazy_boot: SURGX scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("surgx",["/surgx-model.js?v=sg17-allopen-iso1-img1","/surgx-content.js?v=sg2-allopen-allspec1-clip1","/surgx-note-schema.js?v=sg1-allspec1-surgxuro2","/surgx-store.js?v=sg13-backup","/surgx-entitlement.js?v=sg10-nogate","/surgx-patient.js?v=sg14-create-refw1","/surgx-destinations.js?v=sg6-bk","/surgx-backup.js?v=sgbk2-enc","/surgx-evidence.js?v=hardlocal3","/surgx-diagrams.js?v=sg1","/surgx-screens.js?v=piclast1-hardlocal3-allopen1-cel1-pm1-mkai1-mkw1-iso1-ipad1-allspec1-polish2-cxhome2-vid1-img1-clip1-cr1-bold1-sec2-atlas1-fs1-imgs1-imginl2-fu2-hap1-scribe5-sgxliv1-refw1","/surgx.js?v=sg1"],{deps:["workspaces"]});</script>
+<script>/* smd_lazy_boot: SURGX scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("surgx",["/surgx-model.js?v=sg17-allopen-iso1-img1","/surgx-content.js?v=sg2-allopen-allspec1-clip1","/surgx-note-schema.js?v=sg1-allspec1-surgxuro2","/surgx-store.js?v=sg13-backup","/surgx-entitlement.js?v=sg10-nogate","/surgx-patient.js?v=sg14-create-refw1","/surgx-destinations.js?v=sg6-bk","/surgx-backup.js?v=sgbk2-enc","/surgx-evidence.js?v=hardlocal3","/surgx-diagrams.js?v=sg1","/surgx-screens.js?v=piclast1-hardlocal3-allopen1-cel1-pm1-mkai1-mkw1-iso1-ipad1-allspec1-polish2-cxhome2-vid1-img1-clip1-cr1-bold1-sec2-atlas1-fs1-imgs1-imginl2-fu2-hap1-scribe5-sgxliv1-refw1-uifix3","/surgx.js?v=sg1"],{deps:["workspaces"]});</script>
 <!-- NMC Logbook (PG digital logbook) - additive, flag-gated smd_pglog, DEFAULT ON for testers, same
      owner decision as clinix/surgx (see pglog-flags.js, which is the authority); force either way
      with ?pglog=1 / ?pglog=0. Scoped #pglogRoot + .pgl-* + SMD_PGLOG_* globals. Flag off = a
@@ -3084,7 +3084,7 @@ window.openExternal = function (u) {
   // #sbMenu is rebuilt on each SB.open, so re-inject the item every open (mirrors home.js).
   function ghisWrapSB() { try { if (window.SB && typeof SB.open === "function" && !SB.__ghisWrapped) { var o = SB.open; SB.open = function () { var r = o.apply(this, arguments); setTimeout(ghisSidebarItem, 50); return r; }; SB.__ghisWrapped = true; } } catch (e) {} }
   function loadGhis() {
-    if (!document.getElementById("ghis-ward-script")) { var s = document.createElement("script"); s.id = "ghis-ward-script"; s.async = false; s.src = "/ghis-ward.js?v=gw-assess1-demohosp3-adapter18-endpointonly16-labdates2-hosp-signin1Reg1-wslabs1-fr1-pm1-ipad1-pick2-ward3-multi1-exa1-anyemr1-wardaskmaik1-dsh1-wsi1-uifix2"; document.body.appendChild(s); }
+    if (!document.getElementById("ghis-ward-script")) { var s = document.createElement("script"); s.id = "ghis-ward-script"; s.async = false; s.src = "/ghis-ward.js?v=gw-assess1-demohosp3-adapter18-endpointonly16-labdates2-hosp-signin1Reg1-wslabs1-fr1-pm1-ipad1-pick2-ward3-multi1-exa1-anyemr1-wardaskmaik1-dsh1-wsi1-uifix2-uifix3"; document.body.appendChild(s); }
     if (!document.getElementById("ward-askmaik-script")) { var wa = document.createElement("script"); wa.id = "ward-askmaik-script"; wa.async = false; wa.src = "/ward-askmaik.js?v=wardaskmaik1"; document.body.appendChild(wa); }
     // Offline "Test Hospital" demo dataset — 25 fictional patients, real-shaped labs, no GHIS
     // login needed. Loaded alongside ghis-ward.js so the setup screen's demo button works the
