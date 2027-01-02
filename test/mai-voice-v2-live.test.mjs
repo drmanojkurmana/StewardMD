@@ -24,7 +24,7 @@ function fakeIdb(data = new Map(), failPut = false) {
       later(() => { rq.result = db; rq.onupgradeneeded?.(); rq.onsuccess(); });
       return rq;
     },
-    deleteDatabase() { const rq = {}; later(() => { data.clear(); rq.onsuccess(); }); return rq; },
+    deleteDatabase(name) { const rq = {}; later(() => { if (name !== "smd_mai_voice_v2_live_v1") data.clear(); if (rq.onsuccess) rq.onsuccess(); }); return rq; },
   };
 }
 function boot({ gpu, idb = fakeIdb(), fetch, busy } = {}) {
@@ -54,7 +54,7 @@ const server = (files, asked, spoil) => async (url) => {
 
 test("the pack points at our own model storage and pins the index", () => {
   const { api } = boot();
-  assert.equal(api.PACK.baseUrl, "https://models.stewardmd.in/voice/mai-voice-v2-live-v1");
+  assert.equal(api.PACK.baseUrl, "https://models.stewardmd.in/voice/mai-voice-v2.2-live-v1");
   assert.match(api.PACK.index.sha256, /^[0-9a-f]{64}$/);
   assert.match(api.PACK.licence, /MIT/);
 });
@@ -141,7 +141,7 @@ test("the app keeps its usual model until V2 Live is chosen, and Mini and V2 Liv
   assert.notEqual(V.pickModel("en"), "mai-voice-v2-live");
   V.live.v2.use(true);
   assert.equal(V.pickModel("te"), "mai-voice-v2-live"); assert.equal(V.miniUseOn(), false); assert.equal(V.livePick().id, "v2");
-  assert.equal(V.listen({ engine: "clinical", language: "hi" }).engine, "Mai-Voice V2 Live (on-device)");
+  assert.equal(V.listen({ engine: "clinical", language: "hi" }).engine, "Mai-Voice V2.2 (on-device)");
   assert.deepEqual([calls.v2, calls.mini, calls.whisper], [1, 0, 0]);
   V.setMiniUse(true); assert.equal(V.livePick().id, "mini");
   V.listen({ engine: "clinical" }); assert.deepEqual([calls.v2, calls.mini], [1, 1]);
@@ -156,7 +156,7 @@ test("a chosen model wins over the switch, and Fast stays Fast", async () => {
 test("V2 Live is not offered on a smaller phone or without the graphics support, and the old model answers", async () => {
   for (const o of [{ tier: "base" }, { supported: false }]) {
     const { V, calls, settle } = voiceEnv({ ...o, use: "v2" }); await settle();
-    assert.equal(V.live.v2.api(), null); assert.equal(V.livePick(), null); assert.doesNotMatch(V.modelSettingsHTML(), /V2 Live/);
+    assert.equal(V.live.v2.api(), null); assert.equal(V.livePick(), null); assert.doesNotMatch(V.modelSettingsHTML(), /V2\.2/);
     V.listen({ engine: "clinical" }); assert.deepEqual([calls.v2, calls.whisper], [0, 1]);
   }
 });
@@ -168,6 +168,32 @@ test("after iOS closed the app for memory, V2 Live is off and the doctor is told
 
 test("MaiK's mic and the clinic screen offer it, with no em dash in the new words", () => {
   const src = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
-  assert.match(src("home.js"), /data-eng="mai-voice-v2-live"/); assert.match(src("opd-emr.js"), /Mai-Voice V2 Live \(/); assert.match(src("index.html"), /"\/mai-voice-v2-live\.js\?v=/);
-  for (const f of ["home.js", "opd-emr.js", "voice.js"]) for (const l of src(f).split("\n")) if (/V2 Live/.test(l) && !/^\s*\/\//.test(l)) assert.doesNotMatch(l, /\u2014/, f);
+  assert.match(src("home.js"), /data-eng="mai-voice-v2-live"/); assert.match(src("opd-emr.js"), /Mai-Voice V2\.2 \(/); assert.match(src("index.html"), /"\/mai-voice-v2-live\.js\?v=/);
+  for (const f of ["home.js", "opd-emr.js", "voice.js", "endoreport-voice.js"]) for (const l of src(f).split("\n")) if (/V2\.2|mai-voice-live/.test(l) && !/^\s*\/\//.test(l)) assert.doesNotMatch(l, /\u2014/, f);
+});
+
+test("endoreport-voice routes to Mai-Voice V2.2 when picked and ready, and falls back to Whisper on start failure", () => {
+  const subs = { whisper: 0, stream: 0, stop: 0 };
+  let failOnStart = false;
+  const w = { Math, JSON, Date, Promise, setTimeout, clearTimeout, setInterval: () => 1, clearInterval: () => {} };
+  w.window = w;
+  w.Capacitor = { Plugins: { Whisper: {} } };
+  w.SMD_NATIVE = { transcribeWhisper() { subs.whisper++; return () => {}; }, whisperCanFlush: () => true, flushWhisper() {}, stopWhisper() {}, cancelWhisper() {} };
+  w.SMD_VOICE = {
+    livePick: () => ({
+      api: () => ({ startStream(o) { subs.stream++; if (failOnStart) { o.onError("model-unavailable"); return null; } o.onState("listening"); o.onPartial("antrum ulcer"); o.onFinal("Antrum clean ulcer."); return { stop() { subs.stop++; } }; } }),
+      ready: () => true
+    })
+  };
+  vm.runInNewContext(fs.readFileSync(new URL("../endoreport-voice.js", import.meta.url), "utf8"), w);
+  const got = [], part = [];
+  const s = new w.ENDOREPORT_VOICE.Session({ language: "en", onUtterance: (u) => got.push(u), onPartial: (t) => part.push(t) });
+  assert.equal(s.start(), "mai-voice-live");
+  assert.equal(subs.stream, 1); assert.equal(subs.whisper, 0);
+  assert.equal(got[0].text, "Antrum clean ulcer.");
+  s.stop(); assert.equal(subs.stop, 1);
+  failOnStart = true;
+  const s2 = new w.ENDOREPORT_VOICE.Session({ language: "en", onUtterance: () => {} });
+  s2.start();
+  assert.equal(s2.engine, "whisper-flush"); assert.equal(subs.whisper, 1);
 });

@@ -461,3 +461,13 @@ doctor picks it (Settings > Voice models, the Scribe sheet, MaiK's mic, the OPD 
 - **Words wrong per 100 on our 725 practice clips, live path (letters in brackets):** English 14.4 (8.7), Hindi 14.5 (6.4), Telugu 29.8 (11.3),
   Tamil 33.0 (11.2), Kannada 36.0 (12.4). It writes numbers as words and adds no punctuation, so doses must be read back by the doctor.
 - Not tested: a real microphone in a clinic, dictated doses. Tests: `test/mai-voice-v2-live.test.mjs`.
+
+## Mai-Voice V2.2 (2027-01-02)
+Updated weights on the same 19-part WebGPU engine (`mai-voice-v2-live.js`, display name `Mai-Voice V2.2`), published to `models.stewardmd.in/voice/mai-voice-v2.2-live-v1/` (IndexedDB `smd_mai_voice_v2_2_live_v1`, old V2.0 cache deleted after download finishes).
+- **Source checkpoint:** `v22_final_soup.pt` (`0.55:0.65` V2.1 `soup6_final` + `0.45:0.35` V2.2 spontaneous `QAT=aq4` polish).
+- **Official Race Test (same 725 clips, `[70,13]` live, `beam=4`, `lang` mask, `med_trie.json`):**
+  - `q5` (`358 MB`): EN `13.52` (`12.85` ITN) | HI `14.47` | TE `27.63` | TA `30.56` | KN `33.64` | avg `23.963` | numbers `93/130` | bleed `0`.
+  - `aq4` (`304 MB`, `v22_soupA.pt`): EN `13.40` (`12.74` ITN) | HI `14.31` | TE `27.78` | TA `31.09` | KN `33.77` | avg `24.070` (beats V2.1 `aq4` `24.164`) | numbers `93/130` | bleed `0`.
+  - `q4s` (`278 MB`): EN `13.59` (`12.93` ITN) | HI `14.81` | TE `28.59` | TA `31.05` | KN `33.77` | avg `24.360` | numbers `93/130` | bleed `0`.
+- **All modules:** `SMD_VOICE.listen()` and `SMD_AMBIENT.start()` already route MaiK Ask, MaiK Scribe sheet, OPD EMR, Ward, Discharge, CliniX, Code Blue, PG Log, Prescription, Clinical Reasoning, Specialty Kits, and Settings. `endoreport-voice.js` now also checks `SMD_VOICE.livePick()` first when a live model is picked and installed, with silent fallback to Whisper or Apple live if startup fails.
+- **Same safety guards:** off until picked, 8 GB iPhone WebGPU guard unchanged, automatic shutoff if iOS closes the app for memory. Doctors must still check every dose.

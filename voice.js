@@ -133,7 +133,7 @@
     var V = window.SMD_MAI_VOICE_V2_LIVE;
     if (!V) return Promise.resolve(_v2Ready = false);
     // iOS closed the app for memory while this model was busy: go back to the usual model instead of doing it again.
-    if (V.diedLastTime) { V.diedLastTime = false; if (v2UseOn()) { setV2Use(false); try { if (localStorage.getItem("smd_maik_scribe_engine") === V2_KEY) localStorage.removeItem("smd_maik_scribe_engine"); } catch (e) {} (window.toast || function () {})("Mai-Voice V2 Live used too much memory last time, so it is off. You can turn it on again in Settings."); } }
+    if (V.diedLastTime) { V.diedLastTime = false; if (v2UseOn()) { setV2Use(false); try { if (localStorage.getItem("smd_maik_scribe_engine") === V2_KEY) localStorage.removeItem("smd_maik_scribe_engine"); } catch (e) {} (window.toast || function () {})("Mai-Voice V2.2 used too much memory last time, so it is off. You can turn it on again in Settings."); } }
     return V.ready.then(function (ok) { return ok ? V.isInstalled() : false; }).then(function (ok) { return (_v2Ready = !!ok); }, function () { return (_v2Ready = false); });
   }
   function v2Active() { return !!(v2Api() && v2UseOn() && _v2Ready); }
@@ -141,7 +141,7 @@
   function livePick() { return v2UseOn() && v2Api() ? LIVE.v2 : miniUseOn() && miniApi() ? LIVE.mini : null; }
   var LIVE = {
     mini: { id: "mini", key: MINI_KEY, name: "Mai-Voice Mini", mb: 134, tag: "EN · HI · TE · TA · KN · live streaming", api: miniApi, check: checkMini, using: miniUseOn, use: setMiniUse, ready: function (v) { if (v !== undefined) _miniReady = v; return _miniReady; } },
-    v2: { id: "v2", key: V2_KEY, name: "Mai-Voice V2 Live", mb: 260, tag: "EN · HI · TE · TA · KN · live streaming, more accurate", api: v2Api, check: checkV2, using: v2UseOn, use: setV2Use, ready: function (v) { if (v !== undefined) _v2Ready = v; return _v2Ready; } }
+    v2: { id: "v2", key: V2_KEY, name: "Mai-Voice V2.2", mb: 260, tag: "EN · HI · TE · TA · KN · live streaming, V2.2", api: v2Api, check: checkV2, using: v2UseOn, use: setV2Use, ready: function (v) { if (v !== undefined) _v2Ready = v; return _v2Ready; } }
   };
   function checkMini() {
     var M = miniApi();
@@ -223,10 +223,10 @@
     "tiny-q5_1":           { label: "Hands-free quiz listener", tag: "Quiz commands", mb: 31 },
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 },
     "mai-voice-mini":      { label: "Mai-Voice Mini", tag: "EN · HI · TE · TA · KN · live streaming", mb: 134, mini: true },
-    "mai-voice-v2-live":   { label: "Mai-Voice V2 Live", tag: "EN · HI · TE · TA · KN · live streaming, more accurate", mb: 260, mini: true }
+    "mai-voice-v2-live":   { label: "Mai-Voice V2.2", tag: "EN · HI · TE · TA · KN · live streaming, V2.2", mb: 260, mini: true }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil", "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2 Live" };
+  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil", "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2.2" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -1196,7 +1196,7 @@
     return '<div class="smdv-ms" data-smdv-ms>' +
       '<div class="smdv-ms-sub">Downloaded on this ' + noun + '</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
       '<div class="smdv-ms-sub">Mai-Voice Mini <em>· Live streaming, 5 Indian languages</em></div><div data-smdv-ms-mini></div>' +
-      (v2Api() ? '<div class="smdv-ms-sub">Mai-Voice V2 Live <em>· Live streaming, 5 Indian languages, more accurate</em></div><div data-smdv-ms-v2></div>' : "") +
+      (v2Api() ? '<div class="smdv-ms-sub">Mai-Voice V2.2 <em>· Live streaming, 5 Indian languages, V2.2</em></div><div data-smdv-ms-v2></div>' : "") +
       (hasW
         ? '<div class="smdv-ms-sub">Hands-free quiz <em>· listens for A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
           '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
@@ -1214,7 +1214,7 @@
   // The sheet's model button: the same choice as Settings, saved the same way.
   var MODEL_CHOICES = [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]];
   function sheetModelChoices(hasW, android) {
-    var live = (miniApi() ? [["mini", "Mini"]] : []).concat(v2Api() ? [["v2", "V2 Live"]] : []);
+    var live = (miniApi() ? [["mini", "Mini"]] : []).concat(v2Api() ? [["v2", "V2.2"]] : []);
     if (hasW && !android) return MODEL_CHOICES.concat(live);
     return live.length ? [["auto", "Standard"]].concat(live) : [];
   }
