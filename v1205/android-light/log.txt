@@ -1,0 +1,24 @@
+open {"vh":923,"card":[997,1846],"cls":"on","sh":991,"ch":849,"st":0,"oy":"auto","ta":"auto","rta":"auto","pe":"auto","rad":"16px","maxH":"849.16px","disp":"block","save":[1921,1969],"saveHit":false,"mid":"BUTTON.rnav-qc hrf-qc#","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+drag title moved 70 []
+drag label moved 141 []
+drag input moved 141 []
+drag name moved 141 []
+drag pick moved 141 []
+drag seg moved 141 []
+drag edge moved 141 []
+end {"vh":923,"card":[74,923],"cls":"on","sh":991,"ch":849,"st":141,"oy":"auto","ta":"auto","rta":"auto","pe":"auto","rad":"16px","maxH":"849.16px","disp":"block","save":[857,905],"saveHit":true,"mid":"BUTTON.pfs-pick unset#","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+kb {"vh":535,"card":[43,535],"cls":"on","sh":991,"ch":492,"st":0,"oy":"auto","ta":"auto","rta":"auto","pe":"auto","rad":"16px","maxH":"492.2px","disp":"block","save":[967,1015],"saveHit":false,"mid":"INPUT.pfs-in#","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+kb drag moved 135
+kb end {"vh":535,"card":[43,535],"cls":"on","sh":991,"ch":492,"st":498,"oy":"auto","ta":"auto","rta":"auto","pe":"auto","rad":"16px","maxH":"492.2px","disp":"block","save":[469,517],"saveHit":true,"mid":"DIV.pfs-card#","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+gender at start Male:true,Female:false
+save empty: errors role,name,phone,hospital,degree,speciality
+pick role rows 4 chose Doctor (practising)
+pick state rows 36 chose Andhra Pradesh
+pick city rows 80 chose Visakhapatnam
+pick hospital rows 80 chose Andhra Medical College / King George Hospital
+pick degree rows 9 chose MD
+pick speciality rows 56 chose Internal Medicine
+before save {"vh":923,"card":[74,923],"cls":"on","sh":1009,"ch":849,"st":0,"oy":"auto","ta":"auto","rta":"auto","pe":"auto","rad":"16px","maxH":"849.16px","disp":"block","save":[1016,1064],"saveHit":false,"mid":"INPUT.pfs-in#","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+saved {"saved":{"role":"doctor","gender":"female","name":"Dr Demo Rao","phone":"9000000000","state":"Andhra Pradesh","city":"Visakhapatnam","hospital":"Andhra Medical College / King George Hospital","degree":"MD","speciality":"Internal Medicine","profileComplete":true,"updatedAt":1798865523876},"toasts":["Profile saved"],"open":false}
+later closes true
+errs ["exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: db.runTransaction is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: db.runTransaction is not a function"]
