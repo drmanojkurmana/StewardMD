@@ -1,0 +1,126 @@
+{
+  "id": "nickel_allergy",
+  "name": "Nickel allergy",
+  "hyTerms": [
+    "Patch test",
+    "Nickel spot test on metal",
+    "Atopic eczema",
+    "Irritant dermatitis",
+    "Tinea",
+    "Psoriasis",
+    "Avoid nickel; choose solid gold, silver or plastic",
+    "Steroid cream and emollient",
+    "Antibiotic"
+  ],
+  "aliases": [
+    "nickel contact dermatitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Nickel allergy. DermNet, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy blistered or thick dry skin under earrings, watch, belt buckle or jeans stud",
+      "Commoner in women, through piercings",
+      "Can spread away from the site"
+    ],
+    "pathophysiology": "Delayed T cell reaction to nickel released by sweat.",
+    "additionalDifferentials": [
+      "Atopic eczema",
+      "Irritant dermatitis",
+      "Tinea",
+      "Psoriasis"
+    ],
+    "additionalInvestigations": [
+      "Patch test: Confirms",
+      "Nickel spot test on metal: Shows which metal releases nickel"
+    ],
+    "redFlags": [
+      "Yellow crust, pain or fever: infection"
+    ],
+    "prognosis": "Lifelong in most, but quiet if nickel is avoided.",
+    "pitfalls": [
+      "A blood IgE test for a contact allergy",
+      "Strict low-nickel diet: seldom helps"
+    ],
+    "management": [
+      "Avoid nickel; choose solid gold, silver or plastic",
+      "Steroid cream and emollient",
+      "Antibiotic: Infected skin"
+    ],
+    "references": [
+      "Nickel allergy. DermNet, 2023. https://dermnetnz.org/topics/nickel-allergy"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Nickel allergy. DermNet, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/nickel-allergy"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nickel_allergy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Patch test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nickel spot test on metal",
+          "cells": [
+            {
+              "text": "Shows which metal releases nickel"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nickel_allergy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Infected skin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "codas_syndrome",
+  "name": "CODAS syndrome",
+  "hyTerms": [
+    "LONP1 or exome test",
+    "Eye and hearing tests",
+    "Skeletal X-rays",
+    "Cockayne syndrome",
+    "Lowe syndrome",
+    "Cranioectodermal dysplasia",
+    "Cataract surgery and glasses",
+    "Hearing, dental and bone care",
+    "Physical, occupational and speech therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "cerebro-oculo-dento-auriculo-skeletal syndrome",
+    "LONP1-related CODAS syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The first case report of CODAS syndrome in Chinese population caused by two LONP1 pathogenic mutations. Frontiers in Genetics, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Name lists the parts: brain, eyes, teeth, ears and skeleton",
+      "Cataracts, droopy lids, late poor teeth, odd ears and short stature",
+      "Floppy, delayed child"
+    ],
+    "pathophysiology": "Autosomal recessive LONP1 change. Mitochondria cannot clear damaged proteins.",
+    "additionalDifferentials": [
+      "Cockayne syndrome",
+      "Lowe syndrome",
+      "Cranioectodermal dysplasia"
+    ],
+    "additionalInvestigations": [
+      "LONP1 or exome test: Confirms",
+      "Eye and hearing tests: Cataract, hearing loss",
+      "Skeletal X-rays: Dysplasia, curved spine"
+    ],
+    "redFlags": [
+      "White pupil in a baby"
+    ],
+    "prognosis": "Severity varies widely.",
+    "pitfalls": [
+      "Late cataract surgery"
+    ],
+    "management": [
+      "Cataract surgery and glasses",
+      "Hearing, dental and bone care",
+      "Physical, occupational and speech therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "The first case report of CODAS syndrome in Chinese population caused by two LONP1 pathogenic mutations. Frontiers in Genetics, 2023. https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2022.1031856/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The first case report of CODAS syndrome in Chinese population caused by two LONP1 pathogenic mutations. Frontiers in Genetics, 2023",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2022.1031856/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "codas_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "LONP1 or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye and hearing tests",
+          "cells": [
+            {
+              "text": "Cataract, hearing loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skeletal X-rays",
+          "cells": [
+            {
+              "text": "Dysplasia, curved spine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

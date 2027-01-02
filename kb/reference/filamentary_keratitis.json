@@ -1,0 +1,132 @@
+{
+  "id": "filamentary_keratitis",
+  "name": "Filamentary keratitis",
+  "hyTerms": [
+    "Slit lamp with fluorescein",
+    "Dry eye tests",
+    "Lid check",
+    "Corneal abrasion",
+    "Recurrent erosion",
+    "Herpes simplex keratitis",
+    "Foreign body",
+    "Remove filaments gently",
+    "Lubricant without preservative",
+    "Anti-inflammatory drops",
+    "Bandage contact lens",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "corneal filaments"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnosis and treatment of filamentary keratitis in a patient with Demodex infestation. BMC Ophthalmology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Gritty pain, light sensitivity and watering with strings of mucus stuck to the cornea",
+      "Dry eye is the usual cause",
+      "Also after eye surgery, lid exposure or brainstem injury"
+    ],
+    "pathophysiology": "Strands of surface cells and mucus anchor to the cornea and pull with each blink.",
+    "additionalDifferentials": [
+      "Corneal abrasion",
+      "Recurrent erosion",
+      "Herpes simplex keratitis",
+      "Foreign body"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp with fluorescein: Filaments that stain",
+      "Dry eye tests",
+      "Lid check: Exposure, mites"
+    ],
+    "redFlags": [
+      "White spot on the cornea or falling vision: infection"
+    ],
+    "prognosis": "Often returns unless the cause is treated.",
+    "pitfalls": [
+      "Confusing it with keratitis caused by filamentous fungi",
+      "Pulling filaments without treating dry eye"
+    ],
+    "management": [
+      "Remove filaments gently",
+      "Lubricant without preservative",
+      "Anti-inflammatory drops",
+      "Bandage contact lens: Stubborn",
+      "Treat the cause"
+    ],
+    "references": [
+      "Diagnosis and treatment of filamentary keratitis in a patient with Demodex infestation. BMC Ophthalmology, 2023. https://link.springer.com/article/10.1186/s12886-023-02929-x"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnosis and treatment of filamentary keratitis in a patient with Demodex infestation. BMC Ophthalmology, 2023",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s12886-023-02929-x"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "filamentary_keratitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp with fluorescein",
+          "cells": [
+            {
+              "text": "Filaments that stain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lid check",
+          "cells": [
+            {
+              "text": "Exposure, mites"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "filamentary_keratitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Bandage contact lens",
+          "cells": [
+            {
+              "text": "Stubborn"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

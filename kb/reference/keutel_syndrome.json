@@ -1,0 +1,123 @@
+{
+  "id": "keutel_syndrome",
+  "name": "Keutel syndrome",
+  "hyTerms": [
+    "X-ray or CT of ears, larynx and airways",
+    "Echocardiogram",
+    "Hearing test",
+    "MGP gene test",
+    "Chondrodysplasia punctata",
+    "Warfarin embryopathy",
+    "Relapsing polychondritis",
+    "Heart, lung and hearing follow-up",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "MGP deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Endogenous Calcification Inhibitors in the Prevention of Vascular Calcification. Frontiers in Cardiovascular Medicine, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cartilage of ears, nose and airways turns to chalk",
+      "Short end bones of the fingers, short stature and hearing loss",
+      "Narrowed branches of the pulmonary artery"
+    ],
+    "pathophysiology": "Autosomal recessive MGP change. Matrix Gla protein normally stops soft tissue from calcifying.",
+    "additionalDifferentials": [
+      "Chondrodysplasia punctata",
+      "Warfarin embryopathy",
+      "Relapsing polychondritis"
+    ],
+    "additionalInvestigations": [
+      "X-ray or CT of ears, larynx and airways: Calcified cartilage",
+      "Echocardiogram: Narrow pulmonary branches",
+      "Hearing test: Inner ear loss",
+      "MGP gene test: Confirms"
+    ],
+    "redFlags": [
+      "Noisy breathing or repeated chest infections"
+    ],
+    "prognosis": "The reference does not describe life span.",
+    "pitfalls": [
+      "Treating wheeze as asthma when the airways are calcified"
+    ],
+    "management": [
+      "Heart, lung and hearing follow-up",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Endogenous Calcification Inhibitors in the Prevention of Vascular Calcification. Frontiers in Cardiovascular Medicine, 2019. https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2018.00196/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Endogenous Calcification Inhibitors in the Prevention of Vascular Calcification. Frontiers in Cardiovascular Medicine, 2019",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2018.00196/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "keutel_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray or CT of ears, larynx and airways",
+          "cells": [
+            {
+              "text": "Calcified cartilage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Narrow pulmonary branches"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Inner ear loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MGP gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "endometrial_stromal_sarcoma",
+  "name": "Endometrial stromal sarcoma",
+  "hyTerms": [
+    "MRI pelvis",
+    "Pathology with gene fusion tests",
+    "CT chest, abdomen and pelvis",
+    "Fibroid",
+    "Adenomyosis",
+    "Leiomyosarcoma",
+    "Uterine carcinosarcoma",
+    "Hysterectomy, usually with tubes and ovaries",
+    "Hormone treatment",
+    "Chemotherapy",
+    "Long follow-up"
+  ],
+  "aliases": [
+    "ESS",
+    "low-grade endometrial stromal sarcoma",
+    "high-grade endometrial stromal sarcoma"
+  ],
+  "class": "neoplastic",
+  "system": "Gynaecology / Oncology",
+  "specialty": "Gynaecological Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Endometrial Stromal Sarcoma: An Update. Cancers, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Woman of 40 to 55 with heavy or odd bleeding, pelvic pain or painful periods",
+      "About a quarter have no symptoms",
+      "On ultrasound it can look like a fibroid",
+      "Low-grade grows slowly and can return years later; high-grade returns early"
+    ],
+    "pathophysiology": "A cancer of the supporting tissue of the womb lining. It makes up 15 to 20% of uterine sarcomas.",
+    "additionalDifferentials": [
+      "Fibroid",
+      "Adenomyosis",
+      "Leiomyosarcoma",
+      "Uterine carcinosarcoma"
+    ],
+    "additionalInvestigations": [
+      "MRI pelvis: No scan is definite",
+      "Pathology with gene fusion tests: Gives the type",
+      "CT chest, abdomen and pelvis: Spread"
+    ],
+    "redFlags": [
+      "Fibroid that grows after menopause",
+      "Heavy bleeding with anaemia"
+    ],
+    "prognosis": "Five-year survival is above 90% for early low-grade disease and about 50% when advanced. High-grade is worse.",
+    "pitfalls": [
+      "Cutting up a 'fibroid' inside the abdomen, which can spread it",
+      "Oestrogen treatment after low-grade disease"
+    ],
+    "management": [
+      "Hysterectomy, usually with tubes and ovaries: Main treatment",
+      "Hormone treatment: Low-grade",
+      "Chemotherapy: High-grade",
+      "Long follow-up: Late return"
+    ],
+    "references": [
+      "Endometrial Stromal Sarcoma: An Update. Cancers, 2025. https://www.mdpi.com/2072-6694/17/11/1893"
+    ],
+    "crossLinks": [
+      "uterine_carcinosarcoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Endometrial Stromal Sarcoma: An Update. Cancers, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/17/11/1893"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "endometrial_stromal_sarcoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI pelvis",
+          "cells": [
+            {
+              "text": "No scan is definite"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pathology with gene fusion tests",
+          "cells": [
+            {
+              "text": "Gives the type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest, abdomen and pelvis",
+          "cells": [
+            {
+              "text": "Spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "endometrial_stromal_sarcoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hysterectomy, usually with tubes and ovaries",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hormone treatment",
+          "cells": [
+            {
+              "text": "Low-grade"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy",
+          "cells": [
+            {
+              "text": "High-grade"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long follow-up",
+          "cells": [
+            {
+              "text": "Late return"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

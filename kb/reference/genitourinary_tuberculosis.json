@@ -1,0 +1,166 @@
+{
+  "id": "genitourinary_tuberculosis",
+  "name": "Genitourinary tuberculosis",
+  "hyTerms": [
+    "Early-morning urine for TB culture, several samples",
+    "Urine PCR",
+    "CT urogram or ultrasound",
+    "Biopsy",
+    "HIV test and chest X-ray",
+    "Bacterial urinary infection",
+    "Bladder cancer",
+    "Schistosomiasis",
+    "Testicular tumour",
+    "Stone disease",
+    "Standard six-month TB treatment",
+    "Ureteric stent or nephrostomy",
+    "Remove a dead kidney or enlarge the bladder",
+    "Notify and trace contacts"
+  ],
+  "aliases": [
+    "renal tuberculosis",
+    "tuberculosis of the bladder",
+    "tuberculous epididymitis",
+    "urinary tract tuberculosis"
+  ],
+  "class": "infective",
+  "system": "Infectious Disease / Urology",
+  "specialty": "Infectious Diseases / Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Genitourinary Tuberculosis: A Comprehensive Review of a Neglected Manifestation in Low-Endemic Countries. Antibiotics, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White cells or blood in urine with no growth on routine culture",
+      "Kidney disease is often silent until it scars",
+      "Small painful bladder, a lump in the epididymis, or infertility and pelvic pain in women"
+    ],
+    "pathophysiology": "Lung tuberculosis spreads by blood, sleeps, then wakes years later in the kidney and runs down the tract.",
+    "additionalDifferentials": [
+      "Bacterial urinary infection",
+      "Bladder cancer",
+      "Schistosomiasis",
+      "Testicular tumour",
+      "Stone disease"
+    ],
+    "additionalInvestigations": [
+      "Early-morning urine for TB culture, several samples: Reference test",
+      "Urine PCR",
+      "CT urogram or ultrasound: Calcium, strictures, swollen kidney",
+      "Biopsy: Granulomas",
+      "HIV test and chest X-ray"
+    ],
+    "redFlags": [
+      "Rising creatinine with blocked kidneys",
+      "Fever with a blocked kidney"
+    ],
+    "prognosis": "Curable, but more than half need surgery and relapse can occur, so follow for years.",
+    "pitfalls": [
+      "Repeated antibiotics for sterile pyuria; fluoroquinolones can mask TB"
+    ],
+    "management": [
+      "Standard six-month TB treatment: First line",
+      "Ureteric stent or nephrostomy: Early, for strictures",
+      "Remove a dead kidney or enlarge the bladder: Selected",
+      "Notify and trace contacts"
+    ],
+    "references": [
+      "Genitourinary Tuberculosis: A Comprehensive Review of a Neglected Manifestation in Low-Endemic Countries. Antibiotics, 2021. https://www.mdpi.com/2079-6382/10/11/1399"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Genitourinary Tuberculosis: A Comprehensive Review of a Neglected Manifestation in Low-Endemic Countries. Antibiotics, 2021",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2079-6382/10/11/1399"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "genitourinary_tuberculosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Early-morning urine for TB culture, several samples",
+          "cells": [
+            {
+              "text": "Reference test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT urogram or ultrasound",
+          "cells": [
+            {
+              "text": "Calcium, strictures, swollen kidney"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Granulomas"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "genitourinary_tuberculosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Standard six-month TB treatment",
+          "cells": [
+            {
+              "text": "First line"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ureteric stent or nephrostomy",
+          "cells": [
+            {
+              "text": "Early, for strictures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove a dead kidney or enlarge the bladder",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

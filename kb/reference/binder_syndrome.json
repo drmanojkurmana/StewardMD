@@ -1,0 +1,140 @@
+{
+  "id": "binder_syndrome",
+  "name": "Binder syndrome",
+  "hyTerms": [
+    "CT or cephalometric X-ray",
+    "Neck X-ray",
+    "Infant limb X-ray",
+    "Chondrodysplasia punctata",
+    "Warfarin embryopathy",
+    "Stickler syndrome",
+    "Achondroplasia",
+    "Orthodontics",
+    "Nose grafts and jaw surgery",
+    "Hearing and neck review"
+  ],
+  "aliases": [
+    "nasomaxillary dysplasia",
+    "maxillonasal dysplasia",
+    "Binder phenotype"
+  ],
+  "class": "non_infective",
+  "system": "Maxillofacial / Genetics",
+  "specialty": "Maxillofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Binder Type Nasomaxillary Dysplasia. NORD, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Flat short nose with half-moon nostrils and a flat midface",
+      "Lower teeth bite in front of the upper",
+      "Smell is normal"
+    ],
+    "pathophysiology": "Mostly occurs once in a family. Some cases are a mild form of chondrodysplasia punctata; warfarin, phenytoin and low vitamin K in pregnancy are suspected, not proven.",
+    "additionalDifferentials": [
+      "Chondrodysplasia punctata",
+      "Warfarin embryopathy",
+      "Stickler syndrome",
+      "Achondroplasia"
+    ],
+    "additionalInvestigations": [
+      "CT or cephalometric X-ray: Small upper jaw, small or absent frontal sinuses",
+      "Neck X-ray: Spine defects are commoner",
+      "Infant limb X-ray: Speckled bone ends point to chondrodysplasia punctata"
+    ],
+    "redFlags": [
+      "Newborn with blocked nose and hard breathing"
+    ],
+    "prognosis": "Health and life span are usually normal.",
+    "pitfalls": [
+      "Missing chondrodysplasia punctata, maternal lupus or vitamin K lack in a newborn"
+    ],
+    "management": [
+      "Orthodontics",
+      "Nose grafts and jaw surgery: Timed to growth",
+      "Hearing and neck review"
+    ],
+    "references": [
+      "Binder Type Nasomaxillary Dysplasia. NORD, 2020. https://rarediseases.org/rare-diseases/binder-type-maxillonasal-dysplasia/"
+    ],
+    "crossLinks": [
+      "chondrodysplasia_punctata"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Binder Type Nasomaxillary Dysplasia. NORD, 2020",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/binder-type-maxillonasal-dysplasia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "binder_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or cephalometric X-ray",
+          "cells": [
+            {
+              "text": "Small upper jaw, small or absent frontal sinuses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neck X-ray",
+          "cells": [
+            {
+              "text": "Spine defects are commoner"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Infant limb X-ray",
+          "cells": [
+            {
+              "text": "Speckled bone ends point to chondrodysplasia punctata"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "binder_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Nose grafts and jaw surgery",
+          "cells": [
+            {
+              "text": "Timed to growth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

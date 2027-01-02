@@ -1,0 +1,141 @@
+{
+  "id": "craniorachischisis",
+  "name": "Craniorachischisis and iniencephaly",
+  "hyTerms": [
+    "Fetal ultrasound",
+    "Maternal serum AFP",
+    "Fetal MRI and chromosome test",
+    "Anencephaly",
+    "Large encephalocele",
+    "Klippel-Feil syndrome",
+    "Amniotic band sequence",
+    "Kind, clear talk about choices",
+    "Comfort care",
+    "Folic acid before and in early pregnancy",
+    "Bereavement and genetic support"
+  ],
+  "aliases": [
+    "iniencephaly",
+    "craniorachischisis totalis"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Genetics",
+  "specialty": "Fetal Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Overview of Neural Tube Defects: Gene-Environment Interactions, Preventative Approaches and Future Perspectives. Biomedicines, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The most severe neural tube defect: brain and spine lie open",
+      "Iniencephaly: head fixed bent back with a very short neck",
+      "Seen on early ultrasound"
+    ],
+    "pathophysiology": "The neural tube fails to close in the first month of pregnancy.",
+    "additionalDifferentials": [
+      "Anencephaly",
+      "Large encephalocele",
+      "Klippel-Feil syndrome",
+      "Amniotic band sequence"
+    ],
+    "additionalInvestigations": [
+      "Fetal ultrasound: Shows it",
+      "Maternal serum AFP: Raised in open defects",
+      "Fetal MRI and chromosome test: Selected"
+    ],
+    "redFlags": [
+      "Excess fluid and breech position in labour"
+    ],
+    "prognosis": "Craniorachischisis is not survivable. No surgery helps.",
+    "pitfalls": [
+      "No plan for folic acid before the next pregnancy"
+    ],
+    "management": [
+      "Kind, clear talk about choices",
+      "Comfort care",
+      "Folic acid before and in early pregnancy: Cut the risk by 72% in trials",
+      "Bereavement and genetic support"
+    ],
+    "references": [
+      "Overview of Neural Tube Defects: Gene-Environment Interactions, Preventative Approaches and Future Perspectives. Biomedicines, 2022. https://www.mdpi.com/2227-9059/10/5/965"
+    ],
+    "crossLinks": [
+      "anencephaly"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Overview of Neural Tube Defects: Gene-Environment Interactions, Preventative Approaches and Future Perspectives. Biomedicines, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2227-9059/10/5/965"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "craniorachischisis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Fetal ultrasound",
+          "cells": [
+            {
+              "text": "Shows it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Maternal serum AFP",
+          "cells": [
+            {
+              "text": "Raised in open defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal MRI and chromosome test",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "craniorachischisis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Folic acid before and in early pregnancy",
+          "cells": [
+            {
+              "text": "Cut the risk by 72% in trials"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "congenital_pseudarthrosis_clavicle",
+  "name": "Congenital pseudarthrosis of the clavicle",
+  "hyTerms": [
+    "X-ray of both clavicles",
+    "Skin and family check",
+    "Birth fracture",
+    "Cleidocranial dysplasia",
+    "Neurofibromatosis type 1",
+    "Nonunion after injury",
+    "Watch",
+    "Surgery with the child's own bone graft",
+    "Plate or pin",
+    "Donor bone"
+  ],
+  "aliases": [
+    "congenital nonunion of the clavicle"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Paediatrics",
+  "specialty": "Paediatric Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenital Pseudarthrosis of the Clavicle in Children: A Systematic Review. Children, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Painless lump over the middle of the right collar bone, noticed at about age 2",
+      "Grows with the child",
+      "Both sides in about 4 to 10%"
+    ],
+    "pathophysiology": "The two bone centres of the collar bone never join.",
+    "additionalDifferentials": [
+      "Birth fracture: Heals fast with plenty of new bone",
+      "Cleidocranial dysplasia",
+      "Neurofibromatosis type 1",
+      "Nonunion after injury"
+    ],
+    "additionalInvestigations": [
+      "X-ray of both clavicles: Gap without healing bone",
+      "Skin and family check: Neurofibromatosis, cleidocranial dysplasia"
+    ],
+    "redFlags": [
+      "Numb or blue arm"
+    ],
+    "prognosis": "Most have little trouble. Surgery joins the bone in about 87%.",
+    "pitfalls": [
+      "Suspecting abuse or a missed fracture"
+    ],
+    "management": [
+      "Watch: Little or no trouble",
+      "Surgery with the child's own bone graft: Pain or marked deformity",
+      "Plate or pin: Over age 4",
+      "Donor bone: Avoid; often fails to join"
+    ],
+    "references": [
+      "Congenital Pseudarthrosis of the Clavicle in Children: A Systematic Review. Children, 2022. https://www.mdpi.com/2227-9067/9/2/147"
+    ],
+    "crossLinks": [
+      "cleidocranial_dysplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenital Pseudarthrosis of the Clavicle in Children: A Systematic Review. Children, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2227-9067/9/2/147"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_pseudarthrosis_clavicle-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray of both clavicles",
+          "cells": [
+            {
+              "text": "Gap without healing bone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin and family check",
+          "cells": [
+            {
+              "text": "Neurofibromatosis, cleidocranial dysplasia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_pseudarthrosis_clavicle-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Birth fracture",
+          "cells": [
+            {
+              "text": "Heals fast with plenty of new bone"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_pseudarthrosis_clavicle-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch",
+          "cells": [
+            {
+              "text": "Little or no trouble"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery with the child's own bone graft",
+          "cells": [
+            {
+              "text": "Pain or marked deformity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plate or pin",
+          "cells": [
+            {
+              "text": "Over age 4"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Donor bone",
+          "cells": [
+            {
+              "text": "Avoid; often fails to join"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

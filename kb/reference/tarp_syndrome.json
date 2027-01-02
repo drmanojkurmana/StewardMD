@@ -1,0 +1,128 @@
+{
+  "id": "tarp_syndrome",
+  "name": "TARP syndrome",
+  "hyTerms": [
+    "Echocardiogram",
+    "RBM10 or exome test",
+    "Brain MRI and kidney ultrasound",
+    "Catel-Manzke syndrome",
+    "Cerebrocostomandibular syndrome",
+    "22q11.2 deletion syndrome",
+    "Airway, feeding and heart care",
+    "Clubfoot casting",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "RBM10-related syndrome",
+    "talipes, atrial septal defect, Robin sequence, persistent left superior vena cava"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A TARP Syndrome Phenotype Is Associated with a Novel Splicing Variant in RBM10. Genes, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Boy with clubfoot, small jaw with cleft palate and heart defects",
+      "Some lack one or more of the named features",
+      "Brain, kidney, spine or lung defects can be added"
+    ],
+    "pathophysiology": "X-linked RBM10 change. Mothers are often carriers.",
+    "additionalDifferentials": [
+      "Catel-Manzke syndrome",
+      "Cerebrocostomandibular syndrome",
+      "22q11.2 deletion syndrome"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: Atrial septal defect, left superior vena cava",
+      "RBM10 or exome test: Confirms",
+      "Brain MRI and kidney ultrasound"
+    ],
+    "redFlags": [
+      "Breathing trouble or low oxygen in the newborn"
+    ],
+    "prognosis": "Many die in infancy, but milder boys live for years and one passed 20.",
+    "pitfalls": [
+      "Telling parents that it is always fatal"
+    ],
+    "management": [
+      "Airway, feeding and heart care",
+      "Clubfoot casting",
+      "Genetic counselling: Carrier test for the mother"
+    ],
+    "references": [
+      "A TARP Syndrome Phenotype Is Associated with a Novel Splicing Variant in RBM10. Genes, 2022. https://www.mdpi.com/2073-4425/13/11/2154"
+    ],
+    "crossLinks": [
+      "pierre_robin_sequence"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A TARP Syndrome Phenotype Is Associated with a Novel Splicing Variant in RBM10. Genes, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2073-4425/13/11/2154"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tarp_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Atrial septal defect, left superior vena cava"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RBM10 or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tarp_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Carrier test for the mother"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

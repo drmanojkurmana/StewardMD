@@ -1,0 +1,152 @@
+{
+  "id": "epulis",
+  "name": "Epulis",
+  "hyTerms": [
+    "Dental X-ray",
+    "Biopsy of every lump removed",
+    "Drug list and pregnancy",
+    "Spread from another cancer",
+    "Squamous cell carcinoma",
+    "Lymphoma",
+    "Dental abscess",
+    "Clean plaque and remove the irritant",
+    "Excise down to bone",
+    "Review the medicine"
+  ],
+  "aliases": [
+    "gum lump",
+    "fibrous epulis",
+    "peripheral ossifying fibroma",
+    "peripheral giant cell granuloma"
+  ],
+  "class": "non_infective",
+  "system": "Dentistry",
+  "specialty": "Dentistry / Oral Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The \"Epulis\" Dilemma. Considerations from Provisional to Final Diagnosis. Oral, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow, mostly painless lump on the gum, 1 to 2 cm, pink, red or blue",
+      "Plaque or a rough filling is the usual cause",
+      "Comes up in pregnancy and with some medicines"
+    ],
+    "pathophysiology": "Mostly a reaction: pyogenic granuloma, fibrous lump, ossifying fibroma or giant cell granuloma.",
+    "additionalDifferentials": [
+      "Spread from another cancer",
+      "Squamous cell carcinoma",
+      "Lymphoma",
+      "Dental abscess"
+    ],
+    "additionalInvestigations": [
+      "Dental X-ray: Bone loss",
+      "Biopsy of every lump removed: Needed for the name",
+      "Drug list and pregnancy"
+    ],
+    "redFlags": [
+      "Ulcer, hard base, loose tooth, numb lip or swollen nodes: biopsy first"
+    ],
+    "prognosis": "Good when the irritant is cleared.",
+    "pitfalls": [
+      "Throwing away the lump without pathology",
+      "Cutting it during pregnancy without need"
+    ],
+    "management": [
+      "Clean plaque and remove the irritant: First",
+      "Excise down to bone: Persistent",
+      "Review the medicine: Phenytoin, calcium channel blocker, ciclosporin"
+    ],
+    "references": [
+      "The \"Epulis\" Dilemma. Considerations from Provisional to Final Diagnosis. Oral, 2021. https://www.mdpi.com/2673-6373/1/3/22"
+    ],
+    "crossLinks": [
+      "pyogenic_granuloma",
+      "gingival_enlargement"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The \"Epulis\" Dilemma. Considerations from Provisional to Final Diagnosis. Oral, 2021",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2673-6373/1/3/22"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "epulis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dental X-ray",
+          "cells": [
+            {
+              "text": "Bone loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy of every lump removed",
+          "cells": [
+            {
+              "text": "Needed for the name"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "epulis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Clean plaque and remove the irritant",
+          "cells": [
+            {
+              "text": "First"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Excise down to bone",
+          "cells": [
+            {
+              "text": "Persistent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review the medicine",
+          "cells": [
+            {
+              "text": "Phenytoin, calcium channel blocker, ciclosporin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

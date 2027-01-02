@@ -1,0 +1,179 @@
+{
+  "id": "oesophageal_melanoma",
+  "name": "Primary oesophageal melanoma",
+  "hyTerms": [
+    "Endoscopy and biopsy with melanoma stains",
+    "CT or PET",
+    "Skin and eye check",
+    "BRAF and KIT tests",
+    "Spread from skin melanoma",
+    "Squamous cell carcinoma",
+    "Oesophageal melanocytosis",
+    "Carcinosarcoma",
+    "Surgery",
+    "Immunotherapy such as nivolumab",
+    "Chemotherapy or radiotherapy",
+    "Stent and palliative care"
+  ],
+  "aliases": [
+    "primary malignant melanoma of the esophagus"
+  ],
+  "class": "neoplastic",
+  "system": "Gastroenterology / Oncology",
+  "specialty": "Oncology / Upper GI Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The Thousand Faces of Malignant Melanoma: A Systematic Review of the Primary Malignant Melanoma of the Esophagus. Cancers, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Trouble swallowing and pain behind the breastbone from a polyp-like mass",
+      "Mostly middle or lower oesophagus",
+      "Usually dark, but about 15% have no pigment"
+    ],
+    "pathophysiology": "Arises from pigment cells in the oesophageal lining.",
+    "additionalDifferentials": [
+      "Spread from skin melanoma",
+      "Squamous cell carcinoma",
+      "Oesophageal melanocytosis: Flat and benign",
+      "Carcinosarcoma"
+    ],
+    "additionalInvestigations": [
+      "Endoscopy and biopsy with melanoma stains: Diagnosis",
+      "CT or PET: Half have spread: liver, mediastinum, lung, brain",
+      "Skin and eye check: Exclude a melanoma elsewhere",
+      "BRAF and KIT tests"
+    ],
+    "redFlags": [
+      "Vomiting blood",
+      "Cannot swallow liquids"
+    ],
+    "prognosis": "Poor. Median survival is about 10 months.",
+    "pitfalls": [
+      "Labelling a pale tumour as undifferentiated cancer"
+    ],
+    "management": [
+      "Surgery: Main treatment when there is no spread",
+      "Immunotherapy such as nivolumab: Promising",
+      "Chemotherapy or radiotherapy: Little benefit",
+      "Stent and palliative care"
+    ],
+    "references": [
+      "The Thousand Faces of Malignant Melanoma: A Systematic Review of the Primary Malignant Melanoma of the Esophagus. Cancers, 2022. https://www.mdpi.com/2072-6694/14/15/3725"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The Thousand Faces of Malignant Melanoma: A Systematic Review of the Primary Malignant Melanoma of the Esophagus. Cancers, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/14/15/3725"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oesophageal_melanoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopy and biopsy with melanoma stains",
+          "cells": [
+            {
+              "text": "Diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or PET",
+          "cells": [
+            {
+              "text": "Half have spread: liver, mediastinum, lung, brain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin and eye check",
+          "cells": [
+            {
+              "text": "Exclude a melanoma elsewhere"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oesophageal_melanoma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Oesophageal melanocytosis",
+          "cells": [
+            {
+              "text": "Flat and benign"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oesophageal_melanoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Main treatment when there is no spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunotherapy such as nivolumab",
+          "cells": [
+            {
+              "text": "Promising"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy or radiotherapy",
+          "cells": [
+            {
+              "text": "Little benefit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

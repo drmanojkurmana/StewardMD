@@ -1,0 +1,145 @@
+{
+  "id": "pancreatic_agenesis",
+  "name": "Pancreatic agenesis",
+  "hyTerms": [
+    "Glucose, insulin and C-peptide",
+    "Stool elastase",
+    "Ultrasound or MRI",
+    "Echocardiogram",
+    "Neonatal diabetes gene panel",
+    "Transient neonatal diabetes",
+    "KCNJ11 or ABCC8 neonatal diabetes",
+    "Shwachman-Diamond syndrome",
+    "Cystic fibrosis",
+    "Insulin",
+    "Pancreatic enzymes and fat-soluble vitamins",
+    "Heart or hernia surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "pancreatic hypoplasia",
+    "GATA6-related pancreatic agenesis",
+    "PDX1-related pancreatic agenesis"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology / Paediatrics",
+  "specialty": "Paediatric Endocrinology / Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenital etiologies of exocrine pancreatic insufficiency. Frontiers in Pediatrics, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small newborn with diabetes in the first days and fatty stools",
+      "GATA6: heart defects or diaphragmatic hernia as well",
+      "PTF1A: no cerebellum, and death within about 6 months"
+    ],
+    "pathophysiology": "A gene that starts the pancreas fails: GATA6 (one copy, mostly new), or both copies of PDX1 or PTF1A.",
+    "additionalDifferentials": [
+      "Transient neonatal diabetes",
+      "KCNJ11 or ABCC8 neonatal diabetes",
+      "Shwachman-Diamond syndrome",
+      "Cystic fibrosis"
+    ],
+    "additionalInvestigations": [
+      "Glucose, insulin and C-peptide: High glucose, little insulin",
+      "Stool elastase: Very low",
+      "Ultrasound or MRI: Small or no pancreas",
+      "Echocardiogram: GATA6",
+      "Neonatal diabetes gene panel: Confirms"
+    ],
+    "redFlags": [
+      "Dehydration or ketoacidosis in a newborn"
+    ],
+    "prognosis": "GATA6 and PDX1 types can be managed for life. PTF1A type is usually fatal early.",
+    "pitfalls": [
+      "Trying a sulfonylurea when there is no pancreas",
+      "Treating the sugar and missing the fat loss"
+    ],
+    "management": [
+      "Insulin",
+      "Pancreatic enzymes and fat-soluble vitamins",
+      "Heart or hernia surgery",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Congenital etiologies of exocrine pancreatic insufficiency. Frontiers in Pediatrics, 2022. https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2022.909925/full"
+    ],
+    "crossLinks": [
+      "neonatal_diabetes_mellitus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenital etiologies of exocrine pancreatic insufficiency. Frontiers in Pediatrics, 2022",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2022.909925/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pancreatic_agenesis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Glucose, insulin and C-peptide",
+          "cells": [
+            {
+              "text": "High glucose, little insulin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool elastase",
+          "cells": [
+            {
+              "text": "Very low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound or MRI",
+          "cells": [
+            {
+              "text": "Small or no pancreas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "GATA6"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neonatal diabetes gene panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "folliculitis_keloidalis",
+  "name": "Folliculitis keloidalis",
+  "hyTerms": [
+    "Clinical look",
+    "Swab",
+    "Biopsy",
+    "Bacterial folliculitis",
+    "Tinea capitis",
+    "Folliculitis decalvans",
+    "Acne mechanica",
+    "Stop close shaving and friction",
+    "Strong steroid with retinoid on the skin",
+    "Doxycycline by mouth",
+    "Isotretinoin, laser or excision"
+  ],
+  "aliases": [
+    "acne keloidalis nuchae",
+    "acne keloidalis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Folliculitis keloidalis. DermNet, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy bumps and pustules at the back of the neck that join into firm scars",
+      "Mostly men with tightly curled hair",
+      "Close shaves and rubbing collars make it worse"
+    ],
+    "pathophysiology": "Long-lasting inflammation of hair follicles ends in scar and hair loss.",
+    "additionalDifferentials": [
+      "Bacterial folliculitis",
+      "Tinea capitis",
+      "Folliculitis decalvans",
+      "Acne mechanica"
+    ],
+    "additionalInvestigations": [
+      "Clinical look: Enough",
+      "Swab: If pus",
+      "Biopsy: Only if unsure"
+    ],
+    "redFlags": [
+      "Draining tunnels or spreading infection"
+    ],
+    "prognosis": "Early treatment limits scars. Hair lost in a scar does not grow back.",
+    "pitfalls": [
+      "Cutting small lumps out without controlling the inflammation"
+    ],
+    "management": [
+      "Stop close shaving and friction",
+      "Strong steroid with retinoid on the skin",
+      "Doxycycline by mouth: Pustules",
+      "Isotretinoin, laser or excision: Stubborn"
+    ],
+    "references": [
+      "Folliculitis keloidalis. DermNet, 2024. https://dermnetnz.org/topics/folliculitis-keloidalis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Folliculitis keloidalis. DermNet, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/folliculitis-keloidalis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "folliculitis_keloidalis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical look",
+          "cells": [
+            {
+              "text": "Enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab",
+          "cells": [
+            {
+              "text": "If pus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Only if unsure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "folliculitis_keloidalis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Doxycycline by mouth",
+          "cells": [
+            {
+              "text": "Pustules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Isotretinoin, laser or excision",
+          "cells": [
+            {
+              "text": "Stubborn"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "granulomatous_prostatitis",
+  "name": "Granulomatous prostatitis",
+  "hyTerms": [
+    "PSA",
+    "MRI prostate",
+    "Biopsy",
+    "TB and fungal tests",
+    "Prostate cancer",
+    "Tuberculosis of the prostate",
+    "Bacterial prostatitis",
+    "IgG4-related disease",
+    "Watch with repeat PSA",
+    "Anti-TB medicine",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "BCG prostatitis",
+    "non-specific granulomatous prostatitis"
+  ],
+  "class": "non_infective",
+  "system": "Urology",
+  "specialty": "Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Granulomatous Prostatitis, the Great Mimicker of Prostate Cancer. Diagnostics, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Hard nodular prostate with raised PSA that mimics cancer",
+      "Often follows BCG treatment in the bladder, urine infection or prostate surgery"
+    ],
+    "pathophysiology": "Granulomas form around leaked prostate fluid, BCG or another infection.",
+    "additionalDifferentials": [
+      "Prostate cancer",
+      "Tuberculosis of the prostate",
+      "Bacterial prostatitis",
+      "IgG4-related disease"
+    ],
+    "additionalInvestigations": [
+      "PSA: Often raised",
+      "MRI prostate: Looks like high-grade cancer",
+      "Biopsy: Needed to tell them apart",
+      "TB and fungal tests: If the history fits"
+    ],
+    "redFlags": [
+      "Fever and illness after BCG",
+      "Cannot pass urine"
+    ],
+    "prognosis": "The non-specific form usually settles by itself.",
+    "pitfalls": [
+      "Prostate surgery on MRI alone"
+    ],
+    "management": [
+      "Watch with repeat PSA: Non-specific form",
+      "Anti-TB medicine: BCG infection with symptoms",
+      "Treat the cause: Specific infection"
+    ],
+    "references": [
+      "Granulomatous Prostatitis, the Great Mimicker of Prostate Cancer. Diagnostics, 2022. https://www.mdpi.com/2075-4418/12/10/2302"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Granulomatous Prostatitis, the Great Mimicker of Prostate Cancer. Diagnostics, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2075-4418/12/10/2302"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "granulomatous_prostatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PSA",
+          "cells": [
+            {
+              "text": "Often raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI prostate",
+          "cells": [
+            {
+              "text": "Looks like high-grade cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Needed to tell them apart"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TB and fungal tests",
+          "cells": [
+            {
+              "text": "If the history fits"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "granulomatous_prostatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch with repeat PSA",
+          "cells": [
+            {
+              "text": "Non-specific form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-TB medicine",
+          "cells": [
+            {
+              "text": "BCG infection with symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Specific infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

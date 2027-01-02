@@ -1,0 +1,135 @@
+{
+  "id": "trichilemmoma",
+  "name": "Trichilemmoma",
+  "hyTerms": [
+    "Shave or excision biopsy",
+    "PTEN test",
+    "Wart",
+    "Basal cell carcinoma",
+    "Trichoepithelioma",
+    "Squamous cell carcinoma",
+    "Leave alone",
+    "Scrape, excise or laser",
+    "Cowden cancer checks"
+  ],
+  "aliases": [
+    "tricholemmoma"
+  ],
+  "class": "neoplastic",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Trichilemmoma. DermNet, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small skin-coloured bump on the nose, cheek or ear that looks like a wart",
+      "Several on the face point to Cowden syndrome"
+    ],
+    "pathophysiology": "Benign growth of the outer sheath of the hair follicle.",
+    "additionalDifferentials": [
+      "Wart",
+      "Basal cell carcinoma",
+      "Trichoepithelioma",
+      "Squamous cell carcinoma"
+    ],
+    "additionalInvestigations": [
+      "Shave or excision biopsy: Only sure test",
+      "PTEN test: Several lesions or family history"
+    ],
+    "redFlags": [
+      "Many facial bumps with breast, thyroid or uterine cancer in the family"
+    ],
+    "prognosis": "Harmless. Does not need treatment.",
+    "pitfalls": [
+      "Not asking about cancer when there are several"
+    ],
+    "management": [
+      "Leave alone",
+      "Scrape, excise or laser: Looks or doubt",
+      "Cowden cancer checks: If PTEN is changed"
+    ],
+    "references": [
+      "Trichilemmoma. DermNet, 2024. https://dermnetnz.org/topics/trichilemmoma"
+    ],
+    "crossLinks": [
+      "cowden_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Trichilemmoma. DermNet, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/trichilemmoma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "trichilemmoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Shave or excision biopsy",
+          "cells": [
+            {
+              "text": "Only sure test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PTEN test",
+          "cells": [
+            {
+              "text": "Several lesions or family history"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "trichilemmoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Scrape, excise or laser",
+          "cells": [
+            {
+              "text": "Looks or doubt"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cowden cancer checks",
+          "cells": [
+            {
+              "text": "If PTEN is changed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

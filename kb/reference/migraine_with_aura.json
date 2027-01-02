@@ -1,0 +1,181 @@
+{
+  "id": "migraine_with_aura",
+  "name": "Migraine with aura",
+  "hyTerms": [
+    "History",
+    "MRI with diffusion",
+    "Blood pressure",
+    "TIA or stroke",
+    "Occipital seizure",
+    "Retinal detachment",
+    "Hemiplegic migraine",
+    "Pain relief early, dark quiet room",
+    "Triptan at the headache stage",
+    "Preventive medicine"
+  ],
+  "aliases": [
+    "classic migraine",
+    "visual aura"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Migraine Aura. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Zigzag lines or shimmering spots that spread over minutes, last 5 to 60 minutes, then headache",
+      "Tingling or speech trouble can follow one after another",
+      "About 3 in 10 people with migraine",
+      "Roughly doubles the risk of ischaemic stroke, most in women who smoke or take the combined pill"
+    ],
+    "pathophysiology": "A slow wave of altered activity crosses the cortex.",
+    "additionalDifferentials": [
+      "TIA or stroke: Starts all at once",
+      "Occipital seizure",
+      "Retinal detachment",
+      "Hemiplegic migraine"
+    ],
+    "additionalInvestigations": [
+      "History: Enough when typical",
+      "MRI with diffusion: Aura over an hour, sudden or new after 50",
+      "Blood pressure: Before choosing contraception"
+    ],
+    "redFlags": [
+      "Sudden weakness or speech loss",
+      "Aura lasting more than an hour",
+      "First aura in later life"
+    ],
+    "prognosis": "Most attacks pass fully.",
+    "pitfalls": [
+      "Combined oestrogen pill in migraine with aura",
+      "Triptan in someone with heart disease or past stroke"
+    ],
+    "management": [
+      "Pain relief early, dark quiet room",
+      "Triptan at the headache stage: Not with heart disease or stroke",
+      "Preventive medicine: Frequent attacks",
+      "Stop smoking; use progestogen-only or non-hormonal contraception"
+    ],
+    "references": [
+      "Migraine Aura. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/22131-migraine-aura",
+      "Migraine and Stroke: A Scoping Review. Journal of Clinical Medicine, 2024. https://www.mdpi.com/2077-0383/13/18/5380"
+    ],
+    "crossLinks": [
+      "familial_hemiplegic_migraine",
+      "retinal_migraine"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Migraine Aura. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22131-migraine-aura"
+    },
+    {
+      "id": "c2",
+      "label": "Migraine and Stroke: A Scoping Review. Journal of Clinical Medicine, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/13/18/5380"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "migraine_with_aura-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History",
+          "cells": [
+            {
+              "text": "Enough when typical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI with diffusion",
+          "cells": [
+            {
+              "text": "Aura over an hour, sudden or new after 50"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure",
+          "cells": [
+            {
+              "text": "Before choosing contraception"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "migraine_with_aura-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "TIA or stroke",
+          "cells": [
+            {
+              "text": "Starts all at once"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "migraine_with_aura-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Triptan at the headache stage",
+          "cells": [
+            {
+              "text": "Not with heart disease or stroke"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Preventive medicine",
+          "cells": [
+            {
+              "text": "Frequent attacks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

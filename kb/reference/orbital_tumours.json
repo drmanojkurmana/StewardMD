@@ -1,0 +1,172 @@
+{
+  "id": "orbital_tumours",
+  "name": "Orbital tumours",
+  "hyTerms": [
+    "CT or MRI of the orbits",
+    "Biopsy",
+    "Staging scans and blood count",
+    "Visual fields and colour vision",
+    "Thyroid eye disease",
+    "Orbital cellulitis",
+    "Idiopathic orbital inflammation",
+    "Carotid-cavernous fistula",
+    "Excise",
+    "Beta-blocker",
+    "Chemotherapy and radiotherapy",
+    "Radiotherapy or rituximab"
+  ],
+  "aliases": [
+    "tumour of the orbit",
+    "orbital cancer",
+    "orbital lymphoma"
+  ],
+  "class": "neoplastic",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Oculoplastics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tumors of the Orbit. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "One eye pushed forward, with pain, double vision or failing sight",
+      "Children: dermoid cyst, haemangioma, rhabdomyosarcoma, leukaemia or neuroblastoma",
+      "Adults: cavernous venous malformation, meningioma, mucocele, lymphoma, metastasis"
+    ],
+    "pathophysiology": "A mass in the bony socket leaves the eye no room.",
+    "additionalDifferentials": [
+      "Thyroid eye disease",
+      "Orbital cellulitis",
+      "Idiopathic orbital inflammation",
+      "Carotid-cavernous fistula"
+    ],
+    "additionalInvestigations": [
+      "CT or MRI of the orbits: Site and bone change",
+      "Biopsy: Often confirms",
+      "Staging scans and blood count: Lymphoma, leukaemia or metastasis",
+      "Visual fields and colour vision"
+    ],
+    "redFlags": [
+      "Child whose eye bulges over days: rhabdomyosarcoma",
+      "Falling sight or colour loss"
+    ],
+    "prognosis": "Depends on type. Most lymphomas are low grade; adenoid cystic cancer of the tear gland is aggressive.",
+    "pitfalls": [
+      "Steroids before biopsy can hide lymphoma"
+    ],
+    "management": [
+      "Excise: Dermoid, cavernous lesion",
+      "Beta-blocker: Infant haemangioma that affects sight",
+      "Chemotherapy and radiotherapy: Rhabdomyosarcoma",
+      "Radiotherapy or rituximab: Low-grade lymphoma"
+    ],
+    "references": [
+      "Tumors of the Orbit. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/eye-disorders/orbital-diseases/tumors-of-the-orbit"
+    ],
+    "crossLinks": [
+      "rhabdomyosarcoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tumors of the Orbit. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/eye-disorders/orbital-diseases/tumors-of-the-orbit"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "orbital_tumours-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or MRI of the orbits",
+          "cells": [
+            {
+              "text": "Site and bone change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Often confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Staging scans and blood count",
+          "cells": [
+            {
+              "text": "Lymphoma, leukaemia or metastasis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "orbital_tumours-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Excise",
+          "cells": [
+            {
+              "text": "Dermoid, cavernous lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Beta-blocker",
+          "cells": [
+            {
+              "text": "Infant haemangioma that affects sight"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy and radiotherapy",
+          "cells": [
+            {
+              "text": "Rhabdomyosarcoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy or rituximab",
+          "cells": [
+            {
+              "text": "Low-grade lymphoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

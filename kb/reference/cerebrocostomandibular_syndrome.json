@@ -1,0 +1,162 @@
+{
+  "id": "cerebrocostomandibular_syndrome",
+  "name": "Cerebrocostomandibular syndrome",
+  "hyTerms": [
+    "Chest X-ray",
+    "SNRPB gene test",
+    "Echocardiogram",
+    "Hearing test",
+    "Isolated Pierre Robin sequence",
+    "Spondylocostal dysostosis",
+    "Campomelic dysplasia",
+    "Airway support, oxygen or tracheostomy",
+    "Feeding tube and reflux care",
+    "Expandable rib device",
+    "Palate repair and hearing aids",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "CCMS",
+    "rib gap syndrome",
+    "SNRPB-related syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Respiratory",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Cerebrocostomandibular Syndrome. NORD, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn with a tiny jaw, cleft palate and gaps in the ribs",
+      "Narrow chest makes breathing hard",
+      "Conductive hearing loss in about two thirds, curved spine and delay in about half"
+    ],
+    "pathophysiology": "SNRPB change in about two thirds, mostly new. Some inherit it from a parent with no signs.",
+    "additionalDifferentials": [
+      "Isolated Pierre Robin sequence",
+      "Spondylocostal dysostosis",
+      "Campomelic dysplasia"
+    ],
+    "additionalInvestigations": [
+      "Chest X-ray: Gaps in or missing ribs",
+      "SNRPB gene test: Confirms",
+      "Echocardiogram: Heart defects in a quarter",
+      "Hearing test: Conductive loss"
+    ],
+    "redFlags": [
+      "Hard breathing or blue spells from birth"
+    ],
+    "prognosis": "Survival to one year has risen from about half to about four in five.",
+    "pitfalls": [
+      "Reading the small jaw as isolated without looking at the ribs"
+    ],
+    "management": [
+      "Airway support, oxygen or tracheostomy: As needed",
+      "Feeding tube and reflux care",
+      "Expandable rib device: Narrow chest",
+      "Palate repair and hearing aids",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Cerebrocostomandibular Syndrome. NORD, 2019. https://rarediseases.org/rare-diseases/cerebrocostomandibular-syndrome/"
+    ],
+    "crossLinks": [
+      "pierre_robin_sequence"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Cerebrocostomandibular Syndrome. NORD, 2019",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/cerebrocostomandibular-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cerebrocostomandibular_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest X-ray",
+          "cells": [
+            {
+              "text": "Gaps in or missing ribs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SNRPB gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects in a quarter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Conductive loss"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cerebrocostomandibular_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Airway support, oxygen or tracheostomy",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Expandable rib device",
+          "cells": [
+            {
+              "text": "Narrow chest"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

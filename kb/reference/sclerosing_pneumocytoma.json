@@ -1,0 +1,135 @@
+{
+  "id": "sclerosing_pneumocytoma",
+  "name": "Sclerosing pneumocytoma",
+  "hyTerms": [
+    "CT chest",
+    "Biopsy",
+    "Full look at the removed nodule",
+    "Lung adenocarcinoma",
+    "Carcinoid",
+    "Hamartoma",
+    "Metastasis",
+    "Remove the nodule",
+    "Follow-up imaging"
+  ],
+  "aliases": [
+    "sclerosing haemangioma of the lung",
+    "pulmonary sclerosing pneumocytoma"
+  ],
+  "class": "neoplastic",
+  "system": "Respiratory / Oncology",
+  "specialty": "Thoracic Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Revisiting Pulmonary Sclerosing Pneumocytoma. Clinics and Practice, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Single round lung nodule, mostly in a woman, often found by chance",
+      "Most people have no link to smoking",
+      "Small biopsies can be misread as cancer"
+    ],
+    "pathophysiology": "Two cell types grow together. It comes from lung lining cells and is TTF-1 positive.",
+    "additionalDifferentials": [
+      "Lung adenocarcinoma",
+      "Carcinoid",
+      "Hamartoma",
+      "Metastasis"
+    ],
+    "additionalInvestigations": [
+      "CT chest: Solitary nodule, more often in a lower lobe",
+      "Biopsy: Can mislead; frozen section is often wrong",
+      "Full look at the removed nodule: Settles the diagnosis"
+    ],
+    "redFlags": [
+      "Coughing blood"
+    ],
+    "prognosis": "Good, even in the few with spread to nodes.",
+    "pitfalls": [
+      "Wide cancer surgery based on a frozen section alone"
+    ],
+    "management": [
+      "Remove the nodule: Most are diagnosed this way",
+      "Follow-up imaging"
+    ],
+    "references": [
+      "Revisiting Pulmonary Sclerosing Pneumocytoma. Clinics and Practice, 2024. https://www.mdpi.com/2039-7283/14/4/116"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Revisiting Pulmonary Sclerosing Pneumocytoma. Clinics and Practice, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2039-7283/14/4/116"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sclerosing_pneumocytoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT chest",
+          "cells": [
+            {
+              "text": "Solitary nodule, more often in a lower lobe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Can mislead; frozen section is often wrong"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full look at the removed nodule",
+          "cells": [
+            {
+              "text": "Settles the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "sclerosing_pneumocytoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove the nodule",
+          "cells": [
+            {
+              "text": "Most are diagnosed this way"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

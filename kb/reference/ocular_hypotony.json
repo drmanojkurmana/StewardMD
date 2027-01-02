@@ -1,0 +1,140 @@
+{
+  "id": "ocular_hypotony",
+  "name": "Ocular hypotony",
+  "hyTerms": [
+    "Eye pressure",
+    "Seidel test",
+    "OCT",
+    "Ultrasound of the eye",
+    "Retinal detachment",
+    "Uveitis with ciliary shutdown",
+    "Open eye injury",
+    "Optic disc swelling from raised brain pressure",
+    "Treat inflammation and review early",
+    "Blood, gas or gel injection, or compression suture",
+    "Resuture the flap or patch the bleb"
+  ],
+  "aliases": [
+    "hypotony maculopathy",
+    "low eye pressure"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Complications of XEN gel stent implantation for the treatment of glaucoma: a systematic review. Frontiers in Medicine, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blurred vision with a very soft eye, mostly after glaucoma surgery",
+      "Folds at the macula, swollen disc and twisted vessels",
+      "Young age, short sight and antimetabolite use raise the risk"
+    ],
+    "pathophysiology": "Too much fluid drains or too little is made. The wall of the eye buckles and folds the retina.",
+    "additionalDifferentials": [
+      "Retinal detachment",
+      "Uveitis with ciliary shutdown",
+      "Open eye injury",
+      "Optic disc swelling from raised brain pressure"
+    ],
+    "additionalInvestigations": [
+      "Eye pressure: Low",
+      "Seidel test",
+      "OCT: Macular folds",
+      "Ultrasound of the eye"
+    ],
+    "redFlags": [
+      "Injury with a soft eye: cover it and do not press",
+      "Pain with sudden loss of sight"
+    ],
+    "prognosis": "Vision can stay poor if folds last, even after pressure recovers.",
+    "pitfalls": [
+      "Checking the pressure number and not the vision"
+    ],
+    "management": [
+      "Treat inflammation and review early",
+      "Blood, gas or gel injection, or compression suture: Often short-lived",
+      "Resuture the flap or patch the bleb: Lasting leak"
+    ],
+    "references": [
+      "Complications of XEN gel stent implantation for the treatment of glaucoma: a systematic review. Frontiers in Medicine, 2024. https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2024.1360051/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Complications of XEN gel stent implantation for the treatment of glaucoma: a systematic review. Frontiers in Medicine, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2024.1360051/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ocular_hypotony-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye pressure",
+          "cells": [
+            {
+              "text": "Low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "OCT",
+          "cells": [
+            {
+              "text": "Macular folds"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_hypotony-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood, gas or gel injection, or compression suture",
+          "cells": [
+            {
+              "text": "Often short-lived"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Resuture the flap or patch the bleb",
+          "cells": [
+            {
+              "text": "Lasting leak"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

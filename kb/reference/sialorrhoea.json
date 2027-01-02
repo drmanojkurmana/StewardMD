@@ -1,0 +1,160 @@
+{
+  "id": "sialorrhoea",
+  "name": "Sialorrhoea",
+  "hyTerms": [
+    "Swallow assessment",
+    "Drug list",
+    "Drooling scale",
+    "Dental check",
+    "Teething",
+    "Blocked nose with mouth breathing",
+    "Sore throat or tooth infection",
+    "Organophosphate poisoning",
+    "Posture, swallowing and lip therapy",
+    "Glycopyrronium or another anticholinergic",
+    "Botulinum toxin into saliva glands",
+    "Gland surgery or radiotherapy"
+  ],
+  "aliases": [
+    "drooling",
+    "sialorrhea",
+    "ptyalism"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / ENT",
+  "specialty": "Neurology / ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sialorrhea: Anatomy, Pathophysiology and Treatment with Emphasis on the Role of Botulinum Toxins. Toxins, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Drooling, usually from poor swallowing and not from extra saliva",
+      "Cerebral palsy, Parkinson disease, motor neurone disease, and clozapine are common causes"
+    ],
+    "pathophysiology": "Saliva is not cleared, or a medicine raises flow.",
+    "additionalDifferentials": [
+      "Teething",
+      "Blocked nose with mouth breathing",
+      "Sore throat or tooth infection",
+      "Organophosphate poisoning"
+    ],
+    "additionalInvestigations": [
+      "Swallow assessment: Risk of saliva entering the lungs",
+      "Drug list: Clozapine and others",
+      "Drooling scale: Tracks treatment",
+      "Dental check"
+    ],
+    "redFlags": [
+      "Sudden drooling with fever and hard breathing: epiglottitis or deep neck abscess",
+      "Repeated chest infections"
+    ],
+    "prognosis": "Controlled in most, seldom cured.",
+    "pitfalls": [
+      "Strong anticholinergic in an older person with Parkinson disease: confusion"
+    ],
+    "management": [
+      "Posture, swallowing and lip therapy",
+      "Glycopyrronium or another anticholinergic: Dry mouth, constipation, retention",
+      "Botulinum toxin into saliva glands: Most effective; can weaken swallowing for a while",
+      "Gland surgery or radiotherapy: Severe"
+    ],
+    "references": [
+      "Sialorrhea: Anatomy, Pathophysiology and Treatment with Emphasis on the Role of Botulinum Toxins. Toxins, 2013. https://www.mdpi.com/2072-6651/5/5/1010"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sialorrhea: Anatomy, Pathophysiology and Treatment with Emphasis on the Role of Botulinum Toxins. Toxins, 2013",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6651/5/5/1010"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sialorrhoea-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Swallow assessment",
+          "cells": [
+            {
+              "text": "Risk of saliva entering the lungs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drug list",
+          "cells": [
+            {
+              "text": "Clozapine and others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drooling scale",
+          "cells": [
+            {
+              "text": "Tracks treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "sialorrhoea-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glycopyrronium or another anticholinergic",
+          "cells": [
+            {
+              "text": "Dry mouth, constipation, retention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Botulinum toxin into saliva glands",
+          "cells": [
+            {
+              "text": "Most effective; can weaken swallowing for a while"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gland surgery or radiotherapy",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

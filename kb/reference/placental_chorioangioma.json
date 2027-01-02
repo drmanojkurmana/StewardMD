@@ -1,0 +1,168 @@
+{
+  "id": "placental_chorioangioma",
+  "name": "Placental chorioangioma",
+  "hyTerms": [
+    "Ultrasound with colour Doppler",
+    "Fetal middle cerebral artery Doppler",
+    "Fetal echocardiogram",
+    "Serum AFP",
+    "Placental haematoma",
+    "Placental mesenchymal dysplasia",
+    "Partial mole",
+    "Fibroid",
+    "Routine care",
+    "Frequent scans",
+    "Drain fluid, fetal transfusion or laser",
+    "Timely delivery"
+  ],
+  "aliases": [
+    "placental haemangioma"
+  ],
+  "class": "neoplastic",
+  "system": "Obstetrics",
+  "specialty": "Fetal Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Placental chorioangiomatosis: a case report and literature review. Frontiers in Pediatrics, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Benign vessel tumour in about 1% of placentas, mostly tiny",
+      "Over 4 cm it can cause too much fluid, fetal anaemia, heart failure and hydrops"
+    ],
+    "pathophysiology": "The tumour steals and short-circuits fetal blood and traps platelets.",
+    "additionalDifferentials": [
+      "Placental haematoma",
+      "Placental mesenchymal dysplasia",
+      "Partial mole",
+      "Fibroid"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound with colour Doppler: Well-defined mass with fetal flow",
+      "Fetal middle cerebral artery Doppler: Anaemia",
+      "Fetal echocardiogram: Heart strain",
+      "Serum AFP: May be raised"
+    ],
+    "redFlags": [
+      "Fast growth of the abdomen",
+      "Less fetal movement",
+      "Swelling and high blood pressure in the mother"
+    ],
+    "prognosis": "Small lumps do no harm. Large ones need close watch.",
+    "pitfalls": [
+      "Calling it a clot without using Doppler"
+    ],
+    "management": [
+      "Routine care: Small",
+      "Frequent scans: Over 4 cm",
+      "Drain fluid, fetal transfusion or laser: Selected centres",
+      "Timely delivery"
+    ],
+    "references": [
+      "Placental chorioangiomatosis: a case report and literature review. Frontiers in Pediatrics, 2025. https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2025.1612488/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Placental chorioangiomatosis: a case report and literature review. Frontiers in Pediatrics, 2025",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2025.1612488/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "placental_chorioangioma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound with colour Doppler",
+          "cells": [
+            {
+              "text": "Well-defined mass with fetal flow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal middle cerebral artery Doppler",
+          "cells": [
+            {
+              "text": "Anaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal echocardiogram",
+          "cells": [
+            {
+              "text": "Heart strain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum AFP",
+          "cells": [
+            {
+              "text": "May be raised"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "placental_chorioangioma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Routine care",
+          "cells": [
+            {
+              "text": "Small"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Frequent scans",
+          "cells": [
+            {
+              "text": "Over 4 cm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain fluid, fetal transfusion or laser",
+          "cells": [
+            {
+              "text": "Selected centres"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

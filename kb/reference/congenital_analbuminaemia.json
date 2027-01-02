@@ -1,0 +1,153 @@
+{
+  "id": "congenital_analbuminaemia",
+  "name": "Congenital analbuminaemia",
+  "hyTerms": [
+    "Protein electrophoresis",
+    "Lipids",
+    "Urine protein, liver tests and stool alpha-1 antitrypsin",
+    "ALB gene test",
+    "Nephrotic syndrome",
+    "Protein-losing enteropathy",
+    "Cirrhosis",
+    "Severe inflammation",
+    "Watch and support",
+    "Albumin infusion",
+    "Lipid care",
+    "Careful pregnancy follow-up",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "congenital analbuminemia",
+    "ALB deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Biochemistry / Genetics",
+  "specialty": "Metabolic Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnosis, Phenotype, and Molecular Genetics of Congenital Analbuminemia. Frontiers in Genetics, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Almost no albumin in blood, yet adults have only mild swelling and tiredness",
+      "LDL cholesterol is high in nearly all",
+      "Risk is greatest before birth and in infancy"
+    ],
+    "pathophysiology": "Autosomal recessive ALB change. Other plasma proteins rise and partly make up for it.",
+    "additionalDifferentials": [
+      "Nephrotic syndrome",
+      "Protein-losing enteropathy",
+      "Cirrhosis",
+      "Severe inflammation"
+    ],
+    "additionalInvestigations": [
+      "Protein electrophoresis: Albumin band very small or absent",
+      "Lipids: High LDL",
+      "Urine protein, liver tests and stool alpha-1 antitrypsin: Rule out loss or liver failure",
+      "ALB gene test: Needed to confirm"
+    ],
+    "redFlags": [
+      "Baby with swelling and chest infection"
+    ],
+    "prognosis": "Adults often do well. About 1 in a million births; roughly 90 people reported.",
+    "pitfalls": [
+      "Giving repeated albumin for a number in a well adult",
+      "Normal doses of drugs that bind to albumin without thinking"
+    ],
+    "management": [
+      "Watch and support",
+      "Albumin infusion: Short effect; selected times such as illness or pregnancy",
+      "Lipid care",
+      "Careful pregnancy follow-up",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Diagnosis, Phenotype, and Molecular Genetics of Congenital Analbuminemia. Frontiers in Genetics, 2019. https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2019.00336/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnosis, Phenotype, and Molecular Genetics of Congenital Analbuminemia. Frontiers in Genetics, 2019",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2019.00336/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_analbuminaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Protein electrophoresis",
+          "cells": [
+            {
+              "text": "Albumin band very small or absent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lipids",
+          "cells": [
+            {
+              "text": "High LDL"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine protein, liver tests and stool alpha-1 antitrypsin",
+          "cells": [
+            {
+              "text": "Rule out loss or liver failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ALB gene test",
+          "cells": [
+            {
+              "text": "Needed to confirm"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_analbuminaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Albumin infusion",
+          "cells": [
+            {
+              "text": "Short effect; selected times such as illness or pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

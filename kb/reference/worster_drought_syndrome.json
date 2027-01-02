@@ -1,0 +1,126 @@
+{
+  "id": "worster_drought_syndrome",
+  "name": "Worster-Drought syndrome",
+  "hyTerms": [
+    "MRI brain",
+    "Swallow study",
+    "Speech and hearing assessment",
+    "EEG",
+    "Childhood apraxia of speech",
+    "Bulbar palsy",
+    "Submucous cleft palate",
+    "Congenital bilateral perisylvian syndrome",
+    "Myotonic dystrophy",
+    "Speech, feeding and signing support",
+    "Drooling medicine",
+    "Seizure and reflux care",
+    "School support"
+  ],
+  "aliases": [
+    "congenital suprabulbar paresis"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Paediatrics",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Comprehensive Review of Worster-Drought Syndrome as a Congenital Suprabulbar Paresis. Journal of Mind and Medical Sciences, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child who drools, chokes and has unclear speech since infancy",
+      "Tongue and lips move poorly, with mild stiff limbs",
+      "Epilepsy, learning or attention trouble in some",
+      "Does not get worse"
+    ],
+    "pathophysiology": "A form of cerebral palsy from early cortex change on both sides. 6 to 20% have an affected relative.",
+    "additionalDifferentials": [
+      "Childhood apraxia of speech",
+      "Bulbar palsy",
+      "Submucous cleft palate",
+      "Congenital bilateral perisylvian syndrome",
+      "Myotonic dystrophy"
+    ],
+    "additionalInvestigations": [
+      "MRI brain: Often normal; folding defect around the Sylvian fissures in some",
+      "Swallow study: Risk of food in the airway",
+      "Speech and hearing assessment",
+      "EEG: If attacks occur"
+    ],
+    "redFlags": [
+      "Repeated chest infections or weight loss",
+      "New loss of skills: this is another disease"
+    ],
+    "prognosis": "Lifelong but steady. Average age at diagnosis is about five.",
+    "pitfalls": [
+      "Blaming lazy speech or behaviour"
+    ],
+    "management": [
+      "Speech, feeding and signing support",
+      "Drooling medicine",
+      "Seizure and reflux care",
+      "School support"
+    ],
+    "references": [
+      "Comprehensive Review of Worster-Drought Syndrome as a Congenital Suprabulbar Paresis. Journal of Mind and Medical Sciences, 2026. https://www.mdpi.com/2392-7674/13/2/8"
+    ],
+    "crossLinks": [
+      "sialorrhoea"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Comprehensive Review of Worster-Drought Syndrome as a Congenital Suprabulbar Paresis. Journal of Mind and Medical Sciences, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2392-7674/13/2/8"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "worster_drought_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Often normal; folding defect around the Sylvian fissures in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swallow study",
+          "cells": [
+            {
+              "text": "Risk of food in the airway"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

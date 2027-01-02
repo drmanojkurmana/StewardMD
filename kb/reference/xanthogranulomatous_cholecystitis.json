@@ -1,0 +1,165 @@
+{
+  "id": "xanthogranulomatous_cholecystitis",
+  "name": "Xanthogranulomatous cholecystitis",
+  "hyTerms": [
+    "Ultrasound",
+    "CT or MRI",
+    "CA 19-9",
+    "Pathology",
+    "Gallbladder cancer",
+    "Acute or chronic cholecystitis",
+    "Adenomyomatosis",
+    "Gallbladder removal",
+    "Frozen section in theatre",
+    "Drain and antibiotics first"
+  ],
+  "aliases": [
+    "XGC"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Surgery",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Xanthogranulomatous Cholecystitis: A Retrospective Review of Clinical Diagnosis and Treatment from a Single Center. Healthcare, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Long-standing gallbladder inflammation that looks like cancer on scans",
+      "Nearly all have gallstones",
+      "Presents as cholecystitis, or with jaundice and cholangitis"
+    ],
+    "pathophysiology": "Bile leaks into the gallbladder wall and fat-filled cells build lumps there.",
+    "additionalDifferentials": [
+      "Gallbladder cancer",
+      "Acute or chronic cholecystitis",
+      "Adenomyomatosis"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Thick wall, dark nodules in the wall",
+      "CT or MRI: Cannot exclude cancer",
+      "CA 19-9: Raised in about a fifth, so not proof of cancer",
+      "Pathology: Gives the diagnosis"
+    ],
+    "redFlags": [
+      "Fever with jaundice"
+    ],
+    "prognosis": "Cured by surgery. Most have no complication.",
+    "pitfalls": [
+      "Large cancer surgery without a frozen section"
+    ],
+    "management": [
+      "Gallbladder removal: About a third of keyhole operations convert to open",
+      "Frozen section in theatre: When cancer is possible",
+      "Drain and antibiotics first: Cholangitis"
+    ],
+    "references": [
+      "Xanthogranulomatous Cholecystitis: A Retrospective Review of Clinical Diagnosis and Treatment from a Single Center. Healthcare, 2024. https://www.mdpi.com/2227-9032/12/21/2184"
+    ],
+    "crossLinks": [
+      "gallbladder_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Xanthogranulomatous Cholecystitis: A Retrospective Review of Clinical Diagnosis and Treatment from a Single Center. Healthcare, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2227-9032/12/21/2184"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "xanthogranulomatous_cholecystitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Thick wall, dark nodules in the wall"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MRI",
+          "cells": [
+            {
+              "text": "Cannot exclude cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CA 19-9",
+          "cells": [
+            {
+              "text": "Raised in about a fifth, so not proof of cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pathology",
+          "cells": [
+            {
+              "text": "Gives the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "xanthogranulomatous_cholecystitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gallbladder removal",
+          "cells": [
+            {
+              "text": "About a third of keyhole operations convert to open"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Frozen section in theatre",
+          "cells": [
+            {
+              "text": "When cancer is possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain and antibiotics first",
+          "cells": [
+            {
+              "text": "Cholangitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

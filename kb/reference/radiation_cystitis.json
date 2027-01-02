@@ -1,0 +1,169 @@
+{
+  "id": "radiation_cystitis",
+  "name": "Radiation cystitis",
+  "hyTerms": [
+    "Urine culture",
+    "Cystoscopy",
+    "CT urogram",
+    "Blood count",
+    "Bladder cancer",
+    "Return of the pelvic cancer",
+    "Infection",
+    "Cyclophosphamide cystitis",
+    "Fluids, pain relief and bladder relaxants",
+    "Catheter wash-out and blood",
+    "Hyperbaric oxygen or bladder instillation",
+    "Embolisation or bladder removal"
+  ],
+  "aliases": [
+    "radiation-induced haemorrhagic cystitis"
+  ],
+  "class": "non_infective",
+  "system": "Urology",
+  "specialty": "Urology / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chronic Inflammation and Radiation-Induced Cystitis: Molecular Background and Therapeutic Perspectives. Cells, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Urgency, pain and frequent urine during pelvic radiotherapy or within 3 months",
+      "Late form brings blood in urine, usually 2 to 3 years on but even decades later",
+      "Late symptoms affect about 5 to 10%"
+    ],
+    "pathophysiology": "Radiation inflames the bladder, then scars it and leaves fragile vessels.",
+    "additionalDifferentials": [
+      "Bladder cancer",
+      "Return of the pelvic cancer",
+      "Infection",
+      "Cyclophosphamide cystitis"
+    ],
+    "additionalInvestigations": [
+      "Urine culture: Rule out infection",
+      "Cystoscopy: Rule out cancer",
+      "CT urogram",
+      "Blood count: Anaemia"
+    ],
+    "redFlags": [
+      "Clots and no urine",
+      "Heavy bleeding"
+    ],
+    "prognosis": "Comes and goes for years in the late form.",
+    "pitfalls": [
+      "Blaming radiation without looking for cancer",
+      "Biopsy of irradiated bladder without strong need: it may not heal"
+    ],
+    "management": [
+      "Fluids, pain relief and bladder relaxants: Mild",
+      "Catheter wash-out and blood: Heavy bleeding",
+      "Hyperbaric oxygen or bladder instillation: Bleeding that returns",
+      "Embolisation or bladder removal: Last resort"
+    ],
+    "references": [
+      "Chronic Inflammation and Radiation-Induced Cystitis: Molecular Background and Therapeutic Perspectives. Cells, 2021. https://www.mdpi.com/2073-4409/10/1/21"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chronic Inflammation and Radiation-Induced Cystitis: Molecular Background and Therapeutic Perspectives. Cells, 2021",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2073-4409/10/1/21"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "radiation_cystitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Urine culture",
+          "cells": [
+            {
+              "text": "Rule out infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystoscopy",
+          "cells": [
+            {
+              "text": "Rule out cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Anaemia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "radiation_cystitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids, pain relief and bladder relaxants",
+          "cells": [
+            {
+              "text": "Mild"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Catheter wash-out and blood",
+          "cells": [
+            {
+              "text": "Heavy bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hyperbaric oxygen or bladder instillation",
+          "cells": [
+            {
+              "text": "Bleeding that returns"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Embolisation or bladder removal",
+          "cells": [
+            {
+              "text": "Last resort"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "hepatic_tuberculosis",
+  "name": "Hepatic tuberculosis",
+  "hyTerms": [
+    "CT abdomen",
+    "Liver biopsy with PCR and culture",
+    "HIV test",
+    "Chest imaging and sputum",
+    "Sarcoidosis",
+    "Primary biliary cholangitis",
+    "Liver cancer or metastases",
+    "Pyogenic or amoebic abscess",
+    "Lymphoma",
+    "Four-drug TB treatment",
+    "Regular liver tests",
+    "Drain the bile duct",
+    "HIV treatment, watching for immune flare"
+  ],
+  "aliases": [
+    "liver tuberculosis",
+    "tuberculoma of the liver"
+  ],
+  "class": "infective",
+  "system": "Infectious Disease / Gastroenterology",
+  "specialty": "Infectious Diseases / Hepatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A systematic review of hepatic tuberculosis with considerations in human immunodeficiency virus co-infection. BMC Infectious Diseases, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever, weight loss and a large liver, usually as part of miliary spread",
+      "Alkaline phosphatase and GGT are high, other liver tests are near normal",
+      "A normal chest X-ray does not rule it out"
+    ],
+    "pathophysiology": "Bacilli reach the liver by blood and form granulomas, or less often one large mass.",
+    "additionalDifferentials": [
+      "Sarcoidosis",
+      "Primary biliary cholangitis",
+      "Liver cancer or metastases",
+      "Pyogenic or amoebic abscess",
+      "Lymphoma"
+    ],
+    "additionalInvestigations": [
+      "CT abdomen: Small nodules or a mass",
+      "Liver biopsy with PCR and culture: Smear and culture miss most; PCR finds about 86%",
+      "HIV test",
+      "Chest imaging and sputum"
+    ],
+    "redFlags": [
+      "Jaundice",
+      "Confusion or bleeding"
+    ],
+    "prognosis": "Death rates of 12 to 42% are reported, mostly with late diagnosis.",
+    "pitfalls": [
+      "Cancer surgery for a tuberculoma",
+      "Mixing up liver TB with drug injury from TB tablets"
+    ],
+    "management": [
+      "Four-drug TB treatment: Usually 6 to 12 months",
+      "Regular liver tests",
+      "Drain the bile duct: Blocked by nodes",
+      "HIV treatment, watching for immune flare"
+    ],
+    "references": [
+      "A systematic review of hepatic tuberculosis with considerations in human immunodeficiency virus co-infection. BMC Infectious Diseases, 2015. https://link.springer.com/article/10.1186/s12879-015-0944-6"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A systematic review of hepatic tuberculosis with considerations in human immunodeficiency virus co-infection. BMC Infectious Diseases, 2015",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s12879-015-0944-6"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hepatic_tuberculosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT abdomen",
+          "cells": [
+            {
+              "text": "Small nodules or a mass"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver biopsy with PCR and culture",
+          "cells": [
+            {
+              "text": "Smear and culture miss most; PCR finds about 86%"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatic_tuberculosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Four-drug TB treatment",
+          "cells": [
+            {
+              "text": "Usually 6 to 12 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain the bile duct",
+          "cells": [
+            {
+              "text": "Blocked by nodes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

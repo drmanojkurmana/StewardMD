@@ -1,0 +1,164 @@
+{
+  "id": "uterine_carcinosarcoma",
+  "name": "Uterine carcinosarcoma",
+  "hyTerms": [
+    "Endometrial biopsy",
+    "CT chest, abdomen and pelvis",
+    "MRI pelvis",
+    "Examination of the removed uterus",
+    "Lynch syndrome testing",
+    "Endometrial carcinoma",
+    "Leiomyosarcoma",
+    "Endometrial stromal sarcoma",
+    "Prolapsed fibroid",
+    "Hysterectomy with staging",
+    "Carboplatin and paclitaxel",
+    "Radiotherapy",
+    "Trials and palliative care"
+  ],
+  "aliases": [
+    "malignant mixed Mullerian tumour",
+    "endometrial carcinosarcoma",
+    "MMMT of uterus"
+  ],
+  "class": "neoplastic",
+  "system": "Gynaecology / Oncology",
+  "specialty": "Gynaecological Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Carcinosarcoma of the Endometrium: Pathology, Molecular Landscape and Novel Therapeutic Approaches. Medicina, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bleeding after menopause, sometimes with a fleshy mass through the cervix",
+      "Average age about 67",
+      "Past pelvic radiotherapy or tamoxifen raises the risk",
+      "Half have advanced disease at diagnosis"
+    ],
+    "pathophysiology": "A high-grade endometrial cancer in which part of the tumour looks like sarcoma.",
+    "additionalDifferentials": [
+      "Endometrial carcinoma",
+      "Leiomyosarcoma",
+      "Endometrial stromal sarcoma",
+      "Prolapsed fibroid"
+    ],
+    "additionalInvestigations": [
+      "Endometrial biopsy: Can miss it",
+      "CT chest, abdomen and pelvis: Nodes and lungs",
+      "MRI pelvis: Local extent",
+      "Examination of the removed uterus: Often gives the diagnosis",
+      "Lynch syndrome testing"
+    ],
+    "redFlags": [
+      "Any bleeding after menopause",
+      "Foul discharge with fever: pus in the uterus"
+    ],
+    "prognosis": "Poor. About half with early disease die within five years.",
+    "pitfalls": [
+      "Taking a polyp through the cervix for a benign polyp"
+    ],
+    "management": [
+      "Hysterectomy with staging",
+      "Carboplatin and paclitaxel: Usual add-on",
+      "Radiotherapy: Selected",
+      "Trials and palliative care"
+    ],
+    "references": [
+      "Carcinosarcoma of the Endometrium: Pathology, Molecular Landscape and Novel Therapeutic Approaches. Medicina, 2025. https://www.mdpi.com/1648-9144/61/7/1156"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Carcinosarcoma of the Endometrium: Pathology, Molecular Landscape and Novel Therapeutic Approaches. Medicina, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1648-9144/61/7/1156"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "uterine_carcinosarcoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endometrial biopsy",
+          "cells": [
+            {
+              "text": "Can miss it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest, abdomen and pelvis",
+          "cells": [
+            {
+              "text": "Nodes and lungs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI pelvis",
+          "cells": [
+            {
+              "text": "Local extent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination of the removed uterus",
+          "cells": [
+            {
+              "text": "Often gives the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "uterine_carcinosarcoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Carboplatin and paclitaxel",
+          "cells": [
+            {
+              "text": "Usual add-on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "exposure_keratopathy",
+  "name": "Exposure keratopathy",
+  "hyTerms": [
+    "Look at lid closure each shift",
+    "Fluorescein stain",
+    "Corneal scrape",
+    "Dry eye",
+    "Neurotrophic keratopathy",
+    "Microbial keratitis",
+    "Lubricant and moisture chamber",
+    "Tape or close the lids",
+    "Antibiotic drops and urgent eye review",
+    "Lid surgery"
+  ],
+  "aliases": [
+    "exposure keratitis",
+    "lagophthalmic keratopathy"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Intensive Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Risk Factors of Eye Complications in Patients Treated in the Intensive Care Unit. International Journal of Environmental Research and Public Health, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cornea dries because the lids do not close",
+      "Affects about a third to a half of sedated, ventilated patients, mostly on days 2 to 7",
+      "Facial palsy and proptosis are other causes"
+    ],
+    "pathophysiology": "Loss of blinking and lid cover breaks the surface and lets germs in.",
+    "additionalDifferentials": [
+      "Dry eye",
+      "Neurotrophic keratopathy",
+      "Microbial keratitis"
+    ],
+    "additionalInvestigations": [
+      "Look at lid closure each shift: White or cornea showing",
+      "Fluorescein stain: Lower cornea stains",
+      "Corneal scrape: If there is a white spot"
+    ],
+    "redFlags": [
+      "White spot, pus or cloudy cornea"
+    ],
+    "prognosis": "Good if found early. Late ulcers can blind.",
+    "pitfalls": [
+      "No eye care plan in intensive care"
+    ],
+    "management": [
+      "Lubricant and moisture chamber: On a fixed schedule",
+      "Tape or close the lids: Gap remains",
+      "Antibiotic drops and urgent eye review: Ulcer",
+      "Lid surgery: Lasting palsy"
+    ],
+    "references": [
+      "Risk Factors of Eye Complications in Patients Treated in the Intensive Care Unit. International Journal of Environmental Research and Public Health, 2021. https://www.mdpi.com/1660-4601/18/21/11178"
+    ],
+    "crossLinks": [
+      "neurotrophic_keratopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Risk Factors of Eye Complications in Patients Treated in the Intensive Care Unit. International Journal of Environmental Research and Public Health, 2021",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1660-4601/18/21/11178"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "exposure_keratopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at lid closure each shift",
+          "cells": [
+            {
+              "text": "White or cornea showing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluorescein stain",
+          "cells": [
+            {
+              "text": "Lower cornea stains"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal scrape",
+          "cells": [
+            {
+              "text": "If there is a white spot"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "exposure_keratopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lubricant and moisture chamber",
+          "cells": [
+            {
+              "text": "On a fixed schedule"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tape or close the lids",
+          "cells": [
+            {
+              "text": "Gap remains"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic drops and urgent eye review",
+          "cells": [
+            {
+              "text": "Ulcer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lid surgery",
+          "cells": [
+            {
+              "text": "Lasting palsy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

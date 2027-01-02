@@ -1,0 +1,151 @@
+{
+  "id": "metaplastic_breast_carcinoma",
+  "name": "Metaplastic breast carcinoma",
+  "hyTerms": [
+    "Mammogram and ultrasound",
+    "Core biopsy with receptors",
+    "Staging CT",
+    "BRCA test",
+    "Phyllodes tumour",
+    "Triple-negative ductal carcinoma",
+    "Breast sarcoma",
+    "Breast abscess",
+    "Surgery with node check",
+    "Chemotherapy",
+    "Radiotherapy"
+  ],
+  "aliases": [
+    "metaplastic breast cancer",
+    "MpBC"
+  ],
+  "class": "neoplastic",
+  "system": "Breast / Oncology",
+  "specialty": "Breast Surgery / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Clinical Characteristics and Prognosis of Metaplastic Breast Cancer Compared with Invasive Ductal Carcinoma. Cancers, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Large, high-grade breast lump, mean age about 50",
+      "Mostly triple negative",
+      "Nodes are involved less often than in usual breast cancer",
+      "Under 1% of breast cancers"
+    ],
+    "pathophysiology": "Cancer cells change into squamous, spindle, bone-like or cartilage-like cells.",
+    "additionalDifferentials": [
+      "Phyllodes tumour",
+      "Triple-negative ductal carcinoma",
+      "Breast sarcoma",
+      "Breast abscess"
+    ],
+    "additionalInvestigations": [
+      "Mammogram and ultrasound",
+      "Core biopsy with receptors: Mostly negative for ER, PR and HER2",
+      "Staging CT: Large or advanced tumour",
+      "BRCA test: Triple-negative disease"
+    ],
+    "redFlags": [
+      "Fast-growing lump or skin ulcer"
+    ],
+    "prognosis": "Worse than usual breast cancer overall, mostly because it is found larger and higher grade.",
+    "pitfalls": [
+      "Taking a cystic fast-growing lump for an abscess"
+    ],
+    "management": [
+      "Surgery with node check",
+      "Chemotherapy: Given to most, as for other aggressive breast cancer",
+      "Radiotherapy: As for other breast cancer"
+    ],
+    "references": [
+      "Clinical Characteristics and Prognosis of Metaplastic Breast Cancer Compared with Invasive Ductal Carcinoma. Cancers, 2023. https://www.mdpi.com/2072-6694/15/5/1556"
+    ],
+    "crossLinks": [
+      "breast_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Clinical Characteristics and Prognosis of Metaplastic Breast Cancer Compared with Invasive Ductal Carcinoma. Cancers, 2023",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/15/5/1556"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "metaplastic_breast_carcinoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Core biopsy with receptors",
+          "cells": [
+            {
+              "text": "Mostly negative for ER, PR and HER2"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Staging CT",
+          "cells": [
+            {
+              "text": "Large or advanced tumour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "BRCA test",
+          "cells": [
+            {
+              "text": "Triple-negative disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "metaplastic_breast_carcinoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Chemotherapy",
+          "cells": [
+            {
+              "text": "Given to most, as for other aggressive breast cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "As for other breast cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

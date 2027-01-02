@@ -1,0 +1,132 @@
+{
+  "id": "visual_agnosia",
+  "name": "Visual agnosia",
+  "hyTerms": [
+    "Visual acuity and fields",
+    "Name by sight, then by touch",
+    "MRI brain",
+    "Memory tests",
+    "Poor eyesight or field loss",
+    "Anomic aphasia",
+    "Posterior cortical atrophy",
+    "Balint syndrome",
+    "Treat the cause",
+    "Teach use of touch, sound, colour and labels",
+    "Driving and home safety advice"
+  ],
+  "aliases": [
+    "primary visual agnosia",
+    "object agnosia"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Primary Visual Agnosia. NORD, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sees the object but cannot tell what it is; touch or sound gives the answer at once",
+      "Apperceptive: cannot copy or match shapes",
+      "Associative: draws it well but cannot name it by sight"
+    ],
+    "pathophysiology": "Damage to the lower visual pathway from stroke, injury, tumour or carbon monoxide.",
+    "additionalDifferentials": [
+      "Poor eyesight or field loss",
+      "Anomic aphasia",
+      "Posterior cortical atrophy",
+      "Balint syndrome"
+    ],
+    "additionalInvestigations": [
+      "Visual acuity and fields: Explain too little",
+      "Name by sight, then by touch: Only sight fails",
+      "MRI brain: Occipital and temporal damage",
+      "Memory tests: Alzheimer disease"
+    ],
+    "redFlags": [
+      "Sudden onset: stroke"
+    ],
+    "prognosis": "Depends on the cause. Some recover after injury.",
+    "pitfalls": [
+      "Repeated glasses for a brain problem",
+      "Calling it dementia or hysteria"
+    ],
+    "management": [
+      "Treat the cause",
+      "Teach use of touch, sound, colour and labels",
+      "Driving and home safety advice"
+    ],
+    "references": [
+      "Primary Visual Agnosia. NORD, 2015. https://rarediseases.org/rare-diseases/primary-visual-agnosia/"
+    ],
+    "crossLinks": [
+      "prosopagnosia",
+      "balint_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Primary Visual Agnosia. NORD, 2015",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/primary-visual-agnosia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "visual_agnosia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Visual acuity and fields",
+          "cells": [
+            {
+              "text": "Explain too little"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Name by sight, then by touch",
+          "cells": [
+            {
+              "text": "Only sight fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Occipital and temporal damage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Memory tests",
+          "cells": [
+            {
+              "text": "Alzheimer disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

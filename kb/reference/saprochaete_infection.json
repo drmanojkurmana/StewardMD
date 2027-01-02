@@ -1,0 +1,151 @@
+{
+  "id": "saprochaete_infection",
+  "name": "Invasive Saprochaete infection",
+  "hyTerms": [
+    "Blood culture",
+    "Sequencing or updated mass spectrometry",
+    "CT chest and abdomen",
+    "Azole susceptibility",
+    "Invasive candidiasis",
+    "Trichosporon infection",
+    "Fusarium infection",
+    "Aspergillosis",
+    "Amphotericin B, with or without flucytosine",
+    "Voriconazole or another broad azole",
+    "Remove lines and speed marrow recovery",
+    "Look for where it came from on the ward"
+  ],
+  "aliases": [
+    "geotrichosis",
+    "Magnusiomyces capitatus infection",
+    "Blastoschizomyces infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Disease / Haematology",
+  "specialty": "Infectious Diseases / Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Invasive Saprochaete Infections: An Emerging Threat to Immunocompromised Patients. Pathogens, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever that does not settle on an echinocandin in someone with acute leukaemia and no neutrophils",
+      "Looks like candida in the blood",
+      "Hospital outbreaks have come from dairy foods and dishwashers"
+    ],
+    "pathophysiology": "A yeast-like mould, once called Geotrichum capitatum, enters from gut or line and spreads to lungs and organs.",
+    "additionalDifferentials": [
+      "Invasive candidiasis",
+      "Trichosporon infection",
+      "Fusarium infection",
+      "Aspergillosis"
+    ],
+    "additionalInvestigations": [
+      "Blood culture: Main test",
+      "Sequencing or updated mass spectrometry: Often misnamed without it",
+      "CT chest and abdomen: Deep spread",
+      "Azole susceptibility"
+    ],
+    "redFlags": [
+      "Shock or new confusion in neutropenia"
+    ],
+    "prognosis": "Deaths of 40 to 80% are reported. Recovery of neutrophils matters most.",
+    "pitfalls": [
+      "Staying on an echinocandin or fluconazole: it is resistant"
+    ],
+    "management": [
+      "Amphotericin B, with or without flucytosine: First choice",
+      "Voriconazole or another broad azole: May help",
+      "Remove lines and speed marrow recovery",
+      "Look for where it came from on the ward"
+    ],
+    "references": [
+      "Invasive Saprochaete Infections: An Emerging Threat to Immunocompromised Patients. Pathogens, 2020. https://www.mdpi.com/2076-0817/9/11/922"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Invasive Saprochaete Infections: An Emerging Threat to Immunocompromised Patients. Pathogens, 2020",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2076-0817/9/11/922"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "saprochaete_infection-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood culture",
+          "cells": [
+            {
+              "text": "Main test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sequencing or updated mass spectrometry",
+          "cells": [
+            {
+              "text": "Often misnamed without it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest and abdomen",
+          "cells": [
+            {
+              "text": "Deep spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "saprochaete_infection-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Amphotericin B, with or without flucytosine",
+          "cells": [
+            {
+              "text": "First choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Voriconazole or another broad azole",
+          "cells": [
+            {
+              "text": "May help"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

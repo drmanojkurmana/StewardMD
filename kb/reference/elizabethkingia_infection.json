@@ -1,0 +1,169 @@
+{
+  "id": "elizabethkingia_infection",
+  "name": "Elizabethkingia infection",
+  "hyTerms": [
+    "Blood and spinal fluid culture",
+    "Updated mass spectrometry or sequencing",
+    "Susceptibility test",
+    "Cranial ultrasound",
+    "Group B streptococcus or E. coli sepsis",
+    "Acinetobacter infection",
+    "Stenotrophomonas infection",
+    "Pseudomonas infection",
+    "Treatment by susceptibility with infectious disease advice",
+    "Vancomycin-based combination",
+    "Clean or replace sinks and humidifiers",
+    "Hearing and brain follow-up"
+  ],
+  "aliases": [
+    "Elizabethkingia anophelis infection",
+    "Elizabethkingia meningoseptica infection",
+    "Chryseobacterium meningosepticum infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Disease",
+  "specialty": "Infectious Diseases / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Elizabethkingia Species as an Emerging Pathogen: A Comprehensive Review. Pathogens, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Meningitis or blood infection in a newborn unit, or sepsis and pneumonia in ill older adults in intensive care",
+      "Lives in sinks, taps and humidifiers",
+      "Does not respond to meropenem"
+    ],
+    "pathophysiology": "Water bacterium that makes enzymes against nearly all beta-lactams.",
+    "additionalDifferentials": [
+      "Group B streptococcus or E. coli sepsis",
+      "Acinetobacter infection",
+      "Stenotrophomonas infection",
+      "Pseudomonas infection"
+    ],
+    "additionalInvestigations": [
+      "Blood and spinal fluid culture",
+      "Updated mass spectrometry or sequencing: E. anophelis is often misnamed",
+      "Susceptibility test: Needed in each case",
+      "Cranial ultrasound: Hydrocephalus in babies"
+    ],
+    "redFlags": [
+      "Newborn who worsens on a carbapenem"
+    ],
+    "prognosis": "About a third of adults and a quarter of children in reports died. Hydrocephalus, seizures or delay can follow meningitis.",
+    "pitfalls": [
+      "Adding more beta-lactams"
+    ],
+    "management": [
+      "Treatment by susceptibility with infectious disease advice: Minocycline is the most reliable in the laboratory",
+      "Vancomycin-based combination: Often used in children with meningitis",
+      "Clean or replace sinks and humidifiers: Stops outbreaks",
+      "Hearing and brain follow-up: After meningitis"
+    ],
+    "references": [
+      "Elizabethkingia Species as an Emerging Pathogen: A Comprehensive Review. Pathogens, 2026. https://www.mdpi.com/2076-0817/15/3/278"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Elizabethkingia Species as an Emerging Pathogen: A Comprehensive Review. Pathogens, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2076-0817/15/3/278"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "elizabethkingia_infection-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Updated mass spectrometry or sequencing",
+          "cells": [
+            {
+              "text": "E. anophelis is often misnamed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Susceptibility test",
+          "cells": [
+            {
+              "text": "Needed in each case"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cranial ultrasound",
+          "cells": [
+            {
+              "text": "Hydrocephalus in babies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "elizabethkingia_infection-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treatment by susceptibility with infectious disease advice",
+          "cells": [
+            {
+              "text": "Minocycline is the most reliable in the laboratory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vancomycin-based combination",
+          "cells": [
+            {
+              "text": "Often used in children with meningitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clean or replace sinks and humidifiers",
+          "cells": [
+            {
+              "text": "Stops outbreaks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing and brain follow-up",
+          "cells": [
+            {
+              "text": "After meningitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

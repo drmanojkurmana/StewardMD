@@ -1,0 +1,175 @@
+{
+  "id": "spinal_tumours",
+  "name": "Spinal tumours",
+  "hyTerms": [
+    "MRI of the whole spine",
+    "CT myelogram",
+    "Biopsy",
+    "Search for a primary cancer",
+    "Disc prolapse",
+    "Epidural abscess",
+    "Transverse myelitis",
+    "Spinal tuberculosis",
+    "Osteoporotic fracture",
+    "Dexamethasone at once",
+    "Surgery",
+    "Radiotherapy",
+    "Pain relief and rehabilitation"
+  ],
+  "aliases": [
+    "spinal cord tumour",
+    "intradural tumour",
+    "spinal meningioma",
+    "spinal schwannoma",
+    "spinal ependymoma"
+  ],
+  "class": "neoplastic",
+  "system": "Neurology / Neurosurgery",
+  "specialty": "Neurosurgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Spinal Tumors. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Back pain that is worse at night is often first",
+      "Outside the dura: mostly metastases from lung, breast, prostate, kidney or thyroid",
+      "Inside the dura but outside the cord: meningioma, schwannoma, neurofibroma",
+      "In the cord: ependymoma or astrocytoma"
+    ],
+    "pathophysiology": "A mass in or beside the cord squeezes it.",
+    "additionalDifferentials": [
+      "Disc prolapse",
+      "Epidural abscess",
+      "Transverse myelitis",
+      "Spinal tuberculosis",
+      "Osteoporotic fracture"
+    ],
+    "additionalInvestigations": [
+      "MRI of the whole spine: Main test, same day if cord signs",
+      "CT myelogram: If MRI is not possible",
+      "Biopsy: Unknown type",
+      "Search for a primary cancer: Mass outside the dura"
+    ],
+    "redFlags": [
+      "Weak legs, numb saddle area, or loss of bladder or bowel control"
+    ],
+    "prognosis": "Cord pressure can go on to paralysis quickly, so speed matters.",
+    "pitfalls": [
+      "Lumbar MRI only when the level is higher",
+      "Waiting for X-rays"
+    ],
+    "management": [
+      "Dexamethasone at once: Cord compression",
+      "Surgery: Benign tumours, or unstable spine",
+      "Radiotherapy: Lymphoma, myeloma and many metastases",
+      "Pain relief and rehabilitation"
+    ],
+    "references": [
+      "Spinal Tumors. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/neurologic-disorders/intracranial-and-spinal-tumors/spinal-tumors"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Spinal Tumors. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/neurologic-disorders/intracranial-and-spinal-tumors/spinal-tumors"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "spinal_tumours-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of the whole spine",
+          "cells": [
+            {
+              "text": "Main test, same day if cord signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT myelogram",
+          "cells": [
+            {
+              "text": "If MRI is not possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Unknown type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Search for a primary cancer",
+          "cells": [
+            {
+              "text": "Mass outside the dura"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spinal_tumours-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Dexamethasone at once",
+          "cells": [
+            {
+              "text": "Cord compression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Benign tumours, or unstable spine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Lymphoma, myeloma and many metastases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "acute_monocytic_leukaemia",
+  "name": "Acute monocytic and myelomonocytic leukaemia",
+  "hyTerms": [
+    "Blood film and marrow",
+    "Flow cytometry",
+    "Gene panel",
+    "Clotting, uric acid, potassium and phosphate",
+    "Chronic myelomonocytic leukaemia",
+    "Acute promyelocytic leukaemia",
+    "Other acute myeloid leukaemia",
+    "Gum overgrowth from a medicine",
+    "Same-day haematology care",
+    "Strong chemotherapy, with a FLT3 blocker if FLT3 is changed",
+    "Tumour lysis prevention",
+    "Transplant"
+  ],
+  "aliases": [
+    "acute monocytic leukaemia",
+    "acute monoblastic leukaemia",
+    "acute myelomonocytic leukaemia",
+    "AML M4",
+    "AML M5"
+  ],
+  "class": "neoplastic",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Monocytic Differentiation in Acute Myeloid Leukemia Cells. International Journal of Molecular Sciences, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Acute myeloid leukaemia made of monoblasts and promonocytes",
+      "Swollen gums, skin lumps and a very high white count are typical",
+      "NPM1, FLT3, DNMT3A and NRAS changes are common"
+    ],
+    "pathophysiology": "Blasts mature part of the way to monocytes. They rely less on BCL-2, so venetoclax works less well.",
+    "additionalDifferentials": [
+      "Chronic myelomonocytic leukaemia",
+      "Acute promyelocytic leukaemia: Rule out the same day",
+      "Other acute myeloid leukaemia",
+      "Gum overgrowth from a medicine"
+    ],
+    "additionalInvestigations": [
+      "Blood film and marrow: Monoblasts and promonocytes",
+      "Flow cytometry: CD14, CD36 and other monocyte markers",
+      "Gene panel: NPM1, FLT3, DNMT3A, NRAS",
+      "Clotting, uric acid, potassium and phosphate: Before treatment"
+    ],
+    "redFlags": [
+      "Breathless or drowsy with a very high white count",
+      "Bleeding",
+      "Fever with low neutrophils",
+      "Headache or face weakness"
+    ],
+    "prognosis": "With standard strong chemotherapy, the monocyte type itself changes the outlook little.",
+    "pitfalls": [
+      "Sending swollen bleeding gums to a dentist without a blood count"
+    ],
+    "management": [
+      "Same-day haematology care",
+      "Strong chemotherapy, with a FLT3 blocker if FLT3 is changed: Fit people",
+      "Tumour lysis prevention",
+      "Transplant: By risk"
+    ],
+    "references": [
+      "Monocytic Differentiation in Acute Myeloid Leukemia Cells. International Journal of Molecular Sciences, 2024. https://www.mdpi.com/1422-0067/25/12/6356"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Monocytic Differentiation in Acute Myeloid Leukemia Cells. International Journal of Molecular Sciences, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1422-0067/25/12/6356"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_monocytic_leukaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film and marrow",
+          "cells": [
+            {
+              "text": "Monoblasts and promonocytes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Flow cytometry",
+          "cells": [
+            {
+              "text": "CD14, CD36 and other monocyte markers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gene panel",
+          "cells": [
+            {
+              "text": "NPM1, FLT3, DNMT3A, NRAS"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clotting, uric acid, potassium and phosphate",
+          "cells": [
+            {
+              "text": "Before treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_monocytic_leukaemia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute promyelocytic leukaemia",
+          "cells": [
+            {
+              "text": "Rule out the same day"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_monocytic_leukaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Strong chemotherapy, with a FLT3 blocker if FLT3 is changed",
+          "cells": [
+            {
+              "text": "Fit people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Transplant",
+          "cells": [
+            {
+              "text": "By risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

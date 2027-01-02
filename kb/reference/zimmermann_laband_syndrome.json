@@ -1,0 +1,139 @@
+{
+  "id": "zimmermann_laband_syndrome",
+  "name": "Zimmermann-Laband syndrome",
+  "hyTerms": [
+    "Digit X-rays",
+    "Dental examination",
+    "Gene panel",
+    "Gingival fibromatosis with hypertrichosis",
+    "Juvenile hyaline fibromatosis",
+    "Gum overgrowth from phenytoin, ciclosporin or nifedipine",
+    "Good mouth care",
+    "Gum surgery",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Laband syndrome",
+    "gingival fibromatosis with abnormal fingers"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Laband Syndrome. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child whose gums grow over the teeth",
+      "Small or missing nails on thumbs and great toes, with long slender fingers",
+      "Thick nose and ears, excess hair, and a large liver or spleen in some"
+    ],
+    "pathophysiology": "Usually autosomal dominant.",
+    "additionalDifferentials": [
+      "Gingival fibromatosis with hypertrichosis",
+      "Juvenile hyaline fibromatosis",
+      "Gum overgrowth from phenytoin, ciclosporin or nifedipine"
+    ],
+    "additionalInvestigations": [
+      "Digit X-rays: Support the diagnosis",
+      "Dental examination: Overgrown gums as milk teeth come through",
+      "Gene panel"
+    ],
+    "redFlags": [
+      "Trouble with chewing, swallowing or breathing"
+    ],
+    "prognosis": "Thinking ranges from normal to severely affected. Gums often grow back after surgery.",
+    "pitfalls": [
+      "Putting gum overgrowth down to a medicine without looking at the nails"
+    ],
+    "management": [
+      "Good mouth care",
+      "Gum surgery: Often has to be repeated",
+      "Seizure medicine: If needed",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Laband Syndrome. NORD, 2008. https://rarediseases.org/rare-diseases/laband-syndrome/"
+    ],
+    "crossLinks": [
+      "gingival_enlargement"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Laband Syndrome. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/laband-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "zimmermann_laband_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Digit X-rays",
+          "cells": [
+            {
+              "text": "Support the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental examination",
+          "cells": [
+            {
+              "text": "Overgrown gums as milk teeth come through"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "zimmermann_laband_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gum surgery",
+          "cells": [
+            {
+              "text": "Often has to be repeated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

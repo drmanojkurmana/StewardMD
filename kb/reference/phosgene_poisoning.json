@@ -1,0 +1,130 @@
+{
+  "id": "phosgene_poisoning",
+  "name": "Phosgene poisoning",
+  "hyTerms": [
+    "Oxygen level and chest X-ray, repeated",
+    "Blood gas",
+    "Eye exam",
+    "Chlorine or nitrogen dioxide inhalation",
+    "Heart failure",
+    "Pneumonia",
+    "Remove from exposure, strip and wash",
+    "Strict rest and watch for up to 48 hours",
+    "Oxygen and lung-protective ventilation",
+    "No antidote"
+  ],
+  "aliases": [
+    "phosgene inhalation injury"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Medical Management Guidelines for Phosgene. ATSDR, CDC",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Well after the exposure, then lung failure 30 minutes to 48 hours later",
+      "Smells of cut hay, but smell is no safe warning",
+      "Forms when chlorinated solvents burn or during welding of cleaned metal"
+    ],
+    "pathophysiology": "Reacts deep in the lung and makes the air sacs leak.",
+    "additionalDifferentials": [
+      "Chlorine or nitrogen dioxide inhalation",
+      "Heart failure",
+      "Pneumonia"
+    ],
+    "additionalInvestigations": [
+      "Oxygen level and chest X-ray, repeated: Early films can be normal",
+      "Blood gas",
+      "Eye exam: Splash"
+    ],
+    "redFlags": [
+      "Any breathlessness in the first 48 hours",
+      "Falling oxygen on effort"
+    ],
+    "prognosis": "Those who pass 48 hours usually recover. Some keep irritable airways.",
+    "pitfalls": [
+      "Sending a well person home after one normal X-ray"
+    ],
+    "management": [
+      "Remove from exposure, strip and wash",
+      "Strict rest and watch for up to 48 hours",
+      "Oxygen and lung-protective ventilation: Lung oedema",
+      "No antidote"
+    ],
+    "references": [
+      "Medical Management Guidelines for Phosgene. ATSDR, CDC. https://wwwn.cdc.gov/tsp/MMG/MMGDetails.aspx?mmgid=1201&toxid=182"
+    ],
+    "crossLinks": [
+      "ards"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Medical Management Guidelines for Phosgene. ATSDR, CDC",
+      "kind": "web",
+      "url": "https://wwwn.cdc.gov/tsp/MMG/MMGDetails.aspx?mmgid=1201&toxid=182"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "phosgene_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Oxygen level and chest X-ray, repeated",
+          "cells": [
+            {
+              "text": "Early films can be normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye exam",
+          "cells": [
+            {
+              "text": "Splash"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "phosgene_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oxygen and lung-protective ventilation",
+          "cells": [
+            {
+              "text": "Lung oedema"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

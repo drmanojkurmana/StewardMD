@@ -1,0 +1,172 @@
+{
+  "id": "congestive_hepatopathy",
+  "name": "Congestive hepatopathy",
+  "hyTerms": [
+    "Liver tests",
+    "Echocardiogram",
+    "Doppler ultrasound",
+    "Hepatic vein pressure and biopsy",
+    "Budd-Chiari syndrome",
+    "Constrictive pericarditis",
+    "Hypoxic hepatitis",
+    "Other cirrhosis",
+    "Treat the heart failure",
+    "Diuretics",
+    "Liver cancer checks",
+    "Heart or heart-liver transplant"
+  ],
+  "aliases": [
+    "nutmeg liver",
+    "cardiac liver",
+    "cardiac cirrhosis"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Cardiology",
+  "specialty": "Hepatology / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congestive Hepatopathy. International Journal of Molecular Sciences, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Right heart failure with a full, tender liver",
+      "Often silent for years",
+      "Common after Fontan surgery and with valve disease",
+      "Ascites does not prove cirrhosis"
+    ],
+    "pathophysiology": "High venous pressure backs up into the centre of each liver lobule, and scar later joins the central veins.",
+    "additionalDifferentials": [
+      "Budd-Chiari syndrome",
+      "Constrictive pericarditis",
+      "Hypoxic hepatitis",
+      "Other cirrhosis"
+    ],
+    "additionalInvestigations": [
+      "Liver tests: Normal or mildly raised; a poor guide to stage",
+      "Echocardiogram: Right heart function",
+      "Doppler ultrasound: Wide hepatic veins",
+      "Hepatic vein pressure and biopsy: Before transplant decisions"
+    ],
+    "redFlags": [
+      "Very high ALT after low blood pressure",
+      "New liver mass"
+    ],
+    "prognosis": "Set mainly by the heart disease.",
+    "pitfalls": [
+      "Labelling it cirrhosis and missing the heart",
+      "Missing constrictive pericarditis, which is curable"
+    ],
+    "management": [
+      "Treat the heart failure: No specific liver medicine",
+      "Diuretics",
+      "Liver cancer checks: Advanced scar, above all after Fontan",
+      "Heart or heart-liver transplant: Selected"
+    ],
+    "references": [
+      "Congestive Hepatopathy. International Journal of Molecular Sciences, 2020. https://www.mdpi.com/1422-0067/21/24/9420"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congestive Hepatopathy. International Journal of Molecular Sciences, 2020",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1422-0067/21/24/9420"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congestive_hepatopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Liver tests",
+          "cells": [
+            {
+              "text": "Normal or mildly raised; a poor guide to stage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Right heart function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Doppler ultrasound",
+          "cells": [
+            {
+              "text": "Wide hepatic veins"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hepatic vein pressure and biopsy",
+          "cells": [
+            {
+              "text": "Before transplant decisions"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congestive_hepatopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the heart failure",
+          "cells": [
+            {
+              "text": "No specific liver medicine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver cancer checks",
+          "cells": [
+            {
+              "text": "Advanced scar, above all after Fontan"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart or heart-liver transplant",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

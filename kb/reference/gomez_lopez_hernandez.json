@@ -1,0 +1,118 @@
+{
+  "id": "gomez_lopez_hernandez",
+  "name": "Gómez-López-Hernández syndrome",
+  "hyTerms": [
+    "MRI brain",
+    "Lift the hair and look",
+    "Corneal feeling test",
+    "Isolated rhombencephalosynapsis",
+    "VACTERL association",
+    "Aplasia cutis",
+    "Alopecia areata",
+    "Lubricate and protect the cornea",
+    "Physiotherapy",
+    "Development support"
+  ],
+  "aliases": [
+    "cerebellotrigeminal dermal dysplasia"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gomez-Lopez-Hernandez syndrome: reappraisal of the diagnostic criteria. European Journal of Pediatrics, 2010",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Two bald patches, one on each side of the scalp, with a fused cerebellum",
+      "Loss of feeling on the face and scarred corneas in some",
+      "Unsteadiness varies"
+    ],
+    "pathophysiology": "Cause unknown. All cases so far have been single in a family.",
+    "additionalDifferentials": [
+      "Isolated rhombencephalosynapsis",
+      "VACTERL association",
+      "Aplasia cutis",
+      "Alopecia areata"
+    ],
+    "additionalInvestigations": [
+      "MRI brain: The two halves of the cerebellum are joined",
+      "Lift the hair and look: Patches are easily hidden",
+      "Corneal feeling test: Loss puts the eye at risk"
+    ],
+    "redFlags": [
+      "Red or cloudy eye in a child who feels no pain"
+    ],
+    "prognosis": "The reference does not describe the course.",
+    "pitfalls": [
+      "Taking the bald patches for alopecia areata"
+    ],
+    "management": [
+      "Lubricate and protect the cornea",
+      "Physiotherapy",
+      "Development support"
+    ],
+    "references": [
+      "Gomez-Lopez-Hernandez syndrome: reappraisal of the diagnostic criteria. European Journal of Pediatrics, 2010. https://link.springer.com/article/10.1007/s00431-010-1259-7"
+    ],
+    "crossLinks": [
+      "neurotrophic_keratopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gomez-Lopez-Hernandez syndrome: reappraisal of the diagnostic criteria. European Journal of Pediatrics, 2010",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s00431-010-1259-7"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gomez_lopez_hernandez-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "The two halves of the cerebellum are joined"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lift the hair and look",
+          "cells": [
+            {
+              "text": "Patches are easily hidden"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal feeling test",
+          "cells": [
+            {
+              "text": "Loss puts the eye at risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

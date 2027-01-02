@@ -1,0 +1,147 @@
+{
+  "id": "pituicytoma",
+  "name": "Pituicytoma",
+  "hyTerms": [
+    "MRI pituitary",
+    "Pituitary hormones",
+    "Visual fields",
+    "Tissue",
+    "Pituitary adenoma",
+    "Craniopharyngioma",
+    "Meningioma",
+    "Surgery",
+    "Hormone replacement",
+    "MRI follow-up for years"
+  ],
+  "aliases": [
+    "posterior pituitary tumour",
+    "tumour of the neurohypophysis"
+  ],
+  "class": "neoplastic",
+  "system": "Endocrinology / Neurosurgery",
+  "specialty": "Neurosurgery / Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Clinical features, radiological profiles, pathological features and surgical outcomes of pituicytomas. Military Medical Research, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Middle-aged adult with failing vision, headache or hormone trouble",
+      "On scans it passes for a pituitary adenoma",
+      "Bleeds heavily at surgery"
+    ],
+    "pathophysiology": "Slow tumour of support cells in the posterior pituitary or its stalk.",
+    "additionalDifferentials": [
+      "Pituitary adenoma",
+      "Craniopharyngioma",
+      "Meningioma"
+    ],
+    "additionalInvestigations": [
+      "MRI pituitary: Sharp edge, enhances, often above the sella",
+      "Pituitary hormones: Prolactin may be mildly high",
+      "Visual fields",
+      "Tissue: Only sure way"
+    ],
+    "redFlags": [
+      "Rapid loss of sight",
+      "Thirst and large urine volumes after surgery"
+    ],
+    "prognosis": "Grew again in 4 of 11 in one series, mostly after partial removal.",
+    "pitfalls": [
+      "No plan for bleeding in theatre"
+    ],
+    "management": [
+      "Surgery: Full removal gives the best control",
+      "Hormone replacement: Often needed afterwards",
+      "MRI follow-up for years"
+    ],
+    "references": [
+      "Clinical features, radiological profiles, pathological features and surgical outcomes of pituicytomas. Military Medical Research, 2021. https://link.springer.com/article/10.1186/s40779-021-00332-5"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Clinical features, radiological profiles, pathological features and surgical outcomes of pituicytomas. Military Medical Research, 2021",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s40779-021-00332-5"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pituicytoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI pituitary",
+          "cells": [
+            {
+              "text": "Sharp edge, enhances, often above the sella"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pituitary hormones",
+          "cells": [
+            {
+              "text": "Prolactin may be mildly high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tissue",
+          "cells": [
+            {
+              "text": "Only sure way"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pituicytoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Full removal gives the best control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hormone replacement",
+          "cells": [
+            {
+              "text": "Often needed afterwards"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ascher_syndrome",
+  "name": "Ascher syndrome",
+  "hyTerms": [
+    "Look at the lip on smiling",
+    "Thyroid tests and ultrasound",
+    "Kidney tests",
+    "Angioedema",
+    "Heart or kidney disease with swelling",
+    "Ehlers-Danlos syndrome",
+    "Isolated double lip",
+    "Lip surgery",
+    "Eyelid surgery",
+    "Thyroid follow-up"
+  ],
+  "aliases": [
+    "double lip with blepharochalasis",
+    "Laffer-Ascher syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Ophthalmology",
+  "specialty": "Oculoplastics / Maxillofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ascher Syndrome: Report of a Case with Early Manifestations. Craniomaxillofacial Trauma & Reconstruction, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Upper lip with an extra fold that shows on smiling, plus loose thin upper lids after bouts of swelling",
+      "Begins around puberty",
+      "Painless goitre with normal thyroid function in a minority"
+    ],
+    "pathophysiology": "Cause unknown. Dominant inheritance has been suggested.",
+    "additionalDifferentials": [
+      "Angioedema",
+      "Heart or kidney disease with swelling",
+      "Ehlers-Danlos syndrome",
+      "Isolated double lip"
+    ],
+    "additionalInvestigations": [
+      "Look at the lip on smiling: Diagnosis is clinical",
+      "Thyroid tests and ultrasound: Usually normal function",
+      "Kidney tests: To explain swelling"
+    ],
+    "redFlags": [
+      "Sudden lip or tongue swelling with hard breathing: this is angioedema, not Ascher syndrome"
+    ],
+    "prognosis": "Harmless, though it can distress the person.",
+    "pitfalls": [
+      "Treating each swelling as allergy for years"
+    ],
+    "management": [
+      "Lip surgery: If it troubles speech, chewing or looks",
+      "Eyelid surgery: Wait up to a year after the last swelling",
+      "Thyroid follow-up"
+    ],
+    "references": [
+      "Ascher Syndrome: Report of a Case with Early Manifestations. Craniomaxillofacial Trauma & Reconstruction, 2015. https://www.mdpi.com/1943-3883/8/2/i2f150"
+    ],
+    "crossLinks": [
+      "blepharochalasis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ascher Syndrome: Report of a Case with Early Manifestations. Craniomaxillofacial Trauma & Reconstruction, 2015",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1943-3883/8/2/i2f150"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ascher_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the lip on smiling",
+          "cells": [
+            {
+              "text": "Diagnosis is clinical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid tests and ultrasound",
+          "cells": [
+            {
+              "text": "Usually normal function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney tests",
+          "cells": [
+            {
+              "text": "To explain swelling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ascher_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lip surgery",
+          "cells": [
+            {
+              "text": "If it troubles speech, chewing or looks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eyelid surgery",
+          "cells": [
+            {
+              "text": "Wait up to a year after the last swelling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

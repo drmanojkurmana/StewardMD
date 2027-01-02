@@ -1,0 +1,147 @@
+{
+  "id": "yunis_varon_syndrome",
+  "name": "Yunis-Varon syndrome",
+  "hyTerms": [
+    "Skeletal X-rays",
+    "MRI brain",
+    "Echocardiogram",
+    "FIG4 gene test",
+    "Cleidocranial dysplasia",
+    "Hypophosphatasia",
+    "Pyknodysostosis",
+    "Supportive and palliative care planning",
+    "Feeding support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "FIG4-related cleidocranial dysplasia with absent thumbs"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Identification and splicing analysis of the first deep intronic FIG4 variant causing Yunis-Varon syndrome. Frontiers in Genetics, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn with soft skull bones, small collar bones and small or absent thumbs and great toes",
+      "Floppy, poor swallowing and brain malformation",
+      "Heart disease in some"
+    ],
+    "pathophysiology": "Autosomal recessive complete loss of FIG4.",
+    "additionalDifferentials": [
+      "Cleidocranial dysplasia",
+      "Hypophosphatasia",
+      "Pyknodysostosis"
+    ],
+    "additionalInvestigations": [
+      "Skeletal X-rays: Poor clavicles, pelvis and thumbs, fractures",
+      "MRI brain: Wide ventricles, Dandy-Walker malformation",
+      "Echocardiogram: Thick ventricle or Fallot's tetralogy",
+      "FIG4 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Breathing or feeding failure in the newborn"
+    ],
+    "prognosis": "Poor. Severe cases often die in infancy.",
+    "pitfalls": [
+      "Calling it cleidocranial dysplasia without noticing the thumbs"
+    ],
+    "management": [
+      "Supportive and palliative care planning",
+      "Feeding support",
+      "Genetic counselling: Prenatal test possible once the change is known"
+    ],
+    "references": [
+      "Identification and splicing analysis of the first deep intronic FIG4 variant causing Yunis-Varon syndrome. Frontiers in Genetics, 2025. https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2025.1624122/full"
+    ],
+    "crossLinks": [
+      "cleidocranial_dysplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Identification and splicing analysis of the first deep intronic FIG4 variant causing Yunis-Varon syndrome. Frontiers in Genetics, 2025",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2025.1624122/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "yunis_varon_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skeletal X-rays",
+          "cells": [
+            {
+              "text": "Poor clavicles, pelvis and thumbs, fractures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Wide ventricles, Dandy-Walker malformation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Thick ventricle or Fallot's tetralogy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FIG4 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "yunis_varon_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Prenatal test possible once the change is known"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

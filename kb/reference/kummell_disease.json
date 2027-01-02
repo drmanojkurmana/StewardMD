@@ -1,0 +1,139 @@
+{
+  "id": "kummell_disease",
+  "name": "Kümmell disease",
+  "hyTerms": [
+    "CT or X-ray bent back",
+    "MRI",
+    "Bone density, vitamin D and calcium",
+    "Metastasis or myeloma",
+    "Spinal tuberculosis or discitis",
+    "Fresh osteoporotic fracture",
+    "Vertebroplasty or kyphoplasty",
+    "Decompression and fixation",
+    "Treat osteoporosis"
+  ],
+  "aliases": [
+    "delayed vertebral collapse",
+    "vertebral body osteonecrosis",
+    "intravertebral cleft"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Spine",
+  "specialty": "Spine Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bilateral pedicle anchoring technique with percutaneous vertebroplasty for the treatment of Kummell's disease. Frontiers in Surgery, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Older person, mostly a woman, with severe lasting back pain after an osteoporotic spine fracture",
+      "The break never heals, so the vertebra stays unstable",
+      "Seen in 7 to 37% of osteoporotic compression fractures"
+    ],
+    "pathophysiology": "The broken bone fails to heal and dies, so a moving cleft forms inside it.",
+    "additionalDifferentials": [
+      "Metastasis or myeloma",
+      "Spinal tuberculosis or discitis",
+      "Fresh osteoporotic fracture"
+    ],
+    "additionalInvestigations": [
+      "CT or X-ray bent back: Gas-filled cleft",
+      "MRI: Dark cleft on T1",
+      "Bone density, vitamin D and calcium"
+    ],
+    "redFlags": [
+      "Weak legs or bladder trouble",
+      "Fever or known cancer"
+    ],
+    "prognosis": "Bed rest and painkillers rarely settle it.",
+    "pitfalls": [
+      "No repeat film when pain returns weeks after a 'healed' fracture"
+    ],
+    "management": [
+      "Vertebroplasty or kyphoplasty: Pain without cord pressure; cement can leak or loosen",
+      "Decompression and fixation: Cord pressure",
+      "Treat osteoporosis"
+    ],
+    "references": [
+      "Bilateral pedicle anchoring technique with percutaneous vertebroplasty for the treatment of Kummell's disease. Frontiers in Surgery, 2023. https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2023.1061498/full"
+    ],
+    "crossLinks": [
+      "osteoporosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bilateral pedicle anchoring technique with percutaneous vertebroplasty for the treatment of Kummell's disease. Frontiers in Surgery, 2023",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2023.1061498/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kummell_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or X-ray bent back",
+          "cells": [
+            {
+              "text": "Gas-filled cleft"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Dark cleft on T1"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kummell_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Vertebroplasty or kyphoplasty",
+          "cells": [
+            {
+              "text": "Pain without cord pressure; cement can leak or loosen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Decompression and fixation",
+          "cells": [
+            {
+              "text": "Cord pressure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

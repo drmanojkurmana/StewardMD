@@ -1,0 +1,154 @@
+{
+  "id": "human_metapneumovirus",
+  "name": "Human metapneumovirus infection",
+  "hyTerms": [
+    "No test in mild illness",
+    "PCR of a nose swab",
+    "Oxygen level",
+    "RSV infection",
+    "Influenza",
+    "COVID-19",
+    "Parainfluenza croup",
+    "Bacterial pneumonia",
+    "Fluids, rest and fever relief",
+    "Oxygen and hospital care",
+    "Treat the asthma or COPD attack",
+    "Hand washing and staying home when ill"
+  ],
+  "aliases": [
+    "hMPV infection",
+    "HMPV"
+  ],
+  "class": "infective",
+  "system": "Infectious Disease / Respiratory",
+  "specialty": "Paediatrics / Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "About Human Metapneumovirus. CDC, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cough, fever, blocked nose and wheeze in winter and spring",
+      "Young children, older adults and people with weak immunity get worst",
+      "Looks the same as RSV"
+    ],
+    "pathophysiology": "Virus spread by droplets, close contact and surfaces.",
+    "additionalDifferentials": [
+      "RSV infection",
+      "Influenza",
+      "COVID-19",
+      "Parainfluenza croup",
+      "Bacterial pneumonia"
+    ],
+    "additionalInvestigations": [
+      "No test in mild illness",
+      "PCR of a nose swab: Preferred test",
+      "Oxygen level: Breathless person"
+    ],
+    "redFlags": [
+      "Fast breathing, chest drawing in or poor feeding",
+      "Low oxygen",
+      "Worsening asthma or COPD"
+    ],
+    "prognosis": "Most recover without treatment.",
+    "pitfalls": [
+      "Antibiotics for a viral illness"
+    ],
+    "management": [
+      "Fluids, rest and fever relief: No antiviral",
+      "Oxygen and hospital care: Severe",
+      "Treat the asthma or COPD attack",
+      "Hand washing and staying home when ill: No vaccine"
+    ],
+    "references": [
+      "About Human Metapneumovirus. CDC, 2026. https://www.cdc.gov/human-metapneumovirus/about/index.html"
+    ],
+    "crossLinks": [
+      "bronchiolitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "About Human Metapneumovirus. CDC, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/human-metapneumovirus/about/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "human_metapneumovirus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PCR of a nose swab",
+          "cells": [
+            {
+              "text": "Preferred test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oxygen level",
+          "cells": [
+            {
+              "text": "Breathless person"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "human_metapneumovirus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids, rest and fever relief",
+          "cells": [
+            {
+              "text": "No antiviral"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oxygen and hospital care",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand washing and staying home when ill",
+          "cells": [
+            {
+              "text": "No vaccine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

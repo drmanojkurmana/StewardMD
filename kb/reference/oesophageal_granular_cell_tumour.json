@@ -1,0 +1,132 @@
+{
+  "id": "oesophageal_granular_cell_tumour",
+  "name": "Oesophageal granular cell tumour",
+  "hyTerms": [
+    "Endoscopy with deep biopsy",
+    "Endoscopic ultrasound",
+    "Leiomyoma",
+    "GIST",
+    "Papilloma",
+    "Squamous cancer",
+    "Endoscopic removal",
+    "Watch"
+  ],
+  "aliases": [
+    "granular cell tumor of the esophagus"
+  ],
+  "class": "neoplastic",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Endoscopic resection for esophageal granular cell tumors: report of 62 cases. BMC Gastroenterology, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small yellow-white bump seen by chance at endoscopy",
+      "Adult near 50; middle or lower oesophagus",
+      "A dip in the middle can make it look like a molar tooth"
+    ],
+    "pathophysiology": "Benign tumour of nerve sheath cells packed with granules.",
+    "additionalDifferentials": [
+      "Leiomyoma",
+      "GIST",
+      "Papilloma",
+      "Squamous cancer"
+    ],
+    "additionalInvestigations": [
+      "Endoscopy with deep biopsy: S-100 positive granular cells",
+      "Endoscopic ultrasound: Depth before removal"
+    ],
+    "redFlags": [
+      "Rapid growth, ulcer or size over a few centimetres"
+    ],
+    "prognosis": "Nearly always benign. None returned over about 8 years in one series of 62.",
+    "pitfalls": [
+      "Calling surface changes above it squamous cancer"
+    ],
+    "management": [
+      "Endoscopic removal: Large, growing or causing symptoms",
+      "Watch: Small and silent"
+    ],
+    "references": [
+      "Endoscopic resection for esophageal granular cell tumors: report of 62 cases. BMC Gastroenterology, 2024. https://link.springer.com/article/10.1186/s12876-024-03492-5"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Endoscopic resection for esophageal granular cell tumors: report of 62 cases. BMC Gastroenterology, 2024",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s12876-024-03492-5"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oesophageal_granular_cell_tumour-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopy with deep biopsy",
+          "cells": [
+            {
+              "text": "S-100 positive granular cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic ultrasound",
+          "cells": [
+            {
+              "text": "Depth before removal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oesophageal_granular_cell_tumour-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopic removal",
+          "cells": [
+            {
+              "text": "Large, growing or causing symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch",
+          "cells": [
+            {
+              "text": "Small and silent"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

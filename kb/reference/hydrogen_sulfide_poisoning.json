@@ -1,0 +1,145 @@
+{
+  "id": "hydrogen_sulfide_poisoning",
+  "name": "Hydrogen sulphide poisoning",
+  "hyTerms": [
+    "Diagnose from the scene",
+    "Blood gas and lactate",
+    "ECG and chest X-ray",
+    "Cyanide poisoning",
+    "Carbon monoxide poisoning",
+    "Lack of oxygen in a closed space",
+    "Methane exposure",
+    "Rescue only with breathing apparatus and a line",
+    "High-flow oxygen and ventilation",
+    "Nitrite",
+    "Wash eyes and skin",
+    "Watch for late lung oedema"
+  ],
+  "aliases": [
+    "hydrogen sulfide poisoning",
+    "sewer gas poisoning",
+    "H2S poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Medical Management Guidelines for Hydrogen Sulfide. ATSDR, CDC",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden collapse in a sewer, manure pit, well or oil site",
+      "Rotten egg smell fades as the nose tires, so no smell is not safe",
+      "Would-be rescuers often die too"
+    ],
+    "pathophysiology": "Blocks the cell's use of oxygen, as cyanide does, and burns eyes and lungs.",
+    "additionalDifferentials": [
+      "Cyanide poisoning",
+      "Carbon monoxide poisoning",
+      "Lack of oxygen in a closed space",
+      "Methane exposure"
+    ],
+    "additionalInvestigations": [
+      "Diagnose from the scene: Do not wait for a test",
+      "Blood gas and lactate",
+      "ECG and chest X-ray: Lung oedema can come up to 72 hours later"
+    ],
+    "redFlags": [
+      "Several people down in one place: do not enter without breathing apparatus"
+    ],
+    "prognosis": "Full recovery, or lasting brain or heart damage after a long collapse.",
+    "pitfalls": [
+      "Entering to rescue without an air supply",
+      "Delaying ventilation to give nitrite"
+    ],
+    "management": [
+      "Rescue only with breathing apparatus and a line",
+      "High-flow oxygen and ventilation: Main treatment",
+      "Nitrite: Benefit unproven; specialist advice",
+      "Wash eyes and skin",
+      "Watch for late lung oedema"
+    ],
+    "references": [
+      "Medical Management Guidelines for Hydrogen Sulfide. ATSDR, CDC. https://wwwn.cdc.gov/tsp/MMG/MMGDetails.aspx?mmgid=385&toxid=67"
+    ],
+    "crossLinks": [
+      "cyanide_poisoning"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Medical Management Guidelines for Hydrogen Sulfide. ATSDR, CDC",
+      "kind": "web",
+      "url": "https://wwwn.cdc.gov/tsp/MMG/MMGDetails.aspx?mmgid=385&toxid=67"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hydrogen_sulfide_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Diagnose from the scene",
+          "cells": [
+            {
+              "text": "Do not wait for a test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG and chest X-ray",
+          "cells": [
+            {
+              "text": "Lung oedema can come up to 72 hours later"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hydrogen_sulfide_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "High-flow oxygen and ventilation",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nitrite",
+          "cells": [
+            {
+              "text": "Benefit unproven; specialist advice"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "hydroxychloroquine_retinopathy",
+  "name": "Hydroxychloroquine retinopathy",
+  "hyTerms": [
+    "OCT",
+    "Wide autofluorescence",
+    "Visual field or multifocal ERG",
+    "Kidney function",
+    "Age-related macular degeneration",
+    "Stargardt disease",
+    "Cone dystrophy",
+    "Central serous retinopathy",
+    "Yearly checks after five years",
+    "Stop once damage is confirmed",
+    "Dose by body weight and kidney function"
+  ],
+  "aliases": [
+    "chloroquine retinopathy",
+    "bull's eye maculopathy from hydroxychloroquine"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Optical Coherence Tomography and Angiography in Hydroxychloroquine Retinopathy: A Narrative Review. Diagnostics, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "No symptoms until damage is done, then blind spots near the centre and changed colours",
+      "Risk rises with daily dose for body weight, years of use, kidney disease and tamoxifen",
+      "Some Asian people show damage further out"
+    ],
+    "pathophysiology": "The drug binds to pigment under the retina and harms the light cells.",
+    "additionalDifferentials": [
+      "Age-related macular degeneration",
+      "Stargardt disease",
+      "Cone dystrophy",
+      "Central serous retinopathy"
+    ],
+    "additionalInvestigations": [
+      "OCT: Yearly; thinning beside the fovea",
+      "Wide autofluorescence: Yearly with OCT",
+      "Visual field or multifocal ERG: Confirm",
+      "Kidney function: Sets the dose"
+    ],
+    "redFlags": [
+      "New blind spot or trouble reading"
+    ],
+    "prognosis": "Damage is permanent and can go on after stopping.",
+    "pitfalls": [
+      "Waiting for a bull's eye to appear",
+      "Stopping the drug in lupus on a weak test, without the rheumatologist"
+    ],
+    "management": [
+      "Yearly checks after five years: From the start if high risk",
+      "Stop once damage is confirmed: Agree with the prescriber",
+      "Dose by body weight and kidney function"
+    ],
+    "references": [
+      "Optical Coherence Tomography and Angiography in Hydroxychloroquine Retinopathy: A Narrative Review. Diagnostics, 2026. https://www.mdpi.com/2075-4418/16/3/463"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Optical Coherence Tomography and Angiography in Hydroxychloroquine Retinopathy: A Narrative Review. Diagnostics, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2075-4418/16/3/463"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hydroxychloroquine_retinopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "OCT",
+          "cells": [
+            {
+              "text": "Yearly; thinning beside the fovea"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wide autofluorescence",
+          "cells": [
+            {
+              "text": "Yearly with OCT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Visual field or multifocal ERG",
+          "cells": [
+            {
+              "text": "Confirm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney function",
+          "cells": [
+            {
+              "text": "Sets the dose"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hydroxychloroquine_retinopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Yearly checks after five years",
+          "cells": [
+            {
+              "text": "From the start if high risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop once damage is confirmed",
+          "cells": [
+            {
+              "text": "Agree with the prescriber"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

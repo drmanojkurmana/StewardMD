@@ -1,0 +1,172 @@
+{
+  "id": "lig4_syndrome",
+  "name": "LIG4 syndrome",
+  "hyTerms": [
+    "Blood count and lymphocyte subsets",
+    "Immunoglobulins",
+    "Radiosensitivity test on fibroblasts",
+    "LIG4 gene test",
+    "Nijmegen breakage syndrome",
+    "Cernunnos-XLF deficiency",
+    "Fanconi anaemia",
+    "Seckel syndrome",
+    "Infection prevention and immunoglobulin",
+    "Stem cell transplant with gentle conditioning",
+    "Avoid radiation",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "DNA ligase IV deficiency",
+    "ligase IV syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Immunology / Genetics",
+  "specialty": "Clinical Immunology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DNA ligase IV syndrome; a review. Orphanet Journal of Rare Diseases, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very small head, short stature and a bird-like face with low lymphocytes",
+      "Repeated infections and marrow failure",
+      "Cells are damaged by radiation far more than normal"
+    ],
+    "pathophysiology": "Autosomal recessive LIG4 change. Double breaks in DNA are not joined.",
+    "additionalDifferentials": [
+      "Nijmegen breakage syndrome",
+      "Cernunnos-XLF deficiency",
+      "Fanconi anaemia",
+      "Seckel syndrome: Cells are not radiosensitive in the ATR type"
+    ],
+    "additionalInvestigations": [
+      "Blood count and lymphocyte subsets: Low T and B cells, low platelets or marrow failure",
+      "Immunoglobulins: Low IgG, often high IgM",
+      "Radiosensitivity test on fibroblasts: Abnormal",
+      "LIG4 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Fever with low counts",
+      "Swollen nodes: lymphoma"
+    ],
+    "prognosis": "Variable. Lymphoma risk rises with time.",
+    "pitfalls": [
+      "Radiation or standard transplant conditioning",
+      "Repeated CT scans"
+    ],
+    "management": [
+      "Infection prevention and immunoglobulin",
+      "Stem cell transplant with gentle conditioning: Corrects immunity, not growth or learning",
+      "Avoid radiation",
+      "Genetic counselling"
+    ],
+    "references": [
+      "DNA ligase IV syndrome; a review. Orphanet Journal of Rare Diseases, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5055698/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DNA ligase IV syndrome; a review. Orphanet Journal of Rare Diseases, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5055698/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lig4_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and lymphocyte subsets",
+          "cells": [
+            {
+              "text": "Low T and B cells, low platelets or marrow failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunoglobulins",
+          "cells": [
+            {
+              "text": "Low IgG, often high IgM"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiosensitivity test on fibroblasts",
+          "cells": [
+            {
+              "text": "Abnormal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LIG4 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lig4_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Seckel syndrome",
+          "cells": [
+            {
+              "text": "Cells are not radiosensitive in the ATR type"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lig4_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stem cell transplant with gentle conditioning",
+          "cells": [
+            {
+              "text": "Corrects immunity, not growth or learning"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

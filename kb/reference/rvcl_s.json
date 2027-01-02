@@ -1,0 +1,168 @@
+{
+  "id": "rvcl_s",
+  "name": "Retinal vasculopathy with cerebral leukoencephalopathy",
+  "hyTerms": [
+    "Retinal angiogram",
+    "MRI brain",
+    "CT brain",
+    "Creatinine, urine protein and liver tests",
+    "TREX1 gene test",
+    "Multiple sclerosis",
+    "Cerebral vasculitis",
+    "Brain tumour",
+    "Diabetic or hypertensive retinopathy",
+    "CADASIL",
+    "No medicine stops the disease",
+    "Short steroid course",
+    "Blood pressure, kidney and eye care",
+    "Clot-busting medicine"
+  ],
+  "aliases": [
+    "RVCL-S",
+    "TREX1 vasculopathy",
+    "cerebroretinal vasculopathy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Ophthalmology",
+  "specialty": "Neurology / Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Retinal Vasculopathy with Cerebral Leukoencephalopathy and Systemic manifestations: An update. Cerebral Circulation - Cognition and Behavior, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Adult in the 30s to 50s with failing sight, then strokes, migraine or mental decline",
+      "Raynaud's phenomenon may be the first sign, at about 20",
+      "Brain lesions can look like a tumour",
+      "Kidney disease in a third to a half, and liver enzymes are often mildly raised"
+    ],
+    "pathophysiology": "Autosomal dominant TREX1 change cuts short the end of the protein and harms small vessels.",
+    "additionalDifferentials": [
+      "Multiple sclerosis",
+      "Cerebral vasculitis",
+      "Brain tumour",
+      "Diabetic or hypertensive retinopathy",
+      "CADASIL"
+    ],
+    "additionalInvestigations": [
+      "Retinal angiogram: Vascular retinopathy",
+      "MRI brain: White matter lesions that enhance for a long time",
+      "CT brain: Calcium spots",
+      "Creatinine, urine protein and liver tests",
+      "TREX1 gene test: Confirms"
+    ],
+    "redFlags": [
+      "New weakness or sudden loss of sight"
+    ],
+    "prognosis": "Mean age at death is about 53, often from pneumonia.",
+    "pitfalls": [
+      "Brain biopsy or years of immune medicines for 'vasculitis'"
+    ],
+    "management": [
+      "No medicine stops the disease",
+      "Short steroid course: Swelling around a mass-like lesion",
+      "Blood pressure, kidney and eye care",
+      "Clot-busting medicine: Not recommended",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Retinal Vasculopathy with Cerebral Leukoencephalopathy and Systemic manifestations: An update. Cerebral Circulation - Cognition and Behavior, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9616387/"
+    ],
+    "crossLinks": [
+      "cadasil"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Retinal Vasculopathy with Cerebral Leukoencephalopathy and Systemic manifestations: An update. Cerebral Circulation - Cognition and Behavior, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9616387/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "rvcl_s-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Retinal angiogram",
+          "cells": [
+            {
+              "text": "Vascular retinopathy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "White matter lesions that enhance for a long time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT brain",
+          "cells": [
+            {
+              "text": "Calcium spots"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TREX1 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rvcl_s-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Short steroid course",
+          "cells": [
+            {
+              "text": "Swelling around a mass-like lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clot-busting medicine",
+          "cells": [
+            {
+              "text": "Not recommended"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "acute_erythroid_leukaemia",
+  "name": "Acute erythroid leukaemia",
+  "hyTerms": [
+    "Blood count and film",
+    "Bone marrow",
+    "Chromosomes and TP53",
+    "B12, folate and copper",
+    "Myelodysplastic syndrome with excess blasts",
+    "TP53-mutated AML",
+    "Severe B12 or folate deficiency",
+    "Parvovirus infection",
+    "Azacitidine-type treatment or chemotherapy",
+    "Stem cell transplant",
+    "Transfusion and palliative care"
+  ],
+  "aliases": [
+    "AEL",
+    "pure erythroid leukaemia",
+    "erythroleukaemia",
+    "Di Guglielmo disease",
+    "AML M6"
+  ],
+  "class": "neoplastic",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acute Erythroid Leukemia: From Molecular Biology to Clinical Outcomes. International Journal of Molecular Sciences, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Older adult, median age about 67, with pallor, fever and a large spleen",
+      "Few or no blasts in the blood although the marrow is full of early red cells",
+      "About 2% of acute myeloid leukaemia"
+    ],
+    "pathophysiology": "Red cell precursors turn cancerous. Loss of both TP53 copies is usual.",
+    "additionalDifferentials": [
+      "Myelodysplastic syndrome with excess blasts",
+      "TP53-mutated AML",
+      "Severe B12 or folate deficiency",
+      "Parvovirus infection"
+    ],
+    "additionalInvestigations": [
+      "Blood count and film: Anaemia, nucleated red cells, few blasts",
+      "Bone marrow: Sheets of abnormal early red cells",
+      "Chromosomes and TP53: Complex changes, 5q or 7q loss",
+      "B12, folate and copper: Look-alikes"
+    ],
+    "redFlags": [
+      "Fever with low neutrophils",
+      "Bleeding"
+    ],
+    "prognosis": "Poor. Median survival is about 3 to 9 months.",
+    "pitfalls": [
+      "Diagnosing leukaemia without checking B12"
+    ],
+    "management": [
+      "Azacitidine-type treatment or chemotherapy",
+      "Stem cell transplant: Only chance of cure, after deep remission",
+      "Transfusion and palliative care"
+    ],
+    "references": [
+      "Acute Erythroid Leukemia: From Molecular Biology to Clinical Outcomes. International Journal of Molecular Sciences, 2024. https://www.mdpi.com/1422-0067/25/11/6256"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acute Erythroid Leukemia: From Molecular Biology to Clinical Outcomes. International Journal of Molecular Sciences, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1422-0067/25/11/6256"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_erythroid_leukaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and film",
+          "cells": [
+            {
+              "text": "Anaemia, nucleated red cells, few blasts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow",
+          "cells": [
+            {
+              "text": "Sheets of abnormal early red cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosomes and TP53",
+          "cells": [
+            {
+              "text": "Complex changes, 5q or 7q loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "B12, folate and copper",
+          "cells": [
+            {
+              "text": "Look-alikes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_erythroid_leukaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stem cell transplant",
+          "cells": [
+            {
+              "text": "Only chance of cure, after deep remission"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "spontaneous_haemopneumothorax",
+  "name": "Spontaneous haemopneumothorax",
+  "hyTerms": [
+    "Chest X-ray upright",
+    "CT chest",
+    "Blood count, group and crossmatch",
+    "Simple pneumothorax with a small effusion",
+    "Trauma",
+    "Aortic dissection",
+    "Lung embolism",
+    "Large chest drain, fluids and blood",
+    "Keyhole or open surgery",
+    "Watch closely"
+  ],
+  "aliases": [
+    "spontaneous hemopneumothorax"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory / Emergency",
+  "specialty": "Thoracic Surgery / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Spontaneous tension haemopneumothorax. Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Young man with sudden chest pain and breathlessness, then pallor and a fast pulse",
+      "More than 400 mL of blood with a collapsed lung",
+      "1 to 12% of spontaneous pneumothoraces"
+    ],
+    "pathophysiology": "A vessel in a torn adhesion or bulla bleeds as the lung falls away.",
+    "additionalDifferentials": [
+      "Simple pneumothorax with a small effusion",
+      "Trauma",
+      "Aortic dissection",
+      "Lung embolism"
+    ],
+    "additionalInvestigations": [
+      "Chest X-ray upright: Air over a fluid level",
+      "CT chest: Bleeding point if stable",
+      "Blood count, group and crossmatch"
+    ],
+    "redFlags": [
+      "Shock: about a third need urgent surgery",
+      "Drain that keeps filling with blood"
+    ],
+    "prognosis": "Good after surgery.",
+    "pitfalls": [
+      "Small drain and ward care while bleeding goes on"
+    ],
+    "management": [
+      "Large chest drain, fluids and blood",
+      "Keyhole or open surgery: Most need it; early if blood keeps coming",
+      "Watch closely: Stable with little blood in 24 hours"
+    ],
+    "references": [
+      "Spontaneous tension haemopneumothorax. Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine, 2008. https://link.springer.com/article/10.1186/1757-7241-16-12"
+    ],
+    "crossLinks": [
+      "pneumothorax"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Spontaneous tension haemopneumothorax. Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine, 2008",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/1757-7241-16-12"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "spontaneous_haemopneumothorax-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest X-ray upright",
+          "cells": [
+            {
+              "text": "Air over a fluid level"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest",
+          "cells": [
+            {
+              "text": "Bleeding point if stable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_haemopneumothorax-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Keyhole or open surgery",
+          "cells": [
+            {
+              "text": "Most need it; early if blood keeps coming"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch closely",
+          "cells": [
+            {
+              "text": "Stable with little blood in 24 hours"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "extraskeletal_myxoid_chondrosarcoma",
+  "name": "Extraskeletal myxoid chondrosarcoma",
+  "hyTerms": [
+    "MRI",
+    "Core biopsy at a sarcoma centre",
+    "CT chest",
+    "Haematoma",
+    "Myxoid liposarcoma",
+    "Myxofibrosarcoma",
+    "Intramuscular myxoma",
+    "Wide removal",
+    "Radiotherapy",
+    "Pazopanib or sunitinib",
+    "Long follow-up"
+  ],
+  "aliases": [
+    "EMC"
+  ],
+  "class": "neoplastic",
+  "system": "Oncology / Orthopaedics",
+  "specialty": "Sarcoma Surgery / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Extraskeletal Myxoid Chondrosarcoma: State of the Art and Current Research on Biology and Clinical Management. Cancers, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Deep, often painful lump of the thigh or limb girdle in an adult near 50, more often a man",
+      "Can be taken for a blood clot in muscle",
+      "Lungs are the usual place of spread, years later in some"
+    ],
+    "pathophysiology": "NR4A3 joins another gene, mostly EWSR1. Despite the name, it makes no true cartilage.",
+    "additionalDifferentials": [
+      "Haematoma",
+      "Myxoid liposarcoma",
+      "Myxofibrosarcoma",
+      "Intramuscular myxoma"
+    ],
+    "additionalInvestigations": [
+      "MRI: Deep mass with jelly-like signal",
+      "Core biopsy at a sarcoma centre: NR4A3 rearrangement",
+      "CT chest: Spread"
+    ],
+    "redFlags": [
+      "Lump that is deep, growing or over 5 cm"
+    ],
+    "prognosis": "Five-year survival is about 82 to 90%, yet a quarter to a half get spread in time.",
+    "pitfalls": [
+      "Draining a 'haematoma' that does not shrink"
+    ],
+    "management": [
+      "Wide removal",
+      "Radiotherapy: May improve local control",
+      "Pazopanib or sunitinib: Advanced disease",
+      "Long follow-up"
+    ],
+    "references": [
+      "Extraskeletal Myxoid Chondrosarcoma: State of the Art and Current Research on Biology and Clinical Management. Cancers, 2020. https://www.mdpi.com/2072-6694/12/9/2703"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Extraskeletal Myxoid Chondrosarcoma: State of the Art and Current Research on Biology and Clinical Management. Cancers, 2020",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/12/9/2703"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "extraskeletal_myxoid_chondrosarcoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Deep mass with jelly-like signal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Core biopsy at a sarcoma centre",
+          "cells": [
+            {
+              "text": "NR4A3 rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest",
+          "cells": [
+            {
+              "text": "Spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "extraskeletal_myxoid_chondrosarcoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "May improve local control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pazopanib or sunitinib",
+          "cells": [
+            {
+              "text": "Advanced disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

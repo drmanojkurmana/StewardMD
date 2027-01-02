@@ -1,0 +1,124 @@
+{
+  "id": "rhinolith",
+  "name": "Rhinolith",
+  "hyTerms": [
+    "Nasal endoscopy",
+    "CT sinuses",
+    "Osteoma",
+    "Calcified polyp or fungal ball",
+    "Nasal cancer",
+    "Fresh foreign body",
+    "Endoscopic removal",
+    "Treat sinusitis and repair any hole"
+  ],
+  "aliases": [
+    "nasal stone",
+    "rhinolithiasis"
+  ],
+  "class": "non_infective",
+  "system": "ENT",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Rhinolith in 43 years old woman: a case report. Discover Medicine, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Foul discharge and blockage on ONE side of the nose for months or years",
+      "A hard grey mass that feels like stone to a probe"
+    ],
+    "pathophysiology": "Calcium and magnesium salts coat a forgotten foreign body, tooth or clot.",
+    "additionalDifferentials": [
+      "Osteoma",
+      "Calcified polyp or fungal ball",
+      "Nasal cancer",
+      "Fresh foreign body"
+    ],
+    "additionalInvestigations": [
+      "Nasal endoscopy: Shows it",
+      "CT sinuses: Calcified mass and damage nearby"
+    ],
+    "redFlags": [
+      "Hole in the septum or palate",
+      "Bleeding with numb face"
+    ],
+    "prognosis": "Cured by removal.",
+    "pitfalls": [
+      "Long antibiotic courses for one-sided discharge without looking"
+    ],
+    "management": [
+      "Endoscopic removal: Break it up if large",
+      "Treat sinusitis and repair any hole"
+    ],
+    "references": [
+      "Rhinolith in 43 years old woman: a case report. Discover Medicine, 2025. https://link.springer.com/article/10.1007/s44337-025-00224-w"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Rhinolith in 43 years old woman: a case report. Discover Medicine, 2025",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s44337-025-00224-w"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "rhinolith-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nasal endoscopy",
+          "cells": [
+            {
+              "text": "Shows it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT sinuses",
+          "cells": [
+            {
+              "text": "Calcified mass and damage nearby"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rhinolith-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopic removal",
+          "cells": [
+            {
+              "text": "Break it up if large"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

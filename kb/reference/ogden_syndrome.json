@@ -1,0 +1,118 @@
+{
+  "id": "ogden_syndrome",
+  "name": "Ogden syndrome (NAA10)",
+  "hyTerms": [
+    "ECG",
+    "Echocardiogram",
+    "NAA10 gene test",
+    "Neurology and eye review",
+    "Progeria",
+    "Timothy syndrome",
+    "Sudden infant death",
+    "Heart check every year",
+    "Avoid medicines that lengthen QT",
+    "Feeding, seizure and therapy support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "NAA10-related neurodevelopmental syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ogden Syndrome. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Baby boy with an aged look, floppy skin, poor feeding and dangerous heart rhythms",
+      "Long QT on ECG",
+      "Girls range from no signs to as severe as boys"
+    ],
+    "pathophysiology": "X-linked NAA10 change.",
+    "additionalDifferentials": [
+      "Progeria",
+      "Timothy syndrome",
+      "Sudden infant death"
+    ],
+    "additionalInvestigations": [
+      "ECG: Long QT",
+      "Echocardiogram: Heart defects",
+      "NAA10 gene test: Confirms",
+      "Neurology and eye review"
+    ],
+    "redFlags": [
+      "Fainting, blue spells or collapse"
+    ],
+    "prognosis": "Severely affected boys can die in infancy. Just over 100 people were known in 2024.",
+    "pitfalls": [
+      "Not doing an ECG in a boy with delay and an aged face"
+    ],
+    "management": [
+      "Heart check every year",
+      "Avoid medicines that lengthen QT",
+      "Feeding, seizure and therapy support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Ogden Syndrome. NORD, 2024. https://rarediseases.org/rare-diseases/ogden-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ogden Syndrome. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/ogden-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ogden_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Long QT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "NAA10 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

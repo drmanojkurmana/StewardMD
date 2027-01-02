@@ -1,0 +1,179 @@
+{
+  "id": "lymphocele",
+  "name": "Lymphocele",
+  "hyTerms": [
+    "Ultrasound or CT",
+    "Aspiration",
+    "Leg Doppler",
+    "Lymphangiography",
+    "Urinoma",
+    "Seroma",
+    "Abscess",
+    "Haematoma",
+    "Leave it",
+    "Drain with sclerosant",
+    "Antibiotics and drain",
+    "Embolise the leak, or surgery"
+  ],
+  "aliases": [
+    "pelvic lymphocele",
+    "lymphocyst"
+  ],
+  "class": "non_infective",
+  "system": "Surgery / Radiology",
+  "specialty": "Urology / Transplant / Gynaecological Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Interventional and Surgical Management of Chylothorax, Chylous Ascites, Post-Operative Lymphocele, Plastic Bronchitis and Protein-Losing Enteropathy. Lymphatics, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fluid bag that forms 3 to 8 weeks after pelvic node removal or kidney transplant",
+      "Most are silent",
+      "Can press on veins, bladder, bowel or the transplant ureter"
+    ],
+    "pathophysiology": "Cut lymph channels leak into a space with no lining.",
+    "additionalDifferentials": [
+      "Urinoma",
+      "Seroma",
+      "Abscess",
+      "Haematoma"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound or CT: Fluid collection",
+      "Aspiration: Fluid tests tell it from urine or serum",
+      "Leg Doppler: If the leg swells",
+      "Lymphangiography: Finds the leak"
+    ],
+    "redFlags": [
+      "Fever with pelvic pain: infected",
+      "Swollen leg: clot",
+      "Rising creatinine after a transplant"
+    ],
+    "prognosis": "Small clean ones often vanish.",
+    "pitfalls": [
+      "Draining a silent collection and infecting it"
+    ],
+    "management": [
+      "Leave it: Small and silent",
+      "Drain with sclerosant: Works in about nine in ten",
+      "Antibiotics and drain: Infected",
+      "Embolise the leak, or surgery: Returns"
+    ],
+    "references": [
+      "Interventional and Surgical Management of Chylothorax, Chylous Ascites, Post-Operative Lymphocele, Plastic Bronchitis and Protein-Losing Enteropathy. Lymphatics, 2026. https://www.mdpi.com/2813-3307/4/4/56"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Interventional and Surgical Management of Chylothorax, Chylous Ascites, Post-Operative Lymphocele, Plastic Bronchitis and Protein-Losing Enteropathy. Lymphatics, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2813-3307/4/4/56"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lymphocele-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound or CT",
+          "cells": [
+            {
+              "text": "Fluid collection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aspiration",
+          "cells": [
+            {
+              "text": "Fluid tests tell it from urine or serum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Leg Doppler",
+          "cells": [
+            {
+              "text": "If the leg swells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphangiography",
+          "cells": [
+            {
+              "text": "Finds the leak"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lymphocele-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leave it",
+          "cells": [
+            {
+              "text": "Small and silent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain with sclerosant",
+          "cells": [
+            {
+              "text": "Works in about nine in ten"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics and drain",
+          "cells": [
+            {
+              "text": "Infected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Embolise the leak, or surgery",
+          "cells": [
+            {
+              "text": "Returns"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

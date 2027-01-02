@@ -1,0 +1,153 @@
+{
+  "id": "anabolic_steroid_misuse",
+  "name": "Anabolic steroid misuse",
+  "hyTerms": [
+    "LH, FSH and testosterone",
+    "Urine drug test",
+    "Haematocrit, lipids and liver tests",
+    "Blood pressure, ECG or echocardiogram",
+    "Testosterone-secreting tumour",
+    "Hypogonadism from pituitary disease",
+    "Congenital adrenal hyperplasia",
+    "Stop, with support",
+    "Watch mood and hormones",
+    "Fertility medicine",
+    "Surgery",
+    "Needle safety and virus tests"
+  ],
+  "aliases": [
+    "anabolic-androgenic steroid abuse",
+    "performance-enhancing steroid use"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology / Psychiatry",
+  "specialty": "Endocrinology / Addiction Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Anabolic Steroids. MSD Manual Consumer Version, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very muscular person with acne, breast tissue and small testes",
+      "Women: deep voice, face hair, scalp hair loss",
+      "Mood swings, aggression, then low mood on stopping",
+      "Infertility with low LH and FSH"
+    ],
+    "pathophysiology": "High doses of testosterone-like drugs shut down the body's own hormones and strain heart and liver.",
+    "additionalDifferentials": [
+      "Testosterone-secreting tumour",
+      "Hypogonadism from pituitary disease",
+      "Congenital adrenal hyperplasia"
+    ],
+    "additionalInvestigations": [
+      "LH, FSH and testosterone: LH and FSH low",
+      "Urine drug test: Positive for up to 6 months",
+      "Haematocrit, lipids and liver tests",
+      "Blood pressure, ECG or echocardiogram"
+    ],
+    "redFlags": [
+      "Chest pain or stroke signs in a young athlete",
+      "Suicidal thoughts on stopping",
+      "Jaundice"
+    ],
+    "prognosis": "Breast tissue, and male changes in women, may stay for good.",
+    "pitfalls": [
+      "Giving testosterone without asking about past use"
+    ],
+    "management": [
+      "Stop, with support",
+      "Watch mood and hormones",
+      "Fertility medicine: Specialist, if sperm do not return",
+      "Surgery: Lasting breast tissue",
+      "Needle safety and virus tests: If injected"
+    ],
+    "references": [
+      "Anabolic Steroids. MSD Manual Consumer Version, 2025. https://www.msdmanuals.com/en-pt/home/special-subjects/recreational-drugs-and-intoxicants/anabolic-steroids"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Anabolic Steroids. MSD Manual Consumer Version, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/en-pt/home/special-subjects/recreational-drugs-and-intoxicants/anabolic-steroids"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anabolic_steroid_misuse-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "LH, FSH and testosterone",
+          "cells": [
+            {
+              "text": "LH and FSH low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine drug test",
+          "cells": [
+            {
+              "text": "Positive for up to 6 months"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anabolic_steroid_misuse-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fertility medicine",
+          "cells": [
+            {
+              "text": "Specialist, if sperm do not return"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Lasting breast tissue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Needle safety and virus tests",
+          "cells": [
+            {
+              "text": "If injected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

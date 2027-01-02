@@ -1,0 +1,154 @@
+{
+  "id": "oesophageal_leiomyoma",
+  "name": "Oesophageal leiomyoma",
+  "hyTerms": [
+    "Endoscopic ultrasound",
+    "Endoscopy",
+    "CT chest",
+    "Tissue stains",
+    "GIST",
+    "Granular cell tumour",
+    "Oesophageal cancer",
+    "Lung or node mass pressing in",
+    "Watch",
+    "Endoscopic removal or enucleation"
+  ],
+  "aliases": [
+    "esophageal leiomyoma"
+  ],
+  "class": "neoplastic",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology / Upper GI Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Case report: Esophageal bulge with white patch: endoscopic removal of leiomyoma and high-grade intraepithelial neoplasia. Frontiers in Oncology, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Commonest benign lump in the oesophageal wall",
+      "Age 20 to 50, often found by chance",
+      "Trouble swallowing or chest pain mostly when over 5 cm"
+    ],
+    "pathophysiology": "Benign smooth muscle tumour. Surface lining is normal.",
+    "additionalDifferentials": [
+      "GIST",
+      "Granular cell tumour",
+      "Oesophageal cancer",
+      "Lung or node mass pressing in"
+    ],
+    "additionalInvestigations": [
+      "Endoscopic ultrasound: Dark mass from the muscle layer",
+      "Endoscopy: Smooth bulge",
+      "CT chest: Size and nearby organs",
+      "Tissue stains: SMA and desmin positive"
+    ],
+    "redFlags": [
+      "Weight loss, ulcer or fast growth"
+    ],
+    "prognosis": "Good. It is benign.",
+    "pitfalls": [
+      "Missing a cancer in the lining above the lump: take biopsies of any white patch"
+    ],
+    "management": [
+      "Watch: Small and silent",
+      "Endoscopic removal or enucleation: Symptoms or large size"
+    ],
+    "references": [
+      "Case report: Esophageal bulge with white patch: endoscopic removal of leiomyoma and high-grade intraepithelial neoplasia. Frontiers in Oncology, 2024. https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1515288/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Case report: Esophageal bulge with white patch: endoscopic removal of leiomyoma and high-grade intraepithelial neoplasia. Frontiers in Oncology, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1515288/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oesophageal_leiomyoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopic ultrasound",
+          "cells": [
+            {
+              "text": "Dark mass from the muscle layer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy",
+          "cells": [
+            {
+              "text": "Smooth bulge"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest",
+          "cells": [
+            {
+              "text": "Size and nearby organs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tissue stains",
+          "cells": [
+            {
+              "text": "SMA and desmin positive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oesophageal_leiomyoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch",
+          "cells": [
+            {
+              "text": "Small and silent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic removal or enucleation",
+          "cells": [
+            {
+              "text": "Symptoms or large size"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

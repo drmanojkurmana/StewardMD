@@ -1,0 +1,161 @@
+{
+  "id": "uvulitis",
+  "name": "Uvulitis",
+  "hyTerms": [
+    "Look at the throat",
+    "Throat swab",
+    "Allergy tests",
+    "Blood tests",
+    "Angioedema",
+    "Peritonsillar abscess",
+    "Epiglottitis",
+    "Strep throat",
+    "Treat the cause",
+    "Antihistamine or steroid",
+    "Fluids, salt water gargles, pain relief",
+    "Uvula surgery"
+  ],
+  "aliases": [
+    "swollen uvula",
+    "uvular oedema"
+  ],
+  "class": "non_infective",
+  "system": "ENT",
+  "specialty": "ENT / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Uvulitis (Swollen Uvula). Cleveland Clinic, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Red or swollen uvula that causes gagging, sore throat or a lump feeling",
+      "Causes: throat infection, allergy, smoke, reflux, snoring, dry throat, or injury from a tube"
+    ],
+    "pathophysiology": "Swelling of the small flap at the back of the palate.",
+    "additionalDifferentials": [
+      "Angioedema",
+      "Peritonsillar abscess",
+      "Epiglottitis",
+      "Strep throat"
+    ],
+    "additionalInvestigations": [
+      "Look at the throat: Enough in most",
+      "Throat swab: Fever or white spots",
+      "Allergy tests: Repeated attacks",
+      "Blood tests"
+    ],
+    "redFlags": [
+      "Hard breathing, drooling, muffled voice or choking: emergency"
+    ],
+    "prognosis": "Often settles in a couple of days.",
+    "pitfalls": [
+      "Pressing on the tongue of a child who may have epiglottitis",
+      "Forgetting ACE inhibitor angioedema"
+    ],
+    "management": [
+      "Treat the cause: Antibiotic only for bacterial infection",
+      "Antihistamine or steroid: Allergy or marked swelling",
+      "Fluids, salt water gargles, pain relief",
+      "Uvula surgery: Rare, for long-lasting trouble"
+    ],
+    "references": [
+      "Uvulitis (Swollen Uvula). Cleveland Clinic, 2025. https://my.clevelandclinic.org/health/diseases/22677-uvulitis"
+    ],
+    "crossLinks": [
+      "acute_epiglottitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Uvulitis (Swollen Uvula). Cleveland Clinic, 2025",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22677-uvulitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "uvulitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the throat",
+          "cells": [
+            {
+              "text": "Enough in most"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Throat swab",
+          "cells": [
+            {
+              "text": "Fever or white spots"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Allergy tests",
+          "cells": [
+            {
+              "text": "Repeated attacks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "uvulitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Antibiotic only for bacterial infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antihistamine or steroid",
+          "cells": [
+            {
+              "text": "Allergy or marked swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Uvula surgery",
+          "cells": [
+            {
+              "text": "Rare, for long-lasting trouble"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

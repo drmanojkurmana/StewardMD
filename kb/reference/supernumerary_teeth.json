@@ -1,0 +1,150 @@
+{
+  "id": "supernumerary_teeth",
+  "name": "Supernumerary teeth",
+  "hyTerms": [
+    "Panoramic X-ray",
+    "Cone beam CT or periapical film",
+    "Look for syndrome signs",
+    "Odontoma",
+    "Cleidocranial dysplasia",
+    "Gardner syndrome",
+    "Kept milk tooth",
+    "Remove early",
+    "Watch with X-rays",
+    "Orthodontics"
+  ],
+  "aliases": [
+    "hyperdontia",
+    "mesiodens",
+    "extra teeth"
+  ],
+  "class": "non_infective",
+  "system": "Dentistry",
+  "specialty": "Dentistry / Orthodontics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The Prevalence of Supernumerary Teeth in a Sample of Non-Syndromic Young Patients from Greece. Dentistry Journal, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "An extra tooth, most often between the upper front teeth (mesiodens)",
+      "Found in about 2% of children, slightly more boys",
+      "Many extra teeth suggest cleidocranial dysplasia"
+    ],
+    "pathophysiology": "The tooth-forming layer makes more buds than needed.",
+    "additionalDifferentials": [
+      "Odontoma",
+      "Cleidocranial dysplasia",
+      "Gardner syndrome",
+      "Kept milk tooth"
+    ],
+    "additionalInvestigations": [
+      "Panoramic X-ray: Count and site",
+      "Cone beam CT or periapical film: Better for front teeth",
+      "Look for syndrome signs: Collar bones, bowel polyps"
+    ],
+    "redFlags": [
+      "Adult front tooth that fails to come through",
+      "Swelling or pain: cyst or infection"
+    ],
+    "prognosis": "Good.",
+    "pitfalls": [
+      "Pulling the wrong tooth"
+    ],
+    "management": [
+      "Remove early: Blocks or crowds other teeth",
+      "Watch with X-rays: Well placed and silent",
+      "Orthodontics"
+    ],
+    "references": [
+      "The Prevalence of Supernumerary Teeth in a Sample of Non-Syndromic Young Patients from Greece. Dentistry Journal, 2025. https://www.mdpi.com/2304-6767/13/7/317"
+    ],
+    "crossLinks": [
+      "cleidocranial_dysplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The Prevalence of Supernumerary Teeth in a Sample of Non-Syndromic Young Patients from Greece. Dentistry Journal, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2304-6767/13/7/317"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "supernumerary_teeth-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Panoramic X-ray",
+          "cells": [
+            {
+              "text": "Count and site"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cone beam CT or periapical film",
+          "cells": [
+            {
+              "text": "Better for front teeth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for syndrome signs",
+          "cells": [
+            {
+              "text": "Collar bones, bowel polyps"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "supernumerary_teeth-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove early",
+          "cells": [
+            {
+              "text": "Blocks or crowds other teeth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch with X-rays",
+          "cells": [
+            {
+              "text": "Well placed and silent"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

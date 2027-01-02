@@ -1,0 +1,160 @@
+{
+  "id": "primary_cardiac_sarcoma",
+  "name": "Primary cardiac sarcoma",
+  "hyTerms": [
+    "Echocardiogram",
+    "Cardiac MRI or CT",
+    "CT of chest, abdomen and brain",
+    "Tissue diagnosis",
+    "Atrial myxoma",
+    "Heart metastasis",
+    "Thrombus",
+    "Cardiac lymphoma",
+    "Surgery to remove it all",
+    "Chemotherapy or radiotherapy",
+    "Palliative care early"
+  ],
+  "aliases": [
+    "cardiac angiosarcoma",
+    "heart sarcoma",
+    "malignant cardiac tumour"
+  ],
+  "class": "neoplastic",
+  "system": "Cardiology / Oncology",
+  "specialty": "Cardiac Surgery / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Primary Cardiac Sarcoma: Clinical Characteristics and Prognostic Factors over the Past 2 Decades. Diseases, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Breathlessness, clots or arrhythmia from a mass in a heart chamber, mostly at 40 to 59",
+      "Angiosarcoma is the commonest type",
+      "About four in ten have spread when found"
+    ],
+    "pathophysiology": "A cancer that starts in heart muscle or lining.",
+    "additionalDifferentials": [
+      "Atrial myxoma",
+      "Heart metastasis",
+      "Thrombus",
+      "Cardiac lymphoma"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: First test",
+      "Cardiac MRI or CT: Shows extent",
+      "CT of chest, abdomen and brain: Lung, liver, brain spread",
+      "Tissue diagnosis: Needed for type"
+    ],
+    "redFlags": [
+      "Fainting, tamponade or stroke"
+    ],
+    "prognosis": "Poor. Median survival is often quoted as 6 to 12 months.",
+    "pitfalls": [
+      "Assuming every atrial mass is a myxoma"
+    ],
+    "management": [
+      "Surgery to remove it all: When possible",
+      "Chemotherapy or radiotherapy: Benefit not proven",
+      "Palliative care early"
+    ],
+    "references": [
+      "Primary Cardiac Sarcoma: Clinical Characteristics and Prognostic Factors over the Past 2 Decades. Diseases, 2023. https://www.mdpi.com/2079-9721/11/2/74"
+    ],
+    "crossLinks": [
+      "atrial_myxoma_and_other_cardiac"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Primary Cardiac Sarcoma: Clinical Characteristics and Prognostic Factors over the Past 2 Decades. Diseases, 2023",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2079-9721/11/2/74"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "primary_cardiac_sarcoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "First test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac MRI or CT",
+          "cells": [
+            {
+              "text": "Shows extent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of chest, abdomen and brain",
+          "cells": [
+            {
+              "text": "Lung, liver, brain spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tissue diagnosis",
+          "cells": [
+            {
+              "text": "Needed for type"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "primary_cardiac_sarcoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery to remove it all",
+          "cells": [
+            {
+              "text": "When possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy or radiotherapy",
+          "cells": [
+            {
+              "text": "Benefit not proven"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

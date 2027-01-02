@@ -1,0 +1,155 @@
+{
+  "id": "spontaneous_bile_duct_perforation",
+  "name": "Spontaneous bile duct perforation",
+  "hyTerms": [
+    "Ultrasound",
+    "Tap of the fluid",
+    "MRCP or cholangiogram",
+    "Bilirubin and white cells",
+    "Biliary atresia",
+    "Neonatal hepatitis",
+    "Choledochal cyst",
+    "Appendicitis",
+    "Pancreatitis",
+    "Drain the bile",
+    "Surgery",
+    "Antibiotics and nutrition",
+    "Later look for a cyst or stricture"
+  ],
+  "aliases": [
+    "biliary perforation of infancy",
+    "bile ascites of infancy"
+  ],
+  "class": "non_infective",
+  "system": "Paediatric Surgery / Hepatology",
+  "specialty": "Paediatric Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Spontaneous Bile Duct Perforation in Children: A Systematic Review of 209 Cases. Gastrointestinal Disorders, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Infant of about 3 months with swelling of the belly, mild jaundice, vomiting and pale stools",
+      "Older child has pain, fever and a tender belly",
+      "Diagnosis takes about 10 days"
+    ],
+    "pathophysiology": "The common duct leaks, often where it joins the cystic duct. A choledochal cyst may lie behind it.",
+    "additionalDifferentials": [
+      "Biliary atresia",
+      "Neonatal hepatitis",
+      "Choledochal cyst",
+      "Appendicitis",
+      "Pancreatitis"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Free or walled-off fluid, but seldom the leak",
+      "Tap of the fluid: Bile stained in 95%",
+      "MRCP or cholangiogram: Site",
+      "Bilirubin and white cells"
+    ],
+    "redFlags": [
+      "Rigid belly or shock",
+      "Green or yellow staining of a hernia or navel"
+    ],
+    "prognosis": "97% of reported children survived; true figures may be lower.",
+    "pitfalls": [
+      "Taking ascites with jaundice for liver failure"
+    ],
+    "management": [
+      "Drain the bile: Endoscopic stent or external drain",
+      "Surgery: Unstable, or leak goes on",
+      "Antibiotics and nutrition",
+      "Later look for a cyst or stricture"
+    ],
+    "references": [
+      "Spontaneous Bile Duct Perforation in Children: A Systematic Review of 209 Cases. Gastrointestinal Disorders, 2026. https://www.mdpi.com/2624-5647/8/3/41"
+    ],
+    "crossLinks": [
+      "biliary_atresia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Spontaneous Bile Duct Perforation in Children: A Systematic Review of 209 Cases. Gastrointestinal Disorders, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2624-5647/8/3/41"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "spontaneous_bile_duct_perforation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Free or walled-off fluid, but seldom the leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tap of the fluid",
+          "cells": [
+            {
+              "text": "Bile stained in 95%"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRCP or cholangiogram",
+          "cells": [
+            {
+              "text": "Site"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_bile_duct_perforation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Drain the bile",
+          "cells": [
+            {
+              "text": "Endoscopic stent or external drain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Unstable, or leak goes on"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

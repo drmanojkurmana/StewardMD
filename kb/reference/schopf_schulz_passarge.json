@@ -1,0 +1,138 @@
+{
+  "id": "schopf_schulz_passarge",
+  "name": "Schöpf-Schulz-Passarge syndrome",
+  "hyTerms": [
+    "Skin biopsy of palm or sole",
+    "WNT10A gene test",
+    "Dental X-ray",
+    "Palm and sole psoriasis",
+    "Chronic hand eczema",
+    "Haim-Munk syndrome",
+    "Softening creams",
+    "Remove cysts or growths",
+    "Dental care",
+    "Skin checks",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "SSPS",
+    "WNT10A ectodermal dysplasia with eyelid cysts"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Eccrine Syringofibroadenomatosis Revealing Schöpf-Schulz-Passarge Syndrome. Dermatopathology, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Adult with thick palms and soles, tiny cysts along the eyelid edge, few teeth and thin hair",
+      "Often treated for years as psoriasis or hand eczema"
+    ],
+    "pathophysiology": "Autosomal recessive WNT10A change. Carriers can have mild signs.",
+    "additionalDifferentials": [
+      "Palm and sole psoriasis",
+      "Chronic hand eczema",
+      "Haim-Munk syndrome"
+    ],
+    "additionalInvestigations": [
+      "Skin biopsy of palm or sole: Net-like growth of sweat duct cells",
+      "WNT10A gene test: Confirms",
+      "Dental X-ray: Missing teeth"
+    ],
+    "redFlags": [
+      "A growing, bleeding or ulcerated lump"
+    ],
+    "prognosis": "Lifelong. Watch the skin for tumours.",
+    "pitfalls": [
+      "Not looking at lids and teeth in stubborn palm thickening"
+    ],
+    "management": [
+      "Softening creams",
+      "Remove cysts or growths: If they trouble",
+      "Dental care",
+      "Skin checks",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Eccrine Syringofibroadenomatosis Revealing Schöpf-Schulz-Passarge Syndrome. Dermatopathology, 2026. https://www.mdpi.com/2296-3529/13/4/53"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Eccrine Syringofibroadenomatosis Revealing Schöpf-Schulz-Passarge Syndrome. Dermatopathology, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2296-3529/13/4/53"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "schopf_schulz_passarge-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin biopsy of palm or sole",
+          "cells": [
+            {
+              "text": "Net-like growth of sweat duct cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "WNT10A gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental X-ray",
+          "cells": [
+            {
+              "text": "Missing teeth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "schopf_schulz_passarge-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove cysts or growths",
+          "cells": [
+            {
+              "text": "If they trouble"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "anisocoria",
+  "name": "Anisocoria",
+  "hyTerms": [
+    "Compare in light and dark",
+    "Old photographs",
+    "MRI or CT of brain",
+    "Chest CT",
+    "Pupil drops",
+    "Syphilis test",
+    "Physiological anisocoria",
+    "Horner syndrome",
+    "Third nerve palsy",
+    "Adie tonic pupil",
+    "Eye injury or medicine contact",
+    "No treatment for the pupil itself",
+    "Urgent vessel scan",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "unequal pupils"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Ophthalmology",
+  "specialty": "Ophthalmology / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Anisocoria. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Up to one in five healthy people have pupils that differ by about 1 mm or less",
+      "Gap larger in the dark: the small pupil is wrong, think Horner",
+      "Gap larger in light: the large pupil is wrong, think third nerve, Adie pupil or drops"
+    ],
+    "pathophysiology": "The muscle that widens or narrows one pupil, or its nerve, fails.",
+    "additionalDifferentials": [
+      "Physiological anisocoria",
+      "Horner syndrome",
+      "Third nerve palsy",
+      "Adie tonic pupil",
+      "Eye injury or medicine contact"
+    ],
+    "additionalInvestigations": [
+      "Compare in light and dark",
+      "Old photographs: Show a lifelong difference",
+      "MRI or CT of brain: Third nerve palsy or Horner syndrome",
+      "Chest CT: Horner syndrome",
+      "Pupil drops: Find the cause",
+      "Syphilis test: Pupils that react to near but not light"
+    ],
+    "redFlags": [
+      "Large pupil with droopy lid or double vision: aneurysm until ruled out",
+      "Small pupil with neck pain: carotid tear",
+      "Unequal pupils with drowsiness"
+    ],
+    "prognosis": "Set by the cause. Harmless when lifelong.",
+    "pitfalls": [
+      "Calling a third nerve palsy physiological",
+      "Forgetting nebulised ipratropium or plant contact"
+    ],
+    "management": [
+      "No treatment for the pupil itself",
+      "Urgent vessel scan: Painful third nerve palsy or Horner",
+      "Treat the cause"
+    ],
+    "references": [
+      "Anisocoria. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/eye-disorders/symptoms-of-ophthalmologic-disorders/anisocoria"
+    ],
+    "crossLinks": [
+      "adie_tonic_pupil"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Anisocoria. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/eye-disorders/symptoms-of-ophthalmologic-disorders/anisocoria"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anisocoria-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Old photographs",
+          "cells": [
+            {
+              "text": "Show a lifelong difference"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT of brain",
+          "cells": [
+            {
+              "text": "Third nerve palsy or Horner syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest CT",
+          "cells": [
+            {
+              "text": "Horner syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pupil drops",
+          "cells": [
+            {
+              "text": "Find the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Syphilis test",
+          "cells": [
+            {
+              "text": "Pupils that react to near but not light"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anisocoria-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent vessel scan",
+          "cells": [
+            {
+              "text": "Painful third nerve palsy or Horner"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

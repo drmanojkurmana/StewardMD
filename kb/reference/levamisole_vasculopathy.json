@@ -1,0 +1,162 @@
+{
+  "id": "levamisole_vasculopathy",
+  "name": "Levamisole-induced vasculopathy",
+  "hyTerms": [
+    "ANCA",
+    "Blood count",
+    "Antiphospholipid antibodies",
+    "Urine drug test",
+    "Skin biopsy and urine for blood",
+    "Granulomatosis with polyangiitis",
+    "Microscopic polyangiitis",
+    "Antiphospholipid syndrome",
+    "Cryoglobulinaemia",
+    "Meningococcal sepsis",
+    "Stop cocaine, with addiction care",
+    "Wound care, debridement or graft",
+    "Antibiotics at once"
+  ],
+  "aliases": [
+    "levamisole-adulterated cocaine vasculopathy"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Toxicology",
+  "specialty": "Dermatology / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Levamisole-adulterated cocaine vasculopathy. DermNet, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cocaine user with tender purple net-like patches on ears, nose, cheeks or limbs",
+      "Joint pain and fever in some, and low white cells",
+      "Shows about 4 days after use"
+    ],
+    "pathophysiology": "Levamisole, mixed into cocaine, sets off antibodies and clots in skin vessels.",
+    "additionalDifferentials": [
+      "Granulomatosis with polyangiitis",
+      "Microscopic polyangiitis",
+      "Antiphospholipid syndrome",
+      "Cryoglobulinaemia",
+      "Meningococcal sepsis"
+    ],
+    "additionalInvestigations": [
+      "ANCA: p-ANCA with high anti-MPO",
+      "Blood count: Low neutrophils in a minority",
+      "Antiphospholipid antibodies: Often positive",
+      "Urine drug test: Levamisole itself is often missed",
+      "Skin biopsy and urine for blood"
+    ],
+    "redFlags": [
+      "Fever with low neutrophils",
+      "Black dead skin",
+      "Blood or protein in urine"
+    ],
+    "prognosis": "Clears in 2 to 3 weeks off cocaine, and returns with use.",
+    "pitfalls": [
+      "Long immune treatment for 'ANCA vasculitis' without asking about cocaine"
+    ],
+    "management": [
+      "Stop cocaine, with addiction care",
+      "Wound care, debridement or graft: Dead skin",
+      "Antibiotics at once: Neutropenic fever"
+    ],
+    "references": [
+      "Levamisole-adulterated cocaine vasculopathy. DermNet, 2017. https://dermnetnz.org/topics/levamisole-adulterated"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Levamisole-adulterated cocaine vasculopathy. DermNet, 2017",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/levamisole-adulterated"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "levamisole_vasculopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ANCA",
+          "cells": [
+            {
+              "text": "p-ANCA with high anti-MPO"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Low neutrophils in a minority"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiphospholipid antibodies",
+          "cells": [
+            {
+              "text": "Often positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine drug test",
+          "cells": [
+            {
+              "text": "Levamisole itself is often missed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "levamisole_vasculopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wound care, debridement or graft",
+          "cells": [
+            {
+              "text": "Dead skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics at once",
+          "cells": [
+            {
+              "text": "Neutropenic fever"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

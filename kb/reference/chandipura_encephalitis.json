@@ -1,0 +1,145 @@
+{
+  "id": "chandipura_encephalitis",
+  "name": "Chandipura virus encephalitis",
+  "hyTerms": [
+    "RT-PCR or IgM on blood and spinal fluid",
+    "Glucose at once",
+    "Spinal tap when safe",
+    "Malaria, dengue and Japanese encephalitis tests",
+    "Japanese encephalitis",
+    "Cerebral malaria",
+    "Bacterial meningitis",
+    "Dengue encephalopathy",
+    "Reye-like illness",
+    "Airway, seizure and brain swelling care",
+    "Ceftriaxone and aciclovir until other causes are ruled out",
+    "Report the case",
+    "Sandfly spraying, bite protection, seal wall cracks"
+  ],
+  "aliases": [
+    "CHPV infection",
+    "Chandipura virus disease"
+  ],
+  "class": "infective",
+  "system": "Infectious Disease / Paediatrics",
+  "specialty": "Paediatrics / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acute encephalitis syndrome due to Chandipura virus, India. WHO Disease Outbreak News, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Indian child under 15 in the monsoon with sudden high fever, fits and coma",
+      "Can die within 48 to 72 hours",
+      "Western, central and southern India; Gujarat had the largest outbreak in 20 years in 2024"
+    ],
+    "pathophysiology": "Virus spread by sandflies, and by mosquitoes or ticks. It does not pass from person to person.",
+    "additionalDifferentials": [
+      "Japanese encephalitis",
+      "Cerebral malaria",
+      "Bacterial meningitis",
+      "Dengue encephalopathy",
+      "Reye-like illness"
+    ],
+    "additionalInvestigations": [
+      "RT-PCR or IgM on blood and spinal fluid: Reference laboratory",
+      "Glucose at once: Low sugar mimics it",
+      "Spinal tap when safe: Exclude bacterial meningitis",
+      "Malaria, dengue and Japanese encephalitis tests"
+    ],
+    "redFlags": [
+      "Fever with a fit or drowsiness: refer without delay"
+    ],
+    "prognosis": "56 to 75% died in past outbreaks. Early intensive care improves survival.",
+    "pitfalls": [
+      "Waiting for the virus result before transfer"
+    ],
+    "management": [
+      "Airway, seizure and brain swelling care: No antiviral or vaccine",
+      "Ceftriaxone and aciclovir until other causes are ruled out",
+      "Report the case",
+      "Sandfly spraying, bite protection, seal wall cracks"
+    ],
+    "references": [
+      "Acute encephalitis syndrome due to Chandipura virus, India. WHO Disease Outbreak News, 2024. https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON529"
+    ],
+    "crossLinks": [
+      "japanese_encephalitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acute encephalitis syndrome due to Chandipura virus, India. WHO Disease Outbreak News, 2024",
+      "kind": "web",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON529"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chandipura_encephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "RT-PCR or IgM on blood and spinal fluid",
+          "cells": [
+            {
+              "text": "Reference laboratory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose at once",
+          "cells": [
+            {
+              "text": "Low sugar mimics it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal tap when safe",
+          "cells": [
+            {
+              "text": "Exclude bacterial meningitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chandipura_encephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Airway, seizure and brain swelling care",
+          "cells": [
+            {
+              "text": "No antiviral or vaccine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

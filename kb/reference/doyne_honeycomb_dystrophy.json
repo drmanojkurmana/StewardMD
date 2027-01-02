@@ -1,0 +1,140 @@
+{
+  "id": "doyne_honeycomb_dystrophy",
+  "name": "Doyne honeycomb retinal dystrophy",
+  "hyTerms": [
+    "OCT",
+    "Autofluorescence or angiography",
+    "EFEMP1 gene test",
+    "Age-related macular degeneration",
+    "Stargardt disease",
+    "Dense deposit disease",
+    "Amsler grid at home and regular OCT",
+    "Anti-VEGF injection",
+    "Low-vision aids",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "malattia leventinese",
+    "dominant drusen",
+    "EFEMP1 retinal dystrophy"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Doyne honeycomb retinal dystrophy/malattia leventinese induced by EFEMP1 mutation. BMC Ophthalmology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Yellow spots around the optic disc and macula by age 20, often with no symptoms",
+      "Distorted or faded central sight from the 30s",
+      "A parent is usually affected"
+    ],
+    "pathophysiology": "One dominant EFEMP1 change, R345W.",
+    "additionalDifferentials": [
+      "Age-related macular degeneration",
+      "Stargardt disease",
+      "Dense deposit disease"
+    ],
+    "additionalInvestigations": [
+      "OCT: Bumpy deposits under the retina",
+      "Autofluorescence or angiography: Honeycomb pattern",
+      "EFEMP1 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Sudden distortion or central blur: new vessels"
+    ],
+    "prognosis": "Central sight often falls at 40 to 50.",
+    "pitfalls": [
+      "Calling drusen in a 30-year-old age-related"
+    ],
+    "management": [
+      "Amsler grid at home and regular OCT",
+      "Anti-VEGF injection: New vessels",
+      "Low-vision aids",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Doyne honeycomb retinal dystrophy/malattia leventinese induced by EFEMP1 mutation. BMC Ophthalmology, 2018. https://link.springer.com/article/10.1186/s12886-018-0988-7"
+    ],
+    "crossLinks": [
+      "age_related_macular_degeneration"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Doyne honeycomb retinal dystrophy/malattia leventinese induced by EFEMP1 mutation. BMC Ophthalmology, 2018",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s12886-018-0988-7"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "doyne_honeycomb_dystrophy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "OCT",
+          "cells": [
+            {
+              "text": "Bumpy deposits under the retina"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Autofluorescence or angiography",
+          "cells": [
+            {
+              "text": "Honeycomb pattern"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EFEMP1 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "doyne_honeycomb_dystrophy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Anti-VEGF injection",
+          "cells": [
+            {
+              "text": "New vessels"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

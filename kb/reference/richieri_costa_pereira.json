@@ -1,0 +1,97 @@
+{
+  "id": "richieri_costa_pereira",
+  "name": "Richieri-Costa-Pereira syndrome",
+  "hyTerms": [
+    "EIF4A3 repeat test",
+    "Jaw and limb X-rays",
+    "Hearing test",
+    "Nager syndrome",
+    "Miller syndrome",
+    "Cerebrocostomandibular syndrome",
+    "Airway and feeding support",
+    "Jaw and limb surgery",
+    "Speech therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "EIF4A3-related syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Modeling craniofacial spliceosomopathies. Frontiers in Cell and Developmental Biology, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cleft or very small lower jaw with limb defects",
+      "Small head in some"
+    ],
+    "pathophysiology": "Autosomal recessive. Extra repeats in EIF4A3 lower the protein.",
+    "additionalDifferentials": [
+      "Nager syndrome",
+      "Miller syndrome",
+      "Cerebrocostomandibular syndrome"
+    ],
+    "additionalInvestigations": [
+      "EIF4A3 repeat test: Confirms; routine sequencing can miss it",
+      "Jaw and limb X-rays",
+      "Hearing test"
+    ],
+    "redFlags": [
+      "Breathing trouble from a small jaw"
+    ],
+    "prognosis": "The reference does not describe the course.",
+    "pitfalls": [
+      "Relying on a normal exome"
+    ],
+    "management": [
+      "Airway and feeding support",
+      "Jaw and limb surgery",
+      "Speech therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Modeling craniofacial spliceosomopathies. Frontiers in Cell and Developmental Biology, 2025. https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2025.1624043/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Modeling craniofacial spliceosomopathies. Frontiers in Cell and Developmental Biology, 2025",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2025.1624043/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "richieri_costa_pereira-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "EIF4A3 repeat test",
+          "cells": [
+            {
+              "text": "Confirms; routine sequencing can miss it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

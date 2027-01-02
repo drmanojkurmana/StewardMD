@@ -1,0 +1,123 @@
+{
+  "id": "hypertrophic_lichen_planus",
+  "name": "Hypertrophic lichen planus",
+  "hyTerms": [
+    "Skin biopsy",
+    "Look at mouth, nails and scalp",
+    "Hepatitis C test",
+    "Squamous cell carcinoma",
+    "Lichen simplex chronicus",
+    "Nodular prurigo",
+    "Psoriasis",
+    "Very strong steroid cream under a dressing",
+    "Steroid injection into the plaque",
+    "Topical retinoid or calcineurin inhibitor",
+    "Acitretin, methotrexate or phototherapy"
+  ],
+  "aliases": [
+    "lichen planus verrucosus",
+    "verrucous lichen planus"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lichen planus. DermNet, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Thick, scaly, very itchy plaques in someone with lichen planus",
+      "Commoner in darker skin",
+      "Can look like squamous cell carcinoma"
+    ],
+    "pathophysiology": "A thick form of lichen planus driven by T cells.",
+    "additionalDifferentials": [
+      "Squamous cell carcinoma",
+      "Lichen simplex chronicus",
+      "Nodular prurigo",
+      "Psoriasis"
+    ],
+    "additionalInvestigations": [
+      "Skin biopsy: Often advised, and to tell it from squamous cell carcinoma",
+      "Look at mouth, nails and scalp",
+      "Hepatitis C test"
+    ],
+    "redFlags": [
+      "A plaque that grows, hardens or ulcerates"
+    ],
+    "prognosis": "Skin lichen planus usually clears in a couple of years, but thick plaques tend to last longer and can return.",
+    "pitfalls": [
+      "Cutting it out as cancer after a shallow biopsy"
+    ],
+    "management": [
+      "Very strong steroid cream under a dressing",
+      "Steroid injection into the plaque",
+      "Topical retinoid or calcineurin inhibitor",
+      "Acitretin, methotrexate or phototherapy: Severe"
+    ],
+    "references": [
+      "Lichen planus. DermNet, 2023. https://dermnetnz.org/topics/lichen-planus"
+    ],
+    "crossLinks": [
+      "lichen_planus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lichen planus. DermNet, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/lichen-planus"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypertrophic_lichen_planus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Often advised, and to tell it from squamous cell carcinoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypertrophic_lichen_planus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Acitretin, methotrexate or phototherapy",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
