@@ -167,11 +167,14 @@
     } catch (e) {}
   }
 
-  /* Swipe-to-start war (owner design 2026-12-13): drag the swords thumb right; past 78% the swords clash,
+  /* Swipe-to-start war (owner design 2026-12-13): drag the swords thumb right; past 78% of the travel the swords clash,
      a shockwave and sparks fire, then the prescription opens. A plain tap nudges the thumb as a hint;
      keyboard and VoiceOver activation run the swipe for you. Reduced motion skips straight to the prescription. */
   var SW_CHEV = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2.5L7.5 8L2 13.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SW_COMMIT = 0.78;
+  /* The travel is a thumb's reach, not the track: on an upright iPad 78% of the track was a 530 px drag, so every
+     normal swipe sprang back. A phone track is shorter than this, so phones feel the same as before. */
+  var SW_TRAVEL = 280;
   var SW_SPARK = ["#FEF08A", "#FBBF24", "#F97316", "#EF4444"];
   function swParts(sw) {
     if (!sw.__p) {
@@ -181,12 +184,13 @@
     return sw.__p;
   }
   function swMax(sw) { return Math.max(1, sw.clientWidth - swParts(sw).thumb.offsetWidth - 12); }
+  function swProgress(sw, x) { return Math.min(1, x / Math.min(swMax(sw), SW_TRAVEL)); }
   function swReplay(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
   function swRender(sw, x) {
     var p = swParts(sw), max = swMax(sw);
     x = Math.max(0, Math.min(max, x));
     p.x = x;
-    var t = x / max, ready = t >= SW_COMMIT, wasReady = sw.classList.contains("is-ready");
+    var t = swProgress(sw, x), ready = t >= SW_COMMIT, wasReady = sw.classList.contains("is-ready");
     sw.classList.toggle("is-ready", ready);
     if (ready && !wasReady && sw.__drag && !sw.__busy && !sw.__readyTick) {
       sw.__readyTick = true;
@@ -322,9 +326,10 @@
     swReplay(sw, "is-hint");
     haptic("light");
     if (!sub) return;
-    sub.textContent = "Swipe right to start";
+    sub.textContent = "Swipe right, or tap again";
     clearTimeout(sw.__ht);
-    sw.__ht = setTimeout(function () { sub.textContent = "Doses, cost and add to patient"; sw.classList.remove("is-hint"); }, 1600);
+    sw.__hintAt = Date.now();
+    sw.__ht = setTimeout(function () { sub.textContent = "Doses, cost and add to patient"; sw.classList.remove("is-hint"); }, 2400);
   }
   /* 1:1 drag with pointer capture; a mostly vertical move is left to the page scroll (touch-action: pan-y). */
   function swDragStart(sw, e) {
@@ -333,17 +338,21 @@
     sw.__downAt = Date.now();
     sw.__moved = false;
     sw.__readyTick = false;
-    var x0 = e.clientX, start = swParts(sw).x, id = e.pointerId;
+    var x0 = e.clientX, start = swParts(sw).x, id = e.pointerId, lastX = x0, lastT = Date.now(), speed = 0;
     try { sw.setPointerCapture(id); } catch (eCap) {}
     function move(ev) {
       if (ev.pointerId !== id) return;
-      var dx = ev.clientX - x0;
+      var dx = ev.clientX - x0, now = Date.now();
+      if (now > lastT) { speed = speed * 0.4 + ((ev.clientX - lastX) / (now - lastT)) * 0.6; lastX = ev.clientX; lastT = now; }
       if (!sw.__moved && Math.abs(dx) < 6) return;
       if (!sw.__moved) { sw.__moved = true; sw.__drag = true; sw.classList.add("is-dragging"); sw.classList.remove("is-springing", "is-hint"); }
       swRender(sw, start + dx);
     }
+    /* Once the swords are moving, the finger belongs to the swipe: the page must not start scrolling under it. */
+    function hold(ev) { if (sw.__moved && ev.cancelable) ev.preventDefault(); }
     function end(ev) {
       if (ev.pointerId !== id) return;
+      sw.removeEventListener("touchmove", hold);
       sw.removeEventListener("pointermove", move);
       sw.removeEventListener("pointerup", end);
       sw.removeEventListener("pointercancel", end);
@@ -352,9 +361,11 @@
       sw.__drag = false;
       sw.classList.remove("is-dragging");
       /* The click handler holds the prescription logic, so a finished swipe goes through it too. */
-      if (ev.type === "pointerup" && swParts(sw).x / swMax(sw) >= SW_COMMIT) { sw.__swiped = true; sw.click(); }
+      var at = swProgress(sw, swParts(sw).x), flick = ev.type === "pointerup" && at >= 0.3 && speed > 0.6 && Date.now() - lastT < 80;
+      if (at >= SW_COMMIT || flick) { sw.__swiped = true; sw.click(); }
       else swSpring(sw);
     }
+    sw.addEventListener("touchmove", hold, { passive: false });
     sw.addEventListener("pointermove", move);
     sw.addEventListener("pointerup", end);
     sw.addEventListener("pointercancel", end);
@@ -3356,11 +3367,12 @@
       if (act !== "start-war" || !b.classList.contains("bc-swipe")) { openRx(); return true; }
       if (b.__busy) return true;
       /* A finished swipe, a keyboard press (detail 0) or an activation with no finger on the track
-         (VoiceOver double tap) starts the war; a plain finger tap only shows the swipe hint. */
+         (VoiceOver double tap) starts the war; a plain finger tap shows the swipe hint, and a second tap while the hint is up starts it too. */
       var swiped = b.__swiped;
       b.__swiped = false;
       if (!swiped && b.__dragEndAt && Date.now() - b.__dragEndAt < 500) return true;
       if (swiped || e.detail === 0 || !b.__downAt || Date.now() - b.__downAt > 1500) { swCommit(b, openRx); return true; }
+      if (b.__hintAt && Date.now() - b.__hintAt < 2400) { b.__hintAt = 0; swCommit(b, openRx); return true; }
       swHint(b);
       return true;
     }
@@ -3767,6 +3779,7 @@
     ".bc-battle-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line)}",
     ".bc-startwar-wrap{padding:10px 12px 4px;border-top:1px solid var(--line)}",
     ".bc-swipe-stage{position:relative}",
+    "html.smd-tablet .bc-swipe-stage{max-width:440px;margin-left:auto;margin-right:auto}",
     ".bc-swipe{position:relative;z-index:2;display:block;width:100%;height:64px;margin:0;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font:inherit;color:#fff;text-align:left;background:linear-gradient(135deg,#177866 0%,#156E5D 52%,#0F5C4D 100%);box-shadow:0 6px 16px rgba(21,110,93,.24),0 1px 2px rgba(15,92,77,.2),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.12)}",
     ".bc-swipe:focus-visible{outline:2px solid #42CDB5;outline-offset:3px}.bc-swipe.is-dragging{cursor:grabbing}",
     ".bc-swipe-trail{position:absolute;top:0;bottom:0;left:0;width:0;opacity:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,#7F1D1D 0%,#991B1B 32%,#DC2626 72%,#F97316 96%,#FBBF24 100%)}",
