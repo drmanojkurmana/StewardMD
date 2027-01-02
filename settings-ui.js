@@ -103,7 +103,7 @@
     intro.insertAdjacentElement('afterend', controls);
     var input = controls.querySelector('input'), status = controls.querySelector('[role=status]'), active = 'All'; input.value = lastView.query;
     // iPad: a sidebar of sections beside one detail pane, as in iPadOS Settings. Narrow windows keep the single list.
-    var split = document.documentElement.classList.contains('smd-tablet') ? window.matchMedia('(min-width: 768px)') : null;
+    var split = document.documentElement.classList.contains('smd-tablet') ? window.matchMedia('(min-width: 740px)') : null;
     function splitOn() { return !!split && split.matches; }
     var acct = groups.filter(function (g) { return g.getAttribute('data-title') === 'Account'; })[0];
     var sections = groups.filter(function (g) { return g !== acct; }), sideNav = null, detailHead = null;

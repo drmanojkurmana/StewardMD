@@ -4682,7 +4682,8 @@
           render();
           return;
         }
-        state.error = (e && (e.userMessage || e.message)) || "Something went wrong.";
+        var why = String((e && (e.userMessage || e.message)) || "");
+        state.error = /\s/.test(why) ? why : "Check your connection, then try again.";   // a bare code such as "not_found" is not a message
         render();
       });
   }

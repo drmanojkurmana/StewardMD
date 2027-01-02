@@ -2262,6 +2262,18 @@
         try { var ward = document.getElementById('ghisWard'); if (ward && window.GHIS && GHIS._listScroll != null) ward.scrollTop = GHIS._listScroll; } catch (e) {}
       };
 
+      // iPad turned upright with a patient open: the drawer stops being the right pane and covers the list from the list's
+      // own top again, so a list that was scrolled down left the patient's header above the screen (see openLab).
+      var _ghisWide = window.innerWidth >= 1000;
+      if (window.addEventListener) window.addEventListener('resize', function() {
+        var wide = window.innerWidth >= 1000, was = _ghisWide; _ghisWide = wide;
+        if (!was || wide) return;
+        var dr = document.getElementById('ghisLabDrawer'), wd = document.getElementById('ghisWard');
+        if (!dr || !wd || dr.style.display === 'none' || !wd.scrollTop) return;
+        if (window.GHIS) GHIS._listScroll = wd.scrollTop;
+        wd.scrollTop = 0;
+      });
+
       // Escape closes the lab drawer first (back to list), then the whole panel —
       // a keyboard/hardware-back escape hatch in addition to the header buttons.
       document.addEventListener('keydown', function (e) {

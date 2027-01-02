@@ -213,6 +213,8 @@
       ".smdt-rp-list + .smdt-rp-h{margin-top:32px}",
       ".smdt-rp-p{font:500 14px/1.55 var(--sans,'Inter',system-ui,sans-serif);color:#64748b;margin:8px 0 20px}",
       ".smdt-rp-list{display:flex;flex-direction:column;gap:11px}",
+      // iPad: the tours and guides two across in a 1,040 px page, not rows as wide as the screen.
+      "@media (min-width:700px){html.smd-tablet .smdt-rp-body{padding-left:max(18px,calc((100% - 1040px)/2));padding-right:max(18px,calc((100% - 1040px)/2))}html.smd-tablet .smdt-rp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}",
       ".smdt-rp-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #eaeef2;border-radius:16px;padding:16px;text-align:left}",
       ".smdt-rp-card .e{font-size:24px}.smdt-rp-card .m{flex:1;min-width:0}",
       ".smdt-rp-card .n{font:700 15.5px var(--sans,'Inter',system-ui,sans-serif);color:#0f172a}.smdt-rp-card .s{font:500 13px var(--sans,'Inter',system-ui,sans-serif);color:#64748b;margin-top:2px}",

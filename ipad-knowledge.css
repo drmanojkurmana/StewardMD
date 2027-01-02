@@ -179,11 +179,13 @@
 
 /* ---- Sideways pass (2027-01-02): Ask MaiK's sheets, header and dictation menu, and the search chips ----
    best-smdui.css gives #maikSheet two ids, so these carry three. */
-@media (min-width: 700px) {
+@media (min-width: 540px) {
   /* One header row: menu and logo on the left, export, new and Close on the right (the phone needs two rows). */
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-hd-row { grid-template-columns: 48px auto minmax(0, 1fr) auto; }
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-nav-actions { grid-column: 3; grid-row: 1; }
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished #maikClose { grid-column: 4; }
+}
+@media (min-width: 700px) {
   /* Add a photo and About Research: a form sheet over the question field, not a 1,150 px slab. */
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-attach-sheet { left: 0; right: 0; width: min(600px, calc(100% - 48px)); margin-inline: auto; padding: 8px 16px 16px; }
   /* Dictation mode opens above the microphone that opened it. */
@@ -192,4 +194,11 @@
      "All" and pushed Syndromes, ICD codes and Settings off the end. */
   html.smd-tablet.us-on body .us-panel .us-chips { padding: 2px; margin-left: max(24px, env(safe-area-inset-left, 0px), calc(50% - 480px)); margin-right: max(24px, env(safe-area-inset-right, 0px), calc(50% - 480px)); }
   html.smd-tablet.us-on body .us-panel .us-chip { flex: 1 0 auto; }
+}
+
+/* ---- Disease list, scrolled: the search field stays in view in the left column only, and the other columns ran past it up to the
+   title bar, so names were cut beside the field. The strip behind the field is as wide as the page. */
+@media (min-width: 700px) {
+  html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-searchbox::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -50vw; width: 200vw; background: var(--kl-sticky, var(--paper, #f5f5f7)); pointer-events: none; opacity: 0; }
+  html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-searchbox.kblib-over::before { opacity: 1; }
 }

@@ -6618,6 +6618,12 @@
   // ONE delegated listener for the Knowledge Library — survives modal re-renders.
   function kbWireLibrary() {
     if (window.__smdKbLibWired) return; window.__smdKbLibWired = true;
+    // iPad: once the list reaches the search field that stays on top, the strip behind the field is as wide as the page (ipad-knowledge.css).
+    if (/\bsmd-tablet\b/.test(document.documentElement.className)) document.addEventListener("scroll", function (e) {
+      var b = e.target; if (!b || b.id !== "sbrefBody") return;
+      var g = document.getElementById("kblibGrid"), bx = g && b.querySelector(".kblib-searchbox");
+      if (bx) bx.classList.toggle("kblib-over", g.getBoundingClientRect().top < bx.getBoundingClientRect().bottom + 4);
+    }, true);
     document.addEventListener("input", function (e) {
       if (e.target && e.target.id === "kblibQ") { _libState.q = String(e.target.value || "").trim(); _libState.limit = 40; kbPaintLibrary(); var tr = document.getElementById("kblibTry"); if (tr) tr.hidden = !!_libState.q; }
       else if (e.target && e.target.closest && e.target.closest("#sbrefBody .kblib-searchbox")) kbLiftSearch(e.target);

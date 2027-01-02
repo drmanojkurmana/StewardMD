@@ -30,7 +30,9 @@
   }
   // A pinned footer/composer: sits on the bottom edge, is wide and short.
   function isBottomBar(r, vw, vh) { return r.bottom >= vh - 4 && r.bottom <= vh + 2 && r.width >= vw * 0.6 && r.height >= 36 && r.height <= 170; }
-  var seam = { overlap: overlap, scrollDelta: scrollDelta, isBottomBar: isBottomBar };
+  // Is the field wholly on the screen and inside the part of its page that scrolls?
+  function inView(r, vh, clip) { var t = Math.max(0, clip ? clip.top : 0), b = Math.min(vh, clip ? clip.bottom : vh); return r.top >= t - 2 && (r.bottom <= b + 2 || r.height > b - t); }
+  var seam = { inView: inView, overlap: overlap, scrollDelta: scrollDelta, isBottomBar: isBottomBar };
   if (typeof module !== "undefined" && module.exports) module.exports = seam;
   if (typeof window === "undefined") return;
   try { if (localStorage.getItem("smd_kb_aware") === "0") return; } catch (e) {}
@@ -124,4 +126,35 @@
     if (kb >= 60) setTimeout(nudgeField, 120);    // moving between fields with the keyboard already up
   }, true);
   if (vv()) { vv().addEventListener("resize", onVV); vv().addEventListener("scroll", onVV); }
+
+  // The app's own web view gets shorter when the keyboard opens (and again when the iPad is turned with it open): nothing is
+  // "covered" then, but the field being typed in can be left below the new bottom edge. Bring it back once the size settles.
+  var fitT = 0, lastH = window.innerHeight;
+  window.addEventListener("resize", function () {
+    var h = window.innerHeight, shorter = h < lastH - 100; lastH = h;
+    if (!shorter && !fitT) return;
+    clearTimeout(fitT);
+    fitT = setTimeout(function () {
+      fitT = 0;
+      var f = document.activeElement; if (!f || !f.matches || !f.matches(EDIT)) return;
+      var r = f.getBoundingClientRect(); if (!r.width || (inView(r, window.innerHeight, clipOf(f)) && !under(f, r))) return;
+      try { f.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) { f.scrollIntoView(); }   // at once: the keyboard is already moving
+      unslip(f);
+    }, 260);
+  });
+  // Is a bar that stays at the top or bottom lying over the field?
+  function under(f, r) {
+    var h = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height, 60) / 2);
+    if (!h || f.contains(h) || h.contains(f) || (f.parentElement && f.parentElement.contains(h))) return false;
+    return !(h.closest && h.closest("label") && h.closest("label").contains(f));
+  }
+  // Scrolling a field into view can also shove a full-screen page that is only clipped, which takes its title bar off the top.
+  function unslip(f) {
+    for (var n = f.parentElement; n && n !== document.documentElement; n = n.parentElement) {
+      if (!n.scrollTop) continue;
+      var cs = getComputedStyle(n);
+      if (cs.overflowY === "hidden" && cs.position === "fixed") n.scrollTop = 0;
+    }
+  }
+  function clipOf(f) { var sc = scroller(f); if (!sc || sc === document.scrollingElement) return null; var r = sc.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; }
 })();

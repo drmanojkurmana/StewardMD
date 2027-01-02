@@ -19,17 +19,20 @@
 
   /* Hub, tools, question-bank topics, labour scenarios: rows laid out two across, hairlines kept per row pair. */
   html.smd-tablet .sp-root .sp-col > .sp-rows,
+  html.smd-tablet .sp-root #otAll > section > .sp-rows,
   html.smd-tablet .sp-root .sp-col > section > .sp-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   html.smd-tablet .sp-root .sp-col > .sp-rows > li > .sp-row,
+  html.smd-tablet .sp-root #otAll > section > .sp-rows > li > .sp-row,
   html.smd-tablet .sp-root .sp-col > section > .sp-rows > li > .sp-row { height: 100%; border-top: 1px solid var(--sp-s2); border-radius: 0; }
   html.smd-tablet .sp-root .sp-col > .sp-rows > li:nth-child(-n+2) > .sp-row,
+  html.smd-tablet .sp-root #otAll > section > .sp-rows > li:nth-child(-n+2) > .sp-row,
   html.smd-tablet .sp-root .sp-col > section > .sp-rows > li:nth-child(-n+2) > .sp-row { border-top: 0; }
   html.smd-tablet .sp-root .sp-col > .sp-rows > li:only-child { grid-column: 1 / -1; }
 
   /* Learn home: a unit's lessons two across. */
   html.smd-tablet .sp-root .ln-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   html.smd-tablet .sp-root .ln-lessons > li > .ln-row { height: 100%; border-top: 1px solid var(--sp-s2); border-radius: 0; }
-  html.smd-tablet .sp-root .ln-lessons > li:nth-child(-n+2) > .ln-row { border-top: 0; }
+  html.smd-tablet.smd-tablet .sp-root .ln-lessons > li:nth-child(-n+2) > .ln-row { border-top: 0; }   /* twice: the lively home draws the phone's line over the second lesson */
 
   /* Learn home "Start here" card: picture beside the text, not a letterboxed banner over it. */
   html.smd-tablet .sp-root .ln-start { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
@@ -50,6 +53,8 @@
   html.smd-tablet .oph-overlay .oph-clinics > li > .oph-clinic { height: 100%; }
   html.smd-tablet .oph-overlay .oph-clinics > li:only-child { grid-column: 1 / -1; }
   html.smd-tablet .oph-overlay .ln-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  html.smd-tablet .oph-overlay .ln-lessons > li > .ln-row { height: 100%; border-top: 1px solid var(--op-s2); border-radius: 0; }
+  html.smd-tablet .oph-overlay .ln-lessons > li:nth-child(-n+2) > .ln-row { border-top: 0; }
   html.smd-tablet .oph-overlay .ln-start { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   html.smd-tablet .oph-overlay .ln-start-img { height: auto; min-height: 220px; }
   html.smd-tablet .oph-overlay .ln-start-b { padding: 20px 24px; align-self: center; }
@@ -154,14 +159,24 @@
   html.smd-tablet .am-root .am-limbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.smd-tablet .am-root .am-limbs > .am-limb:nth-last-child(2) { border-bottom: 0; }
   html.smd-tablet .am-root .am-limbs > .am-limb:nth-child(odd) { border-right: 1px solid var(--am-line); }
-  html.smd-tablet .am-root .am-scroll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-content: start;
+  html.smd-tablet .am-root .am-scroll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-content: start; grid-auto-rows: max-content;
     padding-left: max(24px, env(safe-area-inset-left, 0px), calc((100% - 1040px) / 2)); padding-right: max(24px, env(safe-area-inset-right, 0px), calc((100% - 1040px) / 2)); }
   html.smd-tablet .am-root .am-scroll > * { grid-column: 1 / -1; max-width: none; min-width: 0; margin-left: 0; margin-right: 0; }
-  html.smd-tablet .am-root .am-scroll > .am-hero { grid-column: auto; }
+  html.smd-tablet .am-root .am-scroll > .am-hero.am-hero { grid-column: auto; margin-top: 12px; }
   /* Tokos hub: the big title starts on the same line as the page under it. */
   html.smd-tablet .tok-root.tok-root .sp-hubtitle { padding-left: max(12px, calc((100vw - 960px) / 2 - 16px)); }
   /* Code Blue sheets (display settings, code sheet review): centred instead of sitting on the bottom edge. */
   html.smd-tablet .cb-sheet-ov.cb-sheet-ov { align-items: center; }
   html.smd-tablet #cbpRoot#cbpRoot { align-items: center; padding: 24px; box-sizing: border-box; }
   html.smd-tablet #cbpRoot#cbpRoot .cbp-sheet { border: 1px solid var(--cbp-line, #343a40); border-radius: 12px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+}
+
+/* Ophthalmós Learn: "Image Library" and "Revise" have one icon, in a slot made for a strip of pictures: the words sat 64 px away
+   from it, and the row touched the card above. Any width. */
+.oph-overlay :is(.ln-imglib, .ln-revise) .oph-strip { width: auto; min-width: 0; flex: 0 0 auto; }
+.oph-overlay :is(.ln-imglib, .ln-revise) { margin-top: 12px; }
+/* Split view: the lesson picture takes its own height. It was fitted into a 148 px strip with a black bar on each side. */
+@media (max-width: 699.98px) {
+  html.smd-tablet .sp-root .ln-start-img, html.smd-tablet .oph-overlay .ln-start-img { height: auto; min-height: 148px; }
+  html.smd-tablet .sp-root .ln-start-img img, html.smd-tablet .oph-overlay .ln-start-img img { height: auto; max-height: 420px; }
 }

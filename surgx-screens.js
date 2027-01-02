@@ -278,7 +278,7 @@
   function fsOrient() {
     try {
       if (!state.root || !window.SURGX || !SURGX.isOpen()) return;
-      var land = window.innerWidth > window.innerHeight && window.innerHeight < 520;
+      var land = window.innerWidth > window.innerHeight && window.innerHeight < 520 && !document.documentElement.classList.contains("smd-tablet");  // an iPad with the keyboard open is as short as a phone on its side
       fsSize(); ytFit();
       if (!land) { if (state.fsAuto) fsClose(); return; }
       if (state.fs || routeHead() !== "procedure") return;

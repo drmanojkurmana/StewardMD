@@ -882,6 +882,7 @@ function createRuntime() {
       if (q) return q[1];
       const saved = window.localStorage.getItem("smd_anatoscale_theme");
       if (saved === "light" || saved === "dark") return saved;
+      if (/(^| )(v3-)?dark( |$)/.test(document.body.className)) return "dark";   // a white page in the dark app until told otherwise
       if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
     } catch (e) {}
     return "light";

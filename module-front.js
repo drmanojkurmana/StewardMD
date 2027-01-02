@@ -7,12 +7,19 @@
   "use strict";
   var D = G.document;
   var IDS = ["smdPrep", "smdOphthalmos", "smdTokos", "smdNarke", "smdNeuron", "smdOtos", "smdEndolab", "smdAtlas", "clinixRoot", "kardioxRoot", "surgxRoot",
-    "abgOverlay", "mcOverlay", "dbOverlay", "sbrefOverlay", "researchMD", "smdQueue", "icuRoot", "cblRoot", "ghisPanel"];
+    "abgOverlay", "mcOverlay", "dbOverlay", "sbrefOverlay", "researchMD", "smdQueue", "icuRoot", "cblRoot", "ghisPanel",
+    // Owner 2027-01-02 ("boxes that open behind another page"): every other full screen tool, so none can open behind one.
+    "abxWizard", "dxOverlay", "miOverlay", "doseCalc", "adultRef", "neoHub", "insulinRoot", "eceOverlay", "icdOverlay", "gsOverlay", "smdKit", "smdDocs", "smdReview", "smdShare",
+    "amRoot", "smdPsyche", "smdOsteon", "smdOncoHome", "smdOncoTree", "smdOncoStaging", "thorexRoot", "sknxRoot", "fundxRoot", "cmeRoot", "pglogRoot", "smdAcc", "smdRecentOv",
+    "usPanel", "maikSheet", "myCasesPanel", "smdFollowCare"];
   var KEEP = { cblRoot: 1 };
   var ROUTE = { prep: "smdPrep", ophthalmos: "smdOphthalmos", tokos: "smdTokos", narke: "smdNarke", neuron: "smdNeuron", otos: "smdOtos", endolab: "smdEndolab", atlas: "smdAtlas", clinix: "clinixRoot",
-    kxlearn: "kardioxRoot", surgx: "surgxRoot", antibiogram: "abgOverlay", calculators: "mcOverlay", drugs: "dbOverlay", drugmenu: "dbOverlay", guidelines: "sbrefOverlay", research: "researchMD", queue: "smdQueue", icu: "icuRoot", codeblue: "cblRoot", ward: "ghisPanel" };
+    kxlearn: "kardioxRoot", surgx: "surgxRoot", antibiogram: "abgOverlay", calculators: "mcOverlay", drugs: "dbOverlay", drugmenu: "dbOverlay", guidelines: "sbrefOverlay", research: "researchMD", queue: "smdQueue", icu: "icuRoot", codeblue: "cblRoot", ward: "ghisPanel",
+    syndromes: "sbrefOverlay", interactions: "miOverlay", dosecalc: "doseCalc", adultref: "adultRef", neo: "neoHub", insulin: "insulinRoot", electrolytes: "eceOverlay", icdsearch: "icdOverlay", govschemes: "gsOverlay",
+    speckit: "smdKit", docs: "smdDocs", review: "smdReview", kxinbox: "smdShare", anatomotion: "amRoot", psyche: "smdPsyche", osteon: "smdOsteon", oncohome: "smdOncoHome", oncotree: "smdOncoTree", cme: "cmeRoot", pglog: "pglogRoot",
+    search: "usPanel", askai: "maikSheet", dictate: "maikSheet", cases: "myCasesPanel", followcare: "smdFollowCare", maitri: "smdFollowCare", acctools: "smdAcc", staging: "smdOncoStaging" };
   // An attribute, not a class: the Drugs screen rewrites its own className while it loads.
-  var MARK = "data-smd-behind", owner = {}, seen = [], was = {}, t1 = 0, t2 = 0, asked = "", till = 0, tapped = "";
+  var MARK = "data-smd-behind", owner = {}, seen = [], was = {}, t1 = 0, t2 = 0, asked = "", till = 0, tapped = "", sheetTill = 0;
   /* cover(y, open, z) -> the ids that sit above y. open: ids in document order; z: id -> z-index. Pure. */
   function cover(y, open, z) {
     var at = open.indexOf(y);
@@ -31,7 +38,8 @@
     return r.width > w * 0.5 && r.height > h * 0.5 && r.left < w * 0.5 && r.right > w * 0.5 && r.top < h * 0.5 && r.bottom > h * 0.5;
   }
   function open() {
-    return IDS.filter(shown).sort(function (a, b) { return get(a).compareDocumentPosition(get(b)) & 4 ? -1 : 1; });
+    // Settings raises what it opens by itself; only something asked for from outside it (a notification, MaiK) needs it out of the way.
+    return (owner.sbrSettings || asked && Date.now() < till && !(get(asked) && get(asked).closest("#sbrSettings")) ? IDS.concat("sbrSettings") : IDS).filter(shown).sort(function (a, b) { return get(a).compareDocumentPosition(get(b)) & 4 ? -1 : 1; });
   }
   function show(id) { delete owner[id]; var el = get(id); if (el) el.removeAttribute(MARK); }
   function bring(y, now) {
@@ -39,11 +47,16 @@
     var z = {}; now.forEach(function (x) { z[x] = parseInt(G.getComputedStyle(get(x)).zIndex, 10) || 0; });
     cover(y, now, z).forEach(function (x) { if (!owner[x]) { owner[x] = y; get(x).setAttribute(MARK, ""); } });
   }
+  // The small menu sheet (Start case, Dosing, Drugs) is drawn under every module: while one that was asked for is up, they step aside.
+  function sheetOn() { var s = get("hvSheet"); return !!(s && s.classList.contains("on")); }
   function scan() {
+    var sh = get("hvSheet"); if (sh && was.hvSheet !== sh) { was.hvSheet = sh; ob.observe(sh, { attributes: true, attributeFilter: ["class"] }); }
     IDS.forEach(function (id) { var el = get(id); if (el && was[id] !== el) { was[id] = el; ob.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] }); } });
     var now = open(), fresh = now.filter(function (x) { return seen.indexOf(x) < 0 && x !== tapped; });
     seen = now; if (now.indexOf(tapped) >= 0) tapped = "";
-    Object.keys(owner).forEach(function (x) { if (now.indexOf(owner[x]) < 0 || now.indexOf(x) < 0) show(x); });
+    var up = sheetOn();
+    if (up && Date.now() < sheetTill) now.forEach(function (x) { if (!KEEP[x] && !owner[x]) { owner[x] = "hvSheet"; get(x).setAttribute(MARK, ""); } });
+    Object.keys(owner).forEach(function (x) { if (owner[x] === "hvSheet" ? up : false) return; if (now.indexOf(owner[x]) < 0 || now.indexOf(x) < 0) show(x); });
     // The chat closing can uncover the old module in the same moment the new one appears: the one asked for goes in front.
     if (asked && Date.now() < till) { if (now.indexOf(asked) >= 0) { bring(asked, now); till = Math.min(till, Date.now() + 1500); } }
     else if (fresh.length === 1) bring(fresh[0], now);
@@ -59,13 +72,13 @@
   API.want = want;
   G.SMD_FRONT = API;
   function start() {
-    var s = D.createElement("style"); s.textContent = "[" + MARK + "],[" + MARK + "] *{visibility:hidden!important}"; D.head.appendChild(s);
+    var s = D.createElement("style"); s.textContent = "[" + MARK + "],[" + MARK + "] *,body:has(>#maikSheet[" + MARK + "])>#maikScrim{visibility:hidden!important}"; D.head.appendChild(s);
     ob.observe(D.body, { childList: true });
     // A tap inside the module asked for: it is in front already, even if still sliding in, so what the tap opens goes above it
     // (the CliniX OSCE opened from Tokós stayed hidden behind it).
     D.addEventListener("click", function (e) { var el = asked && get(asked); if (el && el.contains(e.target)) { tapped = seen.indexOf(asked) < 0 ? asked : ""; asked = ""; } }, true);
     var route = G.SMD_openRoute;
-    if (typeof route === "function") G.SMD_openRoute = function (act) { var r = route.apply(this, arguments); if (ROUTE[act]) want(ROUTE[act]); return r; };
+    if (typeof route === "function") G.SMD_openRoute = function (act) { var r = route.apply(this, arguments); if (ROUTE[act]) want(ROUTE[act]); if (sheetOn() || !ROUTE[act]) { sheetTill = Date.now() + 1200; later(); } return r; };
     scan();
   }
   if (D.readyState === "complete") start(); else G.addEventListener("load", start);

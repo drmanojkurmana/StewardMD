@@ -389,7 +389,7 @@
       ]),
       body
     ]);
-    root = h("div", { "class": "fc-ov fcai" + (ui2() ? " fcui2" : ""), onclick: function (e) { if (e.target === root) close(); } }, [sheet]);
+    root = h("div", { id: "smdFollowCare", "class": "fc-ov fcai" + (ui2() ? " fcui2" : ""), onclick: function (e) { if (e.target === root) close(); } }, [sheet]);
     document.body.appendChild(root);
     document.body.classList.add("fc-lock");
     mSheetIn(sheet);

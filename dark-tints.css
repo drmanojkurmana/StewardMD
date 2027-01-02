@@ -1,0 +1,35 @@
+/* dark-tints.css: notes, pills and warnings that kept their daytime pastel in the dark theme (owner 2027-01-02: "colours that
+ * don't belong to the app"). They were bright slabs on a black screen, and some had the app's light text on them. Same colour
+ * families, same meaning, tinted for the dark. Loaded for every screen; nothing here applies to the light theme. */
+
+/* Drug pages: clinical pearls and the interaction levels */
+body:is(.dark, .v3-dark) .gd-pearls { background: linear-gradient(135deg, rgba(45, 212, 191, .13), rgba(74, 222, 128, .07)); border-color: rgba(45, 212, 191, .3); }
+body:is(.dark, .v3-dark) :is(.gd-pearls, .gd-pearls .gd-b li, .gd-sev, .gd-sev .gd-b li) { color: var(--ink, #e8eeec); }
+body:is(.dark, .v3-dark) .gd-sev.red { background: rgba(248, 113, 113, .12); border-color: rgba(248, 113, 113, .38); }
+body:is(.dark, .v3-dark) .gd-sev.red h4 { color: #fca5a5; }
+body:is(.dark, .v3-dark) .gd-sev.amber { background: rgba(251, 191, 36, .11); border-color: rgba(251, 191, 36, .34); }
+body:is(.dark, .v3-dark) .gd-sev.amber h4 { color: #fcd34d; }
+body:is(.dark, .v3-dark) .gd-sev.blue { background: rgba(96, 165, 250, .12); border-color: rgba(96, 165, 250, .36); }
+body:is(.dark, .v3-dark) .gd-sev.blue h4 { color: #93c5fd; }
+body:is(.dark, .v3-dark) .gd-sev.green { background: rgba(74, 222, 128, .1); border-color: rgba(74, 222, 128, .32); }
+body:is(.dark, .v3-dark) .gd-sev.green h4 { color: #86efac; }
+
+/* KardiQ X, ThoreX and SknX: the severity colours are dark inks made for white paper */
+body:is(.dark, .v3-dark) #kardioxRoot { --kx-sev-critical: #ff9aa2; --kx-sev-urgent: #fdac7d; --kx-sev-warn: #f3cb74; --kx-sev-stable: #6fd8a3; --kx-sev-info: #86c8f0; }
+body:is(.dark, .v3-dark) #thorexRoot { --tx-sev-critical: #ff9aa2; --tx-sev-urgent: #fdac7d; --tx-sev-warn: #f3cb74; --tx-sev-stable: #6fd8a3; --tx-sev-info: #86c8f0; }
+body:is(.dark, .v3-dark) #sknxRoot { --sknx-sev-critical: #ff9aa2; --sknx-sev-warning: #f3cb74; --sknx-sev-stable: #6fd8a3; --sknx-sev-info: #86c8f0; }
+/* white writing stays on the strong colour */
+body:is(.dark, .v3-dark) :is(#kardioxRoot .kx-btn-danger, #thorexRoot .tx-btn-danger) { background: #b42332; }
+body:is(.dark, .v3-dark) #kardioxRoot .kx-quiz-submit.kx-quiz-done { background: #1c7a4a; }
+
+body:is(.dark, .v3-dark) :is(#kardioxRoot :is(.kx-pill--critical, .kx-cmp-banner, .kx-lib-pill, .kx-lesson-note--pitfall, .kx-quiz-option.is-incorrect), #thorexRoot .tx-pill--critical) { background: rgba(255, 122, 133, .13); border-color: rgba(255, 122, 133, .36); }
+body:is(.dark, .v3-dark) :is(#kardioxRoot :is(.kx-pill--urgent, .kx-lesson-tag, .kx-quiz-explain.is-wrong), #thorexRoot .tx-pill--urgent) { background: rgba(253, 160, 110, .13); border-color: rgba(253, 160, 110, .36); }
+body:is(.dark, .v3-dark) :is(#kardioxRoot :is(.kx-pill--warn, .kx-st-off, .kx-lesson-note--pearl), #thorexRoot .tx-pill--warn) { background: rgba(243, 203, 116, .12); border-color: rgba(243, 203, 116, .34); }
+body:is(.dark, .v3-dark) :is(#kardioxRoot :is(.kx-pill--stable, .kx-crit, .kx-quiz-explain.is-correct), #thorexRoot .tx-pill--stable) { background: rgba(111, 216, 163, .11); border-color: rgba(111, 216, 163, .32); }
+body:is(.dark, .v3-dark) :is(#kardioxRoot :is(.kx-pill--info, .kx-tip, .kx-verify, .kx-lesson-tutor, .kx-focus), #thorexRoot :is(.tx-pill--info, .tx-tip), #sknxRoot .sknx-tip) { background: rgba(134, 200, 240, .11); border-color: rgba(134, 200, 240, .32); }
+body:is(.dark, .v3-dark) #kardioxRoot .kx-mlab { background: rgba(196, 167, 245, .11); border-color: rgba(196, 167, 245, .34); }
+body:is(.dark, .v3-dark) #kardioxRoot .kx-mlab-c { color: #c9b1f5; }
+body:is(.dark, .v3-dark) #kardioxRoot :is(.kx-lesson-note--pearl span, .kx-lesson-note--pitfall span, .kx-st-off-body, .kx-cmp-banner-body span) { color: var(--kx-text); }
+body:is(.dark, .v3-dark) #kardioxRoot .kx-lesson-note .material-symbols-rounded.material-symbols-rounded { color: inherit; }
+body:is(.dark, .v3-dark) #kardioxRoot .kx-lesson-note--pearl .kx-lesson-note-hd { color: var(--kx-sev-warn); }
+body:is(.dark, .v3-dark) #kardioxRoot .kx-lesson-note--pitfall .kx-lesson-note-hd { color: var(--kx-sev-critical); }

@@ -192,6 +192,12 @@
   html.smd-tablet .ot-overlay .ot-picker { max-width: 1180px; margin-left: auto; margin-right: auto; }
   html.smd-tablet .ot-overlay .ot-search-box { max-width: 720px; }
   html.smd-tablet .ot-overlay .ot-picker-tabs { max-width: 720px; }
+  /* One question at a time: the card, its answers and the steps so far share a readable column. */
+  html.smd-tablet .ot-overlay #otBody:has(> .ot-body-main) { padding-left: max(16px, calc((100% - 1040px) / 2)); padding-right: max(16px, calc((100% - 1040px) / 2)); }
+  /* The ground behind the search is a pale box at rest; it is only needed once the list scrolls under it, and then it spans the page. */
+  html.smd-tablet .ot-overlay .ot-shell:not(.ot-scrolled) .ot-picker-controls.ot-picker-controls { background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.smd-tablet .ot-overlay .ot-shell.ot-scrolled .ot-picker-controls.ot-picker-controls { background: #f6f3fc !important; box-shadow: 0 0 0 100vmax #f6f3fc; clip-path: inset(0 -100vmax); }
+  html.smd-tablet body.dark .ot-overlay .ot-shell.ot-scrolled .ot-picker-controls.ot-picker-controls { background: #0e0b16 !important; box-shadow: 0 0 0 100vmax #0e0b16; }
   html.smd-tablet .ot-overlay .ot-disease-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   html.smd-tablet .ot-overlay .ot-disease-list > .ot-disease { margin: 0; width: auto; }
   html.smd-tablet .ot-overlay .ot-disease-list > :not(.ot-disease) { grid-column: 1 / -1; }

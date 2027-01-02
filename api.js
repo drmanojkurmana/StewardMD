@@ -456,7 +456,17 @@
   function detailHost() { if (isWide()) { ensureSplit(); return root.querySelector("#dbMain"); } clearSplit(); return root.querySelector("#dbBody"); }
   function renderMainPlaceholder() {
     var m = root.querySelector("#dbMain"); if (!m) return;
-    m.innerHTML = '<div class="db-pick">' + dbIco("flask") + '<div><b>Select a molecule</b><div class="db-pick-s">Search or browse the list: details open here.</div></div></div>';
+    m.innerHTML = '<div class="db-pick">' + dbIco("flask") + '<div><b>Select a molecule</b><div class="db-pick-s">Search or browse the list: details open here.</div></div></div>' + shortlistHTML();
+    m.querySelectorAll("[data-pick]").forEach(function (x) { x.addEventListener("click", function () { openComposition(x.getAttribute("data-pick")); }); });
+  }
+  // iPad: the right side was empty until a drug was picked. The ward shortlist that the list only counts is laid out there by group.
+  function shortlistHTML() {
+    var by = {};
+    try { ((window.MEDDRUGS && MEDDRUGS._list) || []).forEach(function (d) { var g = String(d.generic || "").trim(); if (g && d.cat) (by[d.cat] = by[d.cat] || []).push(g.charAt(0).toUpperCase() + g.slice(1)); }); } catch (e) {}
+    var k = Object.keys(by); if (!k.length) return "";
+    return '<div class="db-sec-l db-short-h">' + dbIco("pills") + " Ward shortlist</div>" + '<div class="db-short">' + k.map(function (c) {
+      return '<section class="db-short-g"><h3>' + esc(c) + "</h3><div>" + by[c].map(function (n) { return '<button type="button" data-pick="' + esc(n) + '">' + esc(n) + "</button>"; }).join("") + "</div></section>";
+    }).join("") + "</div>";
   }
   // Re-render the current view when crossing the breakpoint (rotation, fold, resize).
   function trackWide() {
@@ -1578,7 +1588,8 @@
     if (MP) H += MP.formsHTML(g, opts && opts.brands);
     if (g.summary) H += S('📋', 'Summary', 'What is it?', '<div>' + emph(g.summary, "summary") + '</div>');
     if (g.indications) H += S('🎯', 'Indications', 'When?', bl(g.indications, "indication"));
-    if (g.dosage) H += S('💊', 'Dosage', 'How much?', '<div class="gd-tw"><table class="gd-t"><tr><th>Condition</th><th>Route</th><th>Dose</th><th>Duration</th><th>Notes</th></tr>' + g.dosage.map(function (r) { return '<tr><td><b>' + esc(r.c) + '</b></td><td>' + esc(r.r) + '</td><td>' + emph(r.d, "adult_dose") + '</td><td>' + emph(r.t, "adult_dose") + '</td><td>' + emph(r.n, "adult_dose") + '</td></tr>'; }).join("") + '</table></div>', 'gd-sec-dosage');
+    if (g.dosage) H += S('💊', 'Dosage', 'How much?', '<div class="gd-tw"><table class="gd-t"><tr><th>Condition</th><th>Route</th><th>Dose</th><th>Duration</th><th>Notes</th></tr>' + g.dosage.map(function (r) { return '<tr><td><b>' + esc(r.c) + '</b></td><td>' + esc(r.r) + '</td><td>' + emph(r.d, "adult_dose") + '</td><td>' + emph(r.t, "adult_dose") + '</td><td>' + emph(r.n, "adult_dose") + '</td></tr>'; }).join("")
+      .replace(/>([^<]+)</g, function (m, t) { return ">" + t.replace(/\/(?=[A-Za-z]{4})/g, "/<wbr>") + "<"; }) + '</table></div>', 'gd-sec-dosage');   // "hypokalaemia/hypomagnesaemia" may turn the line at its stroke; unbroken, it pushed the Notes column off the card
     if (g.admin) H += S('✓', 'Administration', 'How to give?', '<ul class="gd-chk">' + g.admin.map(function (x) { return '<li>' + emph(x, "administration") + '</li>'; }).join("") + '</ul>');
     if (MP) H += MP.screeningHTML(g) + MP.infusionHTML(g) + MP.labcalHTML(g);
     if (g.moa) H += S('🧭', 'Mechanism', 'How it works', '<div>' + emph(g.moa, "moa") + '</div>');
@@ -1895,6 +1906,14 @@
       "#dbMain{min-width:0}",
       ".db-pick{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--line,#e5e5e0);border-radius:14px;background:var(--panel,#fff);padding:22px;color:var(--slate,#555);font:500 13.5px var(--sans,system-ui);margin-top:2px}",
       ".db-pick .db-ico{width:22px;height:22px;color:var(--teal,#0a9396)}",
+      // Ward shortlist beside the list (iPad)
+      ".db-short-h{margin:22px 2px 10px}",
+      ".db-short{column-width:280px;column-gap:14px}",
+      ".db-short-g{break-inside:avoid;background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:16px;padding:14px 14px 8px;margin:0 0 14px}",
+      ".db-short-g h3{margin:0 0 6px;font:700 14px/1.3 var(--sans,system-ui);color:var(--ink,#1a1a1a)}",
+      ".db-short-g div{display:flex;flex-wrap:wrap;gap:0 8px}",
+      ".db-short-g button{border:0;background:none;padding:0 6px 0 0;min-height:44px;font:500 15px var(--sans,system-ui);color:var(--teal,#0e6e63);text-align:left;cursor:pointer}",
+      ".db-short-g button:active{opacity:.6}",
       ".db-pick-s{color:var(--slate-soft,#888);font-size:12.5px;margin-top:3px}",
       // Option A on narrow screens: large title + iOS-style search field
       ".db-bigt{font:800 30px var(--sans,system-ui);letter-spacing:-.025em;color:var(--ink,#1a1a1a);margin:6px 2px 10px}",
