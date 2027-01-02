@@ -1,0 +1,8 @@
+ok turn-settings
+NO CONTROL Log CME
+FAILED keyboard-cme page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:194)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+
+ok keyboard-cme-failed
+errs []
