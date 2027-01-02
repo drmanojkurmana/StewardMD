@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "neo-preterm-care",
+ "subject": "ss-neonatology",
+ "title": "Preterm infant care and thermoregulation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Preterm birth** before 37 weeks, especially very preterm before 32 weeks, brings immature lungs, brain, gut, skin, immunity and thermoregulation. Antenatal steroids, magnesium neuroprotection, delayed cord clamping, thermal chain, gentle respiratory support, breast milk, caffeine, infection prevention and family-integrated developmental care form the bundle that improves survival without disability. Remember antenatal steroids: Lung maturity, less IVH. Remember delayed cord clamping: Blood volume, iron.",
+   "say": "Preterm birth before 37 weeks, especially very preterm before 32 weeks, brings immature lungs, brain, gut, skin, immunity and thermoregulation. Antenatal steroids, magnesium neuroprotection, delayed cord clamping, thermal chain, gentle respiratory support, breast milk, caffeine, infection prevention and family-integrated developmental care form the bundle that improves survival without disability. Remember antenatal steroids: Lung maturity, less IVH. Remember delayed cord clamping: Blood volume, iron.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Bundle element",
+     "Benefit"
+    ],
+    "rows": [
+     [
+      "Antenatal steroids",
+      "Lung maturity, less IVH"
+     ],
+     [
+      "Magnesium",
+      "Cerebral palsy reduction"
+     ],
+     [
+      "Delayed cord clamping",
+      "Blood volume, iron"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thermoregulation** uses plastic wrap without drying, hat, radiant warmer, warm mattress, humidified incubator, heated gases and delayed weighing and bathing. Admission hypothermia predicts mortality, hypoglycaemia, acidosis and respiratory distress. Servo probe placement, humidity weaning and kangaroo care maintain temperature as skin matures and infant stabilises. Remember radiation: Incubator, warm room. Remember evaporation: Plastic wrap, humidity.",
+   "say": "Thermoregulation uses plastic wrap without drying, hat, radiant warmer, warm mattress, humidified incubator, heated gases and delayed weighing and bathing. Admission hypothermia predicts mortality, hypoglycaemia, acidosis and respiratory distress. Servo probe placement, humidity weaning and kangaroo care maintain temperature as skin matures and infant stabilises. Remember radiation: Incubator, warm room. Remember evaporation: Plastic wrap, humidity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Heat loss route",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "Evaporation",
+      "Plastic wrap, humidity"
+     ],
+     [
+      "Radiation",
+      "Incubator, warm room"
+     ],
+     [
+      "Conduction",
+      "Warm mattress, skin-to-skin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Respiratory care** balances oxygen targeting, CPAP, surfactant, gentle ventilation and caffeine against bronchopulmonary dysplasia and retinopathy. Hypoxia injures brain and gut; hyperoxia injures retina and lungs. Apnoea of prematurity responds to caffeine, positioning, thermal and glucose stability and sepsis exclusion, with home safe sleep remaining supine. Remember apnoea: Caffeine, CPAP. Remember hyperoxia: Retinopathy, BPD.",
+   "say": "Respiratory care balances oxygen targeting, CPAP, surfactant, gentle ventilation and caffeine against bronchopulmonary dysplasia and retinopathy. Hypoxia injures brain and gut; hyperoxia injures retina and lungs. Apnoea of prematurity responds to caffeine, positioning, thermal and glucose stability and sepsis exclusion, with home safe sleep remaining supine. Remember apnoea: Caffeine, CPAP. Remember hyperoxia: Retinopathy, BPD.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk",
+     "Balance"
+    ],
+    "rows": [
+     [
+      "Hypoxia",
+      "Brain, gut injury"
+     ],
+     [
+      "Hyperoxia",
+      "Retinopathy, BPD"
+     ],
+     [
+      "Apnoea",
+      "Caffeine, CPAP"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Brain protection** prevents intraventricular haemorrhage and white matter injury through antenatal steroids, stable blood pressure and carbon dioxide, gentle ventilation, minimal handling, infection prevention, nutrition and developmental care. Cranial ultrasound surveillance, hearing and vision screening and long-term neurodevelopmental follow-up identify impairment early for intervention. Remember stable co2, bp: Cerebral perfusion. Remember cranial ultrasound: IVH surveillance.",
+   "say": "Brain protection prevents intraventricular haemorrhage and white matter injury through antenatal steroids, stable blood pressure and carbon dioxide, gentle ventilation, minimal handling, infection prevention, nutrition and developmental care. Cranial ultrasound surveillance, hearing and vision screening and long-term neurodevelopmental follow-up identify impairment early for intervention. Remember stable co2, bp: Cerebral perfusion. Remember cranial ultrasound: IVH surveillance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Measure",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Stable CO2, BP",
+      "Cerebral perfusion"
+     ],
+     [
+      "Minimal handling",
+      "Less fluctuation"
+     ],
+     [
+      "Cranial ultrasound",
+      "IVH surveillance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Skin, fluids and glucose** need humidified incubator, minimal adhesives, gentle cleansing, careful fluid and electrolyte adjustment and early feeding with glucose monitoring. Cold stress, sepsis and hyperinsulinism cause hypoglycaemia risking brain injury. Late preterm infants share feeding, temperature, glucose and jaundice vulnerability despite appearing mature. Remember hypoglycaemia: Feed, dextrose gel, IV dextrose.",
+   "say": "Skin, fluids and glucose need humidified incubator, minimal adhesives, gentle cleansing, careful fluid and electrolyte adjustment and early feeding with glucose monitoring. Cold stress, sepsis and hyperinsulinism cause hypoglycaemia risking brain injury. Late preterm infants share feeding, temperature, glucose and jaundice vulnerability despite appearing mature. Remember hypoglycaemia: Feed, dextrose gel, IV dextrose.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Transepidermal water loss",
+      "Humidity, fluid adjustment"
+     ],
+     [
+      "Hypoglycaemia",
+      "Feed, dextrose gel, IV dextrose"
+     ],
+     [
+      "Adhesive injury",
+      "Barrier, minimal tape"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Kangaroo and family-integrated care** provide skin-to-skin contact, exclusive breast milk support, parental participation in cares and rounds, education and confidence building. Benefits include survival, growth, breastfeeding, thermal stability, bonding and neurodevelopment. Parents are partners, not visitors, even with CPAP and lines when holding is supported safely. Remember parent participation: Confidence, discharge readiness.",
+   "say": "Kangaroo and family-integrated care provide skin-to-skin contact, exclusive breast milk support, parental participation in cares and rounds, education and confidence building. Benefits include survival, growth, breastfeeding, thermal stability, bonding and neurodevelopment. Parents are partners, not visitors, even with CPAP and lines when holding is supported safely. Remember parent participation: Confidence, discharge readiness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Practice",
+     "Outcome"
+    ],
+    "rows": [
+     [
+      "Skin-to-skin",
+      "Temperature, bonding"
+     ],
+     [
+      "Breast milk",
+      "Infection, NEC reduction"
+     ],
+     [
+      "Parent participation",
+      "Confidence, discharge readiness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications** include respiratory distress, bronchopulmonary dysplasia, necrotising enterocolitis, sepsis, intraventricular haemorrhage, retinopathy, apnoea, hypotension and poor growth. Timed eye and hearing screening, immunisations by chronological age, nutrition optimisation and infection prevention surveillance are scheduled, not optional, because many complications are silent until irreversible. Remember retinopathy: Timed eye screening.",
+   "say": "Complications include respiratory distress, bronchopulmonary dysplasia, necrotising enterocolitis, sepsis, intraventricular haemorrhage, retinopathy, apnoea, hypotension and poor growth. Timed eye and hearing screening, immunisations by chronological age, nutrition optimisation and infection prevention surveillance are scheduled, not optional, because many complications are silent until irreversible. Remember retinopathy: Timed eye screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Surveillance"
+    ],
+    "rows": [
+     [
+      "Retinopathy",
+      "Timed eye screening"
+     ],
+     [
+      "Hearing loss",
+      "Newborn hearing screen"
+     ],
+     [
+      "BPD",
+      "Growth, oxygen, follow-up"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Discharge and follow-up** require temperature stability in cot, oral feeding with weight gain, apnoea resolution, parent competence, safe sleep, medicines, screening completion and growth, development, eye and hearing follow-up with safety net. Periviable counselling and discharge planning both need honest outcomes, uncertainty, parental values and multidisciplinary support. Audit admission temperature, time to first breast milk, caffeine, antibiotics, surfactant, line infection, growth velocity and parental presence as unit quality measures, because small process failures compound in very preterm infants. Remember temperature: Stable in cot.",
+   "say": "Discharge and follow-up require temperature stability in cot, oral feeding with weight gain, apnoea resolution, parent competence, safe sleep, medicines, screening completion and growth, development, eye and hearing follow-up with safety net. Periviable counselling and discharge planning both need honest outcomes, uncertainty, parental values and multidisciplinary support. Audit admission temperature, time to first breast milk, caffeine, antibiotics, surfactant, line infection, growth velocity and parental presence as unit quality measures, because small process failures compound in very preterm infants. Remember temperature: Stable in cot.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Criterion",
+     "Check"
+    ],
+    "rows": [
+     [
+      "Feeding",
+      "Oral, gaining weight"
+     ],
+     [
+      "Temperature",
+      "Stable in cot"
+     ],
+     [
+      "Parents",
+      "Training, safety net"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO recommendations for care of the preterm or low-birth-weight infant",
+  "American Academy of Pediatrics neonatal care guidance",
+  "European consensus guidelines on management of respiratory distress syndrome"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

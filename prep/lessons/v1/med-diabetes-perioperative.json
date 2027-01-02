@@ -1,0 +1,207 @@
+{
+ "v": 1,
+ "module": "med-diabetes-perioperative",
+ "subject": "mrcs-medicine",
+ "title": "Diabetes and perioperative medicine",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Perioperative diabetes VRIII.** Perioperative diabetes care aims glucose 6 to 10 mmol/L acceptable up to 12, avoids hypoglycaemia and ketosis, adjusts oral agents by fasting duration, uses variable rate intravenous insulin infusion for prolonged starvation, major surgery, poor control or type 1 diabetes, with hourly glucose, potassium, fluids and diabetes team input. Sulfonylureas are omitted while fasting due hypoglycaemia risk. Remember dKA fixed rate insulin fluids potassium. Remember infection precipitates DKA AKI.",
+   "say": "Perioperative diabetes VRIII. Perioperative diabetes care aims glucose 6 to 10 mmol/L acceptable up to 12, avoids hypoglycaemia and ketosis, adjusts oral agents by fasting duration, uses variable rate intravenous insulin infusion for prolonged starvation, major surgery, poor control or type 1 diabetes, with hourly glucose, potassium, fluids and diabetes team input. Sulfonylureas are omitted while fasting due hypoglycaemia risk. Remember dKA fixed rate insulin fluids potassium. Remember infection precipitates DKA AKI.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Perioperative glucose target and VRIII",
+      "Variable rate insulin infusion"
+     ],
+     [
+      "DKA fixed rate insulin fluids potassium",
+      "Fluids, fixed rate insulin infusion, potassium monitoring, glucose addition"
+     ],
+     [
+      "Infection precipitates DKA AKI",
+      "Pyelonephritis precipitating ketoacidosis and acute kidney injury"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DKA HHS hypoglycaemia.** Hyperosmolar hyperglycaemic state occurs type 2 diabetes with severe hyperglycaemia, hyperosmolality, dehydration, electrolyte disturbance, minimal ketosis, precipitated infection, stroke, steroids or poor intake. Treatment cautious fluid replacement, electrolyte monitoring, insulin infusion after initial fluids where glucose not falling, thromboprophylaxis, precipitant treatment and gradual osmolality correction to avoid cerebral oedema. Remember hypoglycaemia treatment sulfonylurea recurrence. Remember type 3c pancreatogenic diabetes.",
+   "say": "DKA HHS hypoglycaemia. Hyperosmolar hyperglycaemic state occurs type 2 diabetes with severe hyperglycaemia, hyperosmolality, dehydration, electrolyte disturbance, minimal ketosis, precipitated infection, stroke, steroids or poor intake. Treatment cautious fluid replacement, electrolyte monitoring, insulin infusion after initial fluids where glucose not falling, thromboprophylaxis, precipitant treatment and gradual osmolality correction to avoid cerebral oedema. Remember hypoglycaemia treatment sulfonylurea recurrence. Remember type 3c pancreatogenic diabetes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "HHS fluids osmolality thromboprophylaxis",
+      "Hyperosmolar hyperglycaemic state; cautious fluids"
+     ],
+     [
+      "Hypoglycaemia treatment sulfonylurea recurrence",
+      "Iv glucose or intramuscular glucagon, then long-acting carbohydrate"
+     ],
+     [
+      "Type 3c pancreatogenic diabetes",
+      "Pancreatogenic type 3c diabetes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**SGLT2 GLP-1 cardiovascular renal benefits.** SGLT2 inhibitors reduce progression chronic kidney disease, heart failure hospitalisation and cardiovascular events in type 2 diabetes, with benefits beyond glucose lowering, requiring eGFR, volume, foot, genital infection, ketoacidosis sick-day counselling and perioperative withholding guidance. ACE inhibitor or ARB, statin, blood pressure, smoking, weight and albuminuria monitoring form renal protection bundle. Remember gLP-1 weight cardiovascular benefits cautions. Remember gestational diabetes monitoring treatment.",
+   "say": "SGLT2 GLP-1 cardiovascular renal benefits. SGLT2 inhibitors reduce progression chronic kidney disease, heart failure hospitalisation and cardiovascular events in type 2 diabetes, with benefits beyond glucose lowering, requiring eGFR, volume, foot, genital infection, ketoacidosis sick-day counselling and perioperative withholding guidance. ACE inhibitor or ARB, statin, blood pressure, smoking, weight and albuminuria monitoring form renal protection bundle. Remember gLP-1 weight cardiovascular benefits cautions. Remember gestational diabetes monitoring treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "SGLT2 renal cardiovascular protection",
+      "SGLT2 inhibitor with renal"
+     ],
+     [
+      "GLP-1 weight cardiovascular benefits cautions",
+      "Weight loss, glucose lowering, cardiovascular benefit, nausea, gallbladder"
+     ],
+     [
+      "Gestational diabetes monitoring treatment",
+      "Gestational diabetes; monitoring, diet, metformin or insulin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Foot eye nerve complications.** Diabetic foot ulcer with probe to bone, infection signs, raised CRP and cortical erosion suggests osteomyelitis, requiring urgent multidisciplinary diabetic foot service, vascular assessment, MRI where diagnosis or extent uncertain, deep tissue culture, antibiotics, offloading, debridement or surgery assessment, glycaemic, renal, smoking and cardiovascular optimisation. Remember proliferative retinopathy urgent ophthalmology. Remember perioperative SGLT2 withholding ketone monitoring.",
+   "say": "Foot eye nerve complications. Diabetic foot ulcer with probe to bone, infection signs, raised CRP and cortical erosion suggests osteomyelitis, requiring urgent multidisciplinary diabetic foot service, vascular assessment, MRI where diagnosis or extent uncertain, deep tissue culture, antibiotics, offloading, debridement or surgery assessment, glycaemic, renal, smoking and cardiovascular optimisation. Remember proliferative retinopathy urgent ophthalmology. Remember perioperative SGLT2 withholding ketone monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Diabetic foot osteomyelitis multidisciplinary care",
+      "Diabetic foot osteomyelitis; multidisciplinary foot team"
+     ],
+     [
+      "Proliferative retinopathy urgent ophthalmology",
+      "Ophthalmology, panretinal photocoagulation or anti-VEGF review, diabetes optimisation"
+     ],
+     [
+      "Perioperative SGLT2 withholding ketone monitoring",
+      "Withhold SGLT2 inhibitor before surgery, review metformin ACE inhibitor"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy gestational preconception.** Diabetes increases cardiovascular risk; after acute coronary syndrome secondary prevention includes dual antiplatelet by stent and bleeding risk, high-intensity statin, ACE inhibitor, beta-blocker where indicated, blood pressure, smoking cessation, cardiac rehabilitation, diabetes therapy with cardiovascular benefit SGLT2 or GLP-1 agents, influenza vaccination and psychosocial support. Remember preconception diabetes folic acid optimisation.",
+   "say": "Pregnancy gestational preconception. Diabetes increases cardiovascular risk; after acute coronary syndrome secondary prevention includes dual antiplatelet by stent and bleeding risk, high-intensity statin, ACE inhibitor, beta-blocker where indicated, blood pressure, smoking cessation, cardiac rehabilitation, diabetes therapy with cardiovascular benefit SGLT2 or GLP-1 agents, influenza vaccination and psychosocial support. Remember preconception diabetes folic acid optimisation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Diabetes ACS secondary prevention",
+      "Antiplatelet, statin, ACE inhibitor, beta-blocker review, diabetes"
+     ],
+     [
+      "Preconception diabetes folic acid optimisation",
+      "Optimise glucose before conception"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frailty targets deprescribing.** SGLT2 inhibitors can precipitate euglycaemic ketoacidosis during illness, fasting, surgery, low carbohydrate intake or insulin reduction, with ketones and acidosis despite near-normal glucose. Treatment stops SGLT2 inhibitor, fluids, insulin infusion with glucose, potassium, ketone monitoring, precipitant treatment and sick-day education, perioperative withholding guidance. Remember frailty relax HbA1c deprescribe hypoglycaemia risk.",
+   "say": "Frailty targets deprescribing. SGLT2 inhibitors can precipitate euglycaemic ketoacidosis during illness, fasting, surgery, low carbohydrate intake or insulin reduction, with ketones and acidosis despite near-normal glucose. Treatment stops SGLT2 inhibitor, fluids, insulin infusion with glucose, potassium, ketone monitoring, precipitant treatment and sick-day education, perioperative withholding guidance. Remember frailty relax HbA1c deprescribe hypoglycaemia risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Euglycaemic DKA SGLT2 inhibitor",
+      "Euglycaemic diabetic ketoacidosis precipitated"
+     ],
+     [
+      "Frailty relax HbA1c deprescribe hypoglycaemia risk",
+      "Relax HbA1c target, deprescribe hypoglycaemia agents, prioritise safety"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infection sick-day rules.** ACE inhibitor or ARB can raise creatinine and potassium where glomerular filtration depends angiotensin, especially bilateral renal artery stenosis, dehydration, NSAIDs, heart failure. Assessment repeats U&E, volume, medication, urine albumin, renal ultrasound or angiography selectively, balancing renal protection long-term against acute kidney injury thresholds for stopping or investigating. Remember diabetic neuropathy peripheral autonomic.",
+   "say": "Infection sick-day rules. ACE inhibitor or ARB can raise creatinine and potassium where glomerular filtration depends angiotensin, especially bilateral renal artery stenosis, dehydration, NSAIDs, heart failure. Assessment repeats U&E, volume, medication, urine albumin, renal ultrasound or angiography selectively, balancing renal protection long-term against acute kidney injury thresholds for stopping or investigating. Remember diabetic neuropathy peripheral autonomic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "ACE inhibitor creatinine rise renal artery stenosis",
+      "Renal artery stenosis causing creatinine rise"
+     ],
+     [
+      "Diabetic neuropathy peripheral autonomic",
+      "Diabetic peripheral and autonomic neuropathy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Type 3c and driving safety.** Diabetic gastroparesis from autonomic neuropathy causes early satiety, nausea, vomiting, bloating, weight loss, erratic glucose absorption. Management dietitian small low-fat low-fibre meals, liquid calories, antiemetics, prokinetics metoclopramide or domperidone risks, erythromycin short-term, glucose optimisation, medication review opioids GLP-1 agents, severe cases gastric electrical stimulation or feeding access specialist. Remember hypoglycaemia awareness driving safety.",
+   "say": "Type 3c and driving safety. Diabetic gastroparesis from autonomic neuropathy causes early satiety, nausea, vomiting, bloating, weight loss, erratic glucose absorption. Management dietitian small low-fat low-fibre meals, liquid calories, antiemetics, prokinetics metoclopramide or domperidone risks, erythromycin short-term, glucose optimisation, medication review opioids GLP-1 agents, severe cases gastric electrical stimulation or feeding access specialist. Remember hypoglycaemia awareness driving safety.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Diabetic gastroparesis management",
+      "Diabetic gastroparesis; small meals"
+     ],
+     [
+      "Hypoglycaemia awareness driving safety",
+      "Diabetes review, structured education, CGM optimisation, DVLA notification rules, glucagon"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG28 type 2 diabetes in adults",
+  "Joint British Diabetes Societies perioperative guidance",
+  "BNF diabetes guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

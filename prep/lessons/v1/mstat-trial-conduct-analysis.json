@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mstat-trial-conduct-analysis",
+ "subject": "mrcp-statistics",
+ "title": "Trial conduct, analysis populations and non-inferiority",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**ITT versus per-protocol estimand**. Intention-to-treat analyse randomised groups regardless adherence crossover withdrawal, preserves prognostic balance randomisation, estimates treatment policy effectiveness real-world adherence, dilution toward null crossover/nonadherence. Per-protocol adherent subset post-randomisation selection healthy adherer prognosis confounding, supportive efficacy estimand inverse probability censoring weights adherence predictors. ICH E9 estimands intercurrent events treatment policy hypothetical composite principal stratum while-on-treatment.",
+   "say": "ITT versus per-protocol estimand. Intention-to-treat analyse randomised groups regardless adherence crossover withdrawal, preserves prognostic balance randomisation, estimates treatment policy effectiveness real-world adherence, dilution toward null crossover/nonadherence. Per-protocol adherent subset post-randomisation selection healthy adherer prognosis confounding, supportive efficacy estimand inverse probability censoring weights adherence predictors. ICH E9 estimands intercurrent events treatment policy hypothetical composite principal stratum while-on-treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "ITT versus per-protocol estimand"
+     ],
+     [
+      "Key discriminator",
+      "ITT preserves randomisation estimates treatment policy effect"
+     ],
+     [
+      "Common confusion",
+      "Per-protocol primary because adherent patients show true biological efficacy unbiased"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Subgroup interaction credibility multiplicity**. Subgroup effect modification assess interaction test treatment-by-sex, not separate significance within subgroups, prespecification direction biological plausibility consistency related outcomes trials, multiplicity false positives, sample events precision, absolute baseline risk benefit harm. Interaction p0.04 borderline multiple comparisons shrinkage hierarchical Bayesian estimates. Randomisation overall not stratified sex small imbalance chance, subgroup post-randomisation adherence biomarkers selection. Credibility ICEMAN criteria, within-study versus across-study ecological meta-regression.",
+   "say": "Subgroup interaction credibility multiplicity. Subgroup effect modification assess interaction test treatment-by-sex, not separate significance within subgroups, prespecification direction biological plausibility consistency related outcomes trials, multiplicity false positives, sample events precision, absolute baseline risk benefit harm. Interaction p0.04 borderline multiple comparisons shrinkage hierarchical Bayesian estimates. Randomisation overall not stratified sex small imbalance chance, subgroup post-randomisation adherence biomarkers selection. Credibility ICEMAN criteria, within-study versus across-study ecological meta-regression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Subgroup interaction credibility multiplicity"
+     ],
+     [
+      "Key discriminator",
+      "Possible effect modification sex"
+     ],
+     [
+      "Common confusion",
+      "Women benefit proven men harm proven separate subgroup p values significance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Factorial trial main interaction effects**. 2x2 factorial randomise A yes/no B yes/no four cells, main effect A all A versus no A across B strata, B similarly efficiency two questions one trial, interaction departure additivity/multiplicativity scale, power interaction typically fourfold sample main effect. If interaction present cell-specific effects interpretation aspirin benefit only statin subgroup etc.",
+   "say": "Factorial trial main interaction effects. 2x2 factorial randomise A yes/no B yes/no four cells, main effect A all A versus no A across B strata, B similarly efficiency two questions one trial, interaction departure additivity/multiplicativity scale, power interaction typically fourfold sample main effect. If interaction present cell-specific effects interpretation aspirin benefit only statin subgroup etc.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Factorial trial main interaction effects"
+     ],
+     [
+      "Key discriminator",
+      "Factorial estimates two interventions same participants main effects if no interaction"
+     ],
+     [
+      "Common confusion",
+      "Four separate trials required each intervention comparison participants duplicated"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adaptive platform trial governance concurrent control**. Platform/master protocol multiple treatments disease shared concurrent control, adaptive arm dropping futility/efficacy adding therapies sample re-estimation biomarker enrichment response-adaptive allocation, prespecified simulations operating characteristics type I error bias estimation, independent DMC firewall sponsor investigators blinded, concurrent controls temporal trends standard care variants case mix, stratification period/site, multiplicity many comparisons. RECOVERY simple large platform mortality dexamethasone tocilizumab, REMAP-CAP Bayesian response adaptive ICU domains.",
+   "say": "Adaptive platform trial governance concurrent control. Platform/master protocol multiple treatments disease shared concurrent control, adaptive arm dropping futility/efficacy adding therapies sample re-estimation biomarker enrichment response-adaptive allocation, prespecified simulations operating characteristics type I error bias estimation, independent DMC firewall sponsor investigators blinded, concurrent controls temporal trends standard care variants case mix, stratification period/site, multiplicity many comparisons. RECOVERY simple large platform mortality dexamethasone tocilizumab, REMAP-CAP Bayesian response adaptive ICU domains.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Adaptive platform trial governance concurrent control"
+     ],
+     [
+      "Key discriminator",
+      "Prespecified adaptation simulations type I error"
+     ],
+     [
+      "Common confusion",
+      "Adaptation investigators inspect unblinded results change endpoints sample freely no bias"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Allocation concealment versus blinding bias**. Random sequence generation unpredictable, allocation concealment implementation assignment unknown enrolment clinician prevents selection bias channeling prognosis, blinding participants clinicians outcome assessors after assignment prevents performance co-interventions behaviour and detection outcome assessment bias, especially subjective pain. Taste/side effects functional unblinding assess guess, active placebo ethical, blinded adjudication objective records. Open-label mortality registry outcome low detection bias performance co-intervention adherence crossover still, PROBE design.",
+   "say": "Allocation concealment versus blinding bias. Random sequence generation unpredictable, allocation concealment implementation assignment unknown enrolment clinician prevents selection bias channeling prognosis, blinding participants clinicians outcome assessors after assignment prevents performance co-interventions behaviour and detection outcome assessment bias, especially subjective pain. Taste/side effects functional unblinding assess guess, active placebo ethical, blinded adjudication objective records. Open-label mortality registry outcome low detection bias performance co-intervention adherence crossover still, PROBE design.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Allocation concealment versus blinding bias"
+     ],
+     [
+      "Key discriminator",
+      "Allocation concealment prevents selection bias before assignment"
+     ],
+     [
+      "Common confusion",
+      "Blinding and allocation concealment identical randomisation process safeguards trial"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**P value fragility clinical significance interpretation**. P value probability data as/more extreme null hypothesis model assumptions, not probability treatment effective/null true,0.04 borderline multiplicity secondary outcomes false discovery, effect estimate CI range relative reduction1-35% absolute baseline risk NNT harms costs minimal important difference. Fragility index few event reclassifications significance flips small events attrition missing outcome sensitivity, not validity allocation bias quality, fragility quotient sample/events. Bayesian posterior prior sceptical shrinkage.",
+   "say": "P value fragility clinical significance interpretation. P value probability data as/more extreme null hypothesis model assumptions, not probability treatment effective/null true,0.04 borderline multiplicity secondary outcomes false discovery, effect estimate CI range relative reduction1-35% absolute baseline risk NNT harms costs minimal important difference. Fragility index few event reclassifications significance flips small events attrition missing outcome sensitivity, not validity allocation bias quality, fragility quotient sample/events. Bayesian posterior prior sceptical shrinkage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "P value fragility clinical significance interpretation"
+     ],
+     [
+      "Key discriminator",
+      "Evidence compatible benefit modest precision"
+     ],
+     [
+      "Common confusion",
+      "P0.04 means96% probability treatment effective hypothesis true"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Run-in enrichment generalisability trade-off**. Run-in enrichment single-blind placebo/active adherence tolerability excludes nonadherent adverse responders placebo responders before randomisation, improves power adherence effect estimate safety, selects motivated healthier tolerant population external validity routine practice adherence comorbidity polypharmacy, absolute harms underestimated. CONSORT screening run-in exclusions flow, estimand treatment policy initial strategy versus adherent efficacy, implementation adherence support.",
+   "say": "Run-in enrichment generalisability trade-off. Run-in enrichment single-blind placebo/active adherence tolerability excludes nonadherent adverse responders placebo responders before randomisation, improves power adherence effect estimate safety, selects motivated healthier tolerant population external validity routine practice adherence comorbidity polypharmacy, absolute harms underestimated. CONSORT screening run-in exclusions flow, estimand treatment policy initial strategy versus adherent efficacy, implementation adherence support.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Run-in enrichment generalisability trade-off"
+     ],
+     [
+      "Key discriminator",
+      "Enrichment improves adherence assay sensitivity power"
+     ],
+     [
+      "Common confusion",
+      "Run-in randomisation after exclusion preserves generalisability all eligible patients"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bayesian posterior credible predictive probability**. Bayesian posterior probability treatment effect direction/magnitude threshold data prior likelihood model, credible interval parameter lies interval95% posterior probability, prior sceptical/enthusiastic/historical borrowing sensitivity, predictive probability future trial success integrating posterior sample design outcome uncertainty lower65%. Frequentist p value data extreme null, confidence interval long-run procedure coverage parameter fixed.",
+   "say": "Bayesian posterior credible predictive probability. Bayesian posterior probability treatment effect direction/magnitude threshold data prior likelihood model, credible interval parameter lies interval95% posterior probability, prior sceptical/enthusiastic/historical borrowing sensitivity, predictive probability future trial success integrating posterior sample design outcome uncertainty lower65%. Frequentist p value data extreme null, confidence interval long-run procedure coverage parameter fixed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Bayesian posterior credible predictive probability"
+     ],
+     [
+      "Key discriminator",
+      "Given data prior model97% probability HR benefit direction"
+     ],
+     [
+      "Common confusion",
+      "P value0.03 frequentist identical posterior probability null hypothesis true3%"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "CONSORT statement, ICH E9 estimands and MRCP clinical trials curriculum",
+  "CONSORT statement for randomised trials",
+  "Gordis Epidemiology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

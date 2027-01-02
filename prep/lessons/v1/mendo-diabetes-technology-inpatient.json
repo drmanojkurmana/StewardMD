@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mendo-diabetes-technology-inpatient",
+ "subject": "mrcp-endocrinology",
+ "title": "Diabetes technology, inpatient diabetes and newer therapies",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Technology reduces hypoglycaemia burden.** Real-time continuous glucose monitoring with alarms helps type 1 diabetes with impaired awareness, recurrent hypoglycaemia, pregnancy or high variability. Hybrid closed-loop systems automate basal insulin from sensor glucose, improving time in range, but need carbohydrate counting, infusion set care, alarm response, backup pens and ketone monitoring. Remember cgm: Alarms, time in range, awareness.",
+   "say": "Technology reduces hypoglycaemia burden. Real-time continuous glucose monitoring with alarms helps type 1 diabetes with impaired awareness, recurrent hypoglycaemia, pregnancy or high variability. Hybrid closed-loop systems automate basal insulin from sensor glucose, improving time in range, but need carbohydrate counting, infusion set care, alarm response, backup pens and ketone monitoring. Remember cgm: Alarms, time in range, awareness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CGM",
+      "Alarms, time in range, awareness"
+     ],
+     [
+      "Closed loop",
+      "Automated basal insulin"
+     ],
+     [
+      "Backup",
+      "Pens, ketones, sick-day rules"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pump failure causes rapid ketoacidosis.** Only rapid-acting insulin is used, so site infection, kinked cannula, empty reservoir, sensor failure or illness can precipitate DKA within hours, sometimes with modest glucose. Fluids, fixed-rate insulin, potassium monitoring, pump removal, infection treatment and education on site rotation and backup injections are essential. Remember treat: Fluids, insulin infusion, potassium.",
+   "say": "Pump failure causes rapid ketoacidosis. Only rapid-acting insulin is used, so site infection, kinked cannula, empty reservoir, sensor failure or illness can precipitate DKA within hours, sometimes with modest glucose. Fluids, fixed-rate insulin, potassium monitoring, pump removal, infection treatment and education on site rotation and backup injections are essential. Remember treat: Fluids, insulin infusion, potassium.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pump DKA",
+      "Site failure, infection, omission"
+     ],
+     [
+      "Treat",
+      "Fluids, insulin infusion, potassium"
+     ],
+     [
+      "Prevent",
+      "Rotation, alarms, backup pens"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiorenal drugs changed type 2 diabetes care.** SGLT2 inhibitors reduce heart failure hospitalisation and CKD progression, with genital infection, volume depletion and euglycaemic ketoacidosis counselling. GLP-1 receptor agonists reduce weight and cardiovascular events, with nausea, gallstones, pancreatitis caution and retinopathy review. Choice follows heart, kidney, weight, frailty and patient preference. Remember choose: Comorbidity, frailty, preference.",
+   "say": "Cardiorenal drugs changed type 2 diabetes care. SGLT2 inhibitors reduce heart failure hospitalisation and CKD progression, with genital infection, volume depletion and euglycaemic ketoacidosis counselling. GLP-1 receptor agonists reduce weight and cardiovascular events, with nausea, gallstones, pancreatitis caution and retinopathy review. Choice follows heart, kidney, weight, frailty and patient preference. Remember choose: Comorbidity, frailty, preference.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "SGLT2",
+      "Heart failure, CKD, euglycaemic DKA"
+     ],
+     [
+      "GLP-1",
+      "Weight, cardiovascular, GI effects"
+     ],
+     [
+      "Choose",
+      "Comorbidity, frailty, preference"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inpatient diabetes is active management.** Illness, steroids, infection, surgery and poor intake cause hyperglycaemia, hypoglycaemia or ketoacidosis. Monitor capillary glucose and ketones, continue basal insulin in type 1 diabetes, withhold metformin, SGLT2 inhibitors or sulfonylureas when vomiting, AKI or fasting, use variable rate insulin when indicated and involve diabetes team early. Remember monitor: Glucose, ketones, electrolytes.",
+   "say": "Inpatient diabetes is active management. Illness, steroids, infection, surgery and poor intake cause hyperglycaemia, hypoglycaemia or ketoacidosis. Monitor capillary glucose and ketones, continue basal insulin in type 1 diabetes, withhold metformin, SGLT2 inhibitors or sulfonylureas when vomiting, AKI or fasting, use variable rate insulin when indicated and involve diabetes team early. Remember monitor: Glucose, ketones, electrolytes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Monitor",
+      "Glucose, ketones, electrolytes"
+     ],
+     [
+      "Continue",
+      "Basal insulin in type 1"
+     ],
+     [
+      "Withhold",
+      "Metformin, SGLT2, sulfonylurea if ill"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy targets are tight but safe.** Preconception HbA1c optimisation, high-dose folic acid, CGM, retinal and renal surveillance, aspirin for pre-eclampsia prevention, fetal anomaly and growth scans, delivery planning and neonatal hypoglycaemia monitoring reduce congenital anomaly, macrosomia, pre-eclampsia and stillbirth. Insulin remains main therapy in type 1 diabetes pregnancy. Remember during: CGM, scans, aspirin, targets.",
+   "say": "Pregnancy targets are tight but safe. Preconception HbA1c optimisation, high-dose folic acid, CGM, retinal and renal surveillance, aspirin for pre-eclampsia prevention, fetal anomaly and growth scans, delivery planning and neonatal hypoglycaemia monitoring reduce congenital anomaly, macrosomia, pre-eclampsia and stillbirth. Insulin remains main therapy in type 1 diabetes pregnancy. Remember during: CGM, scans, aspirin, targets.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Before pregnancy",
+      "HbA1c, folate, eyes, kidneys"
+     ],
+     [
+      "During",
+      "CGM, scans, aspirin, targets"
+     ],
+     [
+      "After",
+      "Delivery, neonatal glucose, contraception"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frailty requires deprescribing.** Older adults with dementia, falls, multimorbidity or limited life expectancy need relaxed HbA1c targets and avoidance of hypoglycaemia. Stop or reduce sulfonylureas and complex insulin, simplify regimens, use safer agents, involve carers, assess nutrition, cognition, driving and falls, and monitor glucose without burdensome overtreatment. Remember support: Carers, falls, nutrition, driving.",
+   "say": "Frailty requires deprescribing. Older adults with dementia, falls, multimorbidity or limited life expectancy need relaxed HbA1c targets and avoidance of hypoglycaemia. Stop or reduce sulfonylureas and complex insulin, simplify regimens, use safer agents, involve carers, assess nutrition, cognition, driving and falls, and monitor glucose without burdensome overtreatment. Remember support: Carers, falls, nutrition, driving.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Relax",
+      "HbA1c target in frailty"
+     ],
+     [
+      "Deprescribe",
+      "Sulfonylurea, complex insulin"
+     ],
+     [
+      "Support",
+      "Carers, falls, nutrition, driving"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications need systematic screening.** Retinopathy, maculopathy, nephropathy with albuminuria and eGFR, neuropathy, foot risk, erectile dysfunction, gastroparesis, depression, diabetes distress and eating disorders with insulin omission each change management. Kidney protection uses ACE inhibitor or ARB, SGLT2 inhibitor, finerenone in selected albuminuric CKD, blood pressure, lipid and smoking control. Remember eyes: Retinopathy, maculopathy, anti-VEGF.",
+   "say": "Complications need systematic screening. Retinopathy, maculopathy, nephropathy with albuminuria and eGFR, neuropathy, foot risk, erectile dysfunction, gastroparesis, depression, diabetes distress and eating disorders with insulin omission each change management. Kidney protection uses ACE inhibitor or ARB, SGLT2 inhibitor, finerenone in selected albuminuric CKD, blood pressure, lipid and smoking control. Remember eyes: Retinopathy, maculopathy, anti-VEGF.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Eyes",
+      "Retinopathy, maculopathy, anti-VEGF"
+     ],
+     [
+      "Kidney",
+      "Albuminuria, eGFR, protection"
+     ],
+     [
+      "Mind",
+      "Distress, eating disorder, depression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Perioperative and sick-day rules prevent harm.** Withhold SGLT2 inhibitors before fasting or surgery, adjust metformin, sulfonylureas and insulin by renal function, intake and procedure magnitude, monitor glucose and ketones, use variable rate insulin when needed and plan restart. Educate on illness, vomiting, fever, dehydration, foot injury and when to seek urgent help. Examination traps include stopping basal insulin when not eating, continuing SGLT2 inhibitor through vomiting or surgery, and relaxing pregnancy targets without fetal risk discussion.",
+   "say": "Perioperative and sick-day rules prevent harm. Withhold SGLT2 inhibitors before fasting or surgery, adjust metformin, sulfonylureas and insulin by renal function, intake and procedure magnitude, monitor glucose and ketones, use variable rate insulin when needed and plan restart. Educate on illness, vomiting, fever, dehydration, foot injury and when to seek urgent help. Examination traps include stopping basal insulin when not eating, continuing SGLT2 inhibitor through vomiting or surgery, and relaxing pregnancy targets without fetal risk discussion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Surgery",
+      "Withhold SGLT2, adjust insulin"
+     ],
+     [
+      "Illness",
+      "Fluids, ketones, medication review"
+     ],
+     [
+      "Restart",
+      "Eating, renal recovery, glucose stable"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ADA Standards of Care in Diabetes",
+  "NICE NG17 Type 1 diabetes in adults",
+  "NICE NG28 Type 2 diabetes in adults"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

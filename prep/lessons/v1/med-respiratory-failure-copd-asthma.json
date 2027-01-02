@@ -1,0 +1,207 @@
+{
+ "v": 1,
+ "module": "med-respiratory-failure-copd-asthma",
+ "subject": "mrcs-medicine",
+ "title": "Respiratory failure, COPD and asthma",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**COPD diagnosis exacerbation oxygen NIV.** COPD is persistent airflow obstruction post bronchodilator FEV1 FVC below 0.7, caused smoking, occupational dust, alpha-1 antitrypsin deficiency, graded FEV1 percent predicted, symptoms CAT mMRC, exacerbation history. Management smoking cessation, vaccinations, inhaled therapy, pulmonary rehabilitation, oxygen assessment, exacerbation plan, comorbidity cardiovascular, anxiety, osteoporosis, lung cancer vigilance. Remember cOPD exacerbation oxygen 88-92 NIV. Remember obesity hypoventilation NIV CPAP.",
+   "say": "COPD diagnosis exacerbation oxygen NIV. COPD is persistent airflow obstruction post bronchodilator FEV1 FVC below 0.7, caused smoking, occupational dust, alpha-1 antitrypsin deficiency, graded FEV1 percent predicted, symptoms CAT mMRC, exacerbation history. Management smoking cessation, vaccinations, inhaled therapy, pulmonary rehabilitation, oxygen assessment, exacerbation plan, comorbidity cardiovascular, anxiety, osteoporosis, lung cancer vigilance. Remember cOPD exacerbation oxygen 88-92 NIV. Remember obesity hypoventilation NIV CPAP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "COPD spirometry ratio severity",
+      "COPD severe airflow obstruction"
+     ],
+     [
+      "COPD exacerbation oxygen 88-92 NIV",
+      "Controlled oxygen target 88-92 percent"
+     ],
+     [
+      "Obesity hypoventilation NIV CPAP",
+      "Nocturnal NIV or CPAP after sleep assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Asthma severity control biologics.** Life-threatening asthma features peak flow below 33 percent, silent chest, cyanosis, bradycardia, hypotension, exhaustion, confusion, raised PaCO2. Treatment high-flow oxygen target 94-98, repeated nebulised salbutamol, ipratropium, systemic steroids, intravenous magnesium, aminophylline or salbutamol critical care, arterial gas, chest X-ray where pneumothorax concern, anaesthetic intensive care referral, avoid sedation. Remember asthma control adherence inhaler optimisation. Remember aRDS low tidal volume prone PEEP.",
+   "say": "Asthma severity control biologics. Life-threatening asthma features peak flow below 33 percent, silent chest, cyanosis, bradycardia, hypotension, exhaustion, confusion, raised PaCO2. Treatment high-flow oxygen target 94-98, repeated nebulised salbutamol, ipratropium, systemic steroids, intravenous magnesium, aminophylline or salbutamol critical care, arterial gas, chest X-ray where pneumothorax concern, anaesthetic intensive care referral, avoid sedation. Remember asthma control adherence inhaler optimisation. Remember aRDS low tidal volume prone PEEP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Life-threatening asthma treatment escalation",
+      "Life-threatening asthma; oxygen, nebulisers, steroids, magnesium"
+     ],
+     [
+      "Asthma control adherence inhaler optimisation",
+      "Check adherence inhaler technique triggers"
+     ],
+     [
+      "ARDS low tidal volume prone PEEP",
+      "Low tidal volume lung protective ventilation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pneumonia PE pleural disease.** Long-term oxygen therapy improves survival severe chronic hypoxaemia COPD PaO2 at or below 7.3 kPa, or 7.3-8.0 with polycythaemia, pulmonary hypertension, oedema, assessed stable, non-smoking, fire risk, adherence at least fifteen hours daily including sleep. Ambulatory oxygen helps exertional desaturation selected, smoking cessation, rehabilitation, vaccinations remain core. Remember cURB-65 pneumonia hospital antibiotics. Remember sVC obstruction stent oncology emergency.",
+   "say": "Pneumonia PE pleural disease. Long-term oxygen therapy improves survival severe chronic hypoxaemia COPD PaO2 at or below 7.3 kPa, or 7.3-8.0 with polycythaemia, pulmonary hypertension, oedema, assessed stable, non-smoking, fire risk, adherence at least fifteen hours daily including sleep. Ambulatory oxygen helps exertional desaturation selected, smoking cessation, rehabilitation, vaccinations remain core. Remember cURB-65 pneumonia hospital antibiotics. Remember sVC obstruction stent oncology emergency.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "LTOT survival severe hypoxaemia",
+      "Long-term oxygen at least 15 hours daily"
+     ],
+     [
+      "CURB-65 pneumonia hospital antibiotics",
+      "Hospital antibiotics, oxygen, fluids and sepsis care"
+     ],
+     [
+      "SVC obstruction stent oncology emergency",
+      "Sit up, oxygen, urgent oncology and stent assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Interstitial lung disease sarcoid IPF.** Pulmonary embolism treatment anticoagulation direct oral anticoagulant or low molecular weight heparin by renal function, pregnancy, cancer, bleeding, weight, duration provoked versus unprovoked, thrombophilia selective, cancer screening age appropriate, right heart strain, thrombolysis or embolectomy where massive embolism shock, inferior vena cava filter only contraindication anticoagulation. Remember iPF antifibrotic multidisciplinary care. Remember alpha-1 deficiency emphysema liver family screening.",
+   "say": "Interstitial lung disease sarcoid IPF. Pulmonary embolism treatment anticoagulation direct oral anticoagulant or low molecular weight heparin by renal function, pregnancy, cancer, bleeding, weight, duration provoked versus unprovoked, thrombophilia selective, cancer screening age appropriate, right heart strain, thrombolysis or embolectomy where massive embolism shock, inferior vena cava filter only contraindication anticoagulation. Remember iPF antifibrotic multidisciplinary care. Remember alpha-1 deficiency emphysema liver family screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "PE anticoagulation stable thrombolysis shock only",
+      "Anticoagulation DOAC or LMWH"
+     ],
+     [
+      "IPF antifibrotic multidisciplinary care",
+      "Idiopathic pulmonary fibrosis"
+     ],
+     [
+      "Alpha-1 deficiency emphysema liver family screening",
+      "Smoking cessation, COPD therapy and family screening"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bronchiectasis cystic fibrosis.** Sarcoidosis multisystem granulomatous disease affects lungs, nodes, eyes, skin, joints, heart, nervous system, calcium metabolism. Assessment chest imaging, lung function, ECG, ophthalmology, calcium vitamin D, renal, liver, biopsy non-caseating granulomas excluding tuberculosis malignancy, treatment corticosteroids organ-threatening disease, methotrexate steroid sparing, biologics refractory, monitoring relapse toxicity. Remember cFTR modulator cystic fibrosis.",
+   "say": "Bronchiectasis cystic fibrosis. Sarcoidosis multisystem granulomatous disease affects lungs, nodes, eyes, skin, joints, heart, nervous system, calcium metabolism. Assessment chest imaging, lung function, ECG, ophthalmology, calcium vitamin D, renal, liver, biopsy non-caseating granulomas excluding tuberculosis malignancy, treatment corticosteroids organ-threatening disease, methotrexate steroid sparing, biologics refractory, monitoring relapse toxicity. Remember cFTR modulator cystic fibrosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Sarcoid multisystem assessment",
+      "Eye, cardiac, calcium and lung assessment with biopsy"
+     ],
+     [
+      "CFTR modulator cystic fibrosis",
+      "CFTR modulator therapy elexacaftor tezacaftor ivacaftor review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pneumothorax primary secondary.** Bronchiectasis irreversible bronchial dilatation causes chronic purulent sputum, recurrent infection, haemoptysis, breathlessness. Management airway clearance physiotherapy, mucolytics selected, sputum microbiology, prompt antibiotics exacerbation, long-term macrolide selected frequent exacerbations QT hearing liver monitoring, vaccinations, treat cause immunodeficiency, ABPA, reflux, aspiration, surgery localised disease, haemoptysis embolisation severe. Remember tB pleural effusion lymphocytic ADA.",
+   "say": "Pneumothorax primary secondary. Bronchiectasis irreversible bronchial dilatation causes chronic purulent sputum, recurrent infection, haemoptysis, breathlessness. Management airway clearance physiotherapy, mucolytics selected, sputum microbiology, prompt antibiotics exacerbation, long-term macrolide selected frequent exacerbations QT hearing liver monitoring, vaccinations, treat cause immunodeficiency, ABPA, reflux, aspiration, surgery localised disease, haemoptysis embolisation severe. Remember tB pleural effusion lymphocytic ADA.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Bronchiectasis airway clearance antibiotics",
+      "Airway clearance, sputum culture"
+     ],
+     [
+      "TB pleural effusion lymphocytic ADA",
+      "Tuberculous pleural effusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sleep apnoea obesity hypoventilation.** Mesothelioma asbestos-related pleural malignancy causes effusion, chest pain, breathlessness, weight loss, nodular pleural thickening, invasion. Diagnosis thoracoscopic or image-guided pleural biopsy immunohistochemistry, staging CT PET, performance status, chemotherapy immunotherapy trials, pleural procedures indwelling catheter pleurodesis symptom control, compensation benefits, coroner industrial disease awareness. Remember pneumothorax aspiration drain flight advice.",
+   "say": "Sleep apnoea obesity hypoventilation. Mesothelioma asbestos-related pleural malignancy causes effusion, chest pain, breathlessness, weight loss, nodular pleural thickening, invasion. Diagnosis thoracoscopic or image-guided pleural biopsy immunohistochemistry, staging CT PET, performance status, chemotherapy immunotherapy trials, pleural procedures indwelling catheter pleurodesis symptom control, compensation benefits, coroner industrial disease awareness. Remember pneumothorax aspiration drain flight advice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Mesothelioma biopsy oncology pathway",
+      "Pleural biopsy, staging and oncology referral"
+     ],
+     [
+      "Pneumothorax aspiration drain flight advice",
+      "Observation or aspiration chest drain"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ARDS SVC obstruction alpha-1.** Secondary pneumothorax underlying COPD has higher mortality, usually chest drain, oxygen controlled, blood gas, analgesia, suction persistent leak, thoracic surgery pleurodesis or bullectomy assessment, NIV only with drain in place specialist, avoid clamping drain risk tension, recurrence prevention smoking cessation, vaccination, rehabilitation, advance care planning frailty. Remember oSA CPAP sleep study driving. In practice, remember alpha-1 deficiency emphysema liver family screening and sVC obstruction stent oncology emergency when deciding the safest next step.",
+   "say": "ARDS SVC obstruction alpha-1. Secondary pneumothorax underlying COPD has higher mortality, usually chest drain, oxygen controlled, blood gas, analgesia, suction persistent leak, thoracic surgery pleurodesis or bullectomy assessment, NIV only with drain in place specialist, avoid clamping drain risk tension, recurrence prevention smoking cessation, vaccination, rehabilitation, advance care planning frailty. Remember oSA CPAP sleep study driving. In practice, remember alpha-1 deficiency emphysema liver family screening and sVC obstruction stent oncology emergency when deciding the safest next step.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Secondary pneumothorax drain surgery referral",
+      "Critical care, suction and thoracic surgery referral"
+     ],
+     [
+      "OSA CPAP sleep study driving",
+      "Obstructive sleep apnoea"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BTS guideline on oxygen use in adults",
+  "NICE NG80 asthma diagnosis and management",
+  "NICE NG115 chronic obstructive pulmonary disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

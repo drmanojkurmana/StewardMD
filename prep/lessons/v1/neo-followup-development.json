@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "neo-followup-development",
+ "subject": "ss-neonatology",
+ "title": "Neonatal follow-up, neurodevelopment and discharge planning",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Preterm follow-up** monitors growth, feeding, neurodevelopment, cerebral palsy, vision, hearing, respiratory health, bone health, immunisations and family mental health, using corrected age for development and growth until two years and chronological age for vaccines. Early intervention for motor, language, visual, hearing and feeding delay exploits neuroplasticity and prevents secondary disability. Remember growth, feeding: Weight, length, head, nutrition.",
+   "say": "Preterm follow-up monitors growth, feeding, neurodevelopment, cerebral palsy, vision, hearing, respiratory health, bone health, immunisations and family mental health, using corrected age for development and growth until two years and chronological age for vaccines. Early intervention for motor, language, visual, hearing and feeding delay exploits neuroplasticity and prevents secondary disability. Remember growth, feeding: Weight, length, head, nutrition.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Domain",
+     "Surveillance"
+    ],
+    "rows": [
+     [
+      "Growth, feeding",
+      "Weight, length, head, nutrition"
+     ],
+     [
+      "Development",
+      "Motor, language, cognition, behaviour"
+     ],
+     [
+      "Vision, hearing",
+      "ROP outcome, audiology"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Discharge planning** requires temperature stability, oral or home tube feeding competence, weight gain, apnoea resolution, oxygen or equipment training, medicines, safe sleep, immunisations, screening, written care plan shared with GP and health visitor, named contact, follow-up dates and red-flag safety net, especially for late preterm and home oxygen or tube-fed infants. Remember parents: Training, emergency plan.",
+   "say": "Discharge planning requires temperature stability, oral or home tube feeding competence, weight gain, apnoea resolution, oxygen or equipment training, medicines, safe sleep, immunisations, screening, written care plan shared with GP and health visitor, named contact, follow-up dates and red-flag safety net, especially for late preterm and home oxygen or tube-fed infants. Remember parents: Training, emergency plan.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Criterion",
+     "Check"
+    ],
+    "rows": [
+     [
+      "Feeding",
+      "Oral or tube competence, growth"
+     ],
+     [
+      "Parents",
+      "Training, emergency plan"
+     ],
+     [
+      "Community",
+      "GP summary, health visitor, follow-up"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Safe sleep and infection prevention** after NICU are supine sleep, firm flat mattress, smoke-free home, room sharing, avoiding overheating and soft bedding, routine vaccines by chronological age, RSV prophylaxis assessment, household influenza and pertussis cocooning and hand hygiene. Monitored NICU prone positioning does not translate to home sleep practice. Remember smoke-free home: BPD, infection, SIDS reduction.",
+   "say": "Safe sleep and infection prevention after NICU are supine sleep, firm flat mattress, smoke-free home, room sharing, avoiding overheating and soft bedding, routine vaccines by chronological age, RSV prophylaxis assessment, household influenza and pertussis cocooning and hand hygiene. Monitored NICU prone positioning does not translate to home sleep practice. Remember smoke-free home: BPD, infection, SIDS reduction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Measure",
+     "Benefit"
+    ],
+    "rows": [
+     [
+      "Supine sleep",
+      "SIDS reduction"
+     ],
+     [
+      "Vaccines chronological age",
+      "Pertussis, pneumococcal protection"
+     ],
+     [
+      "Smoke-free home",
+      "BPD, infection, SIDS reduction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neurodevelopmental surveillance** detects cerebral palsy, cognitive, language, attention, autism, visual and hearing impairment as demands evolve to school age. Abnormal tone, fisting, poor head control, non-response to name, poor visual tracking, language delay or social communication concerns trigger early therapy, developmental paediatrics, audiology, ophthalmology and education support without waiting for school failure. Remember increased tone, fisting: Physiotherapy, developmental paediatrics.",
+   "say": "Neurodevelopmental surveillance detects cerebral palsy, cognitive, language, attention, autism, visual and hearing impairment as demands evolve to school age. Abnormal tone, fisting, poor head control, non-response to name, poor visual tracking, language delay or social communication concerns trigger early therapy, developmental paediatrics, audiology, ophthalmology and education support without waiting for school failure. Remember increased tone, fisting: Physiotherapy, developmental paediatrics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Referral"
+    ],
+    "rows": [
+     [
+      "Increased tone, fisting",
+      "Physiotherapy, developmental paediatrics"
+     ],
+     [
+      "No response to name",
+      "Diagnostic audiology"
+     ],
+     [
+      "Poor visual tracking",
+      "Ophthalmology, visual intervention"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Respiratory and nutrition follow-up** for bronchopulmonary dysplasia covers home oxygen weaning, growth, concentrated fortified feeds, mineral and vitamin supplementation, immunisation, RSV prophylaxis, smoke avoidance and emergency plans. Poor weight gain, low phosphate, raised alkaline phosphatase, anaemia or recurrent desaturation signal nutrition, bone or pulmonary hypertension review.",
+   "say": "Respiratory and nutrition follow-up for bronchopulmonary dysplasia covers home oxygen weaning, growth, concentrated fortified feeds, mineral and vitamin supplementation, immunisation, RSV prophylaxis, smoke avoidance and emergency plans. Poor weight gain, low phosphate, raised alkaline phosphatase, anaemia or recurrent desaturation signal nutrition, bone or pulmonary hypertension review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Poor growth, BPD",
+      "Concentrated fortified feeds, dietitian"
+     ],
+     [
+      "Osteopenia markers",
+      "Calcium, phosphate, vitamin D review"
+     ],
+     [
+      "Home oxygen desaturation",
+      "Respiratory review, emergency plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Family support** screens parental depression, anxiety, post-traumatic stress, guilt, relationship and financial strain, sibling needs and practical home burdens, offering psychological therapy, peer support, respite, benefits advice and complex care coordination. Parent health, bonding and confidence directly affect feeding, development, appointment attendance and emergency recognition after discharge.",
+   "say": "Family support screens parental depression, anxiety, post-traumatic stress, guilt, relationship and financial strain, sibling needs and practical home burdens, offering psychological therapy, peer support, respite, benefits advice and complex care coordination. Parent health, bonding and confidence directly affect feeding, development, appointment attendance and emergency recognition after discharge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Need",
+     "Support"
+    ],
+    "rows": [
+     [
+      "Parental depression, PTSD",
+      "Mental health referral, peer support"
+     ],
+     [
+      "Complex disability",
+      "Coordinator, respite, equipment"
+     ],
+     [
+      "Financial strain",
+      "Benefits, travel, sibling support"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Palliative and complex care** for life-limiting anomalies, severe BPD, tracheostomy decisions or neurodisability balances honest prognosis, quality of life, symptom control, family values, home support, emergency plans and bereavement care. Comfort holding, feeding as tolerated, memory making and spiritual support are active care, not abandonment, when cure or prolongation burdens outweigh benefit.",
+   "say": "Palliative and complex care for life-limiting anomalies, severe BPD, tracheostomy decisions or neurodisability balances honest prognosis, quality of life, symptom control, family values, home support, emergency plans and bereavement care. Comfort holding, feeding as tolerated, memory making and spiritual support are active care, not abandonment, when cure or prolongation burdens outweigh benefit.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Decision",
+     "Approach"
+    ],
+    "rows": [
+     [
+      "Life-limiting anomaly",
+      "Comfort care, family presence"
+     ],
+     [
+      "Tracheostomy, long-term ventilation",
+      "Multidisciplinary values discussion"
+     ],
+     [
+      "Complex neurodisability",
+      "Coordinator, seizure and feeding plans"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transition and school readiness** continue surveillance for language, cognition, executive function, behaviour, growth, vision, hearing, respiratory and bone health into preschool and school, with nursery and school liaison, therapy goals and family advocacy. Normal toddler motor milestones do not end follow-up, because learning and attention demands reveal preterm vulnerabilities later. Discharge summaries should state corrected age, growth trajectory, feeding and supplements, oxygen or tube equipment, medicines, immunisation due dates, eye hearing screening results, developmental red flags, safe sleep, car seat, resuscitation training, follow-up appointments and named contact.",
+   "say": "Transition and school readiness continue surveillance for language, cognition, executive function, behaviour, growth, vision, hearing, respiratory and bone health into preschool and school, with nursery and school liaison, therapy goals and family advocacy. Normal toddler motor milestones do not end follow-up, because learning and attention demands reveal preterm vulnerabilities later. Discharge summaries should state corrected age, growth trajectory, feeding and supplements, oxygen or tube equipment, medicines, immunisation due dates, eye hearing screening results, developmental red flags, safe sleep, car seat, resuscitation training, follow-up appointments and named contact.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Focus"
+    ],
+    "rows": [
+     [
+      "Toddler",
+      "Motor, language, feeding, growth"
+     ],
+     [
+      "Preschool",
+      "Social communication, behaviour, vision, hearing"
+     ],
+     [
+      "School entry",
+      "Cognition, attention, executive function, support plan"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG72 Developmental follow-up of children born preterm",
+  "American Academy of Pediatrics preterm infant follow-up guidance",
+  "British Association of Perinatal Medicine follow-up guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

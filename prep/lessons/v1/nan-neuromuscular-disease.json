@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "nan-neuromuscular-disease",
+ "subject": "ss-neuroanaesthesia",
+ "title": "Neuromuscular disease in neuroanaesthesia",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Junction disorders** split by mechanism. Myasthenia gravis loses postsynaptic receptors, causing fatigable bulbar weakness and sensitivity to non-depolarising blockers reversed by sugammadex. Lambert-Eaton reduces presynaptic acetylcholine release, sensitising to both blocker types. Myasthenic crisis from infection or surgery needs airway support and immunotherapy; cholinergic crisis from excess pyridostigmine shows miosis, salivation and diarrhoea and worsens with more anticholinesterase. Retain the contrast: myasthenia \u2014 postsynaptic, bulbar; lambert-eaton \u2014 presynaptic, autonomic; crisis \u2014 airway, immunotherapy. Remember myasthenia: Postsynaptic, bulbar.",
+   "say": "Junction disorders split by mechanism. Myasthenia gravis loses postsynaptic receptors, causing fatigable bulbar weakness and sensitivity to non-depolarising blockers reversed by sugammadex. Lambert-Eaton reduces presynaptic acetylcholine release, sensitising to both blocker types. Myasthenic crisis from infection or surgery needs airway support and immunotherapy; cholinergic crisis from excess pyridostigmine shows miosis, salivation and diarrhoea and worsens with more anticholinesterase. Retain the contrast: myasthenia \u2014 postsynaptic, bulbar; lambert-eaton \u2014 presynaptic, autonomic; crisis \u2014 airway, immunotherapy. Remember myasthenia: Postsynaptic, bulbar.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Myasthenia",
+      "Postsynaptic, bulbar"
+     ],
+     [
+      "Lambert-Eaton",
+      "Presynaptic, autonomic"
+     ],
+     [
+      "Crisis",
+      "Airway, immunotherapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Denervation hyperkalaemia:** Guillain-Barre, motor neurone disease, spinal muscular atrophy and prolonged immobility upregulate extrajunctional receptors. Succinylcholine can then release lethal potassium. Rocuronium with sugammadex and quantitative monitoring is safer. Dysautonomia in Guillain-Barre causes labile pressure and rhythm, while falling vital capacity and weak cough predict ventilation need before blood gases deteriorate.",
+   "say": "Denervation hyperkalaemia: Guillain-Barre, motor neurone disease, spinal muscular atrophy and prolonged immobility upregulate extrajunctional receptors. Succinylcholine can then release lethal potassium. Rocuronium with sugammadex and quantitative monitoring is safer. Dysautonomia in Guillain-Barre causes labile pressure and rhythm, while falling vital capacity and weak cough predict ventilation need before blood gases deteriorate.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Risk",
+      "Extrajunctional receptors"
+     ],
+     [
+      "Avoid",
+      "Succinylcholine"
+     ],
+     [
+      "Monitor",
+      "Vital capacity, cough"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Myopathies** threaten membrane stability. Duchenne dystrophy: succinylcholine and volatiles trigger rhabdomyolysis and hyperkalaemia, so total intravenous anaesthesia with cardiac and respiratory optimisation is used. Myotonic dystrophy: cold, shivering, succinylcholine and neostigmine provoke contracture, with conduction block and sleep apnoea. Mitochondrial disease: avoid prolonged propofol infusion, fasting, hypothermia and acidosis while monitoring lactate, glucose and rhythm.",
+   "say": "Myopathies threaten membrane stability. Duchenne dystrophy: succinylcholine and volatiles trigger rhabdomyolysis and hyperkalaemia, so total intravenous anaesthesia with cardiac and respiratory optimisation is used. Myotonic dystrophy: cold, shivering, succinylcholine and neostigmine provoke contracture, with conduction block and sleep apnoea. Mitochondrial disease: avoid prolonged propofol infusion, fasting, hypothermia and acidosis while monitoring lactate, glucose and rhythm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Duchenne",
+      "No volatiles, no sux"
+     ],
+     [
+      "Myotonic",
+      "Warm, avoid triggers"
+     ],
+     [
+      "Mitochondrial",
+      "Glucose, lactate, rhythm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Central degenerative disease** adds drug-withdrawal traps. Parkinson levodopa omission causes hyperpyrexia syndrome; continue therapy by alternative routes and avoid dopamine antagonists. Multiple sclerosis relapse worsens with fever and infection; defer elective surgery during relapse and avoid hyperthermia. Stiff-person syndrome needs continued GABAergic therapy and quiet handling. Each disease punishes abrupt perioperative medicine changes more than anaesthetic drug choice alone.",
+   "say": "Central degenerative disease adds drug-withdrawal traps. Parkinson levodopa omission causes hyperpyrexia syndrome; continue therapy by alternative routes and avoid dopamine antagonists. Multiple sclerosis relapse worsens with fever and infection; defer elective surgery during relapse and avoid hyperthermia. Stiff-person syndrome needs continued GABAergic therapy and quiet handling. Each disease punishes abrupt perioperative medicine changes more than anaesthetic drug choice alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Parkinson",
+      "Continue levodopa"
+     ],
+     [
+      "MS",
+      "Avoid fever, defer relapse"
+     ],
+     [
+      "Stiff-person",
+      "Continue baclofen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Respiratory and bulbar assessment** predicts postoperative failure across neuromuscular disease: forced vital capacity, cough strength, swallowing, sleep hypoventilation, secretion handling and recent infection. Planned high-dependency care, non-invasive ventilation, physiotherapy, opioid-sparing analgesia and delayed extubation until airway reflexes recover prevent aspiration and arrest. Blood gases deteriorate late; bedside function warns earlier and should drive destination planning.",
+   "say": "Respiratory and bulbar assessment predicts postoperative failure across neuromuscular disease: forced vital capacity, cough strength, swallowing, sleep hypoventilation, secretion handling and recent infection. Planned high-dependency care, non-invasive ventilation, physiotherapy, opioid-sparing analgesia and delayed extubation until airway reflexes recover prevent aspiration and arrest. Blood gases deteriorate late; bedside function warns earlier and should drive destination planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assess",
+      "FVC, cough, swallow"
+     ],
+     [
+      "Plan",
+      "HDU, NIV, physio"
+     ],
+     [
+      "Extubate",
+      "When reflexes proven"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Autonomic dysfunction** in Guillain-Barre, diabetic neuropathy, Lambert-Eaton and sarcoidosis causes labile pressure, arrhythmia, gastroparesis and silent ischaemia. Aspiration precautions, cardiac assessment, gentle induction, vasoactive readiness and pressure-area care for insensate limbs are specific protections. Document pre-existing neurology before regional anaesthesia so new deficits are not misattributed and positioning injury is recognised early.",
+   "say": "Autonomic dysfunction in Guillain-Barre, diabetic neuropathy, Lambert-Eaton and sarcoidosis causes labile pressure, arrhythmia, gastroparesis and silent ischaemia. Aspiration precautions, cardiac assessment, gentle induction, vasoactive readiness and pressure-area care for insensate limbs are specific protections. Document pre-existing neurology before regional anaesthesia so new deficits are not misattributed and positioning injury is recognised early.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Autonomic",
+      "Labile pressure, rhythm"
+     ],
+     [
+      "Gut",
+      "Gastroparesis, aspiration"
+     ],
+     [
+      "Document",
+      "Neurology before block"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Channelopathies and periodic paralysis** are triggered by potassium shifts, glucose loads, cold, rest after exercise and stress. Maintain potassium, magnesium and normothermia, avoid dextrose infusions where possible, monitor ECG and strength, and treat attacks by correcting the shift. Charcot-Marie-Tooth and inclusion body myositis remind clinicians that succinylcholine caution in denervation or myopathy is prudent even where absolute prohibition evidence is limited.",
+   "say": "Channelopathies and periodic paralysis are triggered by potassium shifts, glucose loads, cold, rest after exercise and stress. Maintain potassium, magnesium and normothermia, avoid dextrose infusions where possible, monitor ECG and strength, and treat attacks by correcting the shift. Charcot-Marie-Tooth and inclusion body myositis remind clinicians that succinylcholine caution in denervation or myopathy is prudent even where absolute prohibition evidence is limited.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Triggers",
+      "Glucose, cold, stress"
+     ],
+     [
+      "Maintain",
+      "Potassium, temperature"
+     ],
+     [
+      "Caution",
+      "Succinylcholine in myopathy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Multisystem disease** such as sarcoidosis combines conduction block, hypothalamic diabetes insipidus, hypercalcaemia, airway granulomas and steroid dependence. Neuromuscular anaesthesia succeeds by naming the exact mechanism, continuing critical therapy, avoiding trigger drugs, monitoring blockade quantitatively and planning ventilation destination before induction. Generic muscle-weakness precautions miss the lethal specific: potassium, contracture, crisis, withdrawal or aspiration.",
+   "say": "Multisystem disease such as sarcoidosis combines conduction block, hypothalamic diabetes insipidus, hypercalcaemia, airway granulomas and steroid dependence. Neuromuscular anaesthesia succeeds by naming the exact mechanism, continuing critical therapy, avoiding trigger drugs, monitoring blockade quantitatively and planning ventilation destination before induction. Generic muscle-weakness precautions miss the lethal specific: potassium, contracture, crisis, withdrawal or aspiration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Name mechanism",
+      "Junction, nerve, muscle"
+     ],
+     [
+      "Continue",
+      "Critical therapy"
+     ],
+     [
+      "Plan",
+      "Blockade, ventilation, HDU"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Cottrell and Patel's Neuroanesthesia",
+  "Association of Anaesthetists Guidelines on Neuromuscular Disorders"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

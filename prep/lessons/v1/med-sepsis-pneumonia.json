@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "med-sepsis-pneumonia",
+ "subject": "plab-medicine",
+ "title": "Sepsis and community-acquired pneumonia",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Sepsis recognition** uses infection with organ dysfunction: confusion, tachypnoea, hypotension, oliguria, mottling and lactate above 2. Sepsis Six within one hour covers oxygen, cultures, IV antibiotics, fluids, lactate and urine output. Sepsis recognition in older adults may present as falls, delirium, reduced urine or hypothermia rather than fever, so infection source review should not wait for classic temperature and white cell responses. Remember organ dysfunction: Sepsis.",
+   "say": "Sepsis recognition uses infection with organ dysfunction: confusion, tachypnoea, hypotension, oliguria, mottling and lactate above 2. Sepsis Six within one hour covers oxygen, cultures, IV antibiotics, fluids, lactate and urine output. Sepsis recognition in older adults may present as falls, delirium, reduced urine or hypothermia rather than fever, so infection source review should not wait for classic temperature and white cell responses. Remember organ dysfunction: Sepsis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Organ dysfunction",
+      "Sepsis"
+     ],
+     [
+      "Lactate",
+      "Risk marker"
+     ],
+     [
+      "Bundle",
+      "Within one hour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Septic shock** is vasopressor requirement and lactate above 2 despite fluids. Noradrenaline targets mean arterial pressure at least 65, with source control, lactate clearance and critical care organ support. Excess fluid without reassessment causes overload. Lactate clearance, capillary refill, mentation, urine output and mean arterial pressure together judge resuscitation better than blood pressure alone, especially when vasopressors mask ongoing tissue hypoperfusion.",
+   "say": "Septic shock is vasopressor requirement and lactate above 2 despite fluids. Noradrenaline targets mean arterial pressure at least 65, with source control, lactate clearance and critical care organ support. Excess fluid without reassessment causes overload. Lactate clearance, capillary refill, mentation, urine output and mean arterial pressure together judge resuscitation better than blood pressure alone, especially when vasopressors mask ongoing tissue hypoperfusion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Shock",
+      "Fluid-refractory hypotension"
+     ],
+     [
+      "Noradrenaline",
+      "First vasopressor"
+     ],
+     [
+      "Source control",
+      "Essential"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pneumonia severity** uses CURB-65, oxygen saturation, imaging, comorbidities and social factors to decide admission and antibiotic route. Severe pneumonia needs IV therapy, oxygen targets by hypercapnia risk and critical care assessment. Pneumonia antibiotic choice follows severity, allergy, recent antibiotics, local resistance, aspiration risk and atypical cover, with review at 48 hours for IV-to-oral switch and de-escalation.",
+   "say": "Pneumonia severity uses CURB-65, oxygen saturation, imaging, comorbidities and social factors to decide admission and antibiotic route. Severe pneumonia needs IV therapy, oxygen targets by hypercapnia risk and critical care assessment. Pneumonia antibiotic choice follows severity, allergy, recent antibiotics, local resistance, aspiration risk and atypical cover, with review at 48 hours for IV-to-oral switch and de-escalation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CURB-65",
+      "Confusion, urea, rate, BP, age"
+     ],
+     [
+      "Severe",
+      "IV antibiotics"
+     ],
+     [
+      "Oxygen",
+      "Target by CO2 risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Organisms** include pneumococcus causing lobar pneumonia, Legionella with water exposure and hyponatraemia, Mycoplasma in young adults, Staphylococcus after influenza and Pneumocystis in advanced HIV. Exposure and immune status guide testing. CURB-65 does not capture oxygen requirement, multilobar disease, pleural effusion, social support or patient preference, so admission decisions remain clinical even when score is low.",
+   "say": "Organisms include pneumococcus causing lobar pneumonia, Legionella with water exposure and hyponatraemia, Mycoplasma in young adults, Staphylococcus after influenza and Pneumocystis in advanced HIV. Exposure and immune status guide testing. CURB-65 does not capture oxygen requirement, multilobar disease, pleural effusion, social support or patient preference, so admission decisions remain clinical even when score is low.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pneumococcus",
+      "Lobar"
+     ],
+     [
+      "Legionella",
+      "Water, low sodium"
+     ],
+     [
+      "PCP",
+      "Low CD4, interstitial"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications** of pneumonia include parapneumonic effusion, empyema needing drainage, lung abscess, bacteraemia, respiratory failure and sepsis. Persistent fever or new effusion prompts imaging and pleural sampling rather than blind antibiotic prolongation. Oxygen should be prescribed with target range, device and flow, reviewed like a drug, because both hypoxia and hyperoxia harm acutely ill patients, particularly hypercapnic COPD.",
+   "say": "Complications of pneumonia include parapneumonic effusion, empyema needing drainage, lung abscess, bacteraemia, respiratory failure and sepsis. Persistent fever or new effusion prompts imaging and pleural sampling rather than blind antibiotic prolongation. Oxygen should be prescribed with target range, device and flow, reviewed like a drug, because both hypoxia and hyperoxia harm acutely ill patients, particularly hypercapnic COPD.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Empyema",
+      "Drain collection"
+     ],
+     [
+      "Persistent fever",
+      "Re-image"
+     ],
+     [
+      "Abscess",
+      "Prolonged therapy assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Source control** saves lives in sepsis: drain abscess, relieve urinary or biliary obstruction, debride necrotic tissue and remove infected lines. Antibiotics penetrate poorly into undrained pus or obstructed systems. Source control timing should be documented alongside antibiotic timing in sepsis audits, because undrained abscess, obstructed kidney or infected line defeats antimicrobial therapy however broad.",
+   "say": "Source control saves lives in sepsis: drain abscess, relieve urinary or biliary obstruction, debride necrotic tissue and remove infected lines. Antibiotics penetrate poorly into undrained pus or obstructed systems. Source control timing should be documented alongside antibiotic timing in sepsis audits, because undrained abscess, obstructed kidney or infected line defeats antimicrobial therapy however broad.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Drain",
+      "Abscess, empyema"
+     ],
+     [
+      "Relieve",
+      "Obstruction"
+     ],
+     [
+      "Remove",
+      "Infected device"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special sepsis** includes neutropenic fever needing immediate anti-pseudomonal therapy, meningococcal purpura needing ceftriaxone without LP delay, aspiration pneumonia needing swallow assessment and TB isolation for cavitary disease. Empyema management includes nutrition, physiotherapy, drain care, imaging for trapped lung and thoracic surgery referral when sepsis persists despite drainage and antibiotics.",
+   "say": "Special sepsis includes neutropenic fever needing immediate anti-pseudomonal therapy, meningococcal purpura needing ceftriaxone without LP delay, aspiration pneumonia needing swallow assessment and TB isolation for cavitary disease. Empyema management includes nutrition, physiotherapy, drain care, imaging for trapped lung and thoracic surgery referral when sepsis persists despite drainage and antibiotics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Neutropenia",
+      "Antibiotics within hour"
+     ],
+     [
+      "Meningococcus",
+      "Ceftriaxone immediately"
+     ],
+     [
+      "TB",
+      "Isolate and test"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prevention** covers pneumococcal, influenza, COVID and RSV vaccination by eligibility, smoking cessation, oral hygiene, swallow management, catheter care and early antibiotics for high-risk infection. Recovery follow-up checks imaging resolution and lung cancer red flags. Recovery after sepsis includes weakness, cognitive impairment, mood, readmission risk and medication review, so discharge planning should screen function and arrange follow-up rather than assuming infection cure equals recovery.",
+   "say": "Prevention covers pneumococcal, influenza, COVID and RSV vaccination by eligibility, smoking cessation, oral hygiene, swallow management, catheter care and early antibiotics for high-risk infection. Recovery follow-up checks imaging resolution and lung cancer red flags. Recovery after sepsis includes weakness, cognitive impairment, mood, readmission risk and medication review, so discharge planning should screen function and arrange follow-up rather than assuming infection cure equals recovery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Vaccines",
+      "Pneumococcal, influenza"
+     ],
+     [
+      "Smoking",
+      "Cessation"
+     ],
+     [
+      "Follow-up",
+      "Exclude malignancy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG51 Sepsis recognition and management",
+  "NICE NG191 Pneumonia in adults",
+  "Surviving Sepsis Campaign guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

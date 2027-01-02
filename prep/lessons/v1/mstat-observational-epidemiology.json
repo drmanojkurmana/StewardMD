@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "mstat-observational-epidemiology",
+ "subject": "mrcp-statistics",
+ "title": "Epidemiological measures, standardisation and outbreak investigation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Incidence versus prevalence calculation**. Incidence counts new cases arising in population at risk over time: 250/50,000 = 5 per 1,000 per year, approximating denominator excluding prevalent cases for precision. Prevalence counts all existing cases at a point or period: 4,000/50,000 = 8%. Prevalence rises with incidence and disease duration, so chronic diabetes high prevalence despite moderate incidence, while rapidly fatal or cured diseases low prevalence.",
+   "say": "Incidence versus prevalence calculation. Incidence counts new cases arising in population at risk over time: 250/50,000 = 5 per 1,000 per year, approximating denominator excluding prevalent cases for precision. Prevalence counts all existing cases at a point or period: 4,000/50,000 = 8%. Prevalence rises with incidence and disease duration, so chronic diabetes high prevalence despite moderate incidence, while rapidly fatal or cured diseases low prevalence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Incidence versus prevalence calculation"
+     ],
+     [
+      "Key discriminator",
+      "Incidence 5 per 1,000 per year, prevalence 8%"
+     ],
+     [
+      "Common confusion",
+      "Incidence 8% per year, prevalence 5 per 1,000"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Direct age standardisation confounding**. Direct standardisation applies each town age-specific mortality rates to same standard population age weights, removing age structure differences; identical age-specific rates yield identical standardised rates despite crude difference older population. Indirect standardisation standardised mortality ratio observed/expected using reference rates local age structure small numbers occupational cohorts.",
+   "say": "Direct age standardisation confounding. Direct standardisation applies each town age-specific mortality rates to same standard population age weights, removing age structure differences; identical age-specific rates yield identical standardised rates despite crude difference older population. Indirect standardisation standardised mortality ratio observed/expected using reference rates local age structure small numbers occupational cohorts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Direct age standardisation confounding"
+     ],
+     [
+      "Key discriminator",
+      "Direct age-standardised mortality using common standard population"
+     ],
+     [
+      "Common confusion",
+      "Crude mortality rate comparison without adjustment population structure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Epidemic curve point source toxin**. Point-source epidemic curve abrupt rise peak one incubation period decline single exposure meal; Staphylococcus aureus preformed heat-stable enterotoxin cream pastries ham potato salad vomiting cramps diarrhoea incubation1-6h, Bacillus cereus emetic rice cereulide similar. Propagated norovirus person-person successive generations waves2-3 days vomiting diarrhoea institutions. Continuous common source contaminated water/food prolonged plateau until removed, intermittent source irregular peaks. Vector-borne seasonal mosquito malaria dengue.",
+   "say": "Epidemic curve point source toxin. Point-source epidemic curve abrupt rise peak one incubation period decline single exposure meal; Staphylococcus aureus preformed heat-stable enterotoxin cream pastries ham potato salad vomiting cramps diarrhoea incubation1-6h, Bacillus cereus emetic rice cereulide similar. Propagated norovirus person-person successive generations waves2-3 days vomiting diarrhoea institutions. Continuous common source contaminated water/food prolonged plateau until removed, intermittent source irregular peaks. Vector-borne seasonal mosquito malaria dengue.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Epidemic curve point source toxin"
+     ],
+     [
+      "Key discriminator",
+      "Point source common exposure Staphylococcus aureus preformed enterotoxin"
+     ],
+     [
+      "Common confusion",
+      "Propagated person-to-person norovirus successive incubation waves"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Recall bias case-control safeguards**. Recall bias cases search memory/ruminate exposures controls underreport differential misclassification odds ratio away/toward null depending, safeguards objective employment/pension records, job-exposure matrix blinded hygienist, biomarkers cotinine, identical structured interviews, incident cases proxy limitations. Selection bias control source population exposure prevalence Berkson hospital admission collider. Confounding smoking associated occupation and lung cancer adjust restriction matching multivariable, residual pack-years.",
+   "say": "Recall bias case-control safeguards. Recall bias cases search memory/ruminate exposures controls underreport differential misclassification odds ratio away/toward null depending, safeguards objective employment/pension records, job-exposure matrix blinded hygienist, biomarkers cotinine, identical structured interviews, incident cases proxy limitations. Selection bias control source population exposure prevalence Berkson hospital admission collider. Confounding smoking associated occupation and lung cancer adjust restriction matching multivariable, residual pack-years.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Recall bias case-control safeguards"
+     ],
+     [
+      "Key discriminator",
+      "Recall bias differential exposure misclassification"
+     ],
+     [
+      "Common confusion",
+      "Selection bias hospital controls Berkson admission exposure disease association"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Population attributable fraction calculation**. Population attributable fraction combines exposure prevalence population and strength relative risk: Pe0.25 RR10, numerator0.25x9=2.25 denominator3.25=69% cases population attributable smoking if causal unbiased elimination exposure counterfactual. Attributable fraction exposed (RR-1)/RR=90% cases among smokers attributable. Prevalence x RR250% impossible proportion. PAF depends exposure distribution, confounding adjustment, joint exposures sum over100 interactions, time lag competing risks, partial reduction potential impact fraction.",
+   "say": "Population attributable fraction calculation. Population attributable fraction combines exposure prevalence population and strength relative risk: Pe0.25 RR10, numerator0.25x9=2.25 denominator3.25=69% cases population attributable smoking if causal unbiased elimination exposure counterfactual. Attributable fraction exposed (RR-1)/RR=90% cases among smokers attributable. Prevalence x RR250% impossible proportion. PAF depends exposure distribution, confounding adjustment, joint exposures sum over100 interactions, time lag competing risks, partial reduction potential impact fraction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Population attributable fraction calculation"
+     ],
+     [
+      "Key discriminator",
+      "PAF = Pe(RR-1)/[1+Pe(RR-1)] =69%"
+     ],
+     [
+      "Common confusion",
+      "PAF = (RR-1)/RR =90% exposed cases only"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Odds ratio case-control calculation**. Case-control odds ratio cross-product exposure odds cases80/20=4, controls40/60=0.667 ratio=6, or ad/bc80x60/(20x40)=6. Rare disease odds ratio approximates relative risk, incidence-density control sampling rate ratio, cumulative control sampling risk odds. Exposure prevalence ratio80/40=2 not OR because odds nonlinear common exposure. Reciprocal0.17 control/case orientation. Matching conditional logistic, confounding adjustment, selection recall bias, control source population.",
+   "say": "Odds ratio case-control calculation. Case-control odds ratio cross-product exposure odds cases80/20=4, controls40/60=0.667 ratio=6, or ad/bc80x60/(20x40)=6. Rare disease odds ratio approximates relative risk, incidence-density control sampling rate ratio, cumulative control sampling risk odds. Exposure prevalence ratio80/40=2 not OR because odds nonlinear common exposure. Reciprocal0.17 control/case orientation. Matching conditional logistic, confounding adjustment, selection recall bias, control source population.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Odds ratio case-control calculation"
+     ],
+     [
+      "Key discriminator",
+      "OR6.0, odds exposure sixfold cases versus controls approximates risk ratio rare disease"
+     ],
+     [
+      "Common confusion",
+      "OR0.17, exposure protective sixfold cases versus controls"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Crude versus standardised trend ageing**. Crude incidence cases/population rises older age distribution even age-specific rates stable, service burden absolute cases increases; age-standardised rate removes demographic change underlying risk trend stable assuming coding diagnostic practices constant. Screening detection, diagnostic imaging, registration completeness, risk factor latency, migration ethnicity deprivation composition can affect standardised rates. Mortality trends treatment survival competing causes may fall despite incidence.",
+   "say": "Crude versus standardised trend ageing. Crude incidence cases/population rises older age distribution even age-specific rates stable, service burden absolute cases increases; age-standardised rate removes demographic change underlying risk trend stable assuming coding diagnostic practices constant. Screening detection, diagnostic imaging, registration completeness, risk factor latency, migration ethnicity deprivation composition can affect standardised rates. Mortality trends treatment survival competing causes may fall despite incidence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Crude versus standardised trend ageing"
+     ],
+     [
+      "Key discriminator",
+      "Case burden rises ageing population"
+     ],
+     [
+      "Common confusion",
+      "Cancer risk each age group necessarily rising crude trend alone"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Migrant study environmental inference**. Migrant studies compare genetically similar populations different environments/generations, Japanese in Japan low CHD, Hawaii intermediate, California higher saturated fat cholesterol smoking acculturation, supports environmental lifestyle causal role, gene-environment interaction. Healthy migrant selection initial lower mortality, socioeconomic assimilation healthcare diagnosis coding, age structure standardisation, return migration salmon bias. Time trends within country diet smoking treatment, cohort risk factors.",
+   "say": "Migrant study environmental inference. Migrant studies compare genetically similar populations different environments/generations, Japanese in Japan low CHD, Hawaii intermediate, California higher saturated fat cholesterol smoking acculturation, supports environmental lifestyle causal role, gene-environment interaction. Healthy migrant selection initial lower mortality, socioeconomic assimilation healthcare diagnosis coding, age structure standardisation, return migration salmon bias. Time trends within country diet smoking treatment, cohort risk factors.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Migrant study environmental inference"
+     ],
+     [
+      "Key discriminator",
+      "Environmental lifestyle diet factors influence coronary risk beyond genetics"
+     ],
+     [
+      "Common confusion",
+      "Genetics solely determines coronary risk population differences immutable"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Gordis Epidemiology, UKHSA outbreak guidance and MRCP statistics curriculum",
+  "CONSORT statement for randomised trials"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

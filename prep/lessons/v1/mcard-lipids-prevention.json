@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mcard-lipids-prevention",
+ "subject": "mrcp-cardiology",
+ "title": "Lipids and cardiovascular prevention",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cardiovascular prevention** integrates LDL cholesterol, blood pressure, smoking, diabetes, kidney disease, inflammation, lipoprotein(a), family history and lifestyle into absolute risk decisions. Secondary prevention after myocardial infarction, stroke or peripheral arterial disease is very high risk needing intensive LDL lowering, antiplatelet or anticoagulant therapy by indication, blood pressure, diabetes and smoking treatment without delay. Remember post-mi, stroke, pad: High-intensity statin, ezetimibe, PCSK9 assessment.",
+   "say": "Cardiovascular prevention integrates LDL cholesterol, blood pressure, smoking, diabetes, kidney disease, inflammation, lipoprotein(a), family history and lifestyle into absolute risk decisions. Secondary prevention after myocardial infarction, stroke or peripheral arterial disease is very high risk needing intensive LDL lowering, antiplatelet or anticoagulant therapy by indication, blood pressure, diabetes and smoking treatment without delay. Remember post-mi, stroke, pad: High-intensity statin, ezetimibe, PCSK9 assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk state",
+     "Lipid approach"
+    ],
+    "rows": [
+     [
+      "Post-MI, stroke, PAD",
+      "High-intensity statin, ezetimibe, PCSK9 assessment"
+     ],
+     [
+      "Primary high risk",
+      "Statin by absolute risk, shared decision"
+     ],
+     [
+      "Familial hypercholesterolaemia",
+      "Early intensive LDL lowering, cascade screening"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Statins** reduce myocardial infarction, stroke and cardiovascular death proportional to LDL reduction and absolute risk. Muscle symptoms need hypothyroidism, interaction, renal, vitamin D and exercise assessment, dose or statin switching and non-statin pathways where intolerance confirmed. Rhabdomyolysis with dark urine, weakness, very high CK and AKI needs stopping culprit and interacting drugs and fluids. Remember dark urine, ck very high, aki: Stop statin and inhibitor, fluids.",
+   "say": "Statins reduce myocardial infarction, stroke and cardiovascular death proportional to LDL reduction and absolute risk. Muscle symptoms need hypothyroidism, interaction, renal, vitamin D and exercise assessment, dose or statin switching and non-statin pathways where intolerance confirmed. Rhabdomyolysis with dark urine, weakness, very high CK and AKI needs stopping culprit and interacting drugs and fluids. Remember dark urine, ck very high, aki: Stop statin and inhibitor, fluids.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Statin issue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Muscle ache, CK normal",
+      "Assess causes, switch or dose adjust"
+     ],
+     [
+      "Dark urine, CK very high, AKI",
+      "Stop statin and inhibitor, fluids"
+     ],
+     [
+      "Clarithromycin, ciclosporin interaction",
+      "Avoid or pause interacting statin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Familial hypercholesterolaemia** causes lifelong LDL elevation, tendon xanthomata, arcus and premature coronary disease, diagnosed by LDL, physical signs, family history and genetics. Cascade screening relatives, high-intensity statin, ezetimibe, PCSK9 assessment, lipoprotein(a), blood pressure and smoking control prevent cumulative arterial injury. Homozygous disease needs specialist apheresis and combination therapy assessment. Remember homozygous fh: Lipid centre, apheresis evaluation.",
+   "say": "Familial hypercholesterolaemia causes lifelong LDL elevation, tendon xanthomata, arcus and premature coronary disease, diagnosed by LDL, physical signs, family history and genetics. Cascade screening relatives, high-intensity statin, ezetimibe, PCSK9 assessment, lipoprotein(a), blood pressure and smoking control prevent cumulative arterial injury. Homozygous disease needs specialist apheresis and combination therapy assessment. Remember homozygous fh: Lipid centre, apheresis evaluation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "LDL >4.9, xanthomata, family premature CVD",
+      "FH assessment, cascade screening"
+     ],
+     [
+      "LDL remains high on statin ezetimibe",
+      "PCSK9 eligibility review"
+     ],
+     [
+      "Homozygous FH",
+      "Lipid centre, apheresis evaluation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Triglycerides and residual risk** severe hypertriglyceridaemia causes pancreatitis needing acute supportive care, insulin assessment, alcohol and diabetes control, low-fat diet and fibrate or omega-3 specialist management. Moderate triglycerides with diabetes indicate residual risk addressed by weight, activity, smoking, blood pressure, LDL optimisation and icosapent ethyl assessment in selected statin-treated high-risk patients. Remember >10 mmol/l, abdominal pain: Pancreatitis emergency management.",
+   "say": "Triglycerides and residual risk severe hypertriglyceridaemia causes pancreatitis needing acute supportive care, insulin assessment, alcohol and diabetes control, low-fat diet and fibrate or omega-3 specialist management. Moderate triglycerides with diabetes indicate residual risk addressed by weight, activity, smoking, blood pressure, LDL optimisation and icosapent ethyl assessment in selected statin-treated high-risk patients. Remember above 10 mmol/l, abdominal pain: Pancreatitis emergency management.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Triglyceride level",
+     "Priority"
+    ],
+    "rows": [
+     [
+      ">10 mmol/L, abdominal pain",
+      "Pancreatitis emergency management"
+     ],
+     [
+      "2-5 mmol/L, diabetes, statin treated",
+      "Residual risk, lifestyle, icosapent assessment"
+     ],
+     [
+      "Low HDL alone",
+      "No niacin outcome benefit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lipoprotein(a) and inflammation** are causal or risk-enhancing factors without routine targeted outcome therapy yet for Lp(a), so intensify LDL, blood pressure, smoking, diabetes, weight and activity, cascade family screening and specialist advice. Rheumatoid arthritis, CKD, diabetes albuminuria and HIV or chronic inflammation raise risk beyond standard calculators and lower prevention thresholds. Remember rheumatoid arthritis: Inflammation-adjusted risk, statin, BP, smoking.",
+   "say": "Lipoprotein(a) and inflammation are causal or risk-enhancing factors without routine targeted outcome therapy yet for Lp(a), so intensify LDL, blood pressure, smoking, diabetes, weight and activity, cascade family screening and specialist advice. Rheumatoid arthritis, CKD, diabetes albuminuria and HIV or chronic inflammation raise risk beyond standard calculators and lower prevention thresholds. Remember rheumatoid arthritis: Inflammation-adjusted risk, statin, BP, smoking.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Enhancer",
+     "Response"
+    ],
+    "rows": [
+     [
+      "High Lp(a)",
+      "Intensify modifiable risks, cascade screen"
+     ],
+     [
+      "Rheumatoid arthritis",
+      "Inflammation-adjusted risk, statin, BP, smoking"
+     ],
+     [
+      "CKD albuminuria",
+      "Statin, BP, SGLT2 assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antiplatelet prevention** secondary prevention after MI, stent, ischaemic stroke or PAD uses aspirin, clopidogrel or dual therapy by indication and bleeding risk. Primary prevention aspirin is not routine because gastrointestinal and intracranial bleeding offsets ischaemic benefit, especially older age, NSAID, alcohol or anticoagulant use. Atrial fibrillation stroke prevention requires anticoagulation, not aspirin or statin substitution.",
+   "say": "Antiplatelet prevention secondary prevention after MI, stent, ischaemic stroke or PAD uses aspirin, clopidogrel or dual therapy by indication and bleeding risk. Primary prevention aspirin is not routine because gastrointestinal and intracranial bleeding offsets ischaemic benefit, especially older age, NSAID, alcohol or anticoagulant use. Atrial fibrillation stroke prevention requires anticoagulation, not aspirin or statin substitution.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Setting",
+     "Antiplatelet stance"
+    ],
+    "rows": [
+     [
+      "Post-MI or stent",
+      "Dual therapy then single by cardiology plan"
+     ],
+     [
+      "Primary prevention",
+      "Not routine, bleeding assessment"
+     ],
+     [
+      "Atrial fibrillation",
+      "Anticoagulation assessment, not aspirin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lifestyle prevention** smoking cessation, Mediterranean-style diet, activity, weight, alcohol reduction, sleep apnoea treatment and diabetes prevention lower events and potentiate drug therapy. Supervised exercise in PAD and cardiac rehabilitation after MI improve function, mood, adherence and survival. Lifestyle complements, but does not replace, statin, blood pressure and antithrombotic therapy in high-risk established disease.",
+   "say": "Lifestyle prevention smoking cessation, Mediterranean-style diet, activity, weight, alcohol reduction, sleep apnoea treatment and diabetes prevention lower events and potentiate drug therapy. Supervised exercise in PAD and cardiac rehabilitation after MI improve function, mood, adherence and survival. Lifestyle complements, but does not replace, statin, blood pressure and antithrombotic therapy in high-risk established disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Intervention",
+     "Benefit"
+    ],
+    "rows": [
+     [
+      "Smoking cessation",
+      "MI, stroke, PAD limb risk reduction"
+     ],
+     [
+      "Cardiac rehabilitation",
+      "Function, adherence, survival after MI"
+     ],
+     [
+      "Supervised exercise PAD",
+      "Walking distance, cardiovascular risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Shared decision and monitoring** explain absolute benefit, LDL target, muscle, liver, diabetes and bleeding harms, interactions, adherence, follow-up lipids, liver enzymes where indicated, HbA1c, renal function and blood pressure. Reassess risk after lifestyle, thyroid treatment, inflammation or kidney changes, and escalate ezetimibe, PCSK9, bempedoic acid or triglyceride therapy by residual LDL, triglycerides and eligibility.",
+   "say": "Shared decision and monitoring explain absolute benefit, LDL target, muscle, liver, diabetes and bleeding harms, interactions, adherence, follow-up lipids, liver enzymes where indicated, HbA1c, renal function and blood pressure. Reassess risk after lifestyle, thyroid treatment, inflammation or kidney changes, and escalate ezetimibe, PCSK9, bempedoic acid or triglyceride therapy by residual LDL, triglycerides and eligibility.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Monitor",
+     "Why"
+    ],
+    "rows": [
+     [
+      "LDL response",
+      "Adherence, escalation threshold"
+     ],
+     [
+      "Muscle symptoms, CK if severe",
+      "Intolerance, rhabdomyolysis detection"
+     ],
+     [
+      "HbA1c, renal, BP",
+      "Diabetes, CKD, overall risk control"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines on dyslipidaemias",
+  "ESC Guidelines on cardiovascular disease prevention in clinical practice",
+  "NICE NG238 Cardiovascular disease: risk assessment and reduction"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

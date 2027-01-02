@@ -1,0 +1,227 @@
+{
+ "v": 1,
+ "module": "mcard-pulmonary-hypertension",
+ "subject": "mrcp-cardiology",
+ "title": "Pulmonary hypertension and right heart disease",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pulmonary hypertension** is mean pulmonary artery pressure above 20 mmHg on right heart catheterisation, classified into pulmonary arterial hypertension, left heart disease, lung disease or hypoxia, chronic thromboembolic disease and unclear or multifactorial causes. Echocardiogram estimates probability and right ventricular function, but catheterisation measures wedge pressure, cardiac output and pulmonary vascular resistance before targeted therapy. Remember 1 pah: Idiopathic, heritable, drugs, connective tissue, HIV, portal, congenital.",
+   "say": "Pulmonary hypertension is mean pulmonary artery pressure above 20 mmHg on right heart catheterisation, classified into pulmonary arterial hypertension, left heart disease, lung disease or hypoxia, chronic thromboembolic disease and unclear or multifactorial causes. Echocardiogram estimates probability and right ventricular function, but catheterisation measures wedge pressure, cardiac output and pulmonary vascular resistance before targeted therapy. Remember 1 pah: Idiopathic, heritable, drugs, connective tissue, HIV, portal, congenital.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Group",
+     "Cause"
+    ],
+    "rows": [
+     [
+      "1 PAH",
+      "Idiopathic, heritable, drugs, connective tissue, HIV, portal, congenital"
+     ],
+     [
+      "2 Left heart",
+      "LV dysfunction, valve disease, raised wedge"
+     ],
+     [
+      "3 Lung or hypoxia",
+      "COPD, ILD, sleep apnoea, hypoventilation"
+     ],
+     [
+      "4 CTEPH",
+      "Organised thromboembolic obstruction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Presentation** progressive dyspnoea, fatigue, chest pain, syncope, haemoptysis, loud P2, right ventricular heave, raised jugular venous pressure, hepatomegaly, ascites and oedema indicates right heart strain or failure. Syncope, pericardial effusion, high right atrial pressure, low cardiac index and raised natriuretic peptides mark high mortality risk needing urgent specialist escalation. Remember syncope, chest pain: Fixed output, RV ischaemia.",
+   "say": "Presentation progressive dyspnoea, fatigue, chest pain, syncope, haemoptysis, loud P2, right ventricular heave, raised jugular venous pressure, hepatomegaly, ascites and oedema indicates right heart strain or failure. Syncope, pericardial effusion, high right atrial pressure, low cardiac index and raised natriuretic peptides mark high mortality risk needing urgent specialist escalation. Remember syncope, chest pain: Fixed output, RV ischaemia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Loud P2, RV heave",
+      "Pulmonary pressure overload"
+     ],
+     [
+      "Syncope, chest pain",
+      "Fixed output, RV ischaemia"
+     ],
+     [
+      "Pericardial effusion, ascites",
+      "Advanced right heart failure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diagnostic work-up** includes ECG, chest imaging, pulmonary function with DLCO, high-resolution CT, ventilation-perfusion scan for CTEPH, sleep study, HIV, liver, connective tissue serology, drug history, echocardiogram and right heart catheterisation with vasoreactivity testing in selected idiopathic PAH. Classification determines whether vasodilators, left heart, lung, sleep, anticoagulation or endarterectomy treatment helps or harms. Remember dlco, ct chest: Lung disease classification.",
+   "say": "Diagnostic work-up includes ECG, chest imaging, pulmonary function with DLCO, high-resolution CT, ventilation-perfusion scan for CTEPH, sleep study, HIV, liver, connective tissue serology, drug history, echocardiogram and right heart catheterisation with vasoreactivity testing in selected idiopathic PAH. Classification determines whether vasodilators, left heart, lung, sleep, anticoagulation or endarterectomy treatment helps or harms. Remember dlco, ct chest: Lung disease classification.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Ventilation-perfusion scan",
+      "CTEPH screening"
+     ],
+     [
+      "Right heart catheterisation",
+      "Pressures, wedge, resistance, output"
+     ],
+     [
+      "DLCO, CT chest",
+      "Lung disease classification"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PAH targeted therapy** endothelin receptor antagonists, phosphodiesterase-5 inhibitors, soluble guanylate cyclase stimulators, prostacyclin pathway agents and combination therapy by risk improve symptoms, haemodynamics and outcomes in group 1 disease. Calcium channel blockers suit acute vasoreactive idiopathic responders only. Pregnancy avoidance, teratogenic drug counselling, liver, anaemia, oedema, nitrate interaction and drug interaction monitoring are essential. Remember endothelin antagonist: Bosentan, ambrisentan; liver, anaemia, teratogenic.",
+   "say": "PAH targeted therapy endothelin receptor antagonists, phosphodiesterase-5 inhibitors, soluble guanylate cyclase stimulators, prostacyclin pathway agents and combination therapy by risk improve symptoms, haemodynamics and outcomes in group 1 disease. Calcium channel blockers suit acute vasoreactive idiopathic responders only. Pregnancy avoidance, teratogenic drug counselling, liver, anaemia, oedema, nitrate interaction and drug interaction monitoring are essential. Remember endothelin antagonist: Bosentan, ambrisentan; liver, anaemia, teratogenic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pathway",
+     "Examples, cautions"
+    ],
+    "rows": [
+     [
+      "Endothelin antagonist",
+      "Bosentan, ambrisentan; liver, anaemia, teratogenic"
+     ],
+     [
+      "PDE5 inhibitor",
+      "Sildenafil, tadalafil; nitrate hypotension"
+     ],
+     [
+      "Prostacyclin",
+      "Epoprostenol, treprostinil, selexipag; infusion infection, flushing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Group 2 and 3 treatment** optimises left heart failure, valve disease, blood pressure, rhythm, COPD, interstitial lung disease, oxygen, smoking cessation, rehabilitation, vaccination and sleep apnoea or hypoventilation ventilation. Routine PAH vasodilators can worsen pulmonary oedema or ventilation-perfusion matching and are specialist-selected only for combined or severe phenotypes after cause treatment.",
+   "say": "Group 2 and 3 treatment optimises left heart failure, valve disease, blood pressure, rhythm, COPD, interstitial lung disease, oxygen, smoking cessation, rehabilitation, vaccination and sleep apnoea or hypoventilation ventilation. Routine PAH vasodilators can worsen pulmonary oedema or ventilation-perfusion matching and are specialist-selected only for combined or severe phenotypes after cause treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Group",
+     "Core treatment"
+    ],
+    "rows": [
+     [
+      "Left heart PH",
+      "Heart failure, diuretics, valve, rhythm care"
+     ],
+     [
+      "COPD cor pulmonale",
+      "Oxygen assessment, inhalers, smoking cessation"
+     ],
+     [
+      "Sleep apnoea, hypoventilation",
+      "CPAP or NIV, weight management"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CTEPH** from organised thromboembolic obstruction is potentially curable by pulmonary endarterectomy after specialist imaging, catheterisation and operability assessment, with balloon pulmonary angioplasty or riociguat for inoperable or residual disease and lifelong anticoagulation. Chronic thromboembolic disease without PH needs anticoagulation, rehabilitation and surveillance for progression.",
+   "say": "CTEPH from organised thromboembolic obstruction is potentially curable by pulmonary endarterectomy after specialist imaging, catheterisation and operability assessment, with balloon pulmonary angioplasty or riociguat for inoperable or residual disease and lifelong anticoagulation. Chronic thromboembolic disease without PH needs anticoagulation, rehabilitation and surveillance for progression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "State",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Operable CTEPH",
+      "Pulmonary endarterectomy assessment"
+     ],
+     [
+      "Inoperable or residual CTEPH",
+      "Balloon angioplasty, riociguat assessment"
+     ],
+     [
+      "Chronic thromboembolic disease no PH",
+      "Anticoagulation, surveillance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Right heart failure acute care** uses oxygen, cautious diuresis balancing preload dependence, electrolyte and renal monitoring, inotropes or vasopressors for low output and systemic pressure, arrhythmia, infection and anaemia trigger treatment and continuation or escalation of PAH therapy at specialist centre. Fluid bolus, beta-blocker loading and abrupt vasodilator cessation precipitate collapse.",
+   "say": "Right heart failure acute care uses oxygen, cautious diuresis balancing preload dependence, electrolyte and renal monitoring, inotropes or vasopressors for low output and systemic pressure, arrhythmia, infection and anaemia trigger treatment and continuation or escalation of PAH therapy at specialist centre. Fluid bolus, beta-blocker loading and abrupt vasodilator cessation precipitate collapse.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Intervention",
+     "Rationale"
+    ],
+    "rows": [
+     [
+      "Cautious diuresis",
+      "Relieve congestion without preload collapse"
+     ],
+     [
+      "Dobutamine, milrinone assessment",
+      "Right ventricular inotropy"
+     ],
+     [
+      "Avoid fluid bolus, beta-blocker",
+      "Prevent RV overdistension and output fall"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term follow-up** risk stratification by WHO functional class, exercise capacity, natriuretic peptides, imaging, haemodynamics, syncope, effusion and right ventricular function guides combination escalation and transplant referral. Vaccination, supervised rehabilitation, psychosocial support, contraception and pregnancy counselling, anaesthesia planning, travel altitude advice and family screening in heritable disease complete specialist care. Risk stratification should be repeated after therapy changes using functional class, walk distance, natriuretic peptides, echocardiogram right ventricular function, pericardial effusion, syncope, hospitalisation and catheter haemodynamics where needed.",
+   "say": "Long-term follow-up risk stratification by WHO functional class, exercise capacity, natriuretic peptides, imaging, haemodynamics, syncope, effusion and right ventricular function guides combination escalation and transplant referral. Vaccination, supervised rehabilitation, psychosocial support, contraception and pregnancy counselling, anaesthesia planning, travel altitude advice and family screening in heritable disease complete specialist care. Risk stratification should be repeated after therapy changes using functional class, walk distance, natriuretic peptides, echocardiogram right ventricular function, pericardial effusion, syncope, hospitalisation and catheter haemodynamics where needed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Domain",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Risk score",
+      "Functional class, walk distance, BNP, echo, catheter"
+     ],
+     [
+      "Transplant referral",
+      "High risk despite combination therapy"
+     ],
+     [
+      "Family",
+      "Genetics screening in heritable PAH, HHT, congenital disease"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC and ERS Guidelines for diagnosis and treatment of pulmonary hypertension",
+  "British Society of Echocardiography pulmonary hypertension guidance",
+  "NICE NG89 Venous thromboembolism and pulmonary hypertension guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

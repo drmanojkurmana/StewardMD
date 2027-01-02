@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mopht-retina",
+ "subject": "mrcp-ophthalmology",
+ "title": "Retinal Detachment and Vitreoretinal Disease",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Retinal detachment** types separate by mechanism: rhegmatogenous from a tear with flashes, floaters and curtain field loss; tractional from fibrovascular membranes in proliferative diabetes; exudative from choroidal leakage with shifting fluid and no tear. Macula-on rhegmatogenous detachment is same-day surgical emergency because central acuity collapses once macula separates. Dilated examination, OCT and ultrasound when view is obscured guide vitrectomy, buckle or pneumatic retinopexy choices.",
+   "say": "Retinal detachment types separate by mechanism: rhegmatogenous from a tear with flashes, floaters and curtain field loss; tractional from fibrovascular membranes in proliferative diabetes; exudative from choroidal leakage with shifting fluid and no tear. Macula-on rhegmatogenous detachment is same-day surgical emergency because central acuity collapses once macula separates. Dilated examination, OCT and ultrasound when view is obscured guide vitrectomy, buckle or pneumatic retinopexy choices.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Rhegmatogenous",
+      "Tear, curtain defect"
+     ],
+     [
+      "Tractional",
+      "Diabetic membranes"
+     ],
+     [
+      "Exudative",
+      "Shifting fluid, no tear"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Age-related macular degeneration** divides into dry drusen and geographic atrophy with gradual central loss, and neovascular disease with fluid, haemorrhage and distortion needing urgent anti-VEGF injections. Smoking cessation, diet and AREDS2 supplements in intermediate dry disease slow progression. Amsler distortion reporting catches conversion early, when anti-VEGF preserves most letters. Low-vision rehabilitation, refraction and registration support independence as atrophy advances.",
+   "say": "Age-related macular degeneration divides into dry drusen and geographic atrophy with gradual central loss, and neovascular disease with fluid, haemorrhage and distortion needing urgent anti-VEGF injections. Smoking cessation, diet and AREDS2 supplements in intermediate dry disease slow progression. Amsler distortion reporting catches conversion early, when anti-VEGF preserves most letters. Low-vision rehabilitation, refraction and registration support independence as atrophy advances.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Dry",
+      "Drusen, atrophy"
+     ],
+     [
+      "Wet",
+      "Fluid, distortion, anti-VEGF"
+     ],
+     [
+      "Support",
+      "Low vision, smoking stop"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diabetic eye disease** progresses from microaneurysms and haemorrhages to macular oedema and proliferative new vessels. Centre-involving oedema with impaired acuity receives anti-VEGF; proliferative disease receives panretinal photocoagulation or anti-VEGF in selected patients. Screening photography detects asymptomatic disease, while glucose, blood pressure and lipid optimisation slow progression. Rapid glucose tightening can transiently worsen retinopathy, so eye surveillance intensifies during improvement.",
+   "say": "Diabetic eye disease progresses from microaneurysms and haemorrhages to macular oedema and proliferative new vessels. Centre-involving oedema with impaired acuity receives anti-VEGF; proliferative disease receives panretinal photocoagulation or anti-VEGF in selected patients. Screening photography detects asymptomatic disease, while glucose, blood pressure and lipid optimisation slow progression. Rapid glucose tightening can transiently worsen retinopathy, so eye surveillance intensifies during improvement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Macular oedema",
+      "Anti-VEGF injections"
+     ],
+     [
+      "Proliferative",
+      "Panretinal laser"
+     ],
+     [
+      "Systemic",
+      "Glucose, BP, lipids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Retinal vein occlusion** gives sectoral or four-quadrant haemorrhages, dilated veins and macular oedema. Anti-VEGF treats oedema; ischaemic central occlusion needs surveillance for iris neovascularisation and neovascular glaucoma around three months, treated with anti-VEGF and panretinal laser. Systemic assessment covers hypertension, diabetes, lipids, glaucoma and, in young or bilateral cases, thrombophilia and hyperviscosity causes requiring haematology input.",
+   "say": "Retinal vein occlusion gives sectoral or four-quadrant haemorrhages, dilated veins and macular oedema. Anti-VEGF treats oedema; ischaemic central occlusion needs surveillance for iris neovascularisation and neovascular glaucoma around three months, treated with anti-VEGF and panretinal laser. Systemic assessment covers hypertension, diabetes, lipids, glaucoma and, in young or bilateral cases, thrombophilia and hyperviscosity causes requiring haematology input.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Signs",
+      "Haemorrhages, dilated veins"
+     ],
+     [
+      "Oedema",
+      "Anti-VEGF therapy"
+     ],
+     [
+      "Danger",
+      "Neovascular glaucoma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Macular interface disorders** include epiretinal membrane wrinkling causing metamorphopsia, full-thickness macular hole with central scotoma, and vitreomacular traction. OCT defines anatomy and surgical timing. Vitrectomy with membrane peel and gas tamponade closes most macular holes; patients avoid flying and nitrous oxide until gas absorbs because altitude expansion raises intraocular pressure and can occlude retinal artery circulation.",
+   "say": "Macular interface disorders include epiretinal membrane wrinkling causing metamorphopsia, full-thickness macular hole with central scotoma, and vitreomacular traction. OCT defines anatomy and surgical timing. Vitrectomy with membrane peel and gas tamponade closes most macular holes; patients avoid flying and nitrous oxide until gas absorbs because altitude expansion raises intraocular pressure and can occlude retinal artery circulation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Membrane",
+      "Wrinkling, distortion"
+     ],
+     [
+      "Hole",
+      "Peel plus gas"
+     ],
+     [
+      "Gas warning",
+      "No flying until absorbed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infective retinitis** patterns point to organism: CMV pizza-pie necrosis in advanced HIV, toxoplasma focal lesion beside scar with headlight-in-fog vitritis, acute retinal necrosis peripheral confluent herpes necrosis with arteritis, candida fluffy lesions after fungaemia. Urgent ophthalmology, antimicrobial therapy and immune status assessment prevent detachment and blindness. Syphilis and tuberculosis mimic many patterns and need serological exclusion.",
+   "say": "Infective retinitis patterns point to organism: CMV pizza-pie necrosis in advanced HIV, toxoplasma focal lesion beside scar with headlight-in-fog vitritis, acute retinal necrosis peripheral confluent herpes necrosis with arteritis, candida fluffy lesions after fungaemia. Urgent ophthalmology, antimicrobial therapy and immune status assessment prevent detachment and blindness. Syphilis and tuberculosis mimic many patterns and need serological exclusion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "CMV",
+      "Pizza-pie, low CD4"
+     ],
+     [
+      "Toxoplasma",
+      "Lesion beside scar"
+     ],
+     [
+      "ARN",
+      "Peripheral herpes necrosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inherited retinal dystrophies** include retinitis pigmentosa night blindness and tunnel fields with bone spicules, Stargardt macular flecks with dark choroid, and Leber congenital amaurosis severe infantile loss. Electroretinography and genetic testing classify disease, enable family counselling, low-vision support and eligibility for mutation-specific gene therapy such as RPE65 treatment. Excess vitamin A is avoided in Stargardt lipofuscin disease.",
+   "say": "Inherited retinal dystrophies include retinitis pigmentosa night blindness and tunnel fields with bone spicules, Stargardt macular flecks with dark choroid, and Leber congenital amaurosis severe infantile loss. Electroretinography and genetic testing classify disease, enable family counselling, low-vision support and eligibility for mutation-specific gene therapy such as RPE65 treatment. Excess vitamin A is avoided in Stargardt lipofuscin disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "RP",
+      "Night blindness, spicules"
+     ],
+     [
+      "Stargardt",
+      "Macular flecks, ABCA4"
+     ],
+     [
+      "Genetics",
+      "Testing, counselling"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Choroidal tumours and systemic links** require vigilance: dome-shaped pigmented mass with orange pigment and fluid is choroidal melanoma until ocular oncology proves otherwise, with liver staging. Sickle sea-fan neovascularisation, retinopathy of prematurity type 1 disease and exudative detachment from severe hypertension show how systemic disease declares in retina, making dilated fundus examination a window on whole-body pathology.",
+   "say": "Choroidal tumours and systemic links require vigilance: dome-shaped pigmented mass with orange pigment and fluid is choroidal melanoma until ocular oncology proves otherwise, with liver staging. Sickle sea-fan neovascularisation, retinopathy of prematurity type 1 disease and exudative detachment from severe hypertension show how systemic disease declares in retina, making dilated fundus examination a window on whole-body pathology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Melanoma",
+      "Dome, orange pigment"
+     ],
+     [
+      "Sickle",
+      "Sea-fan vessels"
+     ],
+     [
+      "ROP",
+      "Laser or anti-VEGF"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Royal College of Ophthalmologists, retinal detachment guidance",
+  "NICE NG82 Age-related macular degeneration",
+  "American Academy of Ophthalmology Preferred Practice Pattern, retinal detachment"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

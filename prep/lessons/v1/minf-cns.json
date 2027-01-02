@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "minf-cns",
+ "subject": "mrcp-infectious-diseases",
+ "title": "Meningitis and encephalitis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Meningitis** presents fever, headache, neck stiffness, photophobia, vomiting, rash, seizures, focal neurology or reduced consciousness, with bacterial causes meningococcus, pneumococcus, Haemophilus, Listeria in at-risk hosts and Gram-negative organisms after neurosurgery. Blood cultures, immediate IV antibiotics, dexamethasone assessment, resuscitation, isolation, notification and lumbar puncture timing by focal signs, papilloedema, seizures and consciousness determine survival and hearing outcome. Remember rash, shock, gram-negative diplococci: Meningococcus, ceftriaxone.",
+   "say": "Meningitis presents fever, headache, neck stiffness, photophobia, vomiting, rash, seizures, focal neurology or reduced consciousness, with bacterial causes meningococcus, pneumococcus, Haemophilus, Listeria in at-risk hosts and Gram-negative organisms after neurosurgery. Blood cultures, immediate IV antibiotics, dexamethasone assessment, resuscitation, isolation, notification and lumbar puncture timing by focal signs, papilloedema, seizures and consciousness determine survival and hearing outcome. Remember rash, shock, gram-negative diplococci: Meningococcus, ceftriaxone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Organism clue",
+     "Cover"
+    ],
+    "rows": [
+     [
+      "Rash, shock, Gram-negative diplococci",
+      "Meningococcus, ceftriaxone"
+     ],
+     [
+      "Otitis, Gram-positive diplococci",
+      "Pneumococcus, ceftriaxone, dexamethasone"
+     ],
+     [
+      "Pregnancy, older, immunocompromised, rhombencephalitis",
+      "Add amoxicillin for Listeria"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Encephalitis** causes fever, confusion, personality change, seizures, focal neurology and CSF lymphocytosis, from herpes simplex temporal lobe disease, varicella, arboviruses, HIV, TB, fungi and autoimmune antibodies. IV aciclovir on herpes suspicion before PCR, antibacterial cover until exclusion, MRI, EEG, CSF PCR and antibodies, seizure control and neurology infection input prevent brain injury. Remember hsv-2: Genital lesions, sacral radiculomyelitis.",
+   "say": "Encephalitis causes fever, confusion, personality change, seizures, focal neurology and CSF lymphocytosis, from herpes simplex temporal lobe disease, varicella, arboviruses, HIV, TB, fungi and autoimmune antibodies. IV aciclovir on herpes suspicion before PCR, antibacterial cover until exclusion, MRI, EEG, CSF PCR and antibodies, seizure control and neurology infection input prevent brain injury. Remember hsv-2: Genital lesions, sacral radiculomyelitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cause",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "HSV-1",
+      "Temporal lobe MRI, seizures, aphasia"
+     ],
+     [
+      "HSV-2",
+      "Genital lesions, sacral radiculomyelitis"
+     ],
+     [
+      "Autoimmune LGI1",
+      "Limbic seizures, hyponatraemia, memory loss"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lumbar puncture safety** focal neurology, papilloedema, seizures, reduced consciousness, immunocompromise, coagulopathy or shock require blood cultures and antibiotics first, imaging before LP decision and critical care assessment. Uncomplicated meningitis should not delay antibiotics for routine CT. CSF opening pressure, cell count, protein, glucose paired serum, Gram stain, culture, PCR, lactate and saved sample guide organism and duration.",
+   "say": "Lumbar puncture safety focal neurology, papilloedema, seizures, reduced consciousness, immunocompromise, coagulopathy or shock require blood cultures and antibiotics first, imaging before LP decision and critical care assessment. Uncomplicated meningitis should not delay antibiotics for routine CT. CSF opening pressure, cell count, protein, glucose paired serum, Gram stain, culture, PCR, lactate and saved sample guide organism and duration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Sequence"
+    ],
+    "rows": [
+     [
+      "Shock, rash",
+      "Cultures, IV antibiotics, resuscitation, no LP delay"
+     ],
+     [
+      "Focal signs, papilloedema",
+      "Antibiotics first, CT before LP"
+     ],
+     [
+      "Uncomplicated meningitis",
+      "Cultures, LP promptly, antibiotics without CT delay"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Subacute meningitis** from TB, fungi, Lyme, syphilis, malignancy or autoimmune disease evolves over days to weeks with cranial neuropathies, hydrocephalus, stroke, weight loss or exposure history. CSF lymphocytosis, low glucose, high protein, basal enhancement, cryptococcal antigen, TB culture and PCR, Borrelia antibodies and HIV testing guide prolonged therapy, steroids where indicated and neurosurgical vigilance.",
+   "say": "Subacute meningitis from TB, fungi, Lyme, syphilis, malignancy or autoimmune disease evolves over days to weeks with cranial neuropathies, hydrocephalus, stroke, weight loss or exposure history. CSF lymphocytosis, low glucose, high protein, basal enhancement, cryptococcal antigen, TB culture and PCR, Borrelia antibodies and HIV testing guide prolonged therapy, steroids where indicated and neurosurgical vigilance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cause",
+     "Pattern"
+    ],
+    "rows": [
+     [
+      "TB meningitis",
+      "Basal exudates, cranial palsies, low glucose"
+     ],
+     [
+      "Cryptococcus",
+      "HIV, high opening pressure, antigen positive"
+     ],
+     [
+      "Lyme neuroborreliosis",
+      "Tick exposure, facial palsy, radicular pain"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CNS device and skull base infection** shunt ventriculitis, post-neurosurgical Gram-negative meningitis, malignant otitis externa skull base osteomyelitis and spinal epidural abscess need neurosurgery, ENT, infection input, device removal or decompression assessment and prolonged targeted IV therapy. Infected hardware, bone and epidural collections are source-control problems, not oral antibiotic observation conditions.",
+   "say": "CNS device and skull base infection shunt ventriculitis, post-neurosurgical Gram-negative meningitis, malignant otitis externa skull base osteomyelitis and spinal epidural abscess need neurosurgery, ENT, infection input, device removal or decompression assessment and prolonged targeted IV therapy. Infected hardware, bone and epidural collections are source-control problems, not oral antibiotic observation conditions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Source",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Shunt infection",
+      "Externalise or remove, IV vancomycin-based therapy"
+     ],
+     [
+      "Spinal epidural abscess",
+      "Whole-spine MRI, antibiotics, decompression assessment"
+     ],
+     [
+      "Malignant otitis externa",
+      "Anti-pseudomonal therapy, ENT, diabetes control"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prevention** meningococcal, pneumococcal, Hib and MMR vaccination, contact prophylaxis for meningococcal and Hib disease, skull base leak repair, complement and asplenia evaluation after recurrent meningitis, tick avoidance, food safety for Listeria in pregnancy and immunocompromise, and early aciclovir or antibiotic action plans for recurrent HSV or meningitis risk reduce incidence and disability.",
+   "say": "Prevention meningococcal, pneumococcal, Hib and MMR vaccination, contact prophylaxis for meningococcal and Hib disease, skull base leak repair, complement and asplenia evaluation after recurrent meningitis, tick avoidance, food safety for Listeria in pregnancy and immunocompromise, and early aciclovir or antibiotic action plans for recurrent HSV or meningitis risk reduce incidence and disability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "Meningococcal contact",
+      "Public health prophylaxis assessment"
+     ],
+     [
+      "Recurrent pneumococcal meningitis",
+      "CSF leak repair, vaccines, complement screen"
+     ],
+     [
+      "Listeria risk pregnancy",
+      "Avoid unpasteurised dairy, food hygiene"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications and follow-up** hearing loss, epilepsy, cognitive impairment, stroke, hydrocephalus, cranial neuropathies, behavioural change and death follow bacterial, TB, herpes and fungal CNS infection. Audiology, neurology, neuropsychology, rehabilitation, seizure driving advice, vaccination review and family support are scheduled, not optional, after meningitis or encephalitis discharge.",
+   "say": "Complications and follow-up hearing loss, epilepsy, cognitive impairment, stroke, hydrocephalus, cranial neuropathies, behavioural change and death follow bacterial, TB, herpes and fungal CNS infection. Audiology, neurology, neuropsychology, rehabilitation, seizure driving advice, vaccination review and family support are scheduled, not optional, after meningitis or encephalitis discharge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Follow-up"
+    ],
+    "rows": [
+     [
+      "Hearing loss",
+      "Audiology, hearing aids, speech support"
+     ],
+     [
+      "Epilepsy, cognitive impairment",
+      "Neurology, EEG, neuropsychology, driving rules"
+     ],
+     [
+      "Hydrocephalus, stroke",
+      "Imaging, neurosurgery, rehabilitation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Public health and isolation** meningococcal, Hib, mumps, measles, TB and viral haemorrhagic or arboviral encephalitis exposures need notification, isolation precautions, contact tracing, prophylaxis or vaccination assessment and travel, tick, animal, sexual and food exposure history. Early infection specialist and public health involvement protects contacts and identifies outbreaks, vaccine failures and antimicrobial resistance patterns. After meningitis or encephalitis, arrange audiology, neurology, neuropsychology, rehabilitation, seizure driving advice, vaccination review, household prophylaxis where indicated and family education on fever, headache, behaviour, hearing, learning and mood changes.",
+   "say": "Public health and isolation meningococcal, Hib, mumps, measles, TB and viral haemorrhagic or arboviral encephalitis exposures need notification, isolation precautions, contact tracing, prophylaxis or vaccination assessment and travel, tick, animal, sexual and food exposure history. Early infection specialist and public health involvement protects contacts and identifies outbreaks, vaccine failures and antimicrobial resistance patterns. After meningitis or encephalitis, arrange audiology, neurology, neuropsychology, rehabilitation, seizure driving advice, vaccination review, household prophylaxis where indicated and family education on fever, headache, behaviour, hearing, learning and mood changes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disease",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Meningococcal meningitis",
+      "Notify, contact prophylaxis assessment"
+     ],
+     [
+      "Mumps meningoencephalitis",
+      "Isolate, notify, MMR review"
+     ],
+     [
+      "TB meningitis",
+      "Notify, contact tracing, HIV test"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG240 Meningitis (bacterial) and meningococcal disease guidance",
+  "UK joint specialist societies guideline on encephalitis management",
+  "IDSA infectious diseases encephalitis and meningitis guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

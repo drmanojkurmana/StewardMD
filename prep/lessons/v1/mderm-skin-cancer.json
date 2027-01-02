@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mderm-skin-cancer",
+ "subject": "mrcp-dermatology",
+ "title": "Melanoma and Keratinocyte Skin Cancers",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Melanoma recognition** uses change above all: asymmetry, irregular border, colour variation, diameter over 6 mm and evolution, weighted in the seven-point checklist. A changing pigmented lesion in an adult needs urgent suspected-cancer referral, dermoscopy and excisional biopsy, never laser or cryotherapy. Breslow thickness and ulceration then drive wide excision margin, sentinel node discussion and adjuvant therapy eligibility at the skin multidisciplinary team.",
+   "say": "Melanoma recognition uses change above all: asymmetry, irregular border, colour variation, diameter over 6 mm and evolution, weighted in the seven-point checklist. A changing pigmented lesion in an adult needs urgent suspected-cancer referral, dermoscopy and excisional biopsy, never laser or cryotherapy. Breslow thickness and ulceration then drive wide excision margin, sentinel node discussion and adjuvant therapy eligibility at the skin multidisciplinary team.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Red flag",
+      "Change in pigmented lesion"
+     ],
+     [
+      "Refer",
+      "Urgent suspected cancer"
+     ],
+     [
+      "Never",
+      "Laser without histology"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Basal cell carcinoma** is the commonest skin cancer: pearly papule, telangiectasia, rolled edge, bleeding and crusting on sun-exposed skin. It destroys locally but rarely metastasises. Nodular, superficial, morphoeic and infiltrative subtypes differ in margin needs; high-risk facial lesions may need Mohs micrographic surgery. Locally advanced disease unsuitable for surgery or radiotherapy can respond to hedgehog smoothened inhibitors such as vismodegib.",
+   "say": "Basal cell carcinoma is the commonest skin cancer: pearly papule, telangiectasia, rolled edge, bleeding and crusting on sun-exposed skin. It destroys locally but rarely metastasises. Nodular, superficial, morphoeic and infiltrative subtypes differ in margin needs; high-risk facial lesions may need Mohs micrographic surgery. Locally advanced disease unsuitable for surgery or radiotherapy can respond to hedgehog smoothened inhibitors such as vismodegib.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Look",
+      "Pearly, telangiectasia"
+     ],
+     [
+      "Risk",
+      "Local destruction"
+     ],
+     [
+      "Mohs",
+      "High-risk facial BCC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Squamous cell carcinoma** presents as a tender, indurated, keratotic or ulcerated nodule growing over weeks, especially in immunosuppressed transplant recipients. Lip and ear site, size over 20 mm, depth over 6 mm, poor differentiation and perineural invasion mark high metastatic risk. Urgent complete excision with appropriate margins and nodal assessment is required; keratoacanthoma is excised because it cannot be reliably separated from SCC.",
+   "say": "Squamous cell carcinoma presents as a tender, indurated, keratotic or ulcerated nodule growing over weeks, especially in immunosuppressed transplant recipients. Lip and ear site, size over 20 mm, depth over 6 mm, poor differentiation and perineural invasion mark high metastatic risk. Urgent complete excision with appropriate margins and nodal assessment is required; keratoacanthoma is excised because it cannot be reliably separated from SCC.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Tempo",
+      "Weeks, tender, indurated"
+     ],
+     [
+      "High risk",
+      "Lip, ear, deep, large"
+     ],
+     [
+      "Action",
+      "Urgent excision"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Premalignant keratinocyte lesions** include actinic keratoses, rough scaly patches from field ultraviolet damage, and Bowen disease, squamous carcinoma in situ as a persistent scaly plaque. Field therapies such as topical fluorouracil treat visible and subclinical dysplasia. Any lesion becoming tender, thickened, indurated or non-healing needs biopsy, because those changes suggest invasive squamous carcinoma rather than surface dysplasia alone.",
+   "say": "Premalignant keratinocyte lesions include actinic keratoses, rough scaly patches from field ultraviolet damage, and Bowen disease, squamous carcinoma in situ as a persistent scaly plaque. Field therapies such as topical fluorouracil treat visible and subclinical dysplasia. Any lesion becoming tender, thickened, indurated or non-healing needs biopsy, because those changes suggest invasive squamous carcinoma rather than surface dysplasia alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Actinic keratosis",
+      "Rough scaly field change"
+     ],
+     [
+      "Bowen",
+      "SCC in situ plaque"
+     ],
+     [
+      "Biopsy if",
+      "Tender, indurated, ulcerated"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Melanoma staging** combines Breslow thickness, ulceration, sentinel node status and imaging for advanced disease. Wide excision margins are 1 cm up to 1 mm thickness, 1 to 2 cm for 1 to 2 mm, and 2 cm for thicker tumours where feasible; adjuvant therapy depends on stage and eligibility. Sentinel node biopsy stages microscopic nodal spread and informs adjuvant anti-PD-1 or targeted therapy decisions; it is not presented to patients as reliably survival-improving surgery in itself.",
+   "say": "Melanoma staging combines Breslow thickness, ulceration, sentinel node status and imaging for advanced disease. Wide excision margins are 1 cm up to 1 mm thickness, 1 to 2 cm for 1 to 2 mm, and 2 cm for thicker tumours where feasible; adjuvant therapy depends on stage and eligibility. Sentinel node biopsy stages microscopic nodal spread and informs adjuvant anti-PD-1 or targeted therapy decisions; it is not presented to patients as reliably survival-improving surgery in itself.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Margin \u22641mm",
+      "1 cm"
+     ],
+     [
+      "Margin 1-2mm / >2mm",
+      "1-2 cm / 2 cm"
+     ],
+     [
+      "Sentinel node",
+      "Staging, adjuvant decisions"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Advanced melanoma** treatment depends on BRAF status, disease pace and patient fitness. BRAF plus MEK inhibition gives rapid responses in BRAF-mutant disease, useful for symptomatic visceral metastases, while checkpoint immunotherapy offers durable control in many patients. Sequencing is a multidisciplinary decision balancing speed of response, durability, toxicity and prior adjuvant exposure, with clinical trials considered at each stage.",
+   "say": "Advanced melanoma treatment depends on BRAF status, disease pace and patient fitness. BRAF plus MEK inhibition gives rapid responses in BRAF-mutant disease, useful for symptomatic visceral metastases, while checkpoint immunotherapy offers durable control in many patients. Sequencing is a multidisciplinary decision balancing speed of response, durability, toxicity and prior adjuvant exposure, with clinical trials considered at each stage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "BRAF mutant",
+      "BRAF+MEK rapid response"
+     ],
+     [
+      "Immunotherapy",
+      "Durable control"
+     ],
+     [
+      "Decision",
+      "MDT sequencing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inherited risk** includes familial atypical naevi and CDKN2A melanoma families, Gorlin syndrome from PTCH1 loss with early multiple basal cell cancers and jaw cysts, and xeroderma pigmentosum from defective nucleotide excision repair. Recognising syndromes changes surveillance, family screening, genetic referral and treatment choices, notably avoiding radiotherapy in Gorlin syndrome because irradiated fields develop further basal cell carcinomas.",
+   "say": "Inherited risk includes familial atypical naevi and CDKN2A melanoma families, Gorlin syndrome from PTCH1 loss with early multiple basal cell cancers and jaw cysts, and xeroderma pigmentosum from defective nucleotide excision repair. Recognising syndromes changes surveillance, family screening, genetic referral and treatment choices, notably avoiding radiotherapy in Gorlin syndrome because irradiated fields develop further basal cell carcinomas.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Gorlin",
+      "PTCH1, jaw cysts"
+     ],
+     [
+      "XP",
+      "DNA repair defect"
+     ],
+     [
+      "Familial melanoma",
+      "CDKN2A consideration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special sites** trap the unwary: subungual melanoma as a single widening pigmented nail band with Hutchinson sign, amelanotic melanoma as a pink growing nodule, and cutaneous lymphoma as violaceous nodules. Photoprotection, self-examination education and prompt review of non-healing lesions underpin prevention. Any persistent unexplained lesion that grows, bleeds or fails expected treatment deserves tissue diagnosis rather than repeated topical therapy.",
+   "say": "Special sites trap the unwary: subungual melanoma as a single widening pigmented nail band with Hutchinson sign, amelanotic melanoma as a pink growing nodule, and cutaneous lymphoma as violaceous nodules. Photoprotection, self-examination education and prompt review of non-healing lesions underpin prevention. Any persistent unexplained lesion that grows, bleeds or fails expected treatment deserves tissue diagnosis rather than repeated topical therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Nail",
+      "Hutchinson sign"
+     ],
+     [
+      "Pink nodule",
+      "Amelanotic melanoma"
+     ],
+     [
+      "Rule",
+      "Non-healing needs histology"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG12 Suspected cancer: recognition and referral",
+  "NICE NG14 Melanoma: assessment and management",
+  "British Association of Dermatologists skin cancer guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

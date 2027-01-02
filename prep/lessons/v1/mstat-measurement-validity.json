@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mstat-measurement-validity",
+ "subject": "mrcp-statistics",
+ "title": "Measurement validity, reliability, ROC and agreement",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cohen kappa calculation interpretation**. Cohen kappa (observed agreement - expected chance)/(1-expected) =(0.85-0.60)/0.40=0.625, conventionally substantial Landis-Koch arbitrary benchmarks context prevalence marginal distributions. Raw85% overstates chance agreement common category. Kappa paradox high agreement low kappa prevalence extreme/bias marginal imbalance, report prevalence bias indices PABAK sensitivity specificity category agreement. Weighted kappa ordinal quadratic weights disagreements distance, Fleiss multiple raters, intraclass correlation continuous. Diagnostic accuracy sensitivity specificity reference standard separate inter-rater reliability study design spectrum cases enriched prevalence generalisability.",
+   "say": "Cohen kappa calculation interpretation. Cohen kappa (observed agreement - expected chance)/(1-expected) =(0.85-0.60)/0.40=0.625, conventionally substantial Landis-Koch arbitrary benchmarks context prevalence marginal distributions. Raw85% overstates chance agreement common category. Kappa paradox high agreement low kappa prevalence extreme/bias marginal imbalance, report prevalence bias indices PABAK sensitivity specificity category agreement. Weighted kappa ordinal quadratic weights disagreements distance, Fleiss multiple raters, intraclass correlation continuous. Diagnostic accuracy sensitivity specificity reference standard separate inter-rater reliability study design spectrum cases enriched prevalence generalisability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Cohen kappa calculation interpretation"
+     ],
+     [
+      "Key discriminator",
+      "Kappa0.625, substantial agreement beyond chance"
+     ],
+     [
+      "Common confusion",
+      "Kappa0.85, almost perfect agreement raw percentage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PPV prevalence Bayes calculation**. 2x2 prevalence10%100 diseased sensitivity90 true positive90 false negative10;900 non-diseased specificity80 true negative720 false positive180; PPV90/(90+180)=33%, NPV720/(720+10)=98.6%. Sensitivity/specificity test properties spectrum setting, predictive values prevalence pretest probability Bayes. Low prevalence screening false positives burden anxiety biopsy, high prevalence clinic PPV rises. Likelihood ratio positive sensitivity/(1-specificity)=4.5 pretest odds0.111 posttest odds0.5 probability33%.",
+   "say": "PPV prevalence Bayes calculation. 2x2 prevalence10%100 diseased sensitivity90 true positive90 false negative10;900 non-diseased specificity80 true negative720 false positive180; PPV90/(90+180)=33%, NPV720/(720+10)=98.6%. Sensitivity/specificity test properties spectrum setting, predictive values prevalence pretest probability Bayes. Low prevalence screening false positives burden anxiety biopsy, high prevalence clinic PPV rises. Likelihood ratio positive sensitivity/(1-specificity)=4.5 pretest odds0.111 posttest odds0.5 probability33%.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "PPV prevalence Bayes calculation"
+     ],
+     [
+      "Key discriminator",
+      "PPV33%, 90 true positives among270 positive tests"
+     ],
+     [
+      "Common confusion",
+      "PPV90%, sensitivity equals probability disease positive test"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ICC measurement error minimal detectable change**. Intraclass correlation variance between subjects/(between+within),0.90 excellent relative reliability distinguish patients, absolute measurement error SEM within SD2, minimal detectable change95 1.96x\u221a2xSEM\u22485.5 points individual change beyond error, group mean change smaller detectable sample size. ICC depends population heterogeneity spectrum, homogeneous patients lower ICC same error. Bland-Altman repeatability coefficient, limits agreement.",
+   "say": "ICC measurement error minimal detectable change. Intraclass correlation variance between subjects/(between+within),0.90 excellent relative reliability distinguish patients, absolute measurement error SEM within SD2, minimal detectable change95 1.96x\u221a2xSEM\u22485.5 points individual change beyond error, group mean change smaller detectable sample size. ICC depends population heterogeneity spectrum, homogeneous patients lower ICC same error. Bland-Altman repeatability coefficient, limits agreement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "ICC measurement error minimal detectable change"
+     ],
+     [
+      "Key discriminator",
+      "Excellent relative reliability ranking patients, individual change needs exceed minimal\u2026"
+     ],
+     [
+      "Common confusion",
+      "ICC0.90 means90% scores exact true pain value each measurement"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Partial verification bias diagnostic study**. Partial/differential verification bias reference standard applied based index result/clinical suspicion, false negatives unverified assumed true negatives sensitivity inflated, specificity distorted often underestimated verified positives enriched, predictive values biased. Consecutive intended-use cohort all receive reference or random sample negatives statistical correction Begg-Greenes, follow-up composite reference blinded, flow diagram exclusions indeterminate. Spectrum case mix, incorporation circular reference includes index, lead-time screening survival.",
+   "say": "Partial verification bias diagnostic study. Partial/differential verification bias reference standard applied based index result/clinical suspicion, false negatives unverified assumed true negatives sensitivity inflated, specificity distorted often underestimated verified positives enriched, predictive values biased. Consecutive intended-use cohort all receive reference or random sample negatives statistical correction Begg-Greenes, follow-up composite reference blinded, flow diagram exclusions indeterminate. Spectrum case mix, incorporation circular reference includes index, lead-time screening survival.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Partial verification bias diagnostic study"
+     ],
+     [
+      "Key discriminator",
+      "Partial verification bias"
+     ],
+     [
+      "Common confusion",
+      "Spectrum bias severe cases healthy controls inflate both measures"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Weighted kappa ordinal agreement**. Weighted Cohen kappa ordinal ratings disagreement weights linear/quadratic distance categories, adjacent mild-moderate partial agreement less penalty extreme none-severe, higher than unweighted nominal all mismatches equal. Chance correction both. Report weight scheme, category prevalence marginals, confidence interval, confusion matrix, clinical consequence disagreements. ICC treating ordinal numeric assumes equal intervals maybe approximation, Kendall tau rank correlation association not agreement, Spearman monotonic.",
+   "say": "Weighted kappa ordinal agreement. Weighted Cohen kappa ordinal ratings disagreement weights linear/quadratic distance categories, adjacent mild-moderate partial agreement less penalty extreme none-severe, higher than unweighted nominal all mismatches equal. Chance correction both. Report weight scheme, category prevalence marginals, confidence interval, confusion matrix, clinical consequence disagreements. ICC treating ordinal numeric assumes equal intervals maybe approximation, Kendall tau rank correlation association not agreement, Spearman monotonic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Weighted kappa ordinal agreement"
+     ],
+     [
+      "Key discriminator",
+      "Weighted gives partial credit near disagreements adjacent categories"
+     ],
+     [
+      "Common confusion",
+      "Weighted kappa removes chance agreement, unweighted includes chance correction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Likelihood ratio Bayes posttest probability**. Likelihood ratios update odds not probabilities: pretest odds0.20/0.80=0.25, positive odds2.5 probability2.5/3.5=71%, negative odds0.025 probability2.4%. LR+ sensitivity/(1-specificity), LR- (1-sensitivity)/specificity, magnitude10 strong rule-in,0.1 strong rule-out,1 uninformative. Fagan nomogram pretest LR posttest. Spectrum threshold interval LRs multilevel results, conditional dependence sequential tests naive Bayes overconfidence, calibration pretest clinical prediction score. MRCP natural frequencies2x2 prevalence20% sensitivity/specificity derive LR, predictive values population prevalence specific.",
+   "say": "Likelihood ratio Bayes posttest probability. Likelihood ratios update odds not probabilities: pretest odds0.20/0.80=0.25, positive odds2.5 probability2.5/3.5=71%, negative odds0.025 probability2.4%. LR+ sensitivity/(1-specificity), LR- (1-sensitivity)/specificity, magnitude10 strong rule-in,0.1 strong rule-out,1 uninformative. Fagan nomogram pretest LR posttest. Spectrum threshold interval LRs multilevel results, conditional dependence sequential tests naive Bayes overconfidence, calibration pretest clinical prediction score. MRCP natural frequencies2x2 prevalence20% sensitivity/specificity derive LR, predictive values population prevalence specific.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Likelihood ratio Bayes posttest probability"
+     ],
+     [
+      "Key discriminator",
+      "Positive71%, negative2.4% using odds Bayes"
+     ],
+     [
+      "Common confusion",
+      "Positive200%, negative2% multiply probabilities likelihood ratios"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**AI dataset shift external validation governance**. AI diagnostic model dataset shift patient spectrum scanner protocol prevalence disease severity site workflow, calibration drift predicted risk, subgroup fairness skin tone sex age comorbidity, label quality reference standard, overfitting training internal validation optimism, data leakage duplicates future information.",
+   "say": "AI dataset shift external validation governance. AI diagnostic model dataset shift patient spectrum scanner protocol prevalence disease severity site workflow, calibration drift predicted risk, subgroup fairness skin tone sex age comorbidity, label quality reference standard, overfitting training internal validation optimism, data leakage duplicates future information.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "AI dataset shift external validation governance"
+     ],
+     [
+      "Key discriminator",
+      "Dataset shift spectrum calibration drift"
+     ],
+     [
+      "Common confusion",
+      "Overfitting training accuracy guarantees generalisation every clinical setting"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ACCE genetic test evaluation framework**. Genetic test evaluation ACCE analytical validity assay accurately detects variant, clinical validity genotype-phenotype penetrance sensitivity specificity predictive values population ancestry variant classification ACMG, clinical utility interventions improve outcomes risk-reducing mastectomy salpingo-oophorectomy MRI surveillance PARP therapy cascade testing, ethical legal social consent privacy insurance discrimination family implications.",
+   "say": "ACCE genetic test evaluation framework. Genetic test evaluation ACCE analytical validity assay accurately detects variant, clinical validity genotype-phenotype penetrance sensitivity specificity predictive values population ancestry variant classification ACMG, clinical utility interventions improve outcomes risk-reducing mastectomy salpingo-oophorectomy MRI surveillance PARP therapy cascade testing, ethical legal social consent privacy insurance discrimination family implications.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "ACCE genetic test evaluation framework"
+     ],
+     [
+      "Key discriminator",
+      "ACCE analytical validity clinical validity clinical utility ethical legal social implications"
+     ],
+     [
+      "Common confusion",
+      "Sensitivity specificity predictive value only population screening test performance"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "MRCP statistics curriculum, Bland-Altman agreement and diagnostic accuracy methods",
+  "CONSORT statement for randomised trials",
+  "Gordis Epidemiology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

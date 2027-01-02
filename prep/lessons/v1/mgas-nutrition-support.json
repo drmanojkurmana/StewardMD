@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "mgas-nutrition-support",
+ "subject": "mrcp-gastroenterology",
+ "title": "Nutrition support: enteral, parenteral and refeeding",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Refeeding syndrome.** Refeeding after starvation drives insulin-mediated intracellular shifts of phosphate, potassium and magnesium, causing cardiac failure, respiratory weakness, seizures and death. High-risk patients need thiamine and multivitamins before feeding, electrolyte correction, starting feed at low calories, slow increase over days and frequent monitoring per NICE guidance. BMI, weight loss, intake duration and baseline electrolytes stratify risk. MUST combines BMI, unintentional weight loss and acute disease with no nutritional intake for over five days to score malnutrition risk and guide care plans, dietitian referral and monitoring.",
+   "say": "Refeeding syndrome. Refeeding after starvation drives insulin-mediated intracellular shifts of phosphate, potassium and magnesium, causing cardiac failure, respiratory weakness, seizures and death. High-risk patients need thiamine and multivitamins before feeding, electrolyte correction, starting feed at low calories, slow increase over days and frequent monitoring per NICE guidance. BMI, weight loss, intake duration and baseline electrolytes stratify risk. MUST combines BMI, unintentional weight loss and acute disease with no nutritional intake for over five days to score malnutrition risk and guide care plans, dietitian referral and monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Refeeding syndrome",
+      "Refeeding syndrome; start low, give thiamine and electrolytes, monitor and increase feed gradually"
+     ],
+     [
+      "MUST screening",
+      "Malnutrition Universal Screening Tool, MUST"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PEG long-term feeding.** Enteral nutrition is preferred when gut functions; nasogastric feeding suits short-term needs, while gastrostomy is considered for longer-term feeding after stroke, head and neck cancer or neurological disease, balancing prognosis, patient wishes, aspiration risk, procedure complications and care setting. Speech and language therapy, dietitian, gastroenterology and ethics input guide decisions, especially in advanced dementia where tube feeding rarely helps.",
+   "say": "PEG long-term feeding. Enteral nutrition is preferred when gut functions; nasogastric feeding suits short-term needs, while gastrostomy is considered for longer-term feeding after stroke, head and neck cancer or neurological disease, balancing prognosis, patient wishes, aspiration risk, procedure complications and care setting. Speech and language therapy, dietitian, gastroenterology and ethics input guide decisions, especially in advanced dementia where tube feeding rarely helps.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "PEG long-term feeding",
+      "Percutaneous endoscopic gastrostomy after multidisciplinary assessment, if gut works and prognosis supports it"
+     ],
+     [
+      "Parenteral nutrition indications",
+      "When gut cannot be used or enteral nutrition fails to meet needs, such as obstruction, fistula, severe malabso"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Short bowel syndrome.** Short bowel syndrome causes malabsorption of fluid, electrolytes, fat, vitamins and minerals depending on remnant length, ileocaecal valve and colon continuity. Management separates oral rehydration solution, restricts hypotonic fluids, uses proton pump inhibitors, loperamide or codeine, dietetic adaptation, micronutrient replacement and parenteral support where needed, with teduglutide considered in selected intestinal failure patients. Fat malabsorption in pancreatic insufficiency, coeliac disease, cholestasis, short bowel or bariatric surgery impairs vitamins A, D, E and K absorption.",
+   "say": "Short bowel syndrome. Short bowel syndrome causes malabsorption of fluid, electrolytes, fat, vitamins and minerals depending on remnant length, ileocaecal valve and colon continuity. Management separates oral rehydration solution, restricts hypotonic fluids, uses proton pump inhibitors, loperamide or codeine, dietetic adaptation, micronutrient replacement and parenteral support where needed, with teduglutide considered in selected intestinal failure patients. Fat malabsorption in pancreatic insufficiency, coeliac disease, cholestasis, short bowel or bariatric surgery impairs vitamins A, D, E and K absorption.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Short bowel syndrome",
+      "Short bowel syndrome: fluid, electrolyte, micronutrient replacement, anti-secretory and anti-motility therapy,"
+     ],
+     [
+      "Vitamin A deficiency",
+      "Vitamin A deficiency from fat-soluble vitamin malabsorption"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**B12 deficiency gastrectomy.** Vitamin B12 requires gastric acid and pepsin to release from food, intrinsic factor from parietal cells for ileal absorption, and terminal ileum integrity. Gastrectomy, pernicious anaemia, ileal Crohn's or resection, metformin and long-term acid suppression cause deficiency with macrocytic anaemia, glossitis and neuropsychiatric or cord symptoms. Parenteral replacement is used when absorption is unreliable or neurology present. Thiamine is cofactor in carbohydrate metabolism; deficiency in alcohol dependence, malnutrition, vomiting or refeeding causes Wernicke encephalopathy with confusion, ataxia and ophthalmoplegia, progressing to Korsakoff amnesia.",
+   "say": "B12 deficiency gastrectomy. Vitamin B12 requires gastric acid and pepsin to release from food, intrinsic factor from parietal cells for ileal absorption, and terminal ileum integrity. Gastrectomy, pernicious anaemia, ileal Crohn's or resection, metformin and long-term acid suppression cause deficiency with macrocytic anaemia, glossitis and neuropsychiatric or cord symptoms. Parenteral replacement is used when absorption is unreliable or neurology present. Thiamine is cofactor in carbohydrate metabolism; deficiency in alcohol dependence, malnutrition, vomiting or refeeding causes Wernicke encephalopathy with confusion, ataxia and ophthalmoplegia, progressing to Korsakoff amnesia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "B12 deficiency gastrectomy",
+      "Loss of intrinsic factor and acid impairs B12 release and ileal absorption"
+     ],
+     [
+      "Thiamine Wernicke prevention",
+      "Thiamine deficiency; give parenteral B vitamins before or with glucose to avoid precipitating Wernicke"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pancreatic enzyme replacement.** Pancreatic exocrine insufficiency causes fat and protein maldigestion, steatorrhoea, weight loss and fat-soluble vitamin deficiency. Pancreatic enzyme replacement taken with meals and snacks, dose titration to symptoms and nutrition, alcohol and smoking cessation, vitamin and bone monitoring and diabetes screening are central. Faecal elastase supports diagnosis but does not measure enzyme dose adequacy. Refeeding risk is high with very low BMI, large recent weight loss, prolonged minimal intake, low baseline potassium, phosphate or magnesium, alcohol dependence, insulin, chemotherapy or diuretic use.",
+   "say": "Pancreatic enzyme replacement. Pancreatic exocrine insufficiency causes fat and protein maldigestion, steatorrhoea, weight loss and fat-soluble vitamin deficiency. Pancreatic enzyme replacement taken with meals and snacks, dose titration to symptoms and nutrition, alcohol and smoking cessation, vitamin and bone monitoring and diabetes screening are central. Faecal elastase supports diagnosis but does not measure enzyme dose adequacy. Refeeding risk is high with very low BMI, large recent weight loss, prolonged minimal intake, low baseline potassium, phosphate or magnesium, alcohol dependence, insulin, chemotherapy or diuretic use.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Pancreatic enzyme replacement",
+      "Pancreatic enzyme replacement with meals, dietitian support, fat-soluble vitamins and diabetes monitoring"
+     ],
+     [
+      "Refeeding risk stratification",
+      "BMI 14, weight loss 20 percent, minimal intake for fifteen days and low potassium before feeding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Enteral feeding head neck cancer.** Head and neck cancer treatment causes mucositis, dysphagia, taste change and weight loss; prophylactic or reactive enteral feeding maintains nutrition, hydration and treatment completion where oral intake fails. Choice between nasogastric and gastrostomy considers expected duration, tumour site, surgery, patient preference and complications. Swallowing rehabilitation continues alongside tube feeding where safe. Parenteral nutrition lines are high risk for catheter-related bloodstream infection, especially with frequent access, poor asepsis or long-term use, causing sepsis and metastatic infection.",
+   "say": "Enteral feeding head neck cancer. Head and neck cancer treatment causes mucositis, dysphagia, taste change and weight loss; prophylactic or reactive enteral feeding maintains nutrition, hydration and treatment completion where oral intake fails. Choice between nasogastric and gastrostomy considers expected duration, tumour site, surgery, patient preference and complications. Swallowing rehabilitation continues alongside tube feeding where safe. Parenteral nutrition lines are high risk for catheter-related bloodstream infection, especially with frequent access, poor asepsis or long-term use, causing sepsis and metastatic infection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Enteral feeding head neck cancer",
+      "Enteral tube feeding, nasogastric or gastrostomy by duration and local protocol, with dietitian monitoring"
+     ],
+     [
+      "PN line infection",
+      "Catheter-related bloodstream infection requiring cultures, line review and intestinal failure team management"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tube feeding advanced dementia.** In advanced dementia, dysphagia and weight loss mark disease progression; tube feeding has not shown survival, aspiration, pressure sore or comfort benefit and carries procedure, restraint and infection burdens. Careful hand feeding for comfort, mouth care, positioning, treating reversible causes and advance care planning align with patient wishes and best interests, involving family and multidisciplinary team. Phosphate falls sharply during refeeding as insulin drives phosphate into cells for ATP and phosphorylated intermediates, causing respiratory and cardiac failure, weakness, seizures and haemolysis.",
+   "say": "Tube feeding advanced dementia. In advanced dementia, dysphagia and weight loss mark disease progression; tube feeding has not shown survival, aspiration, pressure sore or comfort benefit and carries procedure, restraint and infection burdens. Careful hand feeding for comfort, mouth care, positioning, treating reversible causes and advance care planning align with patient wishes and best interests, involving family and multidisciplinary team. Phosphate falls sharply during refeeding as insulin drives phosphate into cells for ATP and phosphorylated intermediates, causing respiratory and cardiac failure, weakness, seizures and haemolysis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Tube feeding advanced dementia",
+      "Tube feeding does not prolong life or prevent aspiration in advanced dementia; comfort feeding and goals-of-ca"
+     ],
+     [
+      "Refeeding hypophosphataemia",
+      "Hypophosphataemia from intracellular shift and ATP depletion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Persistent coeliac symptoms.** Persistent symptoms in coeliac disease require dietitian review for gluten contamination, repeat serology and biopsy, and assessment for refractory coeliac disease, enteropathy-associated T-cell lymphoma, microscopic colitis, exocrine pancreatic insufficiency, bile acid malabsorption, lactose intolerance and inflammatory bowel disease. Refractory coeliac type II has clonal intraepithelial lymphocytes and poor prognosis needing specialist care. Zinc is essential for enzymes, wound healing, taste, skin integrity and immunity; deficiency occurs with malabsorption, high gastrointestinal losses, alcohol dependence or unsupplemented parenteral nutrition.",
+   "say": "Persistent coeliac symptoms. Persistent symptoms in coeliac disease require dietitian review for gluten contamination, repeat serology and biopsy, and assessment for refractory coeliac disease, enteropathy-associated T-cell lymphoma, microscopic colitis, exocrine pancreatic insufficiency, bile acid malabsorption, lactose intolerance and inflammatory bowel disease. Refractory coeliac type II has clonal intraepithelial lymphocytes and poor prognosis needing specialist care. Zinc is essential for enzymes, wound healing, taste, skin integrity and immunity; deficiency occurs with malabsorption, high gastrointestinal losses, alcohol dependence or unsupplemented parenteral nutrition.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Persistent coeliac symptoms",
+      "Gluten exposure, refractory coeliac disease, microscopic colitis, pancreatic insufficiency, bile acid diarrhoe"
+     ],
+     [
+      "Zinc deficiency",
+      "Zinc deficiency affecting skin, taste, wound healing and immunity"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG32 nutrition support guidance",
+  "BAPEN and ESPEN guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

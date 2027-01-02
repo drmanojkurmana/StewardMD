@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "minf-skin-bone",
+ "subject": "mrcp-infectious-diseases",
+ "title": "Skin, soft tissue, bone and joint infections",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cellulitis and abscess** spreading erythema, warmth, pain, fever and lymphangitis from streptococci or Staphylococcus aureus needs severity-guided antibiotics, elevation, border marking, diabetes vascular assessment and sepsis monitoring. Fluctuant abscess needs incision drainage source control, cultures, tetanus, blood-borne virus and harm reduction assessment where injecting drug use, because antibiotics penetrate pus poorly. Remember cellulitis no abscess: Systemic antibiotics, elevation, monitoring.",
+   "say": "Cellulitis and abscess spreading erythema, warmth, pain, fever and lymphangitis from streptococci or Staphylococcus aureus needs severity-guided antibiotics, elevation, border marking, diabetes vascular assessment and sepsis monitoring. Fluctuant abscess needs incision drainage source control, cultures, tetanus, blood-borne virus and harm reduction assessment where injecting drug use, because antibiotics penetrate pus poorly. Remember cellulitis no abscess: Systemic antibiotics, elevation, monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Cellulitis no abscess",
+      "Systemic antibiotics, elevation, monitoring"
+     ],
+     [
+      "Fluctuant abscess",
+      "Incision drainage, cultures, antibiotics by severity"
+     ],
+     [
+      "Recurrent cellulitis lymphoedema",
+      "Skin portal care, compression, prophylaxis discussion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Necrotising soft tissue infection** pain out of proportion, rapid spread, bullae, necrosis, crepitus, gas, hypotension and organ failure in limbs, perineum Fournier gangrene or diabetic foot gas gangrene is surgical emergency. Resuscitation, broad-spectrum antibiotics plus clindamycin toxin suppression, urgent debridement, critical care and repeat exploration save life; imaging or oral therapy must not delay source control. Remember perineal necrosis shock: Fournier debridement, critical care.",
+   "say": "Necrotising soft tissue infection pain out of proportion, rapid spread, bullae, necrosis, crepitus, gas, hypotension and organ failure in limbs, perineum Fournier gangrene or diabetic foot gas gangrene is surgical emergency. Resuscitation, broad-spectrum antibiotics plus clindamycin toxin suppression, urgent debridement, critical care and repeat exploration save life; imaging or oral therapy must not delay source control. Remember perineal necrosis shock: Fournier debridement, critical care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Red flag",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Pain out of proportion, bullae, crepitus",
+      "Resuscitate, antibiotics, urgent surgery"
+     ],
+     [
+      "Perineal necrosis shock",
+      "Fournier debridement, critical care"
+     ],
+     [
+      "Diabetic foot tissue gas",
+      "Debridement or amputation assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Septic arthritis and prosthetic joint infection** hot swollen joint fever inability bear weight, prosthetic pain loosening sinus tract or Gram-positive synovial fluid needs urgent aspiration before antibiotics where stable, blood cultures, IV therapy, orthopaedic washout, debridement implant retention or staged revision decisions. Crystals, gout or osteoarthritis labels do not exclude joint sepsis, especially prosthesis, gonococcal risk or immunocompromise.",
+   "say": "Septic arthritis and prosthetic joint infection hot swollen joint fever inability bear weight, prosthetic pain loosening sinus tract or Gram-positive synovial fluid needs urgent aspiration before antibiotics where stable, blood cultures, IV therapy, orthopaedic washout, debridement implant retention or staged revision decisions. Crystals, gout or osteoarthritis labels do not exclude joint sepsis, especially prosthesis, gonococcal risk or immunocompromise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Joint pattern",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Native hot joint fever",
+      "Aspirate, IV antibiotics, washout assessment"
+     ],
+     [
+      "Prosthetic pain sinus loosening",
+      "Orthopaedics infection, staged revision assessment"
+     ],
+     [
+      "Tenosynovitis pustules polyarthralgia",
+      "Disseminated gonococcal testing, ceftriaxone, partner treatment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Osteomyelitis** diabetic foot probe-to-bone ulcer, vertebral discitis back pain fever, chronic sinus sequestrum and prosthetic bone infection need deep or bone cultures, MRI, vascular, diabetes, smoking optimisation, prolonged targeted antibiotics and surgical debridement, stabilisation, dead space and soft tissue cover where dead bone, abscess, instability or neurology. Antibiotics alone suppress but rarely cure sequestrum biofilm source.",
+   "say": "Osteomyelitis diabetic foot probe-to-bone ulcer, vertebral discitis back pain fever, chronic sinus sequestrum and prosthetic bone infection need deep or bone cultures, MRI, vascular, diabetes, smoking optimisation, prolonged targeted antibiotics and surgical debridement, stabilisation, dead space and soft tissue cover where dead bone, abscess, instability or neurology. Antibiotics alone suppress but rarely cure sequestrum biofilm source.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Clue, action"
+    ],
+    "rows": [
+     [
+      "Diabetic foot",
+      "Probe bone, MRI erosion, offloading, vascular, debridement assessment"
+     ],
+     [
+      "Vertebral",
+      "Back pain fever S. aureus, MRI, endocarditis screen, prolonged antibiotics"
+     ],
+     [
+      "Chronic long bone",
+      "Sinus sequestrum, debridement sequestrectomy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Toxin-mediated skin disease** scarlet fever sandpaper rash strawberry tongue, toxic shock erythroderma hypotension multiorgan failure, staphylococcal scalded skin Nikolsky sign and necrotising infection share toxin or invasive mechanisms but differ shock, mucosal, renal and haematological features. Source removal, beta-lactam plus clindamycin toxin suppression, resuscitation, critical care and public health notification where scarlet fever or toxic shock apply.",
+   "say": "Toxin-mediated skin disease scarlet fever sandpaper rash strawberry tongue, toxic shock erythroderma hypotension multiorgan failure, staphylococcal scalded skin Nikolsky sign and necrotising infection share toxin or invasive mechanisms but differ shock, mucosal, renal and haematological features. Source removal, beta-lactam plus clindamycin toxin suppression, resuscitation, critical care and public health notification where scarlet fever or toxic shock apply.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Scarlet fever",
+      "Pharyngitis, sandpaper rash, strawberry tongue"
+     ],
+     [
+      "Toxic shock",
+      "Erythroderma, hypotension, renal, GI, platelet dysfunction"
+     ],
+     [
+      "Scalded skin",
+      "Tender erythema, Nikolsky, mucosal sparing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inflammatory mimics** venous eczema lipodermatosclerosis, erythema nodosum tender shin panniculitis, gout crystal monoarthritis, Charcot foot warm swollen neuropathic joint and contact dermatitis are mistaken cellulitis or septic arthritis. Fever, unilateral spread, lymphangitis, purulence, joint aspiration, crystals, cultures, arterial assessment and cause search prevent indefinite antibiotics, missed gout, sarcoid, streptococcal or venous treatment and inappropriate compression or casting over infection.",
+   "say": "Inflammatory mimics venous eczema lipodermatosclerosis, erythema nodosum tender shin panniculitis, gout crystal monoarthritis, Charcot foot warm swollen neuropathic joint and contact dermatitis are mistaken cellulitis or septic arthritis. Fever, unilateral spread, lymphangitis, purulence, joint aspiration, crystals, cultures, arterial assessment and cause search prevent indefinite antibiotics, missed gout, sarcoid, streptococcal or venous treatment and inappropriate compression or casting over infection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Mimic",
+     "Discriminator"
+    ],
+    "rows": [
+     [
+      "Venous eczema",
+      "Chronic bilateral haemosiderin, lipodermatosclerosis, afebrile"
+     ],
+     [
+      "Erythema nodosum",
+      "Bilateral tender shin nodules, septal panniculitis"
+     ],
+     [
+      "Gout",
+      "Abrupt monoarthritis, needle-shaped crystals, culture vigilance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diabetic foot infection** ulcer, cellulitis, deep abscess, osteomyelitis, ischaemia, neuropathy, Charcot deformity and necrotising infection need multidisciplinary diabetic foot team, probe bone, X-ray MRI, deep cultures, vascular perfusion, offloading, glycaemic control, antibiotics by severity and surgical debridement or revascularisation assessment. Compression, casting or dressings over infected ischaemic tissue worsen necrosis and amputation risk.",
+   "say": "Diabetic foot infection ulcer, cellulitis, deep abscess, osteomyelitis, ischaemia, neuropathy, Charcot deformity and necrotising infection need multidisciplinary diabetic foot team, probe bone, X-ray MRI, deep cultures, vascular perfusion, offloading, glycaemic control, antibiotics by severity and surgical debridement or revascularisation assessment. Compression, casting or dressings over infected ischaemic tissue worsen necrosis and amputation risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Assessment",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Probe bone, MRI",
+      "Osteomyelitis detection"
+     ],
+     [
+      "Pulses, Doppler, toe pressure",
+      "Ischaemia, healing, revascularisation"
+     ],
+     [
+      "Offloading, footwear",
+      "Pressure ulcer prevention, recurrence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prevention and follow-up** skin barrier, tinea treatment, lymphoedema compression, diabetes foot care, vaccination, tetanus, injecting harm reduction, prosthetic joint dental and skin infection vigilance, bone health, rehabilitation, prosthetics and psychological support after amputation or necrotising infection reduce recurrence and disability. Marjolin ulcer malignant change in chronic wounds needs biopsy where rolled edges, bleeding, exuberant granulation or pain change develop.",
+   "say": "Prevention and follow-up skin barrier, tinea treatment, lymphoedema compression, diabetes foot care, vaccination, tetanus, injecting harm reduction, prosthetic joint dental and skin infection vigilance, bone health, rehabilitation, prosthetics and psychological support after amputation or necrotising infection reduce recurrence and disability. Marjolin ulcer malignant change in chronic wounds needs biopsy where rolled edges, bleeding, exuberant granulation or pain change develop.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "Recurrent cellulitis",
+      "Portal care, compression, prophylaxis discussion"
+     ],
+     [
+      "Chronic wound change",
+      "Biopsy Marjolin carcinoma assessment"
+     ],
+     [
+      "Prosthetic joint",
+      "Skin dental infection treatment, early aspiration fever pain"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IDSA Practice Guidelines for diagnosis and management of skin and soft tissue infections",
+  "NICE NG141 Cellulitis (acute): antimicrobial prescribing",
+  "IDSA prosthetic joint infection and diabetic foot infection guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
