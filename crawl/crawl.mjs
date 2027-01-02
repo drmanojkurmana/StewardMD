@@ -17,7 +17,7 @@ const ALL = ['home', 'menu', 'alltools', 'hospital', 'drugmenu', 'dosing', 'star
   'govschemes', 'docs', 'review', 'kxinbox', 'speckit', 'icdsearch', 'dosecalc', 'research', 'neo', 'adultref', 'electrolytes', 'insulin', 'icu', 'ward', 'codeblue', 'queue', 'wardsynq', 'settings',
   'atlas', 'ophthalmos', 'tokos', 'anatomotion', 'endolab', 'prep', 'psyche', 'osteon', 'acctools', 'neuron', 'otos', 'narke', 'kardiox', 'kxlearn', 'oncohome', 'oncotree', 'staging',
   'prescription', 'prescriptionVerify', 'askai', 'antibiogram', 'about', 'aboutfacts', 'dictate', 'retinalscan', 'thorex', 'sknx', 'clinix', 'pglog', 'cme', 'surgx', 'connect', 'connectpatient',
-  'agentconnect', 'followcare', 'maitri', 'customizetools', 'digest', 'notifications', 'welcome', 'billing'];
+  'demoward', 'demoicu', 'prephome', 'agentconnect', 'followcare', 'maitri', 'customizetools', 'digest', 'notifications', 'welcome', 'billing'];
 const only = (process.env.ACTS || '').split(',').filter(Boolean);
 const [si, sn] = (process.env.SHARD || '0/1').split('/').map(Number);
 const acts = (only.length ? only : ALL).filter((_, i) => i % sn === si);
@@ -145,11 +145,15 @@ async function boot(ctxErr, act) {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, screen: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, colorScheme: DARK ? 'dark' : 'light', serviceWorkers: 'block' });
   if (act === 'welcome') await ctx.addInitScript(`try{ if(!localStorage.getItem('__uic')) localStorage.setItem('__uic','w'); }catch(e){}`);
   await ctx.addInitScript(INIT);
+  if (act === 'prephome') await ctx.addInitScript(`(function(){ var F='/test/fixtures/prep/'; window.SMD_PREP_BANK_VER='v1'; window.SMD_PREP_PYQ_VER='v2'; window.SMD_PREP_BASE=F; window.SMD_PREP_BANK_API=F+'api/'; window.SMD_PREP_FLAG_API=F+'hidden.json'; window.SMD_PREP_ONBOARD=false; try{ localStorage.setItem('smd_prep','1'); localStorage.setItem('smd_prep_arena','0'); localStorage.setItem('smd_prep_ob2','0'); }catch(e){} })();`);
   await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/') && !/firebasejs|identitytoolkit|firestore|securetoken|firebaseapp/.test(u.href)) return r.continue(); return r.abort(); });
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
   page.on('pageerror', (e) => ctxErr.push('exception: ' + String(e.message).slice(0, 160)));
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
   const cdp = await ctx.newCDPSession(page);
+  // A real iPad reports 5 touch points; the app's iPad layouts (html.smd-tablet) switch on that.
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }).catch((e) => ctxErr.push('touch: ' + e.message));
+  await ctx.addInitScript(`try{Object.defineProperty(Navigator.prototype,'maxTouchPoints',{configurable:true,get:function(){return 5}})}catch(e){}`);
   try { await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: ST, topMax: ST, bottom: SB, bottomMax: SB, left: 0, right: 0 } }); } catch (e) { ctxErr.push('insets: ' + e.message); }
   return { ctx, page };
 }
@@ -162,6 +166,13 @@ async function load(page, keepGate) {
 async function openAct(page, act) {
   if (act === 'billing') { await page.goto(ORIGIN + '/clinic-billing.html', { waitUntil: 'load' }); await page.waitForTimeout(1500); return; }
   if (act === 'welcome') return;
+  if (act === 'demoward' || act === 'demoicu') { // the app's own demo hospital: made-up patients only
+    await page.waitForFunction(() => window.ghisLoadDemoHospital && window.openGHIS && window.ICU, null, { timeout: 20000 }).catch(() => {});
+    await page.evaluate(() => { window.openGHIS(); window.showGhisScreen && window.showGhisScreen('hospital'); window.ghisLoadDemoHospital(); }); await page.waitForTimeout(3500);
+    if (act === 'demoicu') { await page.evaluate(() => { const g = document.getElementById('ghisModal') || document.getElementById('ghisOverlay'); if (window.closeGHIS) window.closeGHIS(); else if (g) g.style.display = 'none'; window.ICU.open(); }); await page.waitForTimeout(1500); }
+    await settle(page, 1200); return;
+  }
+  if (act === 'prephome') { await page.waitForFunction(() => window.PREP || window.SMD_openRoute, null, { timeout: 20000 }); await page.evaluate(() => { if (window.PREP && PREP.open) PREP.open(); else SMD_openRoute('prep'); }); await settle(page, 2500, 'homeV2'); return; }
   await page.evaluate((a) => { if (a === 'home') return; const h = document.getElementById('homeV2') || document.body; const b = document.createElement('button'); b.setAttribute('data-act', a); b.style.cssText = 'position:fixed;left:-50px;top:0;width:1px;height:1px'; if (a === 'digest' || window.SMD_openRoute.length === undefined) return SMD_openRoute(a); h.appendChild(b); b.click(); b.remove(); }, act);
   await settle(page, 1200, act === 'home' ? '' : 'homeV2');
 }
@@ -259,8 +270,9 @@ async function runAct(act) {
       if (queue.length) report.push({ act, left: queue.length });
     }
   } catch (e) { report.push({ act, failed: String(e.message).slice(0, 300), errs }); }
+  const tab = await page.evaluate(() => document.documentElement.classList.contains('smd-tablet')).catch(() => '?');
   await ctx.close().catch(() => {});
-  console.log(`${act}: ${n} screens, ${Math.round((Date.now() - t0) / 1000)}s`);
+  console.log(`${act}: ${process.env.TOUCH ? 'tablet=' + tab + ' ' : ''}${n} screens, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
 if (process.env.PROBE) { await (await import(process.env.PROBE)).default({ boot, load, openAct, settle, browser, OUT, MODE, W, H, DARK, CHROME_BITS, join }).catch((e) => console.log('PROBE FAILED', e)); await browser.close(); server.close(); process.exit(0); }
 const q = acts.slice(); await Promise.all(Array.from({ length: WORKERS }, async () => { while (q.length) { const a = q.shift(); await runAct(a); } }));
