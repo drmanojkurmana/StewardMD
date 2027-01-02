@@ -2565,7 +2565,8 @@
       "epc:established_pharmacologic_classes",
       "epc:immunologic_agent",
       "nephrotoxic",
-      "pgp_inhibitor"
+      "pgp_inhibitor",
+      "ciclosporin"
     ],
     "elexacaftor": [
       "cyp1a2_inhibitor",
@@ -5233,7 +5234,8 @@
       "cyp3a4_inhibitor",
       "cyp3a4_sensitive_substrate",
       "nephrotoxic",
-      "pgp_inhibitor"
+      "pgp_inhibitor",
+      "ciclosporin"
     ],
     "colistin": [
       "nephrotoxic"
@@ -26977,10 +26979,427 @@
       "clinicalGroup": "theophylline-toxicity",
       "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=theophylline",
       "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-simvastatin-erythromycin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "simvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "erythromycin"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Erythromycin blocks CYP3A4 and raises simvastatin exposure. The US label contraindicates the combination.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Do not combine. Suspend simvastatin during the erythromycin course, or use an antibiotic that does not interact.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=673dfc44-d407-f9ac-e053-2a91aa0a4702",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-simvastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "simvastatin"
+        },
+        {
+          "kind": "class",
+          "value": "ciclosporin"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Ciclosporin raises simvastatin exposure. The US label contraindicates the combination.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Do not combine. Choose another statin with a label dose limit for ciclosporin.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=673dfc44-d407-f9ac-e053-2a91aa0a4702",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-simvastatin-fluconazole",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "simvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "fluconazole"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Fluconazole inhibits CYP3A4, which clears simvastatin. The fluconazole label warns of myopathy and rhabdomyolysis with statins.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Suspend simvastatin during a short fluconazole course, or use a statin that does not depend on CYP3A4.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-lovastatin-erythromycin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "lovastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "erythromycin"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Erythromycin blocks CYP3A4 and raises lovastatin exposure. The US label contraindicates the combination.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Do not combine. Suspend lovastatin during the erythromycin course, or use an antibiotic that does not interact.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b86160d-74a9-4774-b5b3-5641e686991f",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-lovastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "lovastatin"
+        },
+        {
+          "kind": "class",
+          "value": "ciclosporin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ciclosporin raises lovastatin exposure. The US label says to avoid the combination.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Avoid. Choose another statin with a label dose limit for ciclosporin.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b86160d-74a9-4774-b5b3-5641e686991f",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-lovastatin-fluconazole",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "lovastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "fluconazole"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Fluconazole inhibits CYP3A4, which clears lovastatin. The fluconazole label warns of myopathy and rhabdomyolysis with statins.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Suspend lovastatin during a short fluconazole course, or use a statin that does not depend on CYP3A4.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-atorvastatin-erythromycin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "atorvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "erythromycin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Erythromycin inhibits CYP3A4 and raises atorvastatin exposure by about a third.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Weigh benefit against risk. Pause atorvastatin during a short course or use the lowest dose.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=803b7d6f-faea-4a13-a141-f2c44d7fca72",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-atorvastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "atorvastatin"
+        },
+        {
+          "kind": "class",
+          "value": "ciclosporin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ciclosporin raises atorvastatin exposure several-fold (about 8 to 9 times in a label study). The US label says to avoid the combination.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Avoid. Choose another statin with a label dose limit for ciclosporin.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=803b7d6f-faea-4a13-a141-f2c44d7fca72",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-atorvastatin-fluconazole",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "atorvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "fluconazole"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Fluconazole inhibits CYP3A4, which clears atorvastatin. The fluconazole label warns of myopathy and rhabdomyolysis with statins.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Pause atorvastatin during a short course or use the lowest dose.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-pitavastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "pitavastatin"
+        },
+        {
+          "kind": "class",
+          "value": "ciclosporin"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Ciclosporin greatly raises pitavastatin exposure. The US label contraindicates the combination.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Do not combine. Choose another statin with a label dose limit for ciclosporin.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44dcbf97-99ec-427c-ba50-207e0069d6d2",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-pravastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "pravastatin"
+        },
+        {
+          "kind": "class",
+          "value": "ciclosporin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ciclosporin raises pravastatin exposure. The US label caps pravastatin at 20 mg daily.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Start pravastatin at 10 mg daily and do not go above 20 mg daily.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "pravastatin",
+        "maxMg": 20
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c011348-a236-47d3-bbef-3e0b956dd080",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-fluvastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "fluvastatin"
+        },
+        {
+          "kind": "class",
+          "value": "ciclosporin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ciclosporin raises fluvastatin exposure. The US label limits fluvastatin to 20 mg twice daily.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Do not go above fluvastatin 20 mg twice daily.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccd6bbe1-e293-4e1c-9ec4-e6c217612e77",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-fluvastatin-fluconazole",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "fluvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "fluconazole"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Fluconazole inhibits CYP2C9 and raises fluvastatin exposure. The US label limits fluvastatin to 20 mg twice daily.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Do not go above fluvastatin 20 mg twice daily during fluconazole.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccd6bbe1-e293-4e1c-9ec4-e6c217612e77",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-simvastatin-ticagrelor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "simvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "ticagrelor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ticagrelor raises simvastatin exposure through CYP3A4. The US label says to avoid simvastatin doses above 40 mg.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Keep simvastatin at or below 40 mg daily, or switch statin.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "simvastatin",
+        "maxMg": 40
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7b3f443-e83d-4bf2-0e96-023448fed9a8",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-lovastatin-ticagrelor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "lovastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "ticagrelor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ticagrelor raises lovastatin exposure through CYP3A4. The US label says to avoid lovastatin doses above 40 mg.",
+      "effect": "Myopathy and rhabdomyolysis.",
+      "action": "Keep lovastatin at or below 40 mg daily, or switch statin.",
+      "monitoring": "Ask about muscle pain, weakness or dark urine; check creatine kinase if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "lovastatin",
+        "maxMg": 40
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7b3f443-e83d-4bf2-0e96-023448fed9a8",
+      "signoffStatus": "pending"
     }
   ],
   "coverage": {
-    "firingRules": 202,
+    "firingRules": 217,
     "genericsListed": 3339,
     "classifiedGenerics": 1244,
     "uncoveredGenerics": [
