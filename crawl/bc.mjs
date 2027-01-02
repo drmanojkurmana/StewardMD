@@ -22,6 +22,25 @@ export default async ({ boot, load, openAct, settle, OUT, MODE, W, H, CHROME_BIT
     const r = await page.evaluate(() => ({ rx: !!document.querySelector('dialog[open]'), rxId: [...document.querySelectorAll('dialog[open]')].map((d) => d.id + '.' + d.className).join(), ev: window.__ev.join(',') }));
     console.log(MODE, 'drag', f, Math.round(d) + 'px', JSON.stringify(r)); if (r.rx) await shot('rx-' + f);
   }
-  await start(CART); i = await info(); await page.touchscreen.tap(i.b[0] + i.b[2] / 2, i.b[1] + i.b[3] / 2); await page.waitForTimeout(1800);
-  console.log(MODE, 'tap', await page.evaluate(() => !!document.querySelector('dialog[open]')), errs.slice(0, 5)); await ctx.close();
+  // A thumb-sized drag in px, a quick flick, two taps, then the prescription screen itself.
+  const drag = async (d, steps, gap) => { await start(CART); i = await info(); await page.waitForTimeout(300); i = await info(); const x = i.t[0] + 26, y = i.t[1] + 26;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let k = 1; k <= steps; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + d * k / steps, y: y + k / 2 }] }); await page.waitForTimeout(gap); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(2200); return page.evaluate(() => !!document.querySelector('dialog[open]')); };
+  console.log(MODE, 'px60', await drag(60, 10, 30), 'px240', await drag(240, 20, 16), 'flick130', await drag(130, 6, 8));
+  await start(CART); i = await info(); const tap = () => page.touchscreen.tap(i.b[0] + i.b[2] / 2, i.b[1] + i.b[3] / 2);
+  await tap(); await page.waitForTimeout(700); await shot('hint'); const one = await page.evaluate(() => !!document.querySelector('dialog[open]')); await tap(); await page.waitForTimeout(2200);
+  console.log(MODE, 'tap once', one, 'twice', await page.evaluate(() => !!document.querySelector('dialog[open]')));
+  const dlg = () => page.evaluate(() => [...document.querySelectorAll('dialog[open]')].map((d) => d.id + '|' + d.innerText.slice(0, 90).replace(/\s+/g, ' ')).join(' ## '));
+  const btns = await page.evaluate(() => { const d = document.querySelector('#bcRxDlg'); return d ? [...d.querySelectorAll('button,[role=button]')].map((b) => (b.getAttribute('data-rx') || b.getAttribute('data-act') || '') + ':' + (b.getAttribute('aria-label') || b.innerText).slice(0, 30).replace(/\s+/g, ' ')) : 0; });
+  console.log(MODE, 'rx buttons', JSON.stringify(btns));
+  for (let n = 0; n < (btns ? btns.length : 0) && n < 16; n++) {
+    const r = await page.evaluate((n) => { const d = document.querySelector('#bcRxDlg'); if (!d || !d.open) return 'closed'; const b = [...d.querySelectorAll('button,[role=button]')][n]; if (!b) return 'gone'; window.__h0 = document.body.innerHTML.length + ':' + d.innerHTML; const q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, n: (b.getAttribute('aria-label') || b.innerText).slice(0, 30) }; }, n);
+    if (!r.x) { console.log(MODE, 'rx', n, r); await start(CART); await page.evaluate((c) => window.BC_RX.open({ drugs: c }), CART); await page.waitForTimeout(800); continue; }
+    await page.touchscreen.tap(r.x, r.y); await page.waitForTimeout(900);
+    const ch = await page.evaluate(() => { const d = document.querySelector('#bcRxDlg'); return (document.body.innerHTML.length + ':' + (d ? d.innerHTML : '')) !== window.__h0; });
+    console.log(MODE, 'rx', n, JSON.stringify(r.n), 'changed', ch, '=>', (await dlg()).slice(0, 260)); await shot('rxb-' + n);
+    await page.evaluate(() => { [...document.querySelectorAll('dialog[open]')].reverse().forEach((d) => { if (d.id !== 'bcRxDlg') d.close(); }); });
+  }
+  console.log(MODE, 'errors', JSON.stringify(errs.slice(0, 8))); await ctx.close();
 };
