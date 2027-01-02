@@ -254,6 +254,7 @@
     var z = 1; try { z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; } catch (e) {}
     box.style.setProperty("--sgx-fs-w", (window.innerHeight / z) + "px");
     box.style.setProperty("--sgx-fs-h", (window.innerWidth / z) + "px");
+    ytFit();
   }
   function fsOpen(box, auto) {
     if (!box || state.fs) return;
@@ -266,7 +267,7 @@
   function fsClose() {
     var box = state.fs; state.fs = null; state.fsAuto = false;
     if (!box) return false;
-    box.classList.remove("sgx-fs-on");
+    box.classList.remove("sgx-fs-on"); ytFit();
     var b = box.querySelector(".sgx-fs");
     if (b) { b.setAttribute("data-sgx", "fs"); b.setAttribute("aria-label", "Full screen"); b.innerHTML = FS_SVG; }
     fsStatusBar(false);
@@ -278,7 +279,7 @@
     try {
       if (!state.root || !window.SURGX || !SURGX.isOpen()) return;
       var land = window.innerWidth > window.innerHeight && window.innerHeight < 520;
-      fsSize();
+      fsSize(); ytFit();
       if (!land) { if (state.fsAuto) fsClose(); return; }
       if (state.fs || routeHead() !== "procedure") return;
       var best = null, bestA = 0, H = window.innerHeight;
@@ -288,6 +289,78 @@
       });
       if (best) fsOpen(best, true);
     } catch (e) {}
+  }
+
+  /* Step videos (owner 2027-01-02: "Youtube not playing here"). The list shows YouTube's own still of each clip; a tap
+   * mounts ONE live player in that box through the https shim, which starts it at once. Before this, every clip on the
+   * page was its own player (up to 25 at a time), and a player that could not load was an empty box with no way out.
+   * The shim reports { clinixYt, v, shim:"loaded" }, then { smdYt, v, state } or { smdYt, v, error }. If it stays
+   * silent, or YouTube refuses the video here, the box says so and offers YouTube itself. */
+  var YT_SHIM = "https://stewardmd.in/_site/yt";
+  var PLAY_SVG = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11.2-6.9a1 1 0 0 0 0-1.72L9.5 4.24A1 1 0 0 0 8 5.1z"/></svg>';
+  function ytPoster(id, title) {
+    return '<button type="button" class="sgx-play" data-sgx="play" aria-label="Play video: ' + attr(title) + '">' +
+      '<img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + attr(id) + '/hqdefault.jpg" onerror="this.style.display=\'none\'"><span class="go">' + PLAY_SVG + "</span></button>";
+  }
+  function ytUrl(id, s) { return "https://www.youtube.com/watch?v=" + id + (+s > 0 ? "&t=" + (+s) + "s" : ""); }
+  function openOut(url) {
+    try { var P = window.Capacitor && window.Capacitor.Plugins; if (P && P.Browser && P.Browser.open) { P.Browser.open({ url: url }); return; } } catch (e) {}
+    try { window.open(url, "_blank", "noopener"); } catch (e) {}
+  }
+  /* The iPad layout zooms the page; WebKit then draws a framed page wider than its box. The frame undoes the zoom
+   * and is sized in px (same rule as prep-medigram-media.js). */
+  function ytFit() {
+    var y = state.yt; if (!y || !y.frame) return;
+    var z = 1;
+    try { z = y.box.currentCSSZoom || 0; } catch (e) {}
+    if (!z) { z = 1; for (var n = y.box; n && n.nodeType === 1; n = n.parentElement) { var v = parseFloat(getComputedStyle(n).zoom); if (v > 0) z *= v; } }
+    var off = Math.abs(z - 1) < 0.01, st = y.frame.style;
+    st.zoom = off ? "" : String(1 / z);
+    st.width = off ? "" : y.box.clientWidth * z + "px";
+    st.height = off ? "" : y.box.clientHeight * z + "px";
+  }
+  function ytStop() {
+    var y = state.yt; state.yt = null; if (!y) return;
+    clearTimeout(y.timer); y.box.classList.remove("live", "wait");
+    try { y.frame.parentNode.removeChild(y.frame); } catch (e) {}
+  }
+  function ytFail(why) {
+    var y = state.yt; if (!y) return;
+    var box = y.box, d = document.createElement("div");
+    ytStop();
+    d.className = "sgx-vfail"; d.setAttribute("role", "status");
+    d.innerHTML = "<p>" + esc(why) + '</p><div class="sgx-vbtns"><button type="button" class="sgx-btn pri" data-sgx="ytopen" data-id="' + attr(y.id) + '" data-s="' + y.s + '">Open in YouTube</button>' +
+      '<button type="button" class="sgx-btn" data-sgx="play">Try again</button></div>';
+    box.appendChild(d);
+  }
+  function ytWait(ms, why) { var y = state.yt; if (!y) return; clearTimeout(y.timer); y.timer = setTimeout(function () { if (state.yt === y) ytFail(why); }, ms); }
+  function ytPlay(box) {
+    if (!box) return;
+    ytStop();
+    var old = box.querySelector(".sgx-vfail"); if (old) old.parentNode.removeChild(old);
+    var id = box.getAttribute("data-v"), s = +box.getAttribute("data-s") || 0, e = +box.getAttribute("data-e") || 0;
+    var f = document.createElement("iframe");
+    f.src = YT_SHIM + "?v=" + encodeURIComponent(id) + (s ? "&start=" + s : "") + (e ? "&end=" + e : "") + "&autoplay=1";
+    f.title = box.getAttribute("data-t") || "Video";
+    f.setAttribute("allow", "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen");
+    f.setAttribute("allowfullscreen", "");
+    state.yt = { box: box, frame: f, id: id, s: s, timer: 0 };
+    box.classList.add("live", "wait");
+    box.insertBefore(f, box.firstChild);
+    ytFit();
+    ytWait(12000, "The video did not load. Check your connection and try again, or watch it in YouTube.");
+  }
+  function onYtMessage(ev) {
+    var y = state.yt, d = ev && ev.data;
+    if (!y || !d || d.v !== y.id || ev.source !== y.frame.contentWindow) return;
+    if (d.clinixYt === true && d.shim === "loaded") { y.box.classList.remove("wait"); ytWait(20000, "YouTube did not answer. Try again, or watch it in YouTube."); return; }
+    if (d.clinixYt === true) { clearTimeout(y.timer); return; }
+    if (d.smdYt !== true) return;
+    clearTimeout(y.timer);
+    if (d.error) {
+      ytFail(+d.error === 101 || +d.error === 150 ? "The owner of this video lets it play only in YouTube."
+        : +d.error === 100 ? "YouTube no longer has this video." : "This video cannot play here. Watch it in YouTube.");
+    } else if (d.state === 0) ytStop();   // the clip is over: back to its still, not YouTube's suggestions
   }
 
   function mediaBlock(registry, id) {
@@ -302,11 +375,10 @@
     var body = "";
     if (m.inline && DIA()) body = DIA().get(m.diagramId) || "";
     else if (m.src) body = '<div class="sgx-pic"><img src="' + attr(m.src) + '" alt="' + attr(m.caption) + '" loading="lazy">' + FS_BTN + "</div>";
-    // YouTube rejects capacitor://localhost as an origin, so play through the https shim CliniX uses (ids allow-listed there).
+    // YouTube rejects capacitor://localhost as an origin, so ytPlay goes through the https shim CliniX uses (ids allow-listed there).
     else if (m.kind === "embed" && m.embeddable) {
-      body = '<div class="sgx-embed"><iframe src="https://stewardmd.in/_site/yt?v=' + attr(m.videoId) + (m.start ? "&start=" + m.start : "") + (m.end ? "&end=" + m.end : "") + '" title="' + attr(m.title) +
-        '" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>' + FS_BTN + "</div>" +
-        '<div class="cap"><b>' + esc(m.title) + "</b></div>";
+      body = '<div class="sgx-embed" data-v="' + attr(m.videoId) + '" data-s="' + (+m.start || 0) + '" data-e="' + (+m.end || 0) + '" data-t="' + attr(m.title) + '">' + ytPoster(m.videoId, m.title) + FS_BTN + "</div>" +
+        '<div class="sgx-vcap"><b>' + esc(m.title) + '</b><button type="button" class="sgx-ytopen" data-sgx="ytopen" data-id="' + attr(m.videoId) + '" data-s="' + (+m.start || 0) + '">Open in YouTube</button></div>';
     }
     if (!body) return "";
     return '<div class="sgx-media">' + body +
@@ -332,7 +404,7 @@
    * 390px phone - which defeats the entire point of the seven-band spine. They are compressed into
    * a row of small pills, and only a genuinely urgent fact (overdue review) is promoted back to a
    * full banner. Nothing is dropped; it is only made proportionate. */
-  function metaStrip(compiled, extra) {
+  function metaStrip(compiled, extra, part) {
     var ev = EV();
     var pills = [], promoted = "";
     // No review-status pill (owner decision 2026-09-28): content is shown open, sources still shown.
@@ -354,7 +426,8 @@
         pills.push('<span class="sgx-pill">' + ic("event") + " Next review " + esc(c.due) + "</span>");
       }
     }
-    return (pills.length ? '<div class="sgx-meta">' + pills.join("") + "</div>" : "") + promoted;
+    if (part === "top") return promoted;   // a procedure: only what is urgent stands above its content
+    return (pills.length ? '<div class="sgx-meta">' + pills.join("") + "</div>" : "") + (part === "foot" ? "" : promoted);
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
@@ -780,9 +853,9 @@
   }
 
 
-  /* Operative book reference for the steps (owner 2026-12-25). Shown at the TOP of the Steps
-   * tab, not buried under Sources: the guideline sources below cover indications/management,
-   * this names the operative textbook the technique is verified against, with provenance. */
+  /* Operative book reference for the steps (owner 2026-12-25): the guideline sources cover indications
+   * and management, this names the operative textbook the technique is verified against. At the FOOT of
+   * the Steps tab since 2027-01-02 (owner: "Send to footer"), so the steps come first. */
   function operativeRefCard(p) {
     var r = p.operativeReference;
     if (!r || !r.title) return "";
@@ -803,6 +876,11 @@
       "</span></div></div>";
   }
 
+  var SECALL_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  function centreSection() {
+    try { var on = state.host.querySelector(".sgx-secbtn.on"), nav = on && on.parentNode; if (nav) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); } catch (e) {}
+  }
+
   function renderProcedure(p) {
     var tabs = p.chapters.filter(function (c) {
       return c.lines.length || c.steps.length || c.media.length;
@@ -820,12 +898,12 @@
      * highlighted with its count, and every section ends with a Next button that walks to the following one. */
     var stepsCh = null, ai = 0;
     tabs.forEach(function (c, i) { if (c.id === "steps") stepsCh = c; if (c.id === active.id) ai = i; });
-    var tabBar = '<nav class="sgx-secnav" aria-label="Sections of this procedure">' + tabs.map(function (c, i) {
+    var tabBar = '<div class="sgx-secbar"><nav class="sgx-secnav" aria-label="Sections of this procedure">' + tabs.map(function (c, i) {
       var isSteps = c.id === "steps";
       return '<button class="sgx-secbtn' + (c.id === active.id ? " on" : "") + (isSteps ? " steps" : "") + '" data-sgx="tab" data-id="' + attr(c.id) + '"' +
         (c.id === active.id ? ' aria-current="true"' : "") + '><span class="n">' + (i + 1) + "</span>" + esc(c.title) +
         (isSteps && c.steps.length ? '<span class="ct">' + c.steps.length + "</span>" : "") + "</button>";
-    }).join("") + "</nav>";
+    }).join("") + '</nav><button type="button" class="sgx-secall" data-sgx="secall" aria-expanded="false" aria-label="Show all ' + tabs.length + ' sections">' + SECALL_SVG + "</button></div>";
     var next = tabs[ai + 1] || null;
     var nextBtn = next
       ? '<button class="sgx-nextsec" data-sgx="tab" data-id="' + attr(next.id) + '"><span>Next: ' + esc(next.title) +
@@ -836,10 +914,9 @@
       : "";
 
     var body = "";
-    body += metaStrip(p, '<span class="sgx-pill">' + ic("school") + " Educational reference</span>");
+    body += metaStrip(p, "", "top");
 
     if (active.id === "steps") {
-      body += operativeRefCard(p);
       body += '<div class="sgx-card">' + (active.steps.length
         ? active.steps.map(function (s) { return renderStep(s, p.__built && p.__built.media); }).join("")
         : '<div class="sgx-empty">No steps are listed for this procedure.</div>') + "</div>";
@@ -859,6 +936,8 @@
 
     body += calcChips(p.calcs);
     body += sourcesCard(p.sources);
+    if (active.id === "steps") body += operativeRefCard(p);
+    body += metaStrip(p, '<span class="sgx-pill">' + ic("school") + " Educational reference</span>", "foot");
     body += '<div class="sgx-disclaim">' + esc(p.disclaimer) + "</div>";
     // Shared pictures and animations for this operation (filled after paint from SMD_IMGLIB, first
     // section only). Owner 2027-01-02: pictures always last, never above the main parts.
@@ -880,7 +959,7 @@
 
   function renderStep(s, registry) {
     var h = '<div class="sgx-step' + (s.critical ? " crit" : "") + '"><div class="n">' + s.n + "</div><div class=\"b\">" +
-      '<div class="t">' + esc(s.title) + (s.critical ? " " + ic("priority_high") : "") + "</div>" +
+      '<div class="t">' + esc(s.title) + "</div>" + (s.critical ? '<div class="crittag">Critical step</div>' : "") +
       '<div class="w">' + rich(s.why) + "</div>";
     if (s.how.length) h += '<ol class="how">' + s.how.map(function (l) { return "<li>" + howLine(l) + "</li>"; }).join("") + "</ol>";
     if (s.emphasis) h += '<div class="emph">' + esc(s.emphasis) + "</div>";
@@ -1972,7 +2051,7 @@
     window.SMD_IMGLIB.strip(box, names);
   }
   function render() {
-    fsClose();
+    fsClose(); ytStop();
     var r = routeHead();
     var html;
     switch (r) {
@@ -2065,6 +2144,8 @@
       if (act === "back") { haptic("light"); back(); return; }
       if (act === "fs") { haptic("light"); fsOpen(t.parentNode); return; }
       if (act === "fsx") { haptic("light"); fsClose(); return; }
+      if (act === "play") { haptic("light"); ytPlay(t.closest(".sgx-embed")); return; }
+      if (act === "ytopen") { haptic("light"); ytStop(); openOut(ytUrl(t.getAttribute("data-id"), t.getAttribute("data-s"))); return; }
       if (act === "go") { haptic("light"); go(t.getAttribute("data-r")); return; }
       // iPad split: picking another note from the side list swaps the detail in place (no deeper stack).
       if (act === "noteswap") {
@@ -2211,7 +2292,8 @@
       }
 
       // procedures
-      if (act === "tab") { state.procTab = t.getAttribute("data-id"); render(); try { state.host.scrollTop = 0; } catch (er) {} try { var sOn = state.host.querySelector(".sgx-secbtn.on"); if (sOn && sOn.parentNode) sOn.parentNode.scrollLeft = Math.max(0, sOn.offsetLeft - 16); } catch (er2) {} return; }
+      if (act === "tab") { state.procTab = t.getAttribute("data-id"); render(); try { state.host.scrollTop = 0; } catch (er) {} centreSection(); return; }
+      if (act === "secall") { var sb = t.parentNode, op = sb.classList.toggle("open"); t.setAttribute("aria-expanded", op ? "true" : "false"); haptic("light"); if (!op) centreSection(); return; }
 
       // cases
       if (act === "spec") { state.spec = t.getAttribute("data-id") || ""; haptic("light"); render(); return; }
@@ -2611,6 +2693,7 @@
     }
     if (!_wired) {
       wire(rootEl); _wired = true;
+      try { window.addEventListener("message", onYtMessage); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && state.yt) try { state.yt.frame.contentWindow.postMessage({ smdCmd: "pause" }, "https://stewardmd.in"); } catch (e) {} }); } catch (e) {}
       try { window.addEventListener("resize", fsOrient); window.addEventListener("orientationchange", function () { setTimeout(fsOrient, 300); }); } catch (e) {}
     }
     state.stack = ["home"];
@@ -2618,7 +2701,7 @@
     render();
   }
 
-  function onClose() { fsClose(); /* other state is intentionally retained so reopening returns you to context */ }
+  function onClose() { fsClose(); ytStop(); /* other state is intentionally retained so reopening returns you to context */ }
 
   // _mdLite is exposed for the same reason _state is: the evidence-review renderer is a small parser
   // and needs a runnable check (test/run-surgx-md-ui.mjs). It is pure and reads no state.

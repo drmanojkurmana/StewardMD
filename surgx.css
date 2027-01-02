@@ -434,7 +434,15 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
   font: 650 18px/1.3 var(--sgx-serif); letter-spacing: -.005em; color: var(--sgx-ink);
   display: flex; align-items: baseline; gap: 6px; text-wrap: balance;
 }
-#surgxRoot .sgx-step .t .material-symbols-rounded { font-size: 18px; color: var(--sgx-bad); align-self: center; }
+#surgxRoot .sgx-step .crittag { margin-top: 2px; font: 650 13px/1.4 var(--sgx-text); color: var(--sgx-bad); }
+/* Phone: the number sits beside the title only, so the text and the videos get the whole width. */
+@media (max-width: 699px) {
+  #surgxRoot .sgx-step { display: block; }
+  #surgxRoot .sgx-step .n { float: left; margin-right: 12px; }
+  #surgxRoot .sgx-step .t { min-height: 32px; display: flow-root; padding-top: 4px; }
+  #surgxRoot .sgx-step .crittag { display: flow-root; }
+  #surgxRoot .sgx-step .w { clear: both; padding-top: 2px; }
+}
 #surgxRoot .sgx-step .w { margin-top: 6px; font: italic 400 15.5px/1.55 var(--sgx-serif); color: var(--sgx-body); }
 #surgxRoot .sgx-step ol.how { list-style: none; margin: 10px 0 0; padding: 0; counter-reset: sgxhow; }
 #surgxRoot .sgx-step ol.how li {
@@ -479,6 +487,25 @@ body.dark #surgxRoot, body.v3-dark #surgxRoot { --sgx-body: #C9D4DA; }
 #surgxRoot .sgx-media img, #surgxRoot .sgx-media svg { width: 100%; height: auto; display: block; border-radius: var(--sgx-r-ctl); }
 #surgxRoot .sgx-embed { aspect-ratio: 16 / 9; border-radius: var(--sgx-r-ctl); overflow: hidden; background: #000; }
 #surgxRoot .sgx-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+#surgxRoot .sgx-embed.wait iframe { opacity: 0; }   /* an empty frame paints white until the page answers */
+#surgxRoot .sgx-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: #0d1b24; color: #fff; cursor: pointer; }
+#surgxRoot .sgx-media .sgx-play img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+#surgxRoot .sgx-play .go { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, .62); }
+#surgxRoot .sgx-media .sgx-play svg, #surgxRoot .sgx-media .sgx-fs svg, #surgxRoot .sgx-secall svg { width: auto; border-radius: 0; }
+#surgxRoot .sgx-play:active .go { background: rgba(0, 0, 0, .8); }
+#surgxRoot .sgx-play:focus-visible { outline: 3px solid var(--sgx-primary); outline-offset: -3px; }
+#surgxRoot .sgx-embed.live .sgx-play { z-index: -1; pointer-events: none; }
+#surgxRoot .sgx-embed.live.wait .sgx-play { z-index: auto; }
+#surgxRoot .sgx-embed.wait .sgx-play .go svg { visibility: hidden; }
+#surgxRoot .sgx-embed.wait .sgx-play .go::after { content: ""; position: absolute; inset: 18px; border: 3px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; animation: sgx-vspin .9s linear infinite; }
+@keyframes sgx-vspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #surgxRoot .sgx-embed.wait .sgx-play .go::after { animation-duration: 3s; } }
+#surgxRoot .sgx-vfail { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; background: rgba(8, 20, 27, .92); color: #fff; text-align: center; }
+#surgxRoot .sgx-vfail p { margin: 0; max-width: 34ch; font: 500 14px/1.4 var(--sgx-sans); }
+#surgxRoot .sgx-vbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#surgxRoot .sgx-vcap { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 13px/1.4 var(--sgx-sans); color: var(--sgx-ink); }
+#surgxRoot .sgx-vcap b { min-width: 0; font-weight: 600; }
+#surgxRoot .sgx-ytopen { flex: 0 0 auto; min-height: 48px; padding: 0 4px; border: 0; background: none; color: var(--sgx-primary); font: 600 13.5px/1.2 var(--sgx-sans); cursor: pointer; }
 /* App-owned full screen (surgx-screens.js fsOpen). The button sits over the player's own fullscreen
    button, which Android's WebView ignores. Semi-transparent so the frame under it still reads. */
 #surgxRoot .sgx-embed, #surgxRoot .sgx-pic { position: relative; }
@@ -719,29 +746,50 @@ body.dark #surgxRoot .sgx-secs, body.v3-dark #surgxRoot .sgx-secs { box-shadow: 
 /* Procedure sections as clear buttons (owner 2026-11-21: users did not see the text tab row as buttons and never reached
    Steps). Numbered, bordered, wrapping so nothing hides off-screen; Steps highlighted with its count; a Next button
    ends each section. */
-#surgxRoot .sgx-secnav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: var(--sgx-room-top); border-bottom: 1px solid var(--sgx-line); }
-#surgxRoot .sgx-secbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 20px; border: 1px solid var(--sgx-line); background: var(--sgx-surface); color: var(--sgx-ink); font: 600 14px/1 var(--sgx-sans); cursor: pointer; box-shadow: 0 1px 0 rgba(15,94,85,.10), 0 2px 6px rgba(16,48,59,.06); transition: transform .1s var(--sgx-ease, ease); }
-#surgxRoot .sgx-secbtn .n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sgx-steel-soft); color: var(--sgx-primary); font: 700 12.5px/1 var(--sgx-sans); }
-#surgxRoot .sgx-secbtn .ct { margin-left: 2px; padding: 3px 7px; border-radius: 10px; background: var(--sgx-primary); color: #fff; font: 700 11.5px/1 var(--sgx-sans); }
-#surgxRoot .sgx-secbtn:active { transform: translateY(1px); }
-#surgxRoot .sgx-secbtn.on { background: var(--sgx-primary); border-color: var(--sgx-primary); color: #fff; box-shadow: none; }
-#surgxRoot .sgx-secbtn.on .n { background: rgba(255,255,255,.22); color: #fff; }
+/* One 48px row: the sections slide, the open one sits in the middle with both edges fading, and the arrow at the end
+   opens the whole numbered list in place (owner 2027-01-02: the row was cut off at both ends and too tall).
+   The 6px clear border keeps a 48px tap target around a 36px pill. */
+#surgxRoot .sgx-secbar { display: flex; align-items: flex-start; background: var(--sgx-room-top); border-bottom: 1px solid var(--sgx-line); }
+#surgxRoot .sgx-secnav {
+  flex: 1 1 auto; min-width: 0; display: flex; padding: 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+}
+#surgxRoot .sgx-secnav::-webkit-scrollbar { display: none; }
+#surgxRoot .sgx-secnav .sgx-secbtn {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin: 0 -2px; padding: 0 12px;
+  border: 6px solid transparent; border-radius: 24px; background: var(--sgx-surface); background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px var(--sgx-line); color: var(--sgx-ink); font: 600 14px/1.2 var(--sgx-sans); white-space: nowrap; text-align: left; cursor: pointer;
+}
+#surgxRoot .sgx-secbtn .n { color: var(--sgx-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+#surgxRoot .sgx-secbtn .ct { padding: 3px 7px; border-radius: 10px; background: var(--sgx-primary); color: #fff; font: 700 11.5px/1 var(--sgx-sans); }
+#surgxRoot .sgx-secnav .sgx-secbtn.steps:not(.on) { color: var(--sgx-primary); box-shadow: inset 0 0 0 1px var(--sgx-primary); }
+#surgxRoot .sgx-secnav .sgx-secbtn.on { background-color: var(--sgx-primary); color: #fff; box-shadow: none; }
+#surgxRoot .sgx-secbtn.on .n { color: inherit; opacity: .8; }
 #surgxRoot .sgx-secbtn.on .ct { background: #fff; color: var(--sgx-primary); }
-#surgxRoot .sgx-secbtn.steps:not(.on) { border-color: var(--sgx-primary); color: var(--sgx-primary); }
+#surgxRoot .sgx-secall { flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 48px; margin-right: 8px; padding: 0; border: 0; background: none; color: var(--sgx-ink); cursor: pointer; }
+#surgxRoot .sgx-secbar.open .sgx-secall svg { transform: rotate(180deg); }
+#surgxRoot .sgx-secbar.open .sgx-secnav { flex-direction: column; overflow: visible; padding: 4px 0 8px 14px; -webkit-mask-image: none; mask-image: none; }
+#surgxRoot .sgx-secbar.open .sgx-secbtn { width: 100%; white-space: normal; }
+#surgxRoot .sgx-secbar.open .sgx-secbtn:not(.on) { background: none; box-shadow: none; }
+#surgxRoot .sgx-secbar.open .sgx-secbtn .n { min-width: 18px; }
 #surgxRoot .sgx-secbtn:focus-visible, #surgxRoot .sgx-nextsec:focus-visible, #surgxRoot .sgx-tosteps:focus-visible { outline: 2px solid var(--sgx-primary); outline-offset: 2px; }
 #surgxRoot .sgx-nextsec { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 54px; margin: 14px 0 4px; padding: 0 18px; border: none; border-radius: var(--sgx-r, 14px); background: var(--sgx-primary); color: #fff; font: 700 16px/1.2 var(--sgx-sans); text-align: left; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 6px 14px rgba(16,48,59,.16); }
 #surgxRoot .sgx-nextsec:active { transform: translateY(1px); }
 #surgxRoot .sgx-tosteps { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin: 4px 0 8px; border: 1px solid var(--sgx-primary); border-radius: var(--sgx-r, 14px); background: transparent; color: var(--sgx-primary); font: 700 14.5px/1 var(--sgx-sans); cursor: pointer; }
 body.dark #surgxRoot .sgx-secbtn.on .ct, body.v3-dark #surgxRoot .sgx-secbtn.on .ct { color: #0b1a1d; }
-@media (min-width: 700px) { #surgxRoot .sgx-secnav { padding-left: max(16px, calc((100% - 700px) / 2)); padding-right: max(16px, calc((100% - 700px) / 2)); } }
 @media (prefers-reduced-motion: reduce) { #surgxRoot .sgx-secbtn, #surgxRoot .sgx-nextsec { transition: none; } }
 
-/* Owner 2026-11-21: sections as ONE horizontal sliding row, not wrapped lines. Snap scrolling, a soft fade at the right
-   edge says there is more, and the active button is scrolled into view after every change (surgx-screens.js). */
-#surgxRoot .sgx-secnav { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
-#surgxRoot .sgx-secnav::-webkit-scrollbar { display: none; }
-#surgxRoot .sgx-secbtn { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
-@media (min-width: 700px) { #surgxRoot .sgx-secnav { scroll-padding-left: max(16px, calc((100% - 700px) / 2)); } }
+/* iPad: every section in a list at the side, so none is hidden and the page starts at the top. */
+@media (min-width: 800px) {
+  html.smd-tablet #surgxRoot .sgx-scroll:has(> .sgx-secbar) { display: grid; grid-template-columns: 236px minmax(0, 1fr); grid-auto-rows: max-content; align-content: start; }
+  html.smd-tablet #surgxRoot .sgx-scroll:has(> .sgx-secbar) > .sgx-head { grid-column: 1 / -1; }
+  html.smd-tablet #surgxRoot .sgx-scroll > .sgx-secbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); align-self: start; padding: 10px 0 10px 14px; border: 0; background: none; }
+  html.smd-tablet #surgxRoot .sgx-secbar .sgx-secnav { flex-direction: column; overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; }
+  html.smd-tablet #surgxRoot .sgx-secbar .sgx-secnav .sgx-secbtn { width: 100%; margin: -2px 0; white-space: normal; }
+  html.smd-tablet #surgxRoot .sgx-secbar .sgx-secbtn:not(.on) { background: none; box-shadow: none; }
+  html.smd-tablet #surgxRoot .sgx-secbar .sgx-secbtn .n { min-width: 18px; }
+  html.smd-tablet #surgxRoot .sgx-secall { display: none; }
+}
 
 /* ── note editor premium + Audio Scribe (owner 2026-12-20) ──────────────────
    Fixes from the phone screenshots: dictation textarea was outside .sgx-fld so it
