@@ -1602,6 +1602,8 @@
       // Unit header: ONE flat deep-teal band, no gradient. It is the app's masthead, so it stays
       // still and lets the acuity colours below be the only things that move.
       '#icuRoot.icu-v2 .icu-v2-uhead{background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}' +
+      // The unit header scrolls away with the board; the strip behind the clock and camera stays, so rows never run under them.
+      '#icuRoot.icu-v2 .icu-v2-uhead::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:inherit;z-index:6}' +
       '#icuRoot.icu-v2 .icu-v2-uhead-top{display:flex;align-items:center;gap:10px}' +
       '#icuRoot.icu-v2 .icu-v2-ubtn{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--ease)}#icuRoot.icu-v2 .icu-v2-ubtn:active{background:rgba(255,255,255,.2)}' +
       '#icuRoot.icu-v2 .icu-v2-ubtn .icu-ico{width:20px;height:20px}' +
@@ -1691,7 +1693,7 @@
       '#icuRoot.icu-v2 .icu-v2-empty-cta{width:auto!important;display:inline-block;margin-top:14px;padding:13px 24px}' +
       '#icuRoot.icu-v2 .icu-v2-empty2{font:600 13px var(--font);color:var(--muted);text-align:center;padding:24px 0}' +
       // screen header (alerts / team)
-      '#icuRoot.icu-v2 .icu-v2-shead{background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}' +
+      '#icuRoot.icu-v2 .icu-v2-shead{position:sticky;top:0;z-index:6;background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}' +
       '#icuRoot.icu-v2 .icu-v2-sback{flex:0 0 auto;width:44px;height:44px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:#fff;font-size:18px;cursor:pointer}' +
       '#icuRoot.icu-v2 .icu-v2-shead-h{font:600 16px var(--font)}#icuRoot.icu-v2 .icu-v2-shead-s{font:400 12px var(--font);color:rgba(255,255,255,.78);margin-top:2px}' +
       '#icuRoot.icu-v2 .icu-v2-slist,#icuRoot.icu-v2 .icu-v2-tlist{padding:14px 16px;display:flex;flex-direction:column;gap:9px}' +
