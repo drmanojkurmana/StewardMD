@@ -1,0 +1,103 @@
+{
+  "id": "visual_snow_syndrome",
+  "name": "Visual snow syndrome",
+  "hyTerms": [
+    "Full eye examination",
+    "MRI brain",
+    "Medicine and drug history",
+    "Migraine aura",
+    "Hallucinogen persisting perception disorder",
+    "Retinal disease",
+    "Occipital seizures",
+    "Explain and reassure",
+    "Treat migraine, sleep and anxiety",
+    "Tinted lenses",
+    "Lamotrigine"
+  ],
+  "aliases": [
+    "visual snow",
+    "static vision"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Ophthalmology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Visual Snow Syndrome. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tiny flickering dots across all of the view, all day, for over three months",
+      "Afterimages, light sensitivity, poor night vision and floaters",
+      "Often with migraine, tinnitus and anxiety"
+    ],
+    "pathophysiology": "Visual areas of the brain seem overactive. The eyes are normal.",
+    "additionalDifferentials": [
+      "Migraine aura",
+      "Hallucinogen persisting perception disorder",
+      "Retinal disease",
+      "Occipital seizures"
+    ],
+    "additionalInvestigations": [
+      "Full eye examination: Normal",
+      "MRI brain: Only if atypical or one-sided",
+      "Medicine and drug history: Hallucinogens"
+    ],
+    "redFlags": [
+      "One eye only, field loss or sudden start"
+    ],
+    "prognosis": "Often lasts, but does not cause blindness.",
+    "pitfalls": [
+      "Telling the person that it is imagined"
+    ],
+    "management": [
+      "Explain and reassure",
+      "Treat migraine, sleep and anxiety",
+      "Tinted lenses: Help some",
+      "Lamotrigine: Helps a few; specialist choice"
+    ],
+    "references": [
+      "Visual Snow Syndrome. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/24444-visual-snow-syndrome"
+    ],
+    "crossLinks": [
+      "migraine_with_aura"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Visual Snow Syndrome. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24444-visual-snow-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "visual_snow_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "Normal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

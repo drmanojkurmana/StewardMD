@@ -1,0 +1,107 @@
+{
+  "id": "fetal_alcohol_spectrum_disorder",
+  "name": "Fetal alcohol spectrum disorder",
+  "hyTerms": [
+    "Alcohol history, asked without blame",
+    "Growth, head size and face measures",
+    "Full learning and behaviour tests",
+    "Hearing, eye and heart check",
+    "Chromosome microarray",
+    "ADHD",
+    "22q11.2 deletion",
+    "Williams syndrome",
+    "Fetal valproate syndrome",
+    "Neglect",
+    "Learning support and clear routines",
+    "Parent training",
+    "Treat ADHD, sleep and anxiety",
+    "Help the mother with alcohol, for her and later babies"
+  ],
+  "aliases": [
+    "FASD",
+    "fetal alcohol syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Genetics",
+  "specialty": "Paediatrics / Neurodevelopment",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fetal Alcohol Spectrum Disorders. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Trouble with attention, memory, planning and behaviour after alcohol in pregnancy",
+      "Face clues: short eye openings, smooth groove above a thin upper lip",
+      "Small size and small head in some; most have no face clues"
+    ],
+    "pathophysiology": "Alcohol crosses the placenta and harms the growing brain. No safe amount is known.",
+    "additionalDifferentials": [
+      "ADHD",
+      "22q11.2 deletion",
+      "Williams syndrome",
+      "Fetal valproate syndrome",
+      "Neglect"
+    ],
+    "additionalInvestigations": [
+      "Alcohol history, asked without blame",
+      "Growth, head size and face measures",
+      "Full learning and behaviour tests: Brain domains affected",
+      "Hearing, eye and heart check",
+      "Chromosome microarray: Rule out look-alikes"
+    ],
+    "redFlags": [
+      "Self-harm or unsafe home"
+    ],
+    "prognosis": "Lifelong. Early diagnosis and a stable home help most.",
+    "pitfalls": [
+      "Ruling it out because the face looks normal"
+    ],
+    "management": [
+      "Learning support and clear routines",
+      "Parent training",
+      "Treat ADHD, sleep and anxiety",
+      "Help the mother with alcohol, for her and later babies"
+    ],
+    "references": [
+      "Fetal Alcohol Spectrum Disorders. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/fetal-alcohol-spectrum-disorders"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fetal Alcohol Spectrum Disorders. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/fetal-alcohol-spectrum-disorders"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fetal_alcohol_spectrum_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full learning and behaviour tests",
+          "cells": [
+            {
+              "text": "Brain domains affected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

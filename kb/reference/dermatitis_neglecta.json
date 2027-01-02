@@ -1,0 +1,116 @@
+{
+  "id": "dermatitis_neglecta",
+  "name": "Dermatitis neglecta",
+  "hyTerms": [
+    "Wipe with alcohol swab or soap",
+    "Terra firma-forme dermatosis",
+    "Acanthosis nigricans",
+    "Pityriasis versicolor",
+    "Dermatitis artefacta",
+    "Gentle daily washing with soap and a cloth",
+    "Emollient or keratolytic",
+    "Treat the pain or fear that stops washing",
+    "Care support"
+  ],
+  "aliases": [
+    "unwashed dermatosis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dermatitis neglecta. DermNet",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dirty-looking brown crust on one area the person does not rub clean",
+      "Often near a wound, pain, numb skin or a paralysed side"
+    ],
+    "pathophysiology": "Sweat, oil, dead skin and dirt build up where there is too little friction.",
+    "additionalDifferentials": [
+      "Terra firma-forme dermatosis",
+      "Acanthosis nigricans",
+      "Pityriasis versicolor",
+      "Dermatitis artefacta"
+    ],
+    "additionalInvestigations": [
+      "Wipe with alcohol swab or soap: Comes off and proves it"
+    ],
+    "redFlags": [
+      "Self-neglect or abuse"
+    ],
+    "prognosis": "Clears with washing.",
+    "pitfalls": [
+      "Biopsy and scans before an alcohol wipe",
+      "Shaming the person"
+    ],
+    "management": [
+      "Gentle daily washing with soap and a cloth",
+      "Emollient or keratolytic: Thick crust",
+      "Treat the pain or fear that stops washing",
+      "Care support"
+    ],
+    "references": [
+      "Dermatitis neglecta. DermNet. https://dermnetnz.org/topics/dermatitis-neglecta"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dermatitis neglecta. DermNet",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/dermatitis-neglecta"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dermatitis_neglecta-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Wipe with alcohol swab or soap",
+          "cells": [
+            {
+              "text": "Comes off and proves it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dermatitis_neglecta-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emollient or keratolytic",
+          "cells": [
+            {
+              "text": "Thick crust"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

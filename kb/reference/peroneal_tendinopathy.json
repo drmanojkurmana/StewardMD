@@ -1,0 +1,120 @@
+{
+  "id": "peroneal_tendinopathy",
+  "name": "Peroneal tendinopathy",
+  "hyTerms": [
+    "Resisted turning out of the foot",
+    "Ultrasound or MRI",
+    "X-ray",
+    "Ankle ligament sprain",
+    "Fifth metatarsal fracture",
+    "Tendon subluxation",
+    "Sural nerve pain",
+    "Rest, ice and a brace or boot",
+    "Physiotherapy: strength and balance",
+    "Insole for high arch",
+    "Surgery"
+  ],
+  "aliases": [
+    "peroneal tendonitis",
+    "peroneal tendinitis"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Orthopaedics / Sports Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Peroneal Tendonitis. Cleveland Clinic, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pain and swelling behind the outer ankle, worse with running or uneven ground",
+      "Follows a sprain or goes with high arches"
+    ],
+    "pathophysiology": "Overload or repeated sprain frays the two tendons behind the outer ankle bone.",
+    "additionalDifferentials": [
+      "Ankle ligament sprain",
+      "Fifth metatarsal fracture",
+      "Tendon subluxation",
+      "Sural nerve pain"
+    ],
+    "additionalInvestigations": [
+      "Resisted turning out of the foot: Brings on pain",
+      "Ultrasound or MRI: Tear or slipping tendon",
+      "X-ray: Fracture"
+    ],
+    "redFlags": [
+      "Sudden pop with weakness: tear"
+    ],
+    "prognosis": "Most recover with simple care.",
+    "pitfalls": [
+      "Calling lasting pain a sprain for months"
+    ],
+    "management": [
+      "Rest, ice and a brace or boot",
+      "Physiotherapy: strength and balance",
+      "Insole for high arch",
+      "Surgery: Tear or slipping tendon"
+    ],
+    "references": [
+      "Peroneal Tendonitis. Cleveland Clinic, 2021. https://my.clevelandclinic.org/health/diseases/22003-peroneal-tendonitis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Peroneal Tendonitis. Cleveland Clinic, 2021",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22003-peroneal-tendonitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "peroneal_tendinopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray",
+          "cells": [
+            {
+              "text": "Fracture"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "peroneal_tendinopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Tear or slipping tendon"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

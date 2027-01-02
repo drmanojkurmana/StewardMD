@@ -1,0 +1,136 @@
+{
+  "id": "infant_botulism",
+  "name": "Infant botulism",
+  "hyTerms": [
+    "Stool for botulinum toxin",
+    "EMG",
+    "Vital capacity or blood gas",
+    "Sepsis",
+    "Spinal muscular atrophy",
+    "Guillain-Barré syndrome",
+    "Congenital myasthenia",
+    "Hypothyroidism",
+    "Hospital with intensive care",
+    "Botulism immune globulin as soon as suspected",
+    "Breathing and tube-feeding support",
+    "No antibiotics for the gut infection itself",
+    "No honey before one year"
+  ],
+  "aliases": [
+    "intestinal botulism of infancy"
+  ],
+  "class": "infective",
+  "system": "Paediatrics / Neurology",
+  "specialty": "Paediatrics / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Infant Botulism. Cleveland Clinic, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Alert baby under one year with constipation, then weak suck, weak cry and droopy lids",
+      "Weakness moves down the body and the baby becomes floppy",
+      "No fever; honey is a known risk, but dust is more common"
+    ],
+    "pathophysiology": "Swallowed spores grow in the gut and make toxin that blocks nerve signals to muscle.",
+    "additionalDifferentials": [
+      "Sepsis",
+      "Spinal muscular atrophy",
+      "Guillain-Barré syndrome",
+      "Congenital myasthenia",
+      "Hypothyroidism"
+    ],
+    "additionalInvestigations": [
+      "Stool for botulinum toxin: Confirms; do not wait for it",
+      "EMG: Supports",
+      "Vital capacity or blood gas: Breathing weakness"
+    ],
+    "redFlags": [
+      "Weak cough, choking or shallow breathing"
+    ],
+    "prognosis": "Almost all survive with good care and recover over weeks to months.",
+    "pitfalls": [
+      "Giving aminoglycosides, which worsen weakness",
+      "Laxatives for 'simple constipation' in a floppy baby"
+    ],
+    "management": [
+      "Hospital with intensive care",
+      "Botulism immune globulin as soon as suspected: Where available",
+      "Breathing and tube-feeding support",
+      "No antibiotics for the gut infection itself",
+      "No honey before one year: Prevention"
+    ],
+    "references": [
+      "Infant Botulism. Cleveland Clinic, 2025. https://my.clevelandclinic.org/health/diseases/infant-botulism"
+    ],
+    "crossLinks": [
+      "botulism"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Infant Botulism. Cleveland Clinic, 2025",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/infant-botulism"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "infant_botulism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Stool for botulinum toxin",
+          "cells": [
+            {
+              "text": "Confirms; do not wait for it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "infant_botulism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Botulism immune globulin as soon as suspected",
+          "cells": [
+            {
+              "text": "Where available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No honey before one year",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

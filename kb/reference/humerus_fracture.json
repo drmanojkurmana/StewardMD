@@ -1,0 +1,103 @@
+{
+  "id": "humerus_fracture",
+  "name": "Humerus fracture",
+  "hyTerms": [
+    "X-rays in two planes",
+    "CT",
+    "Nerve and pulse check",
+    "Shoulder dislocation",
+    "Rotator cuff tear",
+    "Pathological fracture",
+    "Sling and early movement",
+    "Brace",
+    "Plate, nail or replacement",
+    "Bone health check and falls prevention"
+  ],
+  "aliases": [
+    "broken upper arm",
+    "proximal humerus fracture",
+    "humeral shaft fracture"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Trauma & Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Humerus Fracture. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Older person: fall on to the hand or shoulder, with bruising down to the elbow",
+      "Shaft break: check for wrist drop from radial nerve injury"
+    ],
+    "pathophysiology": "Most breaks are near the shoulder, in weak bone.",
+    "additionalDifferentials": [
+      "Shoulder dislocation",
+      "Rotator cuff tear",
+      "Pathological fracture"
+    ],
+    "additionalInvestigations": [
+      "X-rays in two planes: Include shoulder and elbow",
+      "CT: Joint involved or surgery planned",
+      "Nerve and pulse check: Radial and axillary nerves"
+    ],
+    "redFlags": [
+      "Cold hand or no pulse",
+      "Open wound"
+    ],
+    "prognosis": "Most heal without surgery. Shoulder stiffness is common.",
+    "pitfalls": [
+      "Missing a dislocated shoulder with the break",
+      "No osteoporosis treatment afterwards"
+    ],
+    "management": [
+      "Sling and early movement: Most breaks near the shoulder",
+      "Brace: Most shaft breaks",
+      "Plate, nail or replacement: Displaced, open or artery injury",
+      "Bone health check and falls prevention"
+    ],
+    "references": [
+      "Humerus Fracture. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/22990-humerus-fracture"
+    ],
+    "crossLinks": [
+      "supracondylar_humerus_fracture"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Humerus Fracture. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22990-humerus-fracture"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "humerus_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sling and early movement",
+          "cells": [
+            {
+              "text": "Most breaks near the shoulder"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

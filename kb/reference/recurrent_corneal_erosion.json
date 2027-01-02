@@ -1,0 +1,97 @@
+{
+  "id": "recurrent_corneal_erosion",
+  "name": "Recurrent corneal erosion",
+  "hyTerms": [
+    "Slit lamp with fluorescein",
+    "Check both eyes for dystrophy",
+    "Corneal abrasion",
+    "Herpes simplex keratitis",
+    "Dry eye",
+    "Foreign body under the lid",
+    "Lubricant, with ointment at night",
+    "Hypertonic saline",
+    "Bandage contact lens",
+    "Surface laser or micropuncture"
+  ],
+  "aliases": [
+    "recurrent erosion syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Recurrent Corneal Erosion. Cleveland Clinic, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden eye pain on waking, with watering and light sensitivity",
+      "Past scratch from a fingernail or paper, or a corneal dystrophy"
+    ],
+    "pathophysiology": "The surface layer does not stick well, so the lid tears it off on waking.",
+    "additionalDifferentials": [
+      "Corneal abrasion",
+      "Herpes simplex keratitis",
+      "Dry eye",
+      "Foreign body under the lid"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp with fluorescein: Loose or missing surface; may have healed",
+      "Check both eyes for dystrophy"
+    ],
+    "redFlags": [
+      "White spot, pus or falling sight: infection"
+    ],
+    "prognosis": "Good, though attacks can come back.",
+    "pitfalls": [
+      "Giving local anaesthetic drops to take home"
+    ],
+    "management": [
+      "Lubricant, with ointment at night: For months",
+      "Hypertonic saline",
+      "Bandage contact lens: Attack",
+      "Surface laser or micropuncture: Frequent attacks"
+    ],
+    "references": [
+      "Recurrent Corneal Erosion. Cleveland Clinic, 2023. https://my.clevelandclinic.org/health/diseases/recurrent-corneal-erosion"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Recurrent Corneal Erosion. Cleveland Clinic, 2023",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/recurrent-corneal-erosion"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "recurrent_corneal_erosion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp with fluorescein",
+          "cells": [
+            {
+              "text": "Loose or missing surface; may have healed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

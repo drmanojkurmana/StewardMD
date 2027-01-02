@@ -1,0 +1,158 @@
+{
+  "id": "systemic_capillary_leak_syndrome",
+  "name": "Systemic capillary leak syndrome",
+  "hyTerms": [
+    "Full blood count",
+    "Albumin",
+    "Serum electrophoresis and immunofixation",
+    "Cultures, tryptase and C4",
+    "Septic shock",
+    "Anaphylaxis",
+    "Hereditary angioedema",
+    "Polycythaemia vera",
+    "Nephrotic syndrome",
+    "Intensive care, careful fluid and vasopressors",
+    "Limb pressure checks",
+    "Diuretic in the recovery phase",
+    "Monthly IV immunoglobulin",
+    "Theophylline with terbutaline"
+  ],
+  "aliases": [
+    "Clarkson disease",
+    "idiopathic systemic capillary leak syndrome",
+    "monoclonal gammopathy-associated capillary leak syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Critical Care / Immunology",
+  "specialty": "Critical Care / Immunology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Systemic Capillary Leak Syndrome. NORD, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated attacks of low pressure, swelling and thick blood with low albumin",
+      "Starts like a viral illness",
+      "Mind stays clear though pressure is very low; compartment syndrome can follow"
+    ],
+    "pathophysiology": "Small vessels suddenly leak plasma for days. Most adults carry a small monoclonal protein. Recovery brings fluid back into the blood and can flood the lungs.",
+    "additionalDifferentials": [
+      "Septic shock",
+      "Anaphylaxis",
+      "Hereditary angioedema",
+      "Polycythaemia vera",
+      "Nephrotic syndrome"
+    ],
+    "additionalInvestigations": [
+      "Full blood count: High haemoglobin while pressure is low",
+      "Albumin: Low with no protein in the urine",
+      "Serum electrophoresis and immunofixation: Monoclonal protein",
+      "Cultures, tryptase and C4: Sepsis, anaphylaxis and hereditary angioedema"
+    ],
+    "redFlags": [
+      "Tight painful limb: compartment syndrome",
+      "Breathlessness as pressure recovers: lung oedema"
+    ],
+    "prognosis": "Attacks can kill. Monthly immunoglobulin lowers their number. Watch for myeloma.",
+    "pitfalls": [
+      "Large volumes of fluid, which worsen swelling",
+      "Calling high haemoglobin polycythaemia and bleeding the patient"
+    ],
+    "management": [
+      "Intensive care, careful fluid and vasopressors",
+      "Limb pressure checks",
+      "Diuretic in the recovery phase",
+      "Monthly IV immunoglobulin: Prevents attacks",
+      "Theophylline with terbutaline: Second choice",
+      "Yearly myeloma check"
+    ],
+    "references": [
+      "Systemic Capillary Leak Syndrome. NORD, 2026. https://rarediseases.org/rare-diseases/systemic-capillary-leak-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Systemic Capillary Leak Syndrome. NORD, 2026",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/systemic-capillary-leak-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "systemic_capillary_leak_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "High haemoglobin while pressure is low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Albumin",
+          "cells": [
+            {
+              "text": "Low with no protein in the urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum electrophoresis and immunofixation",
+          "cells": [
+            {
+              "text": "Monoclonal protein"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "systemic_capillary_leak_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Monthly IV immunoglobulin",
+          "cells": [
+            {
+              "text": "Prevents attacks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Theophylline with terbutaline",
+          "cells": [
+            {
+              "text": "Second choice"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

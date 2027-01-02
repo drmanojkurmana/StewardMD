@@ -1,0 +1,117 @@
+{
+  "id": "posterior_capsule_opacification",
+  "name": "Posterior capsule opacification",
+  "hyTerms": [
+    "Slit lamp through a wide pupil",
+    "Retinal check",
+    "Macular swelling",
+    "Corneal swelling",
+    "Age-related macular degeneration",
+    "New glasses needed",
+    "YAG laser capsulotomy",
+    "Warn about signs of retinal detachment"
+  ],
+  "aliases": [
+    "secondary cataract",
+    "after-cataract",
+    "PCO"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Posterior Capsular Opacification. Cleveland Clinic, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sight that was clear after cataract surgery turns hazy months or years later",
+      "Glare, halos and trouble reading"
+    ],
+    "pathophysiology": "Lens cells left behind grow over the thin membrane that holds the new lens.",
+    "additionalDifferentials": [
+      "Macular swelling",
+      "Corneal swelling",
+      "Age-related macular degeneration",
+      "New glasses needed"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp through a wide pupil: Cloudy membrane",
+      "Retinal check: Other cause of blur"
+    ],
+    "redFlags": [
+      "Flashes, floaters or a shadow, before or after laser"
+    ],
+    "prognosis": "Excellent. Laser usually clears sight within a day or so.",
+    "pitfalls": [
+      "Blaming the membrane without checking the macula"
+    ],
+    "management": [
+      "YAG laser capsulotomy: Troublesome blur",
+      "Warn about signs of retinal detachment"
+    ],
+    "references": [
+      "Posterior Capsular Opacification. Cleveland Clinic, 2023. https://my.clevelandclinic.org/health/diseases/24737-posterior-capsular-opacification"
+    ],
+    "crossLinks": [
+      "cataract"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Posterior Capsular Opacification. Cleveland Clinic, 2023",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24737-posterior-capsular-opacification"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "posterior_capsule_opacification-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp through a wide pupil",
+          "cells": [
+            {
+              "text": "Cloudy membrane"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "posterior_capsule_opacification-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "YAG laser capsulotomy",
+          "cells": [
+            {
+              "text": "Troublesome blur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

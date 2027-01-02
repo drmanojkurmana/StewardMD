@@ -1,0 +1,113 @@
+{
+  "id": "spigelian_hernia",
+  "name": "Spigelian hernia",
+  "hyTerms": [
+    "CT",
+    "Ultrasound",
+    "Rectus sheath haematoma",
+    "Lipoma",
+    "Appendicitis or diverticulitis",
+    "Surgical repair, often with mesh",
+    "Emergency surgery"
+  ],
+  "aliases": [
+    "lateral ventral hernia"
+  ],
+  "class": "non_infective",
+  "system": "Surgery / Gastrointestinal",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Spigelian Hernia. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lump or pain beside and below the navel, worse on standing and easing when lying down",
+      "Often no lump is felt because it lies under muscle"
+    ],
+    "pathophysiology": "Gut or fat pushes through the sheet at the outer edge of the rectus muscle. The narrow neck makes it likely to get stuck.",
+    "additionalDifferentials": [
+      "Rectus sheath haematoma",
+      "Lipoma",
+      "Appendicitis or diverticulitis"
+    ],
+    "additionalInvestigations": [
+      "CT: Best when the examination is unclear",
+      "Ultrasound: Standing or straining"
+    ],
+    "redFlags": [
+      "Fixed painful lump with vomiting: strangulation"
+    ],
+    "prognosis": "Repair usually cures it.",
+    "pitfalls": [
+      "Missing it because no lump is felt"
+    ],
+    "management": [
+      "Surgical repair, often with mesh: Advised for most",
+      "Emergency surgery: Stuck or strangled"
+    ],
+    "references": [
+      "Spigelian Hernia. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/spigelian-hernia"
+    ],
+    "crossLinks": [
+      "inguinal_hernia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Spigelian Hernia. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/spigelian-hernia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "spigelian_hernia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Best when the examination is unclear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spigelian_hernia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emergency surgery",
+          "cells": [
+            {
+              "text": "Stuck or strangled"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

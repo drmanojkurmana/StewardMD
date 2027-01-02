@@ -1,0 +1,130 @@
+{
+  "id": "slipping_rib_syndrome",
+  "name": "Slipping rib syndrome",
+  "hyTerms": [
+    "Hooking test: pull the rib edge forward",
+    "Dynamic ultrasound",
+    "X-ray and CT",
+    "Gallstones",
+    "Costochondritis",
+    "Anterior cutaneous nerve entrapment",
+    "Rib fracture",
+    "Explain; avoid trigger movements",
+    "Pain relief and physiotherapy",
+    "Nerve block",
+    "Surgery"
+  ],
+  "aliases": [
+    "Cyriax syndrome",
+    "clicking rib",
+    "rib-tip syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Thoracic Surgery / Pain Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Slipping Rib Syndrome. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sharp pain under the lower ribs with a click, then a dull ache",
+      "Bending, lifting or twisting sets it off"
+    ],
+    "pathophysiology": "The cartilage tips of ribs 8 to 10 are loose, so one slips and catches the nerve.",
+    "additionalDifferentials": [
+      "Gallstones",
+      "Costochondritis",
+      "Anterior cutaneous nerve entrapment",
+      "Rib fracture"
+    ],
+    "additionalInvestigations": [
+      "Hooking test: pull the rib edge forward: Brings on pain or click",
+      "Dynamic ultrasound: Shows movement",
+      "X-ray and CT: Often normal"
+    ],
+    "redFlags": [
+      "Weight loss, jaundice or fever: another cause"
+    ],
+    "prognosis": "Most improve with simple care.",
+    "pitfalls": [
+      "Repeated scans of the belly with no one examining the ribs"
+    ],
+    "management": [
+      "Explain; avoid trigger movements",
+      "Pain relief and physiotherapy",
+      "Nerve block",
+      "Surgery: Lasting pain"
+    ],
+    "references": [
+      "Slipping Rib Syndrome. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/slipping-rib-syndrome"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Slipping Rib Syndrome. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/slipping-rib-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "slipping_rib_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dynamic ultrasound",
+          "cells": [
+            {
+              "text": "Shows movement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-ray and CT",
+          "cells": [
+            {
+              "text": "Often normal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "slipping_rib_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Lasting pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

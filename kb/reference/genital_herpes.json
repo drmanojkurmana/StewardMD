@@ -1,0 +1,158 @@
+{
+  "id": "genital_herpes",
+  "name": "Genital herpes",
+  "hyTerms": [
+    "PCR swab from a fresh sore",
+    "Type-specific blood test",
+    "Syphilis and HIV tests",
+    "Syphilis",
+    "Chancroid",
+    "Mpox",
+    "Behçet disease",
+    "Fixed drug eruption",
+    "Oral antiviral such as aciclovir or valaciclovir",
+    "Daily suppressive antiviral",
+    "Pain relief and salt baths",
+    "Condoms, and no sex during attacks",
+    "Pregnancy: antiviral near term; caesarean"
+  ],
+  "aliases": [
+    "herpes genitalis",
+    "HSV-2 genital infection",
+    "anogenital herpes"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases / Genitourinary",
+  "specialty": "Sexual Health",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Genital Herpes. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Groups of painful blisters that break into shallow ulcers",
+      "First attack is the worst, with fever, groin glands and pain on passing urine",
+      "Later attacks are shorter, often with tingling first"
+    ],
+    "pathophysiology": "HSV-1 or HSV-2 stays in nerve roots for life. It can spread with no visible sore.",
+    "additionalDifferentials": [
+      "Syphilis",
+      "Chancroid",
+      "Mpox",
+      "Behçet disease",
+      "Fixed drug eruption"
+    ],
+    "additionalInvestigations": [
+      "PCR swab from a fresh sore: Best test",
+      "Type-specific blood test: Selected; no sore present",
+      "Syphilis and HIV tests: Offer to all with genital ulcer"
+    ],
+    "redFlags": [
+      "Cannot pass urine",
+      "Headache with stiff neck",
+      "First attack late in pregnancy"
+    ],
+    "prognosis": "Lifelong, but attacks usually become milder and fewer.",
+    "pitfalls": [
+      "Waiting for the swab before treating a severe first attack",
+      "Blaming a partner: infection may be old"
+    ],
+    "management": [
+      "Oral antiviral such as aciclovir or valaciclovir: Start early in an attack",
+      "Daily suppressive antiviral: Frequent attacks or to lower spread",
+      "Pain relief and salt baths",
+      "Condoms, and no sex during attacks",
+      "Pregnancy: antiviral near term; caesarean: Active sores in labour"
+    ],
+    "references": [
+      "Genital Herpes. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/genital-herpes"
+    ],
+    "crossLinks": [
+      "herpes_simplex"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Genital Herpes. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/genital-herpes"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "genital_herpes-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PCR swab from a fresh sore",
+          "cells": [
+            {
+              "text": "Best test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Type-specific blood test",
+          "cells": [
+            {
+              "text": "Selected; no sore present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "genital_herpes-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral antiviral such as aciclovir or valaciclovir",
+          "cells": [
+            {
+              "text": "Start early in an attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Daily suppressive antiviral",
+          "cells": [
+            {
+              "text": "Frequent attacks or to lower spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy: antiviral near term; caesarean",
+          "cells": [
+            {
+              "text": "Active sores in labour"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

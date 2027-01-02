@@ -1,0 +1,117 @@
+{
+  "id": "diastasis_recti",
+  "name": "Diastasis recti",
+  "hyTerms": [
+    "Feel the gap during a partial sit-up",
+    "Ultrasound",
+    "Umbilical hernia",
+    "Epigastric hernia",
+    "Incisional hernia",
+    "Deep core exercises with a physiotherapist",
+    "Weight control and lifting advice",
+    "Surgery"
+  ],
+  "aliases": [
+    "rectus diastasis",
+    "divarication of recti",
+    "abdominal separation"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Surgery",
+  "specialty": "Physiotherapy / General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diastasis Recti. Cleveland Clinic, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Ridge or dome down the middle of the belly when sitting up",
+      "Common after pregnancy; also in men with a large belly",
+      "No true hole, so it does not strangulate"
+    ],
+    "pathophysiology": "The midline band between the two rectus muscles stretches and thins.",
+    "additionalDifferentials": [
+      "Umbilical hernia",
+      "Epigastric hernia",
+      "Incisional hernia"
+    ],
+    "additionalInvestigations": [
+      "Feel the gap during a partial sit-up: Over about two fingers or 2 cm",
+      "Ultrasound: Measures the gap and finds a hernia"
+    ],
+    "redFlags": [
+      "Painful fixed lump: a true hernia"
+    ],
+    "prognosis": "Often improves over months after birth.",
+    "pitfalls": [
+      "Repairing it as a hernia",
+      "Advising crunches early on"
+    ],
+    "management": [
+      "Deep core exercises with a physiotherapist",
+      "Weight control and lifting advice",
+      "Surgery: Selected, or with a hernia"
+    ],
+    "references": [
+      "Diastasis Recti. Cleveland Clinic, 2025. https://my.clevelandclinic.org/health/diseases/22346-diastasis-recti"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diastasis Recti. Cleveland Clinic, 2025",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22346-diastasis-recti"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diastasis_recti-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Feel the gap during a partial sit-up",
+          "cells": [
+            {
+              "text": "Over about two fingers or 2 cm"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diastasis_recti-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Selected, or with a hernia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

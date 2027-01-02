@@ -1,0 +1,125 @@
+{
+  "id": "acne_conglobata",
+  "name": "Acne conglobata",
+  "hyTerms": [
+    "Examination",
+    "Swab",
+    "Ask about anabolic steroids, joint and back pain",
+    "Acne fulminans",
+    "Hidradenitis suppurativa",
+    "PAPA syndrome",
+    "Atypical mycobacterial infection",
+    "Isotretinoin",
+    "Oral steroid cover at the start",
+    "Drainage or steroid injection",
+    "Anti-TNF",
+    "Support for mood and scars"
+  ],
+  "aliases": [
+    "severe nodulocystic acne"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acne Conglobata. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Nodules, abscesses and joined tunnels that drain pus on back, chest, face and buttocks",
+      "Groups of blackheads and wide scars",
+      "Man of 20 to 30; no fever, unlike acne fulminans"
+    ],
+    "pathophysiology": "Follicles burst under the skin and join. Linked to hidradenitis suppurativa and anabolic steroids.",
+    "additionalDifferentials": [
+      "Acne fulminans",
+      "Hidradenitis suppurativa",
+      "PAPA syndrome",
+      "Atypical mycobacterial infection"
+    ],
+    "additionalInvestigations": [
+      "Examination",
+      "Swab: Possible added infection",
+      "Ask about anabolic steroids, joint and back pain"
+    ],
+    "redFlags": [
+      "Fever or sudden ulcers: acne fulminans",
+      "Low mood or suicidal thoughts"
+    ],
+    "prognosis": "Flares for years. Early treatment limits scars.",
+    "pitfalls": [
+      "Repeated short antibiotic courses"
+    ],
+    "management": [
+      "Isotretinoin: Main treatment; strict pregnancy prevention",
+      "Oral steroid cover at the start: Lowers flare",
+      "Drainage or steroid injection",
+      "Anti-TNF: Resistant",
+      "Support for mood and scars"
+    ],
+    "references": [
+      "Acne Conglobata. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/acne-conglobata"
+    ],
+    "crossLinks": [
+      "acne_vulgaris"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acne Conglobata. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/acne-conglobata"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acne_conglobata-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Swab",
+          "cells": [
+            {
+              "text": "Possible added infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acne_conglobata-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Isotretinoin",
+          "cells": [
+            {
+              "text": "Main treatment; strict pregnancy prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

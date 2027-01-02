@@ -1,0 +1,102 @@
+{
+  "id": "obstructive_shock",
+  "name": "Obstructive shock",
+  "hyTerms": [
+    "Bedside ultrasound of heart, lungs and leg veins",
+    "ECG",
+    "CT pulmonary angiography or aorta CT",
+    "Lactate",
+    "Cardiogenic shock",
+    "Hypovolaemic shock",
+    "Septic shock",
+    "Needle or finger decompression, then chest drain",
+    "Drain the pericardium",
+    "Thrombolysis or clot removal",
+    "Small fluid bolus and noradrenaline"
+  ],
+  "aliases": [
+    "extracardiac obstructive shock"
+  ],
+  "class": "non_infective",
+  "system": "Critical Care",
+  "specialty": "Emergency Medicine / Critical Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Obstructive Shock. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Shock with full neck veins",
+      "Three to find fast: tension pneumothorax, cardiac tamponade, massive pulmonary embolism"
+    ],
+    "pathophysiology": "Something blocks blood from filling or leaving the heart, so output falls though the muscle may be sound.",
+    "additionalDifferentials": [
+      "Cardiogenic shock",
+      "Hypovolaemic shock",
+      "Septic shock"
+    ],
+    "additionalInvestigations": [
+      "Bedside ultrasound of heart, lungs and leg veins: Finds the cause in minutes",
+      "ECG",
+      "CT pulmonary angiography or aorta CT: If stable enough",
+      "Lactate"
+    ],
+    "redFlags": [
+      "Absent breath sounds on one side",
+      "Muffled heart sounds",
+      "Cardiac arrest with electrical activity"
+    ],
+    "prognosis": "Depends on how fast the block is relieved.",
+    "pitfalls": [
+      "Waiting for an X-ray in tension pneumothorax",
+      "Ventilating a patient with tamponade before drainage, which can cause arrest"
+    ],
+    "management": [
+      "Needle or finger decompression, then chest drain: Tension pneumothorax",
+      "Drain the pericardium: Tamponade",
+      "Thrombolysis or clot removal: Massive embolism",
+      "Small fluid bolus and noradrenaline: Bridge only"
+    ],
+    "references": [
+      "Obstructive Shock. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/22768-obstructive-shock"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Obstructive Shock. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22768-obstructive-shock"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "obstructive_shock-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Drain the pericardium",
+          "cells": [
+            {
+              "text": "Tamponade"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

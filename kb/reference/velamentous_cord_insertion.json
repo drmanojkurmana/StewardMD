@@ -1,0 +1,106 @@
+{
+  "id": "velamentous_cord_insertion",
+  "name": "Velamentous cord insertion",
+  "hyTerms": [
+    "Ultrasound with colour Doppler",
+    "Transvaginal scan",
+    "Growth scans",
+    "Marginal cord insertion",
+    "Vasa praevia",
+    "Serial growth scans and fetal heart checks",
+    "Plan the birth",
+    "Planned caesarean",
+    "Gentle delivery of the placenta"
+  ],
+  "aliases": [
+    "membranous cord insertion"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Velamentous Cord Insertion. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "No symptoms; found on a pregnancy scan",
+      "The cord joins the membranes and its vessels run bare to the placenta"
+    ],
+    "pathophysiology": "Bare vessels can be squeezed or torn. Commoner in twins, IVF, low placenta and smokers.",
+    "additionalDifferentials": [
+      "Marginal cord insertion",
+      "Vasa praevia"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound with colour Doppler: Cord joins membranes",
+      "Transvaginal scan: Rule out vasa praevia",
+      "Growth scans: Slow growth"
+    ],
+    "redFlags": [
+      "Bleeding when the waters break with a falling fetal heart rate"
+    ],
+    "prognosis": "Most babies do well with follow-up.",
+    "pitfalls": [
+      "Not looking for vasa praevia"
+    ],
+    "management": [
+      "Serial growth scans and fetal heart checks",
+      "Plan the birth",
+      "Planned caesarean: Vasa praevia",
+      "Gentle delivery of the placenta: Cord can snap"
+    ],
+    "references": [
+      "Velamentous Cord Insertion. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/24111-velamentous-cord-insertion"
+    ],
+    "crossLinks": [
+      "vasa_praevia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Velamentous Cord Insertion. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24111-velamentous-cord-insertion"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "velamentous_cord_insertion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound with colour Doppler",
+          "cells": [
+            {
+              "text": "Cord joins membranes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Growth scans",
+          "cells": [
+            {
+              "text": "Slow growth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

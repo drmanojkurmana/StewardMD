@@ -1,0 +1,123 @@
+{
+  "id": "wound_dehiscence",
+  "name": "Wound dehiscence",
+  "hyTerms": [
+    "Examine the wound and the deep layer",
+    "Swab or fluid culture",
+    "CT",
+    "Albumin and glucose",
+    "Surgical site infection",
+    "Seroma or haematoma",
+    "Incisional hernia",
+    "Antibiotics",
+    "Dressings or negative pressure therapy",
+    "Re-closure",
+    "Nutrition, glucose control and stop smoking"
+  ],
+  "aliases": [
+    "burst abdomen",
+    "surgical wound breakdown",
+    "fascial dehiscence"
+  ],
+  "class": "non_infective",
+  "system": "Surgery",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Wound Dehiscence. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Edges of a surgical wound come apart, often 5 to 10 days after surgery",
+      "Sudden flow of pink fluid from a belly wound: the deep layer has given way"
+    ],
+    "pathophysiology": "Infection is the commonest cause. Diabetes, poor nutrition, steroids, cough, obesity and radiotherapy add risk.",
+    "additionalDifferentials": [
+      "Surgical site infection",
+      "Seroma or haematoma",
+      "Incisional hernia"
+    ],
+    "additionalInvestigations": [
+      "Examine the wound and the deep layer",
+      "Swab or fluid culture: Signs of infection",
+      "CT: Deep collection",
+      "Albumin and glucose"
+    ],
+    "redFlags": [
+      "Bowel showing through the wound: emergency"
+    ],
+    "prognosis": "Small wounds close in weeks. Burst abdomen carries a real risk of death.",
+    "pitfalls": [
+      "Pushing bowel back at the bedside",
+      "Calling pink fluid a seroma"
+    ],
+    "management": [
+      "Bowel exposed: cover with warm saline gauze, nil by mouth, theatre now",
+      "Antibiotics: Infection",
+      "Dressings or negative pressure therapy: Skin layer only",
+      "Re-closure: Deep layer",
+      "Nutrition, glucose control and stop smoking"
+    ],
+    "references": [
+      "Wound Dehiscence. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/wound-dehiscence"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Wound Dehiscence. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/wound-dehiscence"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "wound_dehiscence-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Swab or fluid culture",
+          "cells": [
+            {
+              "text": "Signs of infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "wound_dehiscence-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotics",
+          "cells": [
+            {
+              "text": "Infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

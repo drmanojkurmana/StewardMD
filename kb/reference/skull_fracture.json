@@ -1,0 +1,116 @@
+{
+  "id": "skull_fracture",
+  "name": "Skull fracture",
+  "hyTerms": [
+    "CT of the head",
+    "CT of the cervical spine",
+    "Beta-2 transferrin on clear fluid",
+    "CT angiography",
+    "Scalp haematoma",
+    "Normal suture in a child",
+    "Facial fracture",
+    "Airway, breathing, circulation and neck protection",
+    "Observe",
+    "Neurosurgery",
+    "Pneumococcal vaccine",
+    "No routine antibiotics for a leak"
+  ],
+  "aliases": [
+    "cranial fracture",
+    "basal skull fracture",
+    "depressed skull fracture"
+  ],
+  "class": "non_infective",
+  "system": "Neurosurgery / Trauma",
+  "specialty": "Neurosurgery / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Skull Fracture. Cleveland Clinic, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Head injury with swelling, a dent or a wound",
+      "Base of skull: bruised eyes, bruise behind the ear, blood behind the eardrum, clear fluid from nose or ear"
+    ],
+    "pathophysiology": "Linear breaks are commonest. Depressed and open breaks risk brain injury and infection.",
+    "additionalDifferentials": [
+      "Scalp haematoma",
+      "Normal suture in a child",
+      "Facial fracture"
+    ],
+    "additionalInvestigations": [
+      "CT of the head",
+      "CT of the cervical spine: As trauma rules",
+      "Beta-2 transferrin on clear fluid: CSF leak",
+      "CT angiography: Break through an artery canal"
+    ],
+    "redFlags": [
+      "Falling consciousness, seizure or one large pupil",
+      "Fever with stiff neck after a base fracture"
+    ],
+    "prognosis": "Most simple breaks heal over weeks to months.",
+    "pitfalls": [
+      "Passing a nasal tube in a suspected base fracture",
+      "Not thinking of abuse in an infant"
+    ],
+    "management": [
+      "Airway, breathing, circulation and neck protection",
+      "Observe: Simple linear break, normal CT",
+      "Neurosurgery: Depressed, open or bleeding",
+      "Pneumococcal vaccine: CSF leak",
+      "No routine antibiotics for a leak: Follow local advice"
+    ],
+    "references": [
+      "Skull Fracture. Cleveland Clinic, 2023. https://my.clevelandclinic.org/health/diseases/skull-fracture"
+    ],
+    "crossLinks": [
+      "traumatic_brain_injury"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Skull Fracture. Cleveland Clinic, 2023",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/skull-fracture"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "skull_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Observe",
+          "cells": [
+            {
+              "text": "Simple linear break, normal CT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurosurgery",
+          "cells": [
+            {
+              "text": "Depressed, open or bleeding"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

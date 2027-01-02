@@ -1,0 +1,103 @@
+{
+  "id": "central_cord_syndrome",
+  "name": "Central cord syndrome",
+  "hyTerms": [
+    "MRI of the cervical spine",
+    "CT of the cervical spine",
+    "Bladder scan",
+    "Stroke",
+    "Brachial plexus injury",
+    "Cervical myelopathy",
+    "Anterior cord syndrome",
+    "Protect the neck",
+    "Keep blood pressure up",
+    "Surgery",
+    "Bladder, skin and clot care",
+    "Early hand therapy and rehabilitation"
+  ],
+  "aliases": [
+    "acute traumatic central cord syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Spinal",
+  "specialty": "Neurosurgery / Spinal Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Central Cord Syndrome. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Arms much weaker than legs, hands worst, after a fall on the face",
+      "Older person with a narrow neck canal; X-ray may show no break",
+      "Burning hands and trouble passing urine"
+    ],
+    "pathophysiology": "The neck bends back and pinches a tight cord. Fibres to the hands suffer most.",
+    "additionalDifferentials": [
+      "Stroke",
+      "Brachial plexus injury",
+      "Cervical myelopathy",
+      "Anterior cord syndrome"
+    ],
+    "additionalInvestigations": [
+      "MRI of the cervical spine: Cord swelling and canal size",
+      "CT of the cervical spine: Fracture",
+      "Bladder scan: Retention"
+    ],
+    "redFlags": [
+      "Breathing weakness",
+      "Low pressure with slow pulse: neurogenic shock"
+    ],
+    "prognosis": "Legs and bladder recover first, hands last. Younger people do better.",
+    "pitfalls": [
+      "Discharging an older person with weak hands because the X-ray is normal"
+    ],
+    "management": [
+      "Protect the neck",
+      "Keep blood pressure up: High-dependency care",
+      "Surgery: Compression or unstable spine",
+      "Bladder, skin and clot care",
+      "Early hand therapy and rehabilitation"
+    ],
+    "references": [
+      "Central Cord Syndrome. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/22624-central-cord-syndrome-ccs"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Central Cord Syndrome. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22624-central-cord-syndrome-ccs"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "central_cord_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Compression or unstable spine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "seroma",
+  "name": "Seroma",
+  "hyTerms": [
+    "Examination",
+    "Ultrasound",
+    "Fluid sample",
+    "Haematoma",
+    "Abscess",
+    "Hernia recurrence",
+    "Lymphocele",
+    "Watch and use compression",
+    "Needle drainage, clean technique",
+    "Drain or sclerosant",
+    "Surgery"
+  ],
+  "aliases": [
+    "postoperative fluid collection"
+  ],
+  "class": "non_infective",
+  "system": "Surgery",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Seroma. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Soft, painless swelling near a wound about 7 to 10 days after surgery",
+      "Common after breast, hernia and plastic surgery"
+    ],
+    "pathophysiology": "Clear fluid fills the space where tissue was lifted or removed.",
+    "additionalDifferentials": [
+      "Haematoma",
+      "Abscess",
+      "Hernia recurrence",
+      "Lymphocele"
+    ],
+    "additionalInvestigations": [
+      "Examination: Enough for most",
+      "Ultrasound: Deep or unclear",
+      "Fluid sample: Possible infection"
+    ],
+    "redFlags": [
+      "Hot, red or painful swelling, or fever"
+    ],
+    "prognosis": "Most shrink within weeks.",
+    "pitfalls": [
+      "Needling every small seroma, which can bring infection"
+    ],
+    "management": [
+      "Watch and use compression",
+      "Needle drainage, clean technique: Large or tight",
+      "Drain or sclerosant: Keeps coming back",
+      "Surgery: Thick wall"
+    ],
+    "references": [
+      "Seroma. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/seroma"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Seroma. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/seroma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "seroma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Enough for most"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluid sample",
+          "cells": [
+            {
+              "text": "Possible infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "seroma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Thick wall"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

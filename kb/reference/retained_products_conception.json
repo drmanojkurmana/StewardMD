@@ -1,0 +1,150 @@
+{
+  "id": "retained_products_conception",
+  "name": "Retained products of conception",
+  "hyTerms": [
+    "Transvaginal ultrasound with Doppler",
+    "hCG",
+    "Full blood count",
+    "Hysteroscopy or tissue sample",
+    "Uterine atony",
+    "Endometritis",
+    "Gestational trophoblastic disease",
+    "Uterine arteriovenous malformation",
+    "Resuscitate first",
+    "Wait and watch",
+    "Misoprostol",
+    "Suction or hysteroscopic removal",
+    "Antibiotics",
+    "Anti-D"
+  ],
+  "aliases": [
+    "RPOC",
+    "retained pregnancy tissue",
+    "incomplete miscarriage with retained tissue"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Retained Products of Conception. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Heavy or irregular bleeding after miscarriage, abortion or birth",
+      "Tender large womb, pelvic pain or fever",
+      "Periods that do not return can be a late clue"
+    ],
+    "pathophysiology": "Placental or fetal tissue stays in the womb. Risk is higher with placenta accreta, second-trimester loss, assisted birth and a scarred or odd-shaped womb.",
+    "additionalDifferentials": [
+      "Uterine atony",
+      "Endometritis",
+      "Gestational trophoblastic disease",
+      "Uterine arteriovenous malformation"
+    ],
+    "additionalInvestigations": [
+      "Transvaginal ultrasound with Doppler: Thick or vascular tissue in the cavity",
+      "hCG: May stay raised",
+      "Full blood count: Anaemia or infection",
+      "Hysteroscopy or tissue sample: If unsure"
+    ],
+    "redFlags": [
+      "Soaking pads, fainting or shock",
+      "Fever with a tender womb: sepsis"
+    ],
+    "prognosis": "Good. Most people can have healthy pregnancies later.",
+    "pitfalls": [
+      "Curettage of a vascular lesion without Doppler",
+      "Missing molar pregnancy: send tissue for histology"
+    ],
+    "management": [
+      "Resuscitate first: If bleeding hard",
+      "Wait and watch: Small amount, stable, no infection",
+      "Misoprostol",
+      "Suction or hysteroscopic removal: Bleeding, infection or failed medicine",
+      "Antibiotics: Infection",
+      "Anti-D: Rh-negative, as local rules"
+    ],
+    "references": [
+      "Retained Products of Conception. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/21512-retained-products-of-conception"
+    ],
+    "crossLinks": [
+      "retained_placenta"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Retained Products of Conception. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/21512-retained-products-of-conception"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "retained_products_conception-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "hCG",
+          "cells": [
+            {
+              "text": "May stay raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Anaemia or infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "retained_products_conception-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wait and watch",
+          "cells": [
+            {
+              "text": "Small amount, stable, no infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suction or hysteroscopic removal",
+          "cells": [
+            {
+              "text": "Bleeding, infection or failed medicine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

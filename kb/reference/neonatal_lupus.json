@@ -1,0 +1,142 @@
+{
+  "id": "neonatal_lupus",
+  "name": "Neonatal lupus",
+  "hyTerms": [
+    "Mother's anti-Ro and anti-La antibodies",
+    "ECG of the baby",
+    "Fetal and newborn echocardiogram",
+    "Full blood count and liver tests",
+    "Ringworm",
+    "Seborrhoeic dermatitis",
+    "Congenital infection",
+    "Structural heart disease with block",
+    "Cardiology and pacemaker",
+    "Sun protection; mild steroid cream",
+    "Hydroxychloroquine in later pregnancies",
+    "Check the mother for lupus or Sjögren disease"
+  ],
+  "aliases": [
+    "neonatal lupus erythematosus",
+    "congenital heart block from anti-Ro antibodies"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Rheumatology",
+  "specialty": "Neonatology / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Neonatal Lupus. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow fetal heart rate at 18 to 26 weeks, or a newborn with complete heart block",
+      "Ring-shaped rash round the eyes after sunlight",
+      "Low platelets or raised liver enzymes that settle"
+    ],
+    "pathophysiology": "Mother's anti-Ro (SSA) or anti-La (SSB) antibodies cross the placenta. She may have no symptoms.",
+    "additionalDifferentials": [
+      "Ringworm",
+      "Seborrhoeic dermatitis",
+      "Congenital infection",
+      "Structural heart disease with block"
+    ],
+    "additionalInvestigations": [
+      "Mother's anti-Ro and anti-La antibodies: Positive",
+      "ECG of the baby: Heart block",
+      "Fetal and newborn echocardiogram: Weak heart muscle",
+      "Full blood count and liver tests"
+    ],
+    "redFlags": [
+      "Heart rate under about 55 a minute, or swelling in the fetus"
+    ],
+    "prognosis": "Rash and blood changes go by 6 to 9 months. Heart block is permanent and most need a pacemaker.",
+    "pitfalls": [
+      "Treating the rash as ringworm with no ECG",
+      "No advice for the next pregnancy"
+    ],
+    "management": [
+      "Cardiology and pacemaker: Heart block",
+      "Sun protection; mild steroid cream: Rash",
+      "Hydroxychloroquine in later pregnancies: Lowers the risk",
+      "Check the mother for lupus or Sjögren disease"
+    ],
+    "references": [
+      "Neonatal Lupus. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/neonatal-lupus"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Neonatal Lupus. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/neonatal-lupus"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neonatal_lupus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Mother's anti-Ro and anti-La antibodies",
+          "cells": [
+            {
+              "text": "Positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal and newborn echocardiogram",
+          "cells": [
+            {
+              "text": "Weak heart muscle"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neonatal_lupus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cardiology and pacemaker",
+          "cells": [
+            {
+              "text": "Heart block"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hydroxychloroquine in later pregnancies",
+          "cells": [
+            {
+              "text": "Lowers the risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

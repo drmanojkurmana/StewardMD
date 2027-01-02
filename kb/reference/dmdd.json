@@ -1,0 +1,123 @@
+{
+  "id": "dmdd",
+  "name": "Disruptive mood dysregulation disorder",
+  "hyTerms": [
+    "History from home and school",
+    "Screen for ADHD, anxiety, autism and trauma",
+    "Hearing, sleep and learning check",
+    "Bipolar disorder",
+    "Oppositional defiant disorder",
+    "ADHD",
+    "Autism",
+    "Trauma",
+    "Parent training and CBT or DBT",
+    "School plan",
+    "Treat ADHD or depression",
+    "Safety plan"
+  ],
+  "aliases": [
+    "DMDD",
+    "severe mood dysregulation"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Child Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Disruptive Mood Dysregulation Disorder. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe temper outbursts three or more times a week",
+      "Angry or irritable mood between them, nearly every day",
+      "Starts before 10, lasts over a year and shows in more than one place"
+    ],
+    "pathophysiology": "Cause not known. Family, temperament and brain factors mix.",
+    "additionalDifferentials": [
+      "Bipolar disorder",
+      "Oppositional defiant disorder",
+      "ADHD",
+      "Autism",
+      "Trauma"
+    ],
+    "additionalInvestigations": [
+      "History from home and school: Meets time and setting rules",
+      "Screen for ADHD, anxiety, autism and trauma",
+      "Hearing, sleep and learning check"
+    ],
+    "redFlags": [
+      "Self-harm, suicidal talk or danger to others"
+    ],
+    "prognosis": "Tends toward depression and anxiety in adult life, not bipolar disorder.",
+    "pitfalls": [
+      "Calling lasting irritability bipolar disorder"
+    ],
+    "management": [
+      "Parent training and CBT or DBT: First",
+      "School plan",
+      "Treat ADHD or depression: Specialist choice of medicine",
+      "Safety plan"
+    ],
+    "references": [
+      "Disruptive Mood Dysregulation Disorder. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/24394-disruptive-mood-dysregulation-disorder-dmdd"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Disruptive Mood Dysregulation Disorder. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24394-disruptive-mood-dysregulation-disorder-dmdd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dmdd-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History from home and school",
+          "cells": [
+            {
+              "text": "Meets time and setting rules"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dmdd-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Parent training and CBT or DBT",
+          "cells": [
+            {
+              "text": "First"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

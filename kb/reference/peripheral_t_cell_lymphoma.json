@@ -1,0 +1,106 @@
+{
+  "id": "peripheral_t_cell_lymphoma",
+  "name": "Peripheral T-cell lymphoma",
+  "hyTerms": [
+    "Whole lymph node biopsy with expert review",
+    "PET-CT",
+    "LDH, blood count and marrow",
+    "HTLV-1, EBV, HIV and hepatitis tests",
+    "Diffuse large B-cell lymphoma",
+    "Hodgkin lymphoma",
+    "Drug reaction",
+    "Tuberculosis",
+    "Combination chemotherapy",
+    "Stem cell transplant",
+    "Clinical trial",
+    "Infection prevention"
+  ],
+  "aliases": [
+    "PTCL",
+    "PTCL-NOS",
+    "mature T-cell lymphoma"
+  ],
+  "class": "neoplastic",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Peripheral T-Cell Lymphoma. Cleveland Clinic, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fast-growing glands with fever, night sweats and weight loss in someone over 60",
+      "Rash, liver or spleen swelling, low counts or belly pain",
+      "Linked to EBV, HTLV-1 and coeliac disease"
+    ],
+    "pathophysiology": "Cancer of mature T cells. Over 30 kinds; the commonest are PTCL-NOS, angioimmunoblastic and anaplastic large cell.",
+    "additionalDifferentials": [
+      "Diffuse large B-cell lymphoma",
+      "Hodgkin lymphoma",
+      "Drug reaction",
+      "Tuberculosis"
+    ],
+    "additionalInvestigations": [
+      "Whole lymph node biopsy with expert review: CD30 and other markers",
+      "PET-CT: Stage",
+      "LDH, blood count and marrow",
+      "HTLV-1, EBV, HIV and hepatitis tests"
+    ],
+    "redFlags": [
+      "Very high ferritin with low counts: HLH",
+      "Airway or cord pressure"
+    ],
+    "prognosis": "About 30% to 40% are alive at five years. ALK-positive anaplastic type does better.",
+    "pitfalls": [
+      "Needle sample only",
+      "Steroids before biopsy"
+    ],
+    "management": [
+      "Combination chemotherapy: Brentuximab added if CD30 positive",
+      "Stem cell transplant: Selected in remission",
+      "Clinical trial",
+      "Infection prevention"
+    ],
+    "references": [
+      "Peripheral T-Cell Lymphoma. Cleveland Clinic, 2025. https://my.clevelandclinic.org/health/diseases/25103-peripheral-t-cell-lymphoma"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Peripheral T-Cell Lymphoma. Cleveland Clinic, 2025",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/25103-peripheral-t-cell-lymphoma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "peripheral_t_cell_lymphoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PET-CT",
+          "cells": [
+            {
+              "text": "Stage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

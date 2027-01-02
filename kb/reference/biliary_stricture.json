@@ -1,0 +1,127 @@
+{
+  "id": "biliary_stricture",
+  "name": "Biliary stricture",
+  "hyTerms": [
+    "Liver blood tests",
+    "Ultrasound then MRCP",
+    "CT",
+    "ERCP with brushings or biopsy",
+    "IgG4",
+    "Cholangiocarcinoma",
+    "Pancreatic cancer",
+    "Primary sclerosing cholangitis",
+    "IgG4 cholangitis",
+    "Bile duct stone",
+    "Antibiotics and urgent drainage",
+    "Balloon and stent at ERCP",
+    "Surgical bypass or repair",
+    "Cancer treatment"
+  ],
+  "aliases": [
+    "bile duct stricture",
+    "bile duct narrowing"
+  ],
+  "class": "non_infective",
+  "system": "Hepatobiliary",
+  "specialty": "Gastroenterology / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Biliary Stricture. Cleveland Clinic, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Jaundice, itch, dark urine and pale stools, with or without fever",
+      "Weeks to years after gallbladder surgery, or with chronic pancreatitis",
+      "Treat as cancer until shown otherwise"
+    ],
+    "pathophysiology": "Scar or tumour narrows the duct. About 70% are from cancer. Backed-up bile gets infected and damages the liver.",
+    "additionalDifferentials": [
+      "Cholangiocarcinoma",
+      "Pancreatic cancer",
+      "Primary sclerosing cholangitis",
+      "IgG4 cholangitis",
+      "Bile duct stone"
+    ],
+    "additionalInvestigations": [
+      "Liver blood tests: Raised bilirubin and ALP",
+      "Ultrasound then MRCP: Site and wide ducts above",
+      "CT: Cancer",
+      "ERCP with brushings or biopsy: Tissue and drainage",
+      "IgG4: Possible autoimmune cause"
+    ],
+    "redFlags": [
+      "Fever, jaundice and pain: cholangitis"
+    ],
+    "prognosis": "Depends on the cause. Benign ones can come back.",
+    "pitfalls": [
+      "Calling it benign from one negative brushing"
+    ],
+    "management": [
+      "Antibiotics and urgent drainage: Cholangitis",
+      "Balloon and stent at ERCP",
+      "Surgical bypass or repair: Duct injury or failed stents",
+      "Cancer treatment: Malignant"
+    ],
+    "references": [
+      "Biliary Stricture. Cleveland Clinic, 2023. https://my.clevelandclinic.org/health/diseases/15796-biliary-stricture"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Biliary Stricture. Cleveland Clinic, 2023",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/15796-biliary-stricture"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "biliary_stricture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Liver blood tests",
+          "cells": [
+            {
+              "text": "Raised bilirubin and ALP"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "biliary_stricture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgical bypass or repair",
+          "cells": [
+            {
+              "text": "Duct injury or failed stents"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

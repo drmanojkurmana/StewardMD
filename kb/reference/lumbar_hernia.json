@@ -1,0 +1,115 @@
+{
+  "id": "lumbar_hernia",
+  "name": "Lumbar hernia",
+  "hyTerms": [
+    "CT",
+    "Lipoma",
+    "Abscess",
+    "Flank muscle weakness after nerve injury",
+    "Kidney tumour",
+    "Watch",
+    "Surgical repair with mesh",
+    "Emergency surgery"
+  ],
+  "aliases": [
+    "flank hernia",
+    "Petit hernia",
+    "Grynfeltt hernia"
+  ],
+  "class": "non_infective",
+  "system": "Surgery / Gastrointestinal",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lumbar (Flank) Hernia. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Soft bulge in the flank that grows on coughing and shrinks when lying on the other side",
+      "Often follows flank surgery, injury or bone graft"
+    ],
+    "pathophysiology": "Tissue pushes through a weak triangle in the back wall.",
+    "additionalDifferentials": [
+      "Lipoma",
+      "Abscess",
+      "Flank muscle weakness after nerve injury",
+      "Kidney tumour"
+    ],
+    "additionalInvestigations": [
+      "CT: Confirms and shows contents"
+    ],
+    "redFlags": [
+      "Fixed painful lump with vomiting"
+    ],
+    "prognosis": "Good after repair, though it can come back.",
+    "pitfalls": [
+      "Cutting into it as a lipoma or abscess"
+    ],
+    "management": [
+      "Watch: Small and painless",
+      "Surgical repair with mesh: Symptoms or growth",
+      "Emergency surgery: Strangulation"
+    ],
+    "references": [
+      "Lumbar (Flank) Hernia. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/lumbar-hernia"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lumbar (Flank) Hernia. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/lumbar-hernia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lumbar_hernia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Confirms and shows contents"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lumbar_hernia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch",
+          "cells": [
+            {
+              "text": "Small and painless"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

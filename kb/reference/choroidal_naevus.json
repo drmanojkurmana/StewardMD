@@ -1,0 +1,99 @@
+{
+  "id": "choroidal_naevus",
+  "name": "Choroidal naevus",
+  "hyTerms": [
+    "Dilated examination and photographs",
+    "OCT",
+    "Ultrasound",
+    "Choroidal melanoma",
+    "Pigment patch from birth (CHRPE)",
+    "Bleed under the retina",
+    "Repeat check after a few months, then yearly",
+    "Urgent referral",
+    "Treat leaking vessels"
+  ],
+  "aliases": [
+    "choroidal nevus",
+    "eye freckle",
+    "uveal naevus"
+  ],
+  "class": "neoplastic",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Eye Freckle (Nevus). Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Flat grey spot at the back of the eye, found by chance",
+      "Most never cause trouble; about 1 in 8,000 turns into melanoma"
+    ],
+    "pathophysiology": "A harmless cluster of pigment cells under the retina.",
+    "additionalDifferentials": [
+      "Choroidal melanoma",
+      "Pigment patch from birth (CHRPE)",
+      "Bleed under the retina"
+    ],
+    "additionalInvestigations": [
+      "Dilated examination and photographs: Baseline",
+      "OCT: Fluid",
+      "Ultrasound: Thickness"
+    ],
+    "redFlags": [
+      "Growth, orange pigment, fluid or new symptoms: eye cancer centre"
+    ],
+    "prognosis": "Very good.",
+    "pitfalls": [
+      "No baseline photograph"
+    ],
+    "management": [
+      "Repeat check after a few months, then yearly",
+      "Urgent referral: Suspicious features",
+      "Treat leaking vessels: Rare"
+    ],
+    "references": [
+      "Eye Freckle (Nevus). Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/24487-eye-freckle-nevus"
+    ],
+    "crossLinks": [
+      "choroidal_melanoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Eye Freckle (Nevus). Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24487-eye-freckle-nevus"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "choroidal_naevus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent referral",
+          "cells": [
+            {
+              "text": "Suspicious features"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

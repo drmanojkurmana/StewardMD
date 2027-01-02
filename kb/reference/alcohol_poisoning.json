@@ -1,0 +1,113 @@
+{
+  "id": "alcohol_poisoning",
+  "name": "Alcohol poisoning",
+  "hyTerms": [
+    "Glucose at once",
+    "Blood alcohol level",
+    "Electrolytes, blood gas and osmolar gap",
+    "CT of the head",
+    "ECG",
+    "Head injury",
+    "Opioid or sedative overdose",
+    "Hypoglycaemia",
+    "Methanol poisoning",
+    "Hepatic encephalopathy",
+    "Recovery position, airway and oxygen",
+    "Glucose",
+    "Thiamine",
+    "Warm and give fluids"
+  ],
+  "aliases": [
+    "acute alcohol intoxication",
+    "ethanol toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Alcohol Poisoning. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Smell of alcohol, slurred speech, vomiting, then drowsiness and slow breathing",
+      "Cold skin and low glucose, above all in children",
+      "Look for what else: head injury, other drugs, sepsis"
+    ],
+    "pathophysiology": "Ethanol dampens the brain and the drive to breathe.",
+    "additionalDifferentials": [
+      "Head injury",
+      "Opioid or sedative overdose",
+      "Hypoglycaemia",
+      "Methanol poisoning",
+      "Hepatic encephalopathy"
+    ],
+    "additionalInvestigations": [
+      "Glucose at once",
+      "Blood alcohol level: Should fit the picture",
+      "Electrolytes, blood gas and osmolar gap: Methanol or ethylene glycol",
+      "CT of the head: Injury, or not waking as expected",
+      "ECG"
+    ],
+    "redFlags": [
+      "Cannot be woken, slow or irregular breathing, or seizure",
+      "Visual loss: methanol"
+    ],
+    "prognosis": "Good with support. Deaths come from choking and stopped breathing.",
+    "pitfalls": [
+      "Letting them 'sleep it off' alone",
+      "Blaming alcohol for a falling conscious level"
+    ],
+    "management": [
+      "Recovery position, airway and oxygen",
+      "Glucose: Low",
+      "Thiamine: Chronic drinker or poor diet",
+      "Warm and give fluids",
+      "Ventilation: Breathing failure",
+      "Offer help with drinking"
+    ],
+    "references": [
+      "Alcohol Poisoning. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/16640-alcohol-poisoning"
+    ],
+    "crossLinks": [
+      "alcohol_withdrawal"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Alcohol Poisoning. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/16640-alcohol-poisoning"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alcohol_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Ventilation",
+          "cells": [
+            {
+              "text": "Breathing failure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

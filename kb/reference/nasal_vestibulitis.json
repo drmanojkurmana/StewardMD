@@ -1,0 +1,138 @@
+{
+  "id": "nasal_vestibulitis",
+  "name": "Nasal vestibulitis",
+  "hyTerms": [
+    "Examination",
+    "Swab",
+    "Glucose",
+    "Herpes simplex",
+    "Impetigo",
+    "Nasal cancer",
+    "Granulomatosis with polyangiitis",
+    "Antibiotic ointment",
+    "Oral antibiotics",
+    "Drainage",
+    "Stop picking and plucking"
+  ],
+  "aliases": [
+    "nasal folliculitis",
+    "infection of the nostril"
+  ],
+  "class": "infective",
+  "system": "ENT",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Nasal Vestibulitis. Cleveland Clinic, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sore, crusted nostril, often after picking, plucking hairs or a cold",
+      "Small boil at the tip can spread"
+    ],
+    "pathophysiology": "Staph bacteria infect hair roots just inside the nostril.",
+    "additionalDifferentials": [
+      "Herpes simplex",
+      "Impetigo",
+      "Nasal cancer",
+      "Granulomatosis with polyangiitis"
+    ],
+    "additionalInvestigations": [
+      "Examination: Enough for most",
+      "Swab: Recurrent or not settling",
+      "Glucose: Repeated infection"
+    ],
+    "redFlags": [
+      "Spreading facial swelling, fever, headache or eye swelling: cavernous sinus infection"
+    ],
+    "prognosis": "Usually clears in days.",
+    "pitfalls": [
+      "Squeezing a boil on the nose"
+    ],
+    "management": [
+      "Antibiotic ointment: Mild",
+      "Oral antibiotics: Boil or cellulitis",
+      "Drainage: Abscess",
+      "Stop picking and plucking"
+    ],
+    "references": [
+      "Nasal Vestibulitis. Cleveland Clinic, 2023. https://my.clevelandclinic.org/health/diseases/24928-nasal-vestibulitis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Nasal Vestibulitis. Cleveland Clinic, 2023",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24928-nasal-vestibulitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nasal_vestibulitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Enough for most"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nasal_vestibulitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotic ointment",
+          "cells": [
+            {
+              "text": "Mild"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral antibiotics",
+          "cells": [
+            {
+              "text": "Boil or cellulitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drainage",
+          "cells": [
+            {
+              "text": "Abscess"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

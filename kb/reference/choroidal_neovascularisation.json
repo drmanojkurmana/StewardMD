@@ -1,0 +1,110 @@
+{
+  "id": "choroidal_neovascularisation",
+  "name": "Choroidal neovascularisation",
+  "hyTerms": [
+    "OCT",
+    "Fluorescein or ICG angiography",
+    "Amsler grid",
+    "Central serous chorioretinopathy",
+    "Diabetic macular swelling",
+    "Epiretinal membrane",
+    "Anti-VEGF injections into the eye",
+    "Photodynamic therapy",
+    "Treat the cause",
+    "Low-vision support"
+  ],
+  "aliases": [
+    "CNV",
+    "choroidal neovascular membrane",
+    "macular neovascularization"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Neovascularization of the Eye. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Straight lines look bent and the centre blurs over days to weeks",
+      "Causes: wet macular degeneration, high myopia, old histoplasmosis, angioid streaks and uveitis"
+    ],
+    "pathophysiology": "New fragile vessels grow under the retina and leak fluid and blood.",
+    "additionalDifferentials": [
+      "Central serous chorioretinopathy",
+      "Diabetic macular swelling",
+      "Epiretinal membrane"
+    ],
+    "additionalInvestigations": [
+      "OCT: Fluid and the membrane",
+      "Fluorescein or ICG angiography: Leak and type",
+      "Amsler grid: Home check"
+    ],
+    "redFlags": [
+      "New distortion: retina clinic within days"
+    ],
+    "prognosis": "Early treatment often keeps or improves sight. Untreated, it scars.",
+    "pitfalls": [
+      "Routine referral in place of urgent"
+    ],
+    "management": [
+      "Anti-VEGF injections into the eye: Main treatment",
+      "Photodynamic therapy: Selected",
+      "Treat the cause: Uveitis",
+      "Low-vision support"
+    ],
+    "references": [
+      "Neovascularization of the Eye. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/24131-neovascularization-of-the-eye"
+    ],
+    "crossLinks": [
+      "age_related_macular_degeneration"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Neovascularization of the Eye. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/24131-neovascularization-of-the-eye"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "choroidal_neovascularisation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Anti-VEGF injections into the eye",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Uveitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "exfoliative_cheilitis",
+  "name": "Exfoliative cheilitis",
+  "hyTerms": [
+    "Swabs for Candida and staph",
+    "Patch test",
+    "Biopsy",
+    "HIV test",
+    "Contact cheilitis",
+    "Actinic cheilitis",
+    "Angular cheilitis",
+    "Oral lichen planus",
+    "Plain petrolatum; stop all lip products",
+    "Treat yeast or staph",
+    "Habit reversal and mood support",
+    "Topical steroid or calcineurin inhibitor"
+  ],
+  "aliases": [
+    "factitious cheilitis",
+    "peeling lip disorder"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Oral Medicine",
+  "specialty": "Dermatology / Oral Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Exfoliative cheilitis. DermNet, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lip, most often the lower, that peels and crusts without end",
+      "Adult under 30, often with lip licking, picking or stress"
+    ],
+    "pathophysiology": "Cause unclear. Habit, mouth breathing, yeast or staph may add to it.",
+    "additionalDifferentials": [
+      "Contact cheilitis",
+      "Actinic cheilitis",
+      "Angular cheilitis",
+      "Oral lichen planus"
+    ],
+    "additionalInvestigations": [
+      "Swabs for Candida and staph",
+      "Patch test: Contact allergy",
+      "Biopsy: If unsure",
+      "HIV test: Risk or no other cause"
+    ],
+    "redFlags": [
+      "Ulcer or thick patch that does not heal: cancer"
+    ],
+    "prognosis": "Stubborn, and can last years.",
+    "pitfalls": [
+      "Stronger and stronger steroid with no habit advice"
+    ],
+    "management": [
+      "Plain petrolatum; stop all lip products",
+      "Treat yeast or staph: If found",
+      "Habit reversal and mood support",
+      "Topical steroid or calcineurin inhibitor: Trial"
+    ],
+    "references": [
+      "Exfoliative cheilitis. DermNet, 2024. https://dermnetnz.org/topics/exfoliative-cheilitis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Exfoliative cheilitis. DermNet, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/exfoliative-cheilitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "exfoliative_cheilitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat yeast or staph",
+          "cells": [
+            {
+              "text": "If found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

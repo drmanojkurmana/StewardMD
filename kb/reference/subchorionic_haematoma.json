@@ -1,0 +1,141 @@
+{
+  "id": "subchorionic_haematoma",
+  "name": "Subchorionic haematoma",
+  "hyTerms": [
+    "Ultrasound",
+    "Blood group and antibody screen",
+    "Full blood count",
+    "Threatened miscarriage",
+    "Ectopic pregnancy",
+    "Twin sac",
+    "Placental abruption",
+    "Explain and repeat the scan",
+    "Anti-D",
+    "Closer follow-up",
+    "Hospital care"
+  ],
+  "aliases": [
+    "subchorionic hemorrhage",
+    "subchorionic bleed"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Subchorionic Hematoma. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bleeding in the first half of pregnancy, from spotting to clots",
+      "Many have no symptoms and it is found on a scan"
+    ],
+    "pathophysiology": "Blood collects between the womb wall and the outer membrane of the sac.",
+    "additionalDifferentials": [
+      "Threatened miscarriage",
+      "Ectopic pregnancy",
+      "Twin sac",
+      "Placental abruption"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Crescent of fluid beside the sac; check heartbeat",
+      "Blood group and antibody screen: Rh-negative",
+      "Full blood count: Heavy bleeding"
+    ],
+    "redFlags": [
+      "Heavy bleeding or faintness",
+      "Severe pain"
+    ],
+    "prognosis": "Small ones usually heal. Large ones raise the risk of loss and abruption.",
+    "pitfalls": [
+      "Assuming bleeding is harmless before ectopic pregnancy is ruled out"
+    ],
+    "management": [
+      "Explain and repeat the scan",
+      "Anti-D: Rh-negative, as local rules",
+      "Closer follow-up: Large haematoma",
+      "Hospital care: Heavy bleeding"
+    ],
+    "references": [
+      "Subchorionic Hematoma. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/23511-subchorionic-hematoma"
+    ],
+    "crossLinks": [
+      "early_pregnancy_loss"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Subchorionic Hematoma. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/23511-subchorionic-hematoma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "subchorionic_haematoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Crescent of fluid beside the sac; check heartbeat"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "subchorionic_haematoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Anti-D",
+          "cells": [
+            {
+              "text": "Rh-negative, as local rules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Closer follow-up",
+          "cells": [
+            {
+              "text": "Large haematoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Heavy bleeding"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

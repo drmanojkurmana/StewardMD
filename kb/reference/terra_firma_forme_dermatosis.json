@@ -1,0 +1,122 @@
+{
+  "id": "terra_firma_forme_dermatosis",
+  "name": "Terra firma-forme dermatosis",
+  "hyTerms": [
+    "Rub with 70% isopropyl alcohol",
+    "Dermoscopy",
+    "Dermatitis neglecta",
+    "Acanthosis nigricans",
+    "Confluent and reticulated papillomatosis",
+    "Pityriasis versicolor",
+    "Alcohol wipe in clinic",
+    "Salicylic acid cream"
+  ],
+  "aliases": [
+    "Duncan dirty dermatosis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Terra firma-forme dermatosis. DermNet, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Brown dirty-looking patches on neck, trunk or ankles in a child who washes well",
+      "Soap does not shift it; an alcohol wipe does"
+    ],
+    "pathophysiology": "Skin cells do not shed and hold pigment.",
+    "additionalDifferentials": [
+      "Dermatitis neglecta",
+      "Acanthosis nigricans",
+      "Confluent and reticulated papillomatosis",
+      "Pityriasis versicolor"
+    ],
+    "additionalInvestigations": [
+      "Rub with 70% isopropyl alcohol: Patch comes off: diagnosis and cure",
+      "Dermoscopy: Mosaic of plates"
+    ],
+    "redFlags": [
+      "None for this condition"
+    ],
+    "prognosis": "Harmless. It can come back.",
+    "pitfalls": [
+      "Endocrine tests for acanthosis before trying alcohol"
+    ],
+    "management": [
+      "Alcohol wipe in clinic",
+      "Salicylic acid cream: Widespread"
+    ],
+    "references": [
+      "Terra firma-forme dermatosis. DermNet, 2019. https://dermnetnz.org/topics/terra-firma-forme-dermatosis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Terra firma-forme dermatosis. DermNet, 2019",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/terra-firma-forme-dermatosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "terra_firma_forme_dermatosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Rub with 70% isopropyl alcohol",
+          "cells": [
+            {
+              "text": "Patch comes off: diagnosis and cure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dermoscopy",
+          "cells": [
+            {
+              "text": "Mosaic of plates"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "terra_firma_forme_dermatosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Salicylic acid cream",
+          "cells": [
+            {
+              "text": "Widespread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

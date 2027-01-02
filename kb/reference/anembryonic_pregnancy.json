@@ -1,0 +1,101 @@
+{
+  "id": "anembryonic_pregnancy",
+  "name": "Blighted ovum",
+  "hyTerms": [
+    "Transvaginal ultrasound",
+    "Repeat scan after an interval",
+    "Serial hCG",
+    "Very early normal pregnancy",
+    "Ectopic pregnancy with pseudosac",
+    "Molar pregnancy",
+    "Wait for natural loss",
+    "Medicine to empty the womb",
+    "Suction or curettage",
+    "Anti-D"
+  ],
+  "aliases": [
+    "anembryonic pregnancy",
+    "empty sac miscarriage"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Blighted Ovum. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Positive test and early pregnancy symptoms, then bleeding, or no symptoms at all",
+      "Scan shows an empty sac"
+    ],
+    "pathophysiology": "A sac implants but no embryo forms. Chromosome errors are the usual cause.",
+    "additionalDifferentials": [
+      "Very early normal pregnancy",
+      "Ectopic pregnancy with pseudosac",
+      "Molar pregnancy"
+    ],
+    "additionalInvestigations": [
+      "Transvaginal ultrasound: Empty sac past the size where an embryo should show",
+      "Repeat scan after an interval: Any doubt about dates",
+      "Serial hCG: Selected"
+    ],
+    "redFlags": [
+      "Heavy bleeding, fever or severe pain"
+    ],
+    "prognosis": "Most people later have a healthy pregnancy.",
+    "pitfalls": [
+      "Calling it on one early scan",
+      "Leaving out emotional support"
+    ],
+    "management": [
+      "Wait for natural loss",
+      "Medicine to empty the womb",
+      "Suction or curettage",
+      "Anti-D: Rh-negative, as local rules"
+    ],
+    "references": [
+      "Blighted Ovum. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/21924-blighted-ovum"
+    ],
+    "crossLinks": [
+      "early_pregnancy_loss"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Blighted Ovum. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/21924-blighted-ovum"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anembryonic_pregnancy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Transvaginal ultrasound",
+          "cells": [
+            {
+              "text": "Empty sac past the size where an embryo should show"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

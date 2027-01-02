@@ -1,0 +1,108 @@
+{
+  "id": "abusive_head_trauma",
+  "name": "Abusive head trauma",
+  "hyTerms": [
+    "CT of the head, then MRI",
+    "Skeletal X-ray survey, repeated after about two weeks",
+    "Eye examination with wide pupils",
+    "Clotting, full blood count and metabolic screen",
+    "Accidental injury",
+    "Bleeding disorder",
+    "Glutaric aciduria type 1",
+    "Meningitis or sepsis",
+    "Airway, breathing, seizure and pressure care",
+    "Neurosurgery",
+    "Report to child protection",
+    "Record words and injuries exactly; take photographs",
+    "Check brothers and sisters"
+  ],
+  "aliases": [
+    "shaken baby syndrome",
+    "shaken impact syndrome",
+    "non-accidental head injury"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Trauma",
+  "specialty": "Paediatrics / Safeguarding",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Shaken Baby Syndrome (Abusive Head Trauma). Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Infant with drowsiness, vomiting, seizures or pauses in breathing and no clear history",
+      "Bruises in a baby who cannot yet crawl",
+      "Subdural blood, retinal bleeding and rib fractures"
+    ],
+    "pathophysiology": "Shaking or impact tears small veins and stops breathing. Crying is a common trigger.",
+    "additionalDifferentials": [
+      "Accidental injury",
+      "Bleeding disorder",
+      "Glutaric aciduria type 1",
+      "Meningitis or sepsis"
+    ],
+    "additionalInvestigations": [
+      "CT of the head, then MRI: Subdural blood, swelling",
+      "Skeletal X-ray survey, repeated after about two weeks: Hidden fractures",
+      "Eye examination with wide pupils: Retinal bleeding",
+      "Clotting, full blood count and metabolic screen: Mimics"
+    ],
+    "redFlags": [
+      "Bulging soft spot, seizure or apnoea",
+      "Story that changes or does not fit the injury"
+    ],
+    "prognosis": "About 1 in 4 die. Many survivors have lasting disability.",
+    "pitfalls": [
+      "Labelling it a stomach bug",
+      "Sending the baby home before a safeguarding plan"
+    ],
+    "management": [
+      "Airway, breathing, seizure and pressure care",
+      "Neurosurgery: Large subdural",
+      "Report to child protection: Required by law in many places",
+      "Record words and injuries exactly; take photographs",
+      "Check brothers and sisters"
+    ],
+    "references": [
+      "Shaken Baby Syndrome (Abusive Head Trauma). Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/13779-shaken-baby-syndrome"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Shaken Baby Syndrome (Abusive Head Trauma). Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/13779-shaken-baby-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "abusive_head_trauma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of the head, then MRI",
+          "cells": [
+            {
+              "text": "Subdural blood, swelling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

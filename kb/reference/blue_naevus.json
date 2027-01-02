@@ -1,0 +1,134 @@
+{
+  "id": "blue_naevus",
+  "name": "Blue naevus",
+  "hyTerms": [
+    "Dermoscopy",
+    "Full removal for histology",
+    "Melanoma",
+    "Venous lake",
+    "Dermatofibroma",
+    "Kaposi sarcoma",
+    "Tattoo",
+    "Leave alone",
+    "Remove"
+  ],
+  "aliases": [
+    "blue nevus",
+    "dermal melanocytoma"
+  ],
+  "class": "neoplastic",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Blue naevus. DermNet, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small smooth blue-grey or blue-black bump that has not changed for years",
+      "Hands, feet, buttocks, scalp or face"
+    ],
+    "pathophysiology": "Pigment cells deep in the skin look blue because of how light scatters.",
+    "additionalDifferentials": [
+      "Melanoma",
+      "Venous lake",
+      "Dermatofibroma",
+      "Kaposi sarcoma",
+      "Tattoo"
+    ],
+    "additionalInvestigations": [
+      "Dermoscopy: Even steel-blue, no structure",
+      "Full removal for histology: New, over 1 cm, changing or unsure"
+    ],
+    "redFlags": [
+      "New or growing blue lump in an adult: nodular melanoma"
+    ],
+    "prognosis": "Harmless. The cellular kind very rarely turns into cancer.",
+    "pitfalls": [
+      "Watching a changing blue lump"
+    ],
+    "management": [
+      "Leave alone: Stable and typical",
+      "Remove: Scalp, large, changing or wanted"
+    ],
+    "references": [
+      "Blue naevus. DermNet, 2025. https://dermnetnz.org/topics/blue-naevus"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Blue naevus. DermNet, 2025",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/blue-naevus"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "blue_naevus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dermoscopy",
+          "cells": [
+            {
+              "text": "Even steel-blue, no structure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full removal for histology",
+          "cells": [
+            {
+              "text": "New, over 1 cm, changing or unsure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "blue_naevus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leave alone",
+          "cells": [
+            {
+              "text": "Stable and typical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove",
+          "cells": [
+            {
+              "text": "Scalp, large, changing or wanted"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

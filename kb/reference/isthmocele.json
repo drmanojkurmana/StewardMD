@@ -1,0 +1,147 @@
+{
+  "id": "isthmocele",
+  "name": "Caesarean scar defect",
+  "hyTerms": [
+    "Transvaginal ultrasound or saline scan",
+    "Hysteroscopy",
+    "Endometrial polyp",
+    "Adenomyosis",
+    "Fibroid",
+    "Cervical cancer",
+    "No treatment",
+    "Hormone treatment",
+    "Hysteroscopic or laparoscopic repair",
+    "Early scan in the next pregnancy"
+  ],
+  "aliases": [
+    "isthmocele",
+    "uterine niche",
+    "cesarean scar defect"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Isthmocele (Cesarean Scar Defect). Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Spotting for days after a period in someone with a past caesarean",
+      "Pelvic pain, pain with sex or trouble conceiving",
+      "Many have no symptoms"
+    ],
+    "pathophysiology": "The caesarean cut heals with a dent that holds blood. Risk is higher with several caesareans, low cuts, obesity and diabetes.",
+    "additionalDifferentials": [
+      "Endometrial polyp",
+      "Adenomyosis",
+      "Fibroid",
+      "Cervical cancer"
+    ],
+    "additionalInvestigations": [
+      "Transvaginal ultrasound or saline scan: Dent at the scar",
+      "Hysteroscopy: Confirms and can treat"
+    ],
+    "redFlags": [
+      "Positive pregnancy test with bleeding: scar pregnancy"
+    ],
+    "prognosis": "Does not close by itself. Repair often helps symptoms.",
+    "pitfalls": [
+      "No cervical or endometrial check for irregular bleeding"
+    ],
+    "management": [
+      "No treatment: No symptoms",
+      "Hormone treatment: Controls bleeding but not the dent",
+      "Hysteroscopic or laparoscopic repair: Symptoms or infertility",
+      "Early scan in the next pregnancy: Scar pregnancy or accreta"
+    ],
+    "references": [
+      "Isthmocele (Cesarean Scar Defect). Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/23351-cesarean-scar-defect"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Isthmocele (Cesarean Scar Defect). Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/23351-cesarean-scar-defect"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "isthmocele-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Transvaginal ultrasound or saline scan",
+          "cells": [
+            {
+              "text": "Dent at the scar"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hysteroscopy",
+          "cells": [
+            {
+              "text": "Confirms and can treat"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "isthmocele-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "No symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hormone treatment",
+          "cells": [
+            {
+              "text": "Controls bleeding but not the dent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hysteroscopic or laparoscopic repair",
+          "cells": [
+            {
+              "text": "Symptoms or infertility"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

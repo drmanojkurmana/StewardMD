@@ -1,0 +1,99 @@
+{
+  "id": "pectus_carinatum",
+  "name": "Pectus carinatum",
+  "hyTerms": [
+    "Chest X-ray, front and side",
+    "Look for Marfan signs; echocardiogram if present",
+    "CT",
+    "Pectus excavatum",
+    "Rickets",
+    "Poland syndrome",
+    "Explain and support",
+    "Chest brace",
+    "Surgery"
+  ],
+  "aliases": [
+    "pigeon chest"
+  ],
+  "class": "non_infective",
+  "system": "Thoracic / Paediatrics",
+  "specialty": "Paediatric Surgery / Thoracic Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pectus Carinatum. Cleveland Clinic, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Breastbone sticks out and grows clearer in the teenage growth spurt",
+      "Commoner in boys",
+      "Usually no breathing trouble"
+    ],
+    "pathophysiology": "Rib cartilage grows too much. Seen with Marfan and Noonan syndromes.",
+    "additionalDifferentials": [
+      "Pectus excavatum",
+      "Rickets",
+      "Poland syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chest X-ray, front and side",
+      "Look for Marfan signs; echocardiogram if present",
+      "CT: Before surgery"
+    ],
+    "redFlags": [
+      "Tall with long fingers, lens or heart signs: Marfan syndrome"
+    ],
+    "prognosis": "Harmless to life span. Bracing works well while still growing.",
+    "pitfalls": [
+      "Waiting until growth ends, when a brace works less well",
+      "Ignoring distress about looks"
+    ],
+    "management": [
+      "Explain and support",
+      "Chest brace: Growing and flexible chest",
+      "Surgery: Stiff or severe"
+    ],
+    "references": [
+      "Pectus Carinatum. Cleveland Clinic, 2023. https://my.clevelandclinic.org/health/diseases/15790-pectus-carinatum"
+    ],
+    "crossLinks": [
+      "pectus_excavatum"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pectus Carinatum. Cleveland Clinic, 2023",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/15790-pectus-carinatum"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pectus_carinatum-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

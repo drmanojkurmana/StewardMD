@@ -1,0 +1,114 @@
+{
+  "id": "acne_fulminans",
+  "name": "Acne fulminans",
+  "hyTerms": [
+    "Full blood count, ESR and CRP",
+    "X-ray or MRI of sore bones",
+    "Blood culture",
+    "Acne conglobata",
+    "Pyoderma gangrenosum",
+    "Sepsis",
+    "SAPHO syndrome",
+    "Urgent dermatology",
+    "Oral steroid first, then slow low-start isotretinoin",
+    "Stop anabolic steroids",
+    "Wound care and pain relief",
+    "Dapsone, ciclosporin or infliximab"
+  ],
+  "aliases": [
+    "acute febrile ulcerative acne"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acne fulminans. DermNet, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Teenage boy with sudden painful bleeding ulcers on chest and back",
+      "Fever, joint and bone pain, weight loss",
+      "Can follow the start of isotretinoin, or anabolic steroids"
+    ],
+    "pathophysiology": "Severe immune reaction to acne bacteria with high androgen levels.",
+    "additionalDifferentials": [
+      "Acne conglobata",
+      "Pyoderma gangrenosum",
+      "Sepsis",
+      "SAPHO syndrome"
+    ],
+    "additionalInvestigations": [
+      "Full blood count, ESR and CRP: High white cells, anaemia",
+      "X-ray or MRI of sore bones: Sterile bone lesions",
+      "Blood culture: Fever"
+    ],
+    "redFlags": [
+      "High fever, very unwell or cannot walk from pain"
+    ],
+    "prognosis": "Settles with treatment, but scars.",
+    "pitfalls": [
+      "Raising isotretinoin when it flares",
+      "Treating with antibiotics alone"
+    ],
+    "management": [
+      "Urgent dermatology",
+      "Oral steroid first, then slow low-start isotretinoin",
+      "Stop anabolic steroids",
+      "Wound care and pain relief",
+      "Dapsone, ciclosporin or infliximab: Resistant"
+    ],
+    "references": [
+      "Acne fulminans. DermNet, 2024. https://dermnetnz.org/topics/acne-fulminans"
+    ],
+    "crossLinks": [
+      "acne_vulgaris"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acne fulminans. DermNet, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/acne-fulminans"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acne_fulminans-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count, ESR and CRP",
+          "cells": [
+            {
+              "text": "High white cells, anaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-ray or MRI of sore bones",
+          "cells": [
+            {
+              "text": "Sterile bone lesions"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

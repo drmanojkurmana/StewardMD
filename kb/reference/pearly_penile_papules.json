@@ -1,0 +1,112 @@
+{
+  "id": "pearly_penile_papules",
+  "name": "Pearly penile papules",
+  "hyTerms": [
+    "Look; dermatoscope if unsure",
+    "Genital warts",
+    "Molluscum contagiosum",
+    "Fordyce spots",
+    "Explain that it is normal",
+    "Laser or freezing"
+  ],
+  "aliases": [
+    "hirsuties coronae glandis",
+    "hirsutoid papillomas"
+  ],
+  "class": "non_infective",
+  "system": "Genitourinary / Dermatology",
+  "specialty": "Dermatology / Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pearly Penile Papules. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rows of tiny smooth skin-coloured bumps round the rim of the glans",
+      "Painless, and seen in teenagers and young men",
+      "Normal, and not caught through sex"
+    ],
+    "pathophysiology": "Small harmless growths of normal tissue.",
+    "additionalDifferentials": [
+      "Genital warts",
+      "Molluscum contagiosum",
+      "Fordyce spots"
+    ],
+    "additionalInvestigations": [
+      "Look; dermatoscope if unsure: Even rows, no warty surface"
+    ],
+    "redFlags": [
+      "Sore, ulcer, bleeding or growing lump: another cause"
+    ],
+    "prognosis": "Harmless. They tend to fade with age.",
+    "pitfalls": [
+      "Treating as warts",
+      "Home acids or cutting"
+    ],
+    "management": [
+      "Explain that it is normal",
+      "Laser or freezing: Only if distressing"
+    ],
+    "references": [
+      "Pearly Penile Papules. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/23936-pearly-penile-papules"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pearly Penile Papules. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/23936-pearly-penile-papules"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pearly_penile_papules-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look; dermatoscope if unsure",
+          "cells": [
+            {
+              "text": "Even rows, no warty surface"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pearly_penile_papules-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Laser or freezing",
+          "cells": [
+            {
+              "text": "Only if distressing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

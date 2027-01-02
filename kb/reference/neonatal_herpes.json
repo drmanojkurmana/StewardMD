@@ -1,0 +1,118 @@
+{
+  "id": "neonatal_herpes",
+  "name": "Neonatal herpes simplex infection",
+  "hyTerms": [
+    "PCR of blood and CSF",
+    "Swabs of eye, mouth, throat, anus and blisters",
+    "Liver enzymes and clotting",
+    "MRI brain and EEG",
+    "Eye examination",
+    "Bacterial sepsis",
+    "Enterovirus infection",
+    "Erythema toxicum",
+    "Metabolic disease",
+    "IV aciclovir at once",
+    "Longer course for brain or widespread disease",
+    "Oral aciclovir for months afterwards",
+    "Development, eye and hearing follow-up",
+    "Caesarean for active sores in labour"
+  ],
+  "aliases": [
+    "neonatal HSV"
+  ],
+  "class": "infective",
+  "system": "Paediatrics / Infectious Diseases",
+  "specialty": "Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Neonatal Herpes. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Ill baby in the first four weeks with blisters, seizures or a sepsis picture",
+      "Up to half have no skin blisters",
+      "Liver failure with clotting trouble is a clue to widespread infection"
+    ],
+    "pathophysiology": "Caught during birth, above all when the mother has a first infection late in pregnancy.",
+    "additionalDifferentials": [
+      "Bacterial sepsis",
+      "Enterovirus infection",
+      "Erythema toxicum",
+      "Metabolic disease"
+    ],
+    "additionalInvestigations": [
+      "PCR of blood and CSF: Do in all",
+      "Swabs of eye, mouth, throat, anus and blisters",
+      "Liver enzymes and clotting: Widespread infection",
+      "MRI brain and EEG: Brain infection",
+      "Eye examination"
+    ],
+    "redFlags": [
+      "Seizure, apnoea, bleeding or shock"
+    ],
+    "prognosis": "Skin-only disease does well with early treatment. Brain and widespread disease can kill or disable.",
+    "pitfalls": [
+      "Waiting for blisters or for the PCR before treating",
+      "Relying on a mother's history: most report none"
+    ],
+    "management": [
+      "IV aciclovir at once: On suspicion",
+      "Longer course for brain or widespread disease",
+      "Oral aciclovir for months afterwards: Prevents relapse",
+      "Development, eye and hearing follow-up",
+      "Caesarean for active sores in labour: Prevention"
+    ],
+    "references": [
+      "Neonatal Herpes. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/neonatal-herpes-simplex"
+    ],
+    "crossLinks": [
+      "herpes_simplex"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Neonatal Herpes. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/neonatal-herpes-simplex"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neonatal_herpes-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral aciclovir for months afterwards",
+          "cells": [
+            {
+              "text": "Prevents relapse"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Caesarean for active sores in labour",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

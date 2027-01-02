@@ -1,0 +1,108 @@
+{
+  "id": "femoral_shaft_fracture",
+  "name": "Femoral shaft fracture",
+  "hyTerms": [
+    "X-ray of pelvis, hip, femur and knee",
+    "Trauma assessment and CT",
+    "Blood group and count",
+    "Foot pulses",
+    "Hip fracture",
+    "Distal femur fracture",
+    "Pathological fracture",
+    "Resuscitate and splint or apply traction",
+    "Nerve block for pain",
+    "Early nail fixation",
+    "Traction, cast or flexible nails",
+    "Clot prevention and rehabilitation"
+  ],
+  "aliases": [
+    "broken thigh bone",
+    "femur fracture"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Trauma & Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Femur Fracture. Cleveland Clinic, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe thigh pain, swelling, shortening and deformity after major force",
+      "Can hide over a litre of blood",
+      "Little force suggests weak bone, tumour or long bisphosphonate use"
+    ],
+    "pathophysiology": "The strongest bone needs major force, so look for other injuries.",
+    "additionalDifferentials": [
+      "Hip fracture",
+      "Distal femur fracture",
+      "Pathological fracture"
+    ],
+    "additionalInvestigations": [
+      "X-ray of pelvis, hip, femur and knee: Hip fracture can go with it",
+      "Trauma assessment and CT: High energy",
+      "Blood group and count: Blood loss",
+      "Foot pulses: Artery injury"
+    ],
+    "redFlags": [
+      "Shock",
+      "Breathlessness, confusion and spots: fat embolism",
+      "Cold foot"
+    ],
+    "prognosis": "Full recovery can take up to a year.",
+    "pitfalls": [
+      "Missing a hip fracture on the same side",
+      "Not considering abuse in a child who cannot walk yet"
+    ],
+    "management": [
+      "Resuscitate and splint or apply traction",
+      "Nerve block for pain",
+      "Early nail fixation: Most adults",
+      "Traction, cast or flexible nails: Children, by age",
+      "Clot prevention and rehabilitation"
+    ],
+    "references": [
+      "Femur Fracture. Cleveland Clinic, 2026. https://my.clevelandclinic.org/health/diseases/22299-broken-femur"
+    ],
+    "crossLinks": [
+      "fat_embolism_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Femur Fracture. Cleveland Clinic, 2026",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22299-broken-femur"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "femoral_shaft_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early nail fixation",
+          "cells": [
+            {
+              "text": "Most adults"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

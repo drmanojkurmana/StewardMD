@@ -1,0 +1,109 @@
+{
+  "id": "tibial_fracture",
+  "name": "Tibial fracture",
+  "hyTerms": [
+    "X-rays of the whole bone, knee and ankle",
+    "CT",
+    "Pulse and nerve check",
+    "Compartment pressure",
+    "Knee ligament injury",
+    "Stress fracture",
+    "Compartment syndrome",
+    "Pain relief, splint and raise",
+    "Antibiotics, tetanus cover and wash-out",
+    "Cast",
+    "Nail, plate or external frame",
+    "Urgent fasciotomy",
+    "Physiotherapy"
+  ],
+  "aliases": [
+    "shinbone fracture",
+    "tibial shaft fracture",
+    "tibial plateau fracture",
+    "broken tibia"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Trauma & Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tibia Fracture. Cleveland Clinic, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pain, swelling and cannot walk after a fall, crash or sport",
+      "Shaft: often open, as the bone lies just under skin",
+      "Plateau: swollen knee after a blow to its side"
+    ],
+    "pathophysiology": "High energy breaks it in the young. A small fall can do it in weak bone.",
+    "additionalDifferentials": [
+      "Knee ligament injury",
+      "Stress fracture",
+      "Compartment syndrome"
+    ],
+    "additionalInvestigations": [
+      "X-rays of the whole bone, knee and ankle",
+      "CT: Plateau or joint involved",
+      "Pulse and nerve check: Before and after moving the limb",
+      "Compartment pressure: Unconscious or unclear"
+    ],
+    "redFlags": [
+      "Pain out of proportion or on stretching toes: compartment syndrome",
+      "Open wound",
+      "Cold or pulseless foot"
+    ],
+    "prognosis": "Healing often takes four to six months.",
+    "pitfalls": [
+      "Waiting for lost pulses before acting on compartment syndrome"
+    ],
+    "management": [
+      "Pain relief, splint and raise",
+      "Antibiotics, tetanus cover and wash-out: Open fracture",
+      "Cast: Stable and not displaced",
+      "Nail, plate or external frame: Unstable or open",
+      "Urgent fasciotomy: Compartment syndrome",
+      "Physiotherapy"
+    ],
+    "references": [
+      "Tibia Fracture. Cleveland Clinic, 2025. https://my.clevelandclinic.org/health/diseases/tibia-fracture-broken-tibia"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tibia Fracture. Cleveland Clinic, 2025",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/tibia-fracture-broken-tibia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tibial_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Plateau or joint involved"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

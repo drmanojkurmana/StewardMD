@@ -1,0 +1,138 @@
+{
+  "id": "asteatotic_eczema",
+  "name": "Asteatotic eczema",
+  "hyTerms": [
+    "Examination",
+    "Thyroid function",
+    "Full blood count, weight and medicine review",
+    "Stasis dermatitis",
+    "Ichthyosis",
+    "Scabies",
+    "Mycosis fungoides",
+    "Thick emollient several times a day",
+    "Short lukewarm washes, soap substitute",
+    "Mild to moderate steroid ointment"
+  ],
+  "aliases": [
+    "eczema craquele",
+    "xerotic eczema"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Asteatotic eczema. DermNet, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dry cracked skin like crazy paving on the shins of an older person",
+      "Worse in winter and with much soap and hot water"
+    ],
+    "pathophysiology": "Skin loses water and oil, so the surface splits.",
+    "additionalDifferentials": [
+      "Stasis dermatitis",
+      "Ichthyosis",
+      "Scabies",
+      "Mycosis fungoides"
+    ],
+    "additionalInvestigations": [
+      "Examination: Enough for most",
+      "Thyroid function: Signs of low thyroid",
+      "Full blood count, weight and medicine review: Widespread or sudden: lymphoma, diuretics"
+    ],
+    "redFlags": [
+      "Sudden, widespread or with weight loss",
+      "Spreading redness: cellulitis"
+    ],
+    "prognosis": "Good with skin care, but it comes back.",
+    "pitfalls": [
+      "Antibiotics for red shins on both legs",
+      "Missing scabies in a care home"
+    ],
+    "management": [
+      "Thick emollient several times a day",
+      "Short lukewarm washes, soap substitute",
+      "Mild to moderate steroid ointment: Red, itchy areas for a short time"
+    ],
+    "references": [
+      "Asteatotic eczema. DermNet, 2023. https://dermnetnz.org/topics/asteatotic-eczema"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Asteatotic eczema. DermNet, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/asteatotic-eczema"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "asteatotic_eczema-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Enough for most"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function",
+          "cells": [
+            {
+              "text": "Signs of low thyroid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count, weight and medicine review",
+          "cells": [
+            {
+              "text": "Widespread or sudden: lymphoma, diuretics"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "asteatotic_eczema-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Mild to moderate steroid ointment",
+          "cells": [
+            {
+              "text": "Red, itchy areas for a short time"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
