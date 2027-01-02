@@ -30,6 +30,9 @@ window.__more = function (opt) {
         if (tn) break; }
     }
   }
+  // bright slab on a dark screen
+  const darkOn = /\b(v3-)?dark\b/.test(document.body.className); const L = (q) => (.2126 * q[0] + .7152 * q[1] + .0722 * q[2]) / 255;
+  if (darkOn) for (const [e, { r, c }] of info) { const q = rgba(c.backgroundColor); let g = 0; if (c.backgroundImage.includes('gradient')) { const m = c.backgroundImage.match(/rgba?\([^)]+\)|color\(srgb[^)]+\)/g) || []; const z = m.map(rgba).filter((v) => v[3] > .7); g = z.length && z.length === m.length ? Math.min(...z.map(L)) : 0; } const hit = (q[3] > .8 && L(q) > .74) || g > .74; if (!hit || r.width < 150 || r.height < 34 || !vis(e) || /IMG|CANVAS|IFRAME|VIDEO|BUTTON|INPUT/.test(e.tagName) || !(e.innerText || '').trim() || e.closest('button,[class*=paper],[class*=sheet-pg]')) continue; if (seen(e, r)) add('lightdark', lab(e) + ' ' + (g > .74 ? 'gradient' : c.backgroundColor)); }
   // 3. siblings: touching cards, uneven tiles
   const parents = new Set(); for (const e of info.keys()) if (e.parentElement) parents.add(e.parentElement);
   for (const p of parents) {

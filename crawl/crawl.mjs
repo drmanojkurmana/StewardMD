@@ -264,7 +264,7 @@ async function capture(page, act, path, errs, info) {
   report.push(rec); return rec;
 }
 // Chrome can hold back the answer to a touch for as long as no new frame is drawn, so the answer is not waited for.
-async function tap(c, a) { c.send('Input.dispatchTouchEvent', a).catch(() => {}); await new Promise((r) => setTimeout(r, 14)); }
+async function tap(c, a) { const p = c.send('Input.dispatchTouchEvent', a).catch(() => {}); await Promise.race([p, new Promise((r) => setTimeout(r, WORKERS === 1 ? 500 : 14))]); }
 async function extra(page, rec, grab) {
   const root = async () => { const s = await page.evaluate(STATE).catch(() => null); return s ? s.root : ''; };
   // sliders: a finger drags each one a third of its length
