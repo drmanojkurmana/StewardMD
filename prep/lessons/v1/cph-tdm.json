@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-tdm",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Therapeutic drug monitoring and narrow-index drugs",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Aminoglycoside level timing.** Aminoglycoside monitoring depends entirely on regimen and sampling time: once-daily regimens use timed levels and nomograms, while traditional dosing uses peak and trough. A level without dose and sample times is uninterpretable. Confirm timing, renal function, weight, indication and interacting nephrotoxins, and seek microbiology or pharmacy advice before adjusting. Lithium is renally cleared and reabsorbed with sodium, so dehydration, sodium depletion, renal impairment and drugs reducing glomerular filtration or increasing proximal reabsorption raise levels.",
+   "say": "Aminoglycoside level timing. Aminoglycoside monitoring depends entirely on regimen and sampling time: once-daily regimens use timed levels and nomograms, while traditional dosing uses peak and trough. A level without dose and sample times is uninterpretable. Confirm timing, renal function, weight, indication and interacting nephrotoxins, and seek microbiology or pharmacy advice before adjusting. Lithium is renally cleared and reabsorbed with sodium, so dehydration, sodium depletion, renal impairment and drugs reducing glomerular filtration or increasing proximal reabsorption raise levels.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Aminoglycoside level timing",
+      "Check sampling time against the local nomogram; peak timing differs by regimen"
+     ],
+     [
+      "Lithium toxicity precipitants",
+      "Dehydration, renal impairment, NSAIDs, thiazides and ACE inhibitors"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Free phenytoin in hypoalbuminaemia.** Phenytoin is highly albumin bound, so hypoalbuminaemia, uraemia and pregnancy increase free active fraction while total level may look reassuring. Free level measurement, or a validated correction equation with caution, plus clinical signs guides dosing. Saturable metabolism means small dose changes can produce large concentration changes near saturation. Ciclosporin and tacrolimus have narrow therapeutic indices, variable absorption and metabolism, and serious toxicity or rejection at extremes, so trough levels guide dosing.",
+   "say": "Free phenytoin in hypoalbuminaemia. Phenytoin is highly albumin bound, so hypoalbuminaemia, uraemia and pregnancy increase free active fraction while total level may look reassuring. Free level measurement, or a validated correction equation with caution, plus clinical signs guides dosing. Saturable metabolism means small dose changes can produce large concentration changes near saturation. Ciclosporin and tacrolimus have narrow therapeutic indices, variable absorption and metabolism, and serious toxicity or rejection at extremes, so trough levels guide dosing.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Free phenytoin in hypoalbuminaemia",
+      "Free (unbound) phenytoin concentration, or albumin-corrected estimate"
+     ],
+     [
+      "Indications for TDM",
+      "Ciclosporin after organ transplantation with variable absorption"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Digoxin Fab treatment.** Life-threatening arrhythmia, hyperkalaemia or massive ingestion in digoxin toxicity warrants digoxin-specific Fab fragments, which bind free digoxin and reverse toxicity. Correct potassium and magnesium carefully, stop digoxin and interacting drugs, and monitor in a critical care setting. Dialysis removes little digoxin because of large volume of distribution and tissue binding. Modern vancomycin practice for serious MRSA infection favours area-under-the-curve guided dosing, with Bayesian or two-level methods, alongside creatinine, weight, infusion rate and nephrotoxin review.",
+   "say": "Digoxin Fab treatment. Life-threatening arrhythmia, hyperkalaemia or massive ingestion in digoxin toxicity warrants digoxin-specific Fab fragments, which bind free digoxin and reverse toxicity. Correct potassium and magnesium carefully, stop digoxin and interacting drugs, and monitor in a critical care setting. Dialysis removes little digoxin because of large volume of distribution and tissue binding. Modern vancomycin practice for serious MRSA infection favours area-under-the-curve guided dosing, with Bayesian or two-level methods, alongside creatinine, weight, infusion rate and nephrotoxin review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Digoxin Fab treatment",
+      "Digoxin-specific antibody fragments with electrolyte correction and monitoring"
+     ],
+     [
+      "Vancomycin AUC monitoring",
+      "AUC-guided dosing with pharmacy input, renal monitoring and infusion review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Valproate hyperammonaemia.** Valproate can impair urea cycle function and carnitine metabolism, causing hyperammonaemic encephalopathy even at therapeutic concentrations, especially with polytherapy, urea cycle disorders or carnitine deficiency. Check ammonia, liver function and acid-base status, stop or review valproate with specialists, and consider carnitine and ammonia-lowering therapy in severe cases. Trough sampling just before the next dose at steady state gives reproducible minimum concentration for drugs such as lithium, tacrolimus and many anticonvulsants.",
+   "say": "Valproate hyperammonaemia. Valproate can impair urea cycle function and carnitine metabolism, causing hyperammonaemic encephalopathy even at therapeutic concentrations, especially with polytherapy, urea cycle disorders or carnitine deficiency. Check ammonia, liver function and acid-base status, stop or review valproate with specialists, and consider carnitine and ammonia-lowering therapy in severe cases. Trough sampling just before the next dose at steady state gives reproducible minimum concentration for drugs such as lithium, tacrolimus and many anticonvulsants.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Valproate hyperammonaemia",
+      "Valproate toxicity can occur with hyperammonaemia despite therapeutic level"
+     ],
+     [
+      "Trough sampling timing",
+      "Immediately before the next dose, after several half-lives of stable dosing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carbamazepine epoxide metabolite.** Carbamazepine is converted to carbamazepine-10,11-epoxide, an active metabolite that contributes to efficacy and neurotoxicity, and valproate can inhibit epoxide hydrolase raising epoxide levels. Hyponatraemia from SIADH-like effect also occurs. Clinical assessment, sodium, adherence and interacting drugs matter alongside the parent drug level. After a single acute paracetamol ingestion, a level taken at or after four hours is plotted on the treatment nomogram to decide N-acetylcysteine, which is most effective early.",
+   "say": "Carbamazepine epoxide metabolite. Carbamazepine is converted to carbamazepine-10,11-epoxide, an active metabolite that contributes to efficacy and neurotoxicity, and valproate can inhibit epoxide hydrolase raising epoxide levels. Hyponatraemia from SIADH-like effect also occurs. Clinical assessment, sodium, adherence and interacting drugs matter alongside the parent drug level. After a single acute paracetamol ingestion, a level taken at or after four hours is plotted on the treatment nomogram to decide N-acetylcysteine, which is most effective early.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Carbamazepine epoxide metabolite",
+      "Carbamazepine-10,11-epoxide, increased by some interacting drugs"
+     ],
+     [
+      "Paracetamol nomogram",
+      "Plot timed level against the treatment nomogram for single acute ingestion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Effect monitoring versus levels.** Warfarin response varies with vitamin K intake, CYP2C9 and VKORC1 genotype, interacting drugs, illness and adherence, so the pharmacodynamic endpoint INR guides dosing. Drug concentration would not capture clotting factor depletion or sensitivity. Similar effect monitoring applies to glucose for insulin and blood pressure for antihypertensives, rather than drug levels. High-dose methotrexate protocols use pre-hydration, urine alkalinisation, timed methotrexate levels and leucovorin rescue adjusted to clearance, because crystalluria and renal injury delay elimination and worsen marrow and mucosal toxicity.",
+   "say": "Effect monitoring versus levels. Warfarin response varies with vitamin K intake, CYP2C9 and VKORC1 genotype, interacting drugs, illness and adherence, so the pharmacodynamic endpoint INR guides dosing. Drug concentration would not capture clotting factor depletion or sensitivity. Similar effect monitoring applies to glucose for insulin and blood pressure for antihypertensives, rather than drug levels. High-dose methotrexate protocols use pre-hydration, urine alkalinisation, timed methotrexate levels and leucovorin rescue adjusted to clearance, because crystalluria and renal injury delay elimination and worsen marrow and mucosal toxicity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Effect monitoring versus levels",
+      "INR measures pharmacodynamic effect integrating dose, diet, interactions and sensitivity"
+     ],
+     [
+      "High-dose methotrexate monitoring",
+      "Leucovorin rescue guided by methotrexate levels, hydration and urine alkalinisation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Theophylline toxicity management.** Theophylline toxicity causes nausea, tremor, tachyarrhythmia and seizures, with risk rising above about 20 mg/L, especially with CYP1A2 inhibitors. Withhold the drug, monitor ECG and electrolytes, treat arrhythmia and seizures with specialist toxicology input, and consider activated charcoal or dialysis in severe poisoning according to timing and severity. Bayesian forecasting uses a population pharmacokinetic model, patient characteristics such as weight and renal function, dosing history and one or more measured concentrations to estimate individual clearance and area under the curve.",
+   "say": "Theophylline toxicity management. Theophylline toxicity causes nausea, tremor, tachyarrhythmia and seizures, with risk rising above about 20 mg/L, especially with CYP1A2 inhibitors. Withhold the drug, monitor ECG and electrolytes, treat arrhythmia and seizures with specialist toxicology input, and consider activated charcoal or dialysis in severe poisoning according to timing and severity. Bayesian forecasting uses a population pharmacokinetic model, patient characteristics such as weight and renal function, dosing history and one or more measured concentrations to estimate individual clearance and area under the curve.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Theophylline toxicity management",
+      "Withhold theophylline, cardiac monitoring, correct electrolytes, toxicology advice"
+     ],
+     [
+      "Bayesian TDM",
+      "It combines population pharmacokinetics with patient covariates and measured levels"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Azole tacrolimus interaction.** Voriconazole strongly inhibits CYP3A metabolism of tacrolimus and ciclosporin, requiring pre-emptive dose reduction and close level monitoring when azole antifungals start or stop. Toxicity includes nephrotoxicity, tremor, hyperkalaemia and hyperglycaemia. Transplant and microbiology teams should coordinate antifungal choice, immunosuppressant dose and monitoring frequency. Aminoglycoside nephrotoxicity and ototoxicity relate to trough exposure, duration, renal impairment, age and concurrent nephrotoxins or loop diuretics.",
+   "say": "Azole tacrolimus interaction. Voriconazole strongly inhibits CYP3A metabolism of tacrolimus and ciclosporin, requiring pre-emptive dose reduction and close level monitoring when azole antifungals start or stop. Toxicity includes nephrotoxicity, tremor, hyperkalaemia and hyperglycaemia. Transplant and microbiology teams should coordinate antifungal choice, immunosuppressant dose and monitoring frequency. Aminoglycoside nephrotoxicity and ototoxicity relate to trough exposure, duration, renal impairment, age and concurrent nephrotoxins or loop diuretics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Azole tacrolimus interaction",
+      "CYP3A inhibition raising tacrolimus; urgent transplant advice and dose reduction"
+     ],
+     [
+      "Aminoglycoside toxicity risk",
+      "High trough levels with renal impairment and concurrent loop diuretic use"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary",
+  "Goodman and Gilman's The Pharmacological Basis of Therapeutics"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

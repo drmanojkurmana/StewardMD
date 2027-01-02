@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "ans-general-agents",
+ "subject": "plab-anaesthesia",
+ "title": "Induction, volatile and intravenous anaesthetic agents",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Induction agent choice.** Propofol gives smooth rapid induction and antiemetic effect but vasodilates and depresses myocardium, needing dose reduction in elderly, hypovolaemia and cardiac failure. **Ketamine** preserves circulation and bronchodilates for shock and asthma. Etomidate is haemodynamically stable but suppresses adrenal steroid synthesis. Thiopental reduces cerebral metabolism for raised intracranial pressure but precipitates porphyria and hypotension.",
+   "say": "Induction agent choice. Propofol gives smooth rapid induction and antiemetic effect but vasodilates and depresses myocardium, needing dose reduction in elderly, hypovolaemia and cardiac failure. Ketamine preserves circulation and bronchodilates for shock and asthma. Etomidate is haemodynamically stable but suppresses adrenal steroid synthesis. Thiopental reduces cerebral metabolism for raised intracranial pressure but precipitates porphyria and hypotension.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Propofol",
+      "Smooth, hypotension"
+     ],
+     [
+      "Ketamine",
+      "Shock, asthma"
+     ],
+     [
+      "Etomidate",
+      "Stable, adrenal suppression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**GABA and NMDA mechanisms.** Propofol, etomidate, thiopental and benzodiazepines enhance **GABA-A** inhibitory chloride influx causing unconsciousness. Ketamine antagonises NMDA glutamate receptors producing dissociative anaesthesia with preserved airway reflexes relatively, analgesia, bronchodilation, but emergence phenomena, increased secretions and sympathetic stimulation. Opioids act at mu receptors for analgesia, not reliable unconsciousness alone at safe doses.",
+   "say": "GABA and NMDA mechanisms. Propofol, etomidate, thiopental and benzodiazepines enhance GABA-A inhibitory chloride influx causing unconsciousness. Ketamine antagonises NMDA glutamate receptors producing dissociative anaesthesia with preserved airway reflexes relatively, analgesia, bronchodilation, but emergence phenomena, increased secretions and sympathetic stimulation. Opioids act at mu receptors for analgesia, not reliable unconsciousness alone at safe doses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "GABA-A",
+      "Propofol, thiopental, etomidate"
+     ],
+     [
+      "NMDA",
+      "Ketamine dissociation"
+     ],
+     [
+      "Mu",
+      "Opioid analgesia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Volatile potency and MAC.** **MAC** is alveolar concentration preventing movement to incision in 50 percent of patients; lower MAC means greater potency. Age, pregnancy, opioids and hypothermia reduce MAC. Sevoflurane is non-pungent for inhalational induction, desflurane low solubility gives rapid emergence but airway irritation and sympathetic stimulation, isoflurane is pungent and slower. Volatiles vasodilate, depress myocardium and relax uterus dose-dependently.",
+   "say": "Volatile potency and MAC. MAC is alveolar concentration preventing movement to incision in 50 percent of patients; lower MAC means greater potency. Age, pregnancy, opioids and hypothermia reduce MAC. Sevoflurane is non-pungent for inhalational induction, desflurane low solubility gives rapid emergence but airway irritation and sympathetic stimulation, isoflurane is pungent and slower. Volatiles vasodilate, depress myocardium and relax uterus dose-dependently.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "MAC",
+      "50 percent movement response"
+     ],
+     [
+      "Sevoflurane",
+      "Smooth induction"
+     ],
+     [
+      "Desflurane",
+      "Fast, pungent, sympathetic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malignant hyperthermia.** Volatile agents and suxamethonium trigger **malignant hyperthermia** in susceptible patients, causing hypercapnia, rigidity, hyperthermia, acidosis and rhabdomyolysis. Stop triggers, hyperventilate with oxygen, give dantrolene, cool, treat hyperkalaemia and acidosis, and monitor in critical care. Safe anaesthesia uses total intravenous technique, clean machine and trigger-free drugs, with family screening and alert documentation.",
+   "say": "Malignant hyperthermia. Volatile agents and suxamethonium trigger malignant hyperthermia in susceptible patients, causing hypercapnia, rigidity, hyperthermia, acidosis and rhabdomyolysis. Stop triggers, hyperventilate with oxygen, give dantrolene, cool, treat hyperkalaemia and acidosis, and monitor in critical care. Safe anaesthesia uses total intravenous technique, clean machine and trigger-free drugs, with family screening and alert documentation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Triggers",
+      "Volatiles, suxamethonium"
+     ],
+     [
+      "Signs",
+      "Hypercapnia, rigidity, fever"
+     ],
+     [
+      "Treat",
+      "Dantrolene, cooling"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nitrous oxide limits.** Nitrous oxide provides analgesia and reduces volatile requirement but expands closed gas spaces, worsening pneumothorax, bowel obstruction, middle-ear pressure and intraocular gas. Prolonged use inactivates vitamin B12 causing megaloblastic and neurological effects. It increases postoperative nausea, supports combustion and is potent greenhouse gas, so many anaesthetists avoid it when alternatives suit patient and environment.",
+   "say": "Nitrous oxide limits. Nitrous oxide provides analgesia and reduces volatile requirement but expands closed gas spaces, worsening pneumothorax, bowel obstruction, middle-ear pressure and intraocular gas. Prolonged use inactivates vitamin B12 causing megaloblastic and neurological effects. It increases postoperative nausea, supports combustion and is potent greenhouse gas, so many anaesthetists avoid it when alternatives suit patient and environment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Expands",
+      "Pneumothorax, bowel, ear"
+     ],
+     [
+      "B12",
+      "Inactivation with prolonged use"
+     ],
+     [
+      "Environment",
+      "Greenhouse gas"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**TIVA and awareness.** **Total intravenous anaesthesia** with propofol and remifentanil avoids volatile triggers, reduces nausea and suits neurosurgery, but infusion failure, cannula displacement or pump error risks awareness, especially with neuromuscular blockade masking movement. Depth monitoring, visible cannula, pump alarms and end-tidal volatile monitoring in inhalational technique reduce accidental awareness and psychological sequelae.",
+   "say": "TIVA and awareness. Total intravenous anaesthesia with propofol and remifentanil avoids volatile triggers, reduces nausea and suits neurosurgery, but infusion failure, cannula displacement or pump error risks awareness, especially with neuromuscular blockade masking movement. Depth monitoring, visible cannula, pump alarms and end-tidal volatile monitoring in inhalational technique reduce accidental awareness and psychological sequelae.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "TIVA",
+      "Propofol-remifentanil infusion"
+     ],
+     [
+      "Risk",
+      "Infusion failure awareness"
+     ],
+     [
+      "Prevent",
+      "Depth monitoring, visible cannula"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special populations.** Pregnancy needs rapid sequence induction, left tilt, aspiration prophylaxis and neonatal awareness, volatiles relaxing uterus. Elderly frailty needs slow titrated induction and vasopressors. Raised intracranial pressure favours propofol or thiopental with perfusion pressure maintained. Porphyria avoids thiopental, myasthenia gravis needs relaxant sensitivity planning, epilepsy caution with high-dose sevoflurane hyperventilation.",
+   "say": "Special populations. Pregnancy needs rapid sequence induction, left tilt, aspiration prophylaxis and neonatal awareness, volatiles relaxing uterus. Elderly frailty needs slow titrated induction and vasopressors. Raised intracranial pressure favours propofol or thiopental with perfusion pressure maintained. Porphyria avoids thiopental, myasthenia gravis needs relaxant sensitivity planning, epilepsy caution with high-dose sevoflurane hyperventilation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pregnancy",
+      "RSI, tilt, aspiration"
+     ],
+     [
+      "Elderly",
+      "Titrate, vasopressor ready"
+     ],
+     [
+      "Porphyria",
+      "Avoid thiopental"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Toxicity and environment.** Prolonged high-dose propofol infusion causes **propofol infusion syndrome** with acidosis, rhabdomyolysis, hyperkalaemia and cardiac failure; limit dose, monitor triglycerides and switch sedation early. Volatiles and nitrous oxide are greenhouse gases, desflurane particularly potent, prompting low-flow technique, avoiding high-impact agents where suitable, and leak reduction without compromising patient safety. Agent choice should be documented with rationale when malignant hyperthermia, porphyria, myasthenia, severe asthma, shock, raised intracranial pressure or pregnancy alters standard practice, and alert information shared with patient and future anaesthetists.",
+   "say": "Toxicity and environment. Prolonged high-dose propofol infusion causes propofol infusion syndrome with acidosis, rhabdomyolysis, hyperkalaemia and cardiac failure; limit dose, monitor triglycerides and switch sedation early. Volatiles and nitrous oxide are greenhouse gases, desflurane particularly potent, prompting low-flow technique, avoiding high-impact agents where suitable, and leak reduction without compromising patient safety. Agent choice should be documented with rationale when malignant hyperthermia, porphyria, myasthenia, severe asthma, shock, raised intracranial pressure or pregnancy alters standard practice, and alert information shared with patient and future anaesthetists.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Propofol syndrome",
+      "Acidosis, rhabdomyolysis, failure"
+     ],
+     [
+      "Desflurane",
+      "High warming potential"
+     ],
+     [
+      "Reduce",
+      "Low flow, agent choice"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BNF: General anaesthesia",
+  "Association of Anaesthetists: Guidelines for safe general anaesthesia",
+  "NICE guidance on general anaesthesia and sedation"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

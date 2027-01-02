@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "gmh-depression-late",
+ "subject": "ss-geriatric-mental-health",
+ "title": "Late-life depression: assessment and treatment",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Late-life depression** often presents with somatic complaints, anxiety, insomnia, weight loss and cognitive slowing rather than volunteered sadness. Ask directly about mood, anhedonia, guilt, hopelessness and suicidal thoughts, and take collateral history. Screen cognition, function, pain, sensory loss, alcohol use and bereavement. Physical examination and baseline bloods exclude contributors such as hypothyroidism, anaemia and hyponatraemia before labelling symptoms as purely psychological. Remember mood and anhedonia: Core syndrome.",
+   "say": "Late-life depression often presents with somatic complaints, anxiety, insomnia, weight loss and cognitive slowing rather than volunteered sadness. Ask directly about mood, anhedonia, guilt, hopelessness and suicidal thoughts, and take collateral history. Screen cognition, function, pain, sensory loss, alcohol use and bereavement. Physical examination and baseline bloods exclude contributors such as hypothyroidism, anaemia and hyponatraemia before labelling symptoms as purely psychological. Remember mood and anhedonia: Core syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Ask",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Mood and anhedonia",
+      "Core syndrome"
+     ],
+     [
+      "Sleep, appetite, weight",
+      "Vegetative features"
+     ],
+     [
+      "Suicide thoughts",
+      "Risk stratification"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Differential diagnosis** includes grief, dementia, delirium, hypothyroidism, Parkinson disease, stroke and medication effects from steroids, beta-blockers or interferon. Grief comes in waves with preserved self-esteem; depression shows sustained anhedonia and worthlessness. Depressive pseudodementia improves as mood lifts but predicts later dementia, so schedule cognitive retesting after remission rather than discharging once mood improves.",
+   "say": "Differential diagnosis includes grief, dementia, delirium, hypothyroidism, Parkinson disease, stroke and medication effects from steroids, beta-blockers or interferon. Grief comes in waves with preserved self-esteem; depression shows sustained anhedonia and worthlessness. Depressive pseudodementia improves as mood lifts but predicts later dementia, so schedule cognitive retesting after remission rather than discharging once mood improves.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Discriminator"
+    ],
+    "rows": [
+     [
+      "Grief",
+      "Wave-like, reminders"
+     ],
+     [
+      "Pseudodementia",
+      "Variable effort"
+     ],
+     [
+      "Hypothyroidism",
+      "Bradycardia, delayed reflexes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Vascular depression** follows cerebrovascular disease with executive dysfunction, apathy, psychomotor slowing and white matter change. Antidepressant response may be slower and relapse commoner. Control blood pressure, diabetes, lipids and smoking, encourage exercise and rehabilitation, and monitor cognition. Framing depression as partly brain-vascular disease reduces stigma and explains why combined medical and psychiatric follow-up is needed.",
+   "say": "Vascular depression follows cerebrovascular disease with executive dysfunction, apathy, psychomotor slowing and white matter change. Antidepressant response may be slower and relapse commoner. Control blood pressure, diabetes, lipids and smoking, encourage exercise and rehabilitation, and monitor cognition. Framing depression as partly brain-vascular disease reduces stigma and explains why combined medical and psychiatric follow-up is needed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "Executive dysfunction",
+      "Rehabilitation focus"
+     ],
+     [
+      "White matter disease",
+      "Vascular risk control"
+     ],
+     [
+      "Apathy",
+      "Behavioural activation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Suicide risk** is highest in older men, especially with isolation, bereavement, pain, alcohol use, access to means and preparatory acts such as stockpiling tablets or making a will. Ask about intent, plans and means, involve family and crisis services, restrict means, and do not rely on a promise of safety. Document reasoning and arrange close follow-up after any risk presentation.",
+   "say": "Suicide risk is highest in older men, especially with isolation, bereavement, pain, alcohol use, access to means and preparatory acts such as stockpiling tablets or making a will. Ask about intent, plans and means, involve family and crisis services, restrict means, and do not rely on a promise of safety. Document reasoning and arrange close follow-up after any risk presentation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk factor",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Stockpiled tablets",
+      "Remove means"
+     ],
+     [
+      "Isolation, alcohol",
+      "Crisis involvement"
+     ],
+     [
+      "Preparatory acts",
+      "Same-day assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antidepressant choice** balances efficacy with falls, hyponatraemia, bleeding, QT prolongation and interactions. SSRIs are usual first line; sertraline suits cardiac disease, mirtazapine helps insomnia and weight loss, and tricyclics are generally avoided for anticholinergic burden. Check sodium, ECG where indicated, bleeding risk with NSAIDs or anticoagulants, and review interacting drugs such as tramadol and MAO inhibitors.",
+   "say": "Antidepressant choice balances efficacy with falls, hyponatraemia, bleeding, QT prolongation and interactions. SSRIs are usual first line; sertraline suits cardiac disease, mirtazapine helps insomnia and weight loss, and tricyclics are generally avoided for anticholinergic burden. Check sodium, ECG where indicated, bleeding risk with NSAIDs or anticoagulants, and review interacting drugs such as tramadol and MAO inhibitors.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Watch for"
+    ],
+    "rows": [
+     [
+      "SSRI",
+      "Sodium, bleeding"
+     ],
+     [
+      "Mirtazapine",
+      "Sedation, weight"
+     ],
+     [
+      "Citalopram",
+      "QT interval"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Psychological and social treatment** includes problem-solving therapy, behavioural activation, exercise, hearing and vision correction, pain control and social prescribing. Collaborative care with a care manager and measurement-based follow-up improves outcomes in primary care. Adapt sessions for sensory impairment, frailty and transport problems, and involve family with consent to support activity scheduling and relapse recognition.",
+   "say": "Psychological and social treatment includes problem-solving therapy, behavioural activation, exercise, hearing and vision correction, pain control and social prescribing. Collaborative care with a care manager and measurement-based follow-up improves outcomes in primary care. Adapt sessions for sensory impairment, frailty and transport problems, and involve family with consent to support activity scheduling and relapse recognition.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Intervention",
+     "Target"
+    ],
+    "rows": [
+     [
+      "Problem-solving therapy",
+      "Practical barriers"
+     ],
+     [
+      "Behavioural activation",
+      "Inactivity, isolation"
+     ],
+     [
+      "Exercise",
+      "Mood and comorbidity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Severe and psychotic depression** with refusal to eat, nihilistic delusions or treatment resistance needs specialist care, combined antidepressant-antipsychotic therapy or ECT. ECT is highly effective in older adults with melancholic features. Assess capacity, nutrition, hydration and physical fitness, use mental health legislation when required, and plan maintenance treatment afterwards because relapse without continuation therapy is common.",
+   "say": "Severe and psychotic depression with refusal to eat, nihilistic delusions or treatment resistance needs specialist care, combined antidepressant-antipsychotic therapy or ECT. ECT is highly effective in older adults with melancholic features. Assess capacity, nutrition, hydration and physical fitness, use mental health legislation when required, and plan maintenance treatment afterwards because relapse without continuation therapy is common.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Indication",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Psychotic features",
+      "Combination or ECT"
+     ],
+     [
+      "Refusal to eat",
+      "Urgent specialist care"
+     ],
+     [
+      "Two failed trials",
+      "Consider ECT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Maintenance and relapse prevention** require continuation for at least six to twelve months after a first episode and longer, often years, after recurrent severe episodes. Taper slowly when stopping, agree early warning signs, monitor sodium and falls during treatment, and recheck cognition after remission. Treat pain, isolation and vascular risk continuously, because these drive recurrence as much as biology.",
+   "say": "Maintenance and relapse prevention require continuation for at least six to twelve months after a first episode and longer, often years, after recurrent severe episodes. Taper slowly when stopping, agree early warning signs, monitor sodium and falls during treatment, and recheck cognition after remission. Treat pain, isolation and vascular risk continuously, because these drive recurrence as much as biology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Phase",
+     "Duration"
+    ],
+    "rows": [
+     [
+      "First episode",
+      "6-12 months continuation"
+     ],
+     [
+      "Recurrent severe",
+      "Years of maintenance"
+     ],
+     [
+      "Stopping",
+      "Slow taper, monitoring"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG222 Depression in adults: treatment and management",
+  "American Psychiatric Association geriatric depression guidance",
+  "Lancet Psychiatry late-life depression reviews"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

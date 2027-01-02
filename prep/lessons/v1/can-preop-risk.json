@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "can-preop-risk",
+ "subject": "ss-cardiac-anaesthesia",
+ "title": "Preoperative Cardiac Risk Assessment and Optimisation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Risk scores** STS PROM and EuroSCORE II estimate cardiac operative mortality from age, renal function, ejection fraction, urgency, procedure and comorbidity for consent, heart-team choice and benchmarking. Frailty, sarcopenia, cognition, nutrition and disability add prognosis delirium, ventilation and discharge destination. Scores calibrate populations imperfectly, so anatomy, patient goals, transcatheter alternatives and surgeon centre outcomes complete shared decision making.",
+   "say": "Risk scores STS PROM and EuroSCORE II estimate cardiac operative mortality from age, renal function, ejection fraction, urgency, procedure and comorbidity for consent, heart-team choice and benchmarking. Frailty, sarcopenia, cognition, nutrition and disability add prognosis delirium, ventilation and discharge destination. Scores calibrate populations imperfectly, so anatomy, patient goals, transcatheter alternatives and surgeon centre outcomes complete shared decision making.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Scores",
+      "STS, EuroSCORE II"
+     ],
+     [
+      "Add",
+      "Frailty, cognition, nutrition"
+     ],
+     [
+      "Use",
+      "Consent, heart-team, benchmarking"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antiplatelet and anticoagulant timing** balances stent thrombosis against surgical bleeding: continue aspirin cardiac surgery, stop clopidogrel five days, ticagrelor three to five, prasugrel seven, delay elective surgery recent ACS stent dual therapy where possible. Warfarin DOAC interruption renal function thrombotic risk bridging mechanical valve selected. Urgent surgery platelet function, tranexamic acid, transfusion and re-exploration consent planning.",
+   "say": "Antiplatelet and anticoagulant timing balances stent thrombosis against surgical bleeding: continue aspirin cardiac surgery, stop clopidogrel five days, ticagrelor three to five, prasugrel seven, delay elective surgery recent ACS stent dual therapy where possible. Warfarin DOAC interruption renal function thrombotic risk bridging mechanical valve selected. Urgent surgery platelet function, tranexamic acid, transfusion and re-exploration consent planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Aspirin",
+      "Usually continue"
+     ],
+     [
+      "Clopidogrel",
+      "Stop 5 days"
+     ],
+     [
+      "Recent stent",
+      "Heart-team delay elective"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Optimisation** anaemia iron investigation IV iron, diabetes moderate glucose 140-180 insulin infusion, COPD smoking inhaler rehabilitation, CKD hydration nephrotoxin avoidance, alcohol withdrawal benzodiazepine thiamine, MRSA decolonisation glycaemic antibiotic prophylaxis. Continue statin beta-blocker, withhold ACE ARB morning vasoplegia AKI. Prehabilitation exercise nutrition psychological preparation improves reserve, delirium prevention orientation sleep mobilisation family engagement.",
+   "say": "Optimisation anaemia iron investigation IV iron, diabetes moderate glucose 140-180 insulin infusion, COPD smoking inhaler rehabilitation, CKD hydration nephrotoxin avoidance, alcohol withdrawal benzodiazepine thiamine, MRSA decolonisation glycaemic antibiotic prophylaxis. Continue statin beta-blocker, withhold ACE ARB morning vasoplegia AKI. Prehabilitation exercise nutrition psychological preparation improves reserve, delirium prevention orientation sleep mobilisation family engagement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Anaemia",
+      "Iron, blood management"
+     ],
+     [
+      "Glucose",
+      "140-180 mg/dL target"
+     ],
+     [
+      "Continue",
+      "Statin, beta-blocker"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Valve timing** severe AS symptoms gradient area calcium low-flow dobutamine true severe, primary MR triggers ejection fraction sixty LVESD forty AF pulmonary hypertension repair before irreversible dysfunction, bicuspid aorta forty-five concomitant AVR risk factors. Pulmonary hypertension RV liver congestion right catheter reversibility tricuspid repair. Heart-team anatomy durability anticoagulation pregnancy lifestyle patient preference prosthesis choice.",
+   "say": "Valve timing severe AS symptoms gradient area calcium low-flow dobutamine true severe, primary MR triggers ejection fraction sixty LVESD forty AF pulmonary hypertension repair before irreversible dysfunction, bicuspid aorta forty-five concomitant AVR risk factors. Pulmonary hypertension RV liver congestion right catheter reversibility tricuspid repair. Heart-team anatomy durability anticoagulation pregnancy lifestyle patient preference prosthesis choice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "AS",
+      "Symptoms, gradient, calcium"
+     ],
+     [
+      "MR trigger",
+      "EF 60, LVESD 40, AF"
+     ],
+     [
+      "Bicuspid aorta",
+      "45mm concomitant risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Coronary revascularisation** CABG survival diabetes multivessel, reduced ejection fraction, left main high complexity; PCI selected low SYNTAX left main high surgical risk focal disease. Recent stroke symptomatic carotid sequence neurology imaging staged combined decision. Complete revascularisation, arterial grafting, DAPT bleeding, stroke frailty and patient preference heart-team documentation, secondary prevention statin antiplatelet smoking diabetes cardiac rehabilitation.",
+   "say": "Coronary revascularisation CABG survival diabetes multivessel, reduced ejection fraction, left main high complexity; PCI selected low SYNTAX left main high surgical risk focal disease. Recent stroke symptomatic carotid sequence neurology imaging staged combined decision. Complete revascularisation, arterial grafting, DAPT bleeding, stroke frailty and patient preference heart-team documentation, secondary prevention statin antiplatelet smoking diabetes cardiac rehabilitation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "CABG favoured",
+      "Diabetes, low EF, complex"
+     ],
+     [
+      "PCI selected",
+      "Focal, high surgical risk"
+     ],
+     [
+      "Carotid",
+      "Symptomatic sequence MDT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Severe AS noncardiac surgery** fixed output coronary perfusion diastolic pressure sinus rhythm preload, avoid hypotension tachycardia vasodilation, arterial monitoring vasopressor specialist anaesthesia cardiology, urgent hip fracture delay mortality. Echo severity pulmonary pressure LV function, goals escalation ICU. Elective valve intervention before noncardiac surgery only symptoms severe anatomy timing heart-team, not automatic delay urgent fracture cancer surgery.",
+   "say": "Severe AS noncardiac surgery fixed output coronary perfusion diastolic pressure sinus rhythm preload, avoid hypotension tachycardia vasodilation, arterial monitoring vasopressor specialist anaesthesia cardiology, urgent hip fracture delay mortality. Echo severity pulmonary pressure LV function, goals escalation ICU. Elective valve intervention before noncardiac surgery only symptoms severe anatomy timing heart-team, not automatic delay urgent fracture cancer surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Physiology",
+      "Fixed output, diastolic perfusion"
+     ],
+     [
+      "Avoid",
+      "Hypotension, tachycardia"
+     ],
+     [
+      "Hip fracture",
+      "Urgent, specialist planning"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Blood management and beliefs** preoperative anaemia transfusion AKI mortality, iron optimisation minimised phlebotomy tranexamic cell salvage restrictive threshold meticulous haemostasis. Jehovah Witness individual directive fractions circuit cell salvage acceptability bloodless planning, capacitous refusal binding family cannot override. Consent transfusion risks benefits alternatives, advance directive documentation theatre ICU team communication before emergency deterioration occurs.",
+   "say": "Blood management and beliefs preoperative anaemia transfusion AKI mortality, iron optimisation minimised phlebotomy tranexamic cell salvage restrictive threshold meticulous haemostasis. Jehovah Witness individual directive fractions circuit cell salvage acceptability bloodless planning, capacitous refusal binding family cannot override. Consent transfusion risks benefits alternatives, advance directive documentation theatre ICU team communication before emergency deterioration occurs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Anaemia",
+      "Iron, minimise loss"
+     ],
+     [
+      "Tranexamic",
+      "Cell salvage, restrictive"
+     ],
+     [
+      "Refusal",
+      "Directive binding, plan bloodless"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Consent and goals** operative mortality stroke dialysis prolonged ventilation tracheostomy delirium discharge rehabilitation, alternatives medical transcatheter palliative, advance care escalation preferences. Frail older patient valve coronary disease quality life symptom goals may outweigh longevity. Document heart-team recommendation, patient values, interpreter capacity, second opinion offer. Pre-op clinic anaesthesia surgery cardiology geriatrics dietitian physiotherapy pharmacy coordinated optimisation pathway. Document the agreed plan for antiplatelet drugs, anticoagulants, statins, beta-blockers and diabetes medicines with explicit restart dates, because ambiguous instructions cause cancellations and bleeding.",
+   "say": "Consent and goals operative mortality stroke dialysis prolonged ventilation tracheostomy delirium discharge rehabilitation, alternatives medical transcatheter palliative, advance care escalation preferences. Frail older patient valve coronary disease quality life symptom goals may outweigh longevity. Document heart-team recommendation, patient values, interpreter capacity, second opinion offer. Pre-op clinic anaesthesia surgery cardiology geriatrics dietitian physiotherapy pharmacy coordinated optimisation pathway. Document the agreed plan for antiplatelet drugs, anticoagulants, statins, beta-blockers and diabetes medicines with explicit restart dates, because ambiguous instructions cause cancellations and bleeding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aspect",
+     "Key detail"
+    ],
+    "rows": [
+     [
+      "Consent",
+      "Mortality, stroke, dialysis, delirium"
+     ],
+     [
+      "Alternatives",
+      "Medical, transcatheter, palliative"
+     ],
+     [
+      "Goals",
+      "Quality life, escalation preferences"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "2024 AHA/ACC perioperative guideline",
+  "ESC guidelines on cardiovascular assessment before non-cardiac surgery",
+  "STS Adult Cardiac Surgery Database risk models"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

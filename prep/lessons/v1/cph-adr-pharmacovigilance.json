@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-adr-pharmacovigilance",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Adverse drug reactions and pharmacovigilance",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Anaphylaxis: adrenaline first.** Immediate mast-cell degranulation after beta-lactam exposure causing airway oedema, bronchospasm and shock is IgE-mediated anaphylaxis. Intramuscular adrenaline into the thigh is first-line because alpha and beta effects reverse vasodilatation, bronchospasm and mediator release; antihistamines and steroids are adjuncts and must not delay adrenaline or airway support. Long-term amiodarone accumulates in lung tissue and can cause interstitial pneumonitis or fibrosis, presenting insidiously with dyspnoea, cough and infiltrates.",
+   "say": "Anaphylaxis: adrenaline first. Immediate mast-cell degranulation after beta-lactam exposure causing airway oedema, bronchospasm and shock is IgE-mediated anaphylaxis. Intramuscular adrenaline into the thigh is first-line because alpha and beta effects reverse vasodilatation, bronchospasm and mediator release; antihistamines and steroids are adjuncts and must not delay adrenaline or airway support. Long-term amiodarone accumulates in lung tissue and can cause interstitial pneumonitis or fibrosis, presenting insidiously with dyspnoea, cough and infiltrates.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Anaphylaxis: adrenaline first",
+      "Type I IgE-mediated anaphylaxis; intramuscular adrenaline immediately"
+     ],
+     [
+      "Amiodarone pulmonary toxicity",
+      "Amiodarone-induced pulmonary toxicity with interstitial pneumonitis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drug-induced agranulocytosis.** Fever with severe neutropenia is febrile neutropenia until proved otherwise, even when drug-induced agranulocytosis is suspected. Carbamazepine can rarely cause aplastic anaemia or agranulocytosis, so it should be stopped, cultures taken and empirical antibiotics started promptly according to local policy, with haematology input and monitoring of count recovery. Painful dusky lesions, mucosal involvement and epidermal detachment after a new drug indicate Stevens-Johnson syndrome or toxic epidermal necrolysis spectrum, a life-threatening severe cutaneous adverse reaction.",
+   "say": "Drug-induced agranulocytosis. Fever with severe neutropenia is febrile neutropenia until proved otherwise, even when drug-induced agranulocytosis is suspected. Carbamazepine can rarely cause aplastic anaemia or agranulocytosis, so it should be stopped, cultures taken and empirical antibiotics started promptly according to local policy, with haematology input and monitoring of count recovery. Painful dusky lesions, mucosal involvement and epidermal detachment after a new drug indicate Stevens-Johnson syndrome or toxic epidermal necrolysis spectrum, a life-threatening severe cutaneous adverse reaction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Drug-induced agranulocytosis",
+      "Urgent sepsis evaluation and empirical broad-spectrum antibiotics"
+     ],
+     [
+      "Stevens-Johnson syndrome",
+      "Stevens-Johnson syndrome; stop drug, urgent dermatology and burns referral"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Causality assessment.** Temporal association alone is weak when several drugs and illnesses coexist. Improvement after withdrawal and recurrence on rechallenge provide strong individual causality evidence, although deliberate rechallenge is unethical for serious reactions. Structured tools such as the Naranjo scale combine timing, dechallenge, alternative causes, dose response and previous reports. Daily instead of weekly methotrexate causes profound antifolate toxicity with mucositis, gastrointestinal injury and marrow suppression.",
+   "say": "Causality assessment. Temporal association alone is weak when several drugs and illnesses coexist. Improvement after withdrawal and recurrence on rechallenge provide strong individual causality evidence, although deliberate rechallenge is unethical for serious reactions. Structured tools such as the Naranjo scale combine timing, dechallenge, alternative causes, dose response and previous reports. Daily instead of weekly methotrexate causes profound antifolate toxicity with mucositis, gastrointestinal injury and marrow suppression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Causality assessment",
+      "Reaction resolves on dechallenge and recurs on inadvertent rechallenge"
+     ],
+     [
+      "Methotrexate toxicity rescue",
+      "Folinic acid (leucovorin) rescue with methotrexate stopped"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nephrotoxic acute tubular necrosis.** Vancomycin and aminoglycosides can injure proximal tubular cells, producing acute tubular necrosis with muddy brown granular casts and impaired sodium reabsorption. Management is stopping or adjusting nephrotoxins, optimising perfusion, avoiding further insults and monitoring electrolytes and drug levels. Recovery is usually gradual over days to weeks if injury is not severe. Clarithromycin strongly inhibits CYP3A4, markedly increasing simvastatin exposure and risk of myopathy and rhabdomyolysis.",
+   "say": "Nephrotoxic acute tubular necrosis. Vancomycin and aminoglycosides can injure proximal tubular cells, producing acute tubular necrosis with muddy brown granular casts and impaired sodium reabsorption. Management is stopping or adjusting nephrotoxins, optimising perfusion, avoiding further insults and monitoring electrolytes and drug levels. Recovery is usually gradual over days to weeks if injury is not severe. Clarithromycin strongly inhibits CYP3A4, markedly increasing simvastatin exposure and risk of myopathy and rhabdomyolysis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Nephrotoxic acute tubular necrosis",
+      "Acute tubular necrosis from nephrotoxic drug exposure"
+     ],
+     [
+      "Statin rhabdomyolysis interaction",
+      "CYP3A4 inhibition raising statin exposure, causing rhabdomyolysis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Type A versus Type B reactions.** Type A reactions are augmented pharmacological effects: predictable, dose-dependent and relatively common, such as hypoglycaemia from insulin or bleeding from anticoagulants. Type B reactions are bizarre or idiosyncratic, often immune or genetic, unpredictable and not simply dose-related. The distinction guides prevention: dose adjustment for Type A, avoidance and allergy documentation for Type B. Gingival hypertrophy and hirsutism are recognised chronic phenytoin effects, while nystagmus, ataxia and dysarthria signal dose-related neurotoxicity from high concentrations, worsened by saturable metabolism.",
+   "say": "Type A versus Type B reactions. Type A reactions are augmented pharmacological effects: predictable, dose-dependent and relatively common, such as hypoglycaemia from insulin or bleeding from anticoagulants. Type B reactions are bizarre or idiosyncratic, often immune or genetic, unpredictable and not simply dose-related. The distinction guides prevention: dose adjustment for Type A, avoidance and allergy documentation for Type B. Gingival hypertrophy and hirsutism are recognised chronic phenytoin effects, while nystagmus, ataxia and dysarthria signal dose-related neurotoxicity from high concentrations, worsened by saturable metabolism.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Type A versus Type B reactions",
+      "Type A is predictable, dose-related and an extension of pharmacology"
+     ],
+     [
+      "Phenytoin toxicity",
+      "Chronic phenytoin effects plus dose-related cerebellar toxicity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Grey baby syndrome.** Neonates conjugate chloramphenicol poorly by glucuronidation and excrete it slowly, so drug accumulates and inhibits mitochondrial protein synthesis, causing grey baby syndrome with cyanosis, hypotension and collapse. This is why chloramphenicol is avoided in neonates unless no alternative and levels are monitored. Dose must account for developmental pharmacology. Combined hormonal contraception increases venous thromboembolism risk, especially with smoking, obesity, immobility or thrombophilia.",
+   "say": "Grey baby syndrome. Neonates conjugate chloramphenicol poorly by glucuronidation and excrete it slowly, so drug accumulates and inhibits mitochondrial protein synthesis, causing grey baby syndrome with cyanosis, hypotension and collapse. This is why chloramphenicol is avoided in neonates unless no alternative and levels are monitored. Dose must account for developmental pharmacology. Combined hormonal contraception increases venous thromboembolism risk, especially with smoking, obesity, immobility or thrombophilia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Grey baby syndrome",
+      "Immature hepatic glucuronidation and renal excretion causing accumulation"
+     ],
+     [
+      "Oestrogen venous thromboembolism",
+      "Venous thromboembolism including deep vein thrombosis and pulmonary embolism"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Spontaneous reporting threshold.** Spontaneous reporting systems rely on suspicion to detect signals; reporters do not need proof of causality. Serious, unexpected, or reactions to new drugs are especially important, and labelled serious reactions still inform frequency and risk factors. In India this is through the Pharmacovigilance Programme of India; in the UK, the Yellow Card scheme. Co-trimoxazole inhibits CYP2C9 metabolism of S-warfarin and alters gut flora vitamin K production, raising INR and bleeding risk.",
+   "say": "Spontaneous reporting threshold. Spontaneous reporting systems rely on suspicion to detect signals; reporters do not need proof of causality. Serious, unexpected, or reactions to new drugs are especially important, and labelled serious reactions still inform frequency and risk factors. In India this is through the Pharmacovigilance Programme of India; in the UK, the Yellow Card scheme. Co-trimoxazole inhibits CYP2C9 metabolism of S-warfarin and alters gut flora vitamin K production, raising INR and bleeding risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Spontaneous reporting threshold",
+      "Report it anyway; suspicion, not proof, is the reporting threshold"
+     ],
+     [
+      "Warfarin co-trimoxazole interaction",
+      "CYP2C9 inhibition and reduced gut vitamin K production"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**G6PD oxidant haemolysis.** G6PD deficiency impairs NADPH and reduced glutathione generation, so oxidant drugs such as primaquine denature haemoglobin, form Heinz bodies and cause haemolysis. The drug should be stopped, haemolysis investigated and transfusion considered if severe. Screening before primaquine and counselling about oxidant triggers, including fava beans and naphthalene, prevent recurrence. Torsades risk rises with QT prolongation, electrolyte disturbance, bradycardia, female sex, structural heart disease and interacting QT-prolonging or CYP-inhibiting drugs.",
+   "say": "G6PD oxidant haemolysis. G6PD deficiency impairs NADPH and reduced glutathione generation, so oxidant drugs such as primaquine denature haemoglobin, form Heinz bodies and cause haemolysis. The drug should be stopped, haemolysis investigated and transfusion considered if severe. Screening before primaquine and counselling about oxidant triggers, including fava beans and naphthalene, prevent recurrence. Torsades risk rises with QT prolongation, electrolyte disturbance, bradycardia, female sex, structural heart disease and interacting QT-prolonging or CYP-inhibiting drugs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "G6PD oxidant haemolysis",
+      "Oxidant haemolysis of red cells lacking glutathione protection"
+     ],
+     [
+      "Torsades risk factors",
+      "Hypokalaemia with hypomagnesaemia and baseline QT prolongation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Goodman and Gilman's The Pharmacological Basis of Therapeutics",
+  "WHO pharmacovigilance guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

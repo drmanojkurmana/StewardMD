@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "cm-epi-study-designs",
+ "subject": "plab-community-medicine",
+ "title": "Epidemiological study designs, bias and causation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cohort studies.** A cohort study follows exposed and unexposed groups forward in time to compare incidence of outcomes, allowing calculation of relative risk and temporality. Case-control studies sample by outcome and look back at exposure, so incidence cannot be calculated directly and odds ratio estimates association. It suits common exposures and multiple outcomes but is expensive, slow and vulnerable to loss to follow-up and confounding.",
+   "say": "Cohort studies. A cohort study follows exposed and unexposed groups forward in time to compare incidence of outcomes, allowing calculation of relative risk and temporality. Case-control studies sample by outcome and look back at exposure, so incidence cannot be calculated directly and odds ratio estimates association. It suits common exposures and multiple outcomes but is expensive, slow and vulnerable to loss to follow-up and confounding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Cohort study design recognition",
+      "Prospective cohort study"
+     ],
+     [
+      "Case-control odds ratio measure",
+      "Odds ratio"
+     ],
+     [
+      "Watch for",
+      "Positive predictive value low prevalence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Case-control studies.** Contamination occurs when control participants receive the intervention, reducing contrast between groups and biasing effect estimates toward null in intention-to-treat analysis. Lead-time bias occurs when earlier diagnosis lengthens observed survival time without postponing death, making screening appear beneficial. Trial design, blinding and monitoring co-interventions help, while per-protocol analysis risks selection bias. Mortality in the invited population, ideally from randomised trials, is the robust outcome rather than survival from diagnosis.",
+   "say": "Case-control studies. Contamination occurs when control participants receive the intervention, reducing contrast between groups and biasing effect estimates toward null in intention-to-treat analysis. Lead-time bias occurs when earlier diagnosis lengthens observed survival time without postponing death, making screening appear beneficial. Trial design, blinding and monitoring co-interventions help, while per-protocol analysis risks selection bias. Mortality in the invited population, ideally from randomised trials, is the robust outcome rather than survival from diagnosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Trial contamination effect dilution",
+      "Contamination diluting treatment effect toward no difference"
+     ],
+     [
+      "Lead-time bias screening survival",
+      "Lead-time bias"
+     ],
+     [
+      "Watch for",
+      "Early stopping trial exaggeration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Randomised trials.** Confounding occurs when a third factor associated with exposure and outcome distorts the crude association, here smoking causing both coffee drinking patterns and lung cancer. Spectrum bias arises when test evaluation uses extremes of disease and health rather than the clinical population where diagnosis is uncertain. Adjustment, stratification, restriction or randomisation can reduce confounding if measured accurately.",
+   "say": "Randomised trials. Confounding occurs when a third factor associated with exposure and outcome distorts the crude association, here smoking causing both coffee drinking patterns and lung cancer. Spectrum bias arises when test evaluation uses extremes of disease and health rather than the clinical population where diagnosis is uncertain. Adjustment, stratification, restriction or randomisation can reduce confounding if measured accurately.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Confounding smoking coffee example",
+      "Confounding by smoking"
+     ],
+     [
+      "Spectrum bias diagnostic test",
+      "Spectrum bias limiting generalisability to clinical populations"
+     ],
+     [
+      "Watch for",
+      "Cohort study design recognition"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cross-sectional surveys.** Cross-sectional studies measure exposure and outcome simultaneously, estimating prevalence and association but not which came first. Absolute risk reduction is 0.1 percent, or 0.001, so number needed to treat is one divided by 0.001, equal to 1000. They are useful for health needs assessment and hypothesis generation, while incidence and causation need longitudinal designs.",
+   "say": "Cross-sectional surveys. Cross-sectional studies measure exposure and outcome simultaneously, estimating prevalence and association but not which came first. Absolute risk reduction is 0.1 percent, or 0.001, so number needed to treat is one divided by 0.001, equal to 1000. They are useful for health needs assessment and hypothesis generation, while incidence and causation need longitudinal designs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Cross-sectional temporality limitation",
+      "Cross-sectional study; temporality cannot be established"
+     ],
+     [
+      "Number needed to treat calculation",
+      "1000 patients to prevent one event"
+     ],
+     [
+      "Watch for",
+      "Trial contamination effect dilution"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bias types.** Statistical significance indicates incompatibility with null hypothesis under assumptions, not clinical importance or certainty. Publication bias occurs when positive results are more likely to be published than negative or null findings, distorting meta-analysis estimates. Large samples detect trivial differences, so effect size, confidence intervals, harms, costs and patient-important outcomes determine whether findings should change practice.",
+   "say": "Bias types. Statistical significance indicates incompatibility with null hypothesis under assumptions, not clinical importance or certainty. Publication bias occurs when positive results are more likely to be published than negative or null findings, distorting meta-analysis estimates. Large samples detect trivial differences, so effect size, confidence intervals, harms, costs and patient-important outcomes determine whether findings should change practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Statistical versus clinical significance",
+      "Statistically significant but clinically unimportant effect"
+     ],
+     [
+      "Publication bias funnel plot",
+      "Publication bias"
+     ],
+     [
+      "Watch for",
+      "Confounding smoking coffee example"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Confounding.** Confounding by indication occurs when treatment choice is driven by prognosis, so treated patients differ systematically from controls in observational studies. Differential loss to follow-up, or attrition bias, occurs when dropout relates to exposure and outcome, distorting incidence comparison. Propensity methods, adjustment and target trial emulation reduce but cannot guarantee removal of unmeasured confounding. Retention strategies, record linkage, sensitivity analyses and intention-to-treat principles in trials help assess robustness of findings.",
+   "say": "Confounding. Confounding by indication occurs when treatment choice is driven by prognosis, so treated patients differ systematically from controls in observational studies. Differential loss to follow-up, or attrition bias, occurs when dropout relates to exposure and outcome, distorting incidence comparison. Propensity methods, adjustment and target trial emulation reduce but cannot guarantee removal of unmeasured confounding. Retention strategies, record linkage, sensitivity analyses and intention-to-treat principles in trials help assess robustness of findings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Confounding by indication observational",
+      "Confounding by indication"
+     ],
+     [
+      "Attrition bias loss follow-up",
+      "Attrition bias distorting outcome comparison"
+     ],
+     [
+      "Watch for",
+      "Cross-sectional temporality limitation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Causation criteria.** Temporality, that cause precedes effect, is the only essential Bradford Hill criterion, while strength, consistency, dose-response, plausibility and coherence support causal inference. Cluster randomisation allocates groups such as wards, practices or schools to intervention, reducing contamination for service-level interventions. Specificity is often absent because exposures cause multiple diseases and diseases have multiple causes. Analysis must account for intracluster correlation, and sample size needs inflation because participants within clusters resemble each other.",
+   "say": "Causation criteria. Temporality, that cause precedes effect, is the only essential Bradford Hill criterion, while strength, consistency, dose-response, plausibility and coherence support causal inference. Cluster randomisation allocates groups such as wards, practices or schools to intervention, reducing contamination for service-level interventions. Specificity is often absent because exposures cause multiple diseases and diseases have multiple causes. Analysis must account for intracluster correlation, and sample size needs inflation because participants within clusters resemble each other.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Bradford Hill temporality criterion",
+      "Temporality: exposure precedes outcome"
+     ],
+     [
+      "Cluster randomised trial design",
+      "Cluster randomised trial"
+     ],
+     [
+      "Watch for",
+      "Statistical versus clinical significance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Measures of association.** Crossover trials give each participant both treatments in sequence, requiring washout to prevent carryover of effects into the next period. Correlation measures linear association strength, not causation, and seasonal confounding by temperature explains both ice cream sales and swimming exposure. They suit stable chronic conditions and short-acting reversible treatments, but disease progression and period effects complicate interpretation.",
+   "say": "Measures of association. Crossover trials give each participant both treatments in sequence, requiring washout to prevent carryover of effects into the next period. Correlation measures linear association strength, not causation, and seasonal confounding by temperature explains both ice cream sales and swimming exposure. They suit stable chronic conditions and short-acting reversible treatments, but disease progression and period effects complicate interpretation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Crossover carryover effect",
+      "Carryover effect biasing period comparison"
+     ],
+     [
+      "Correlation causation confounding example",
+      "Association likely confounded by hot weather; correlation does not prove causation"
+     ],
+     [
+      "Watch for",
+      "Confounding by indication observational"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Oxford Handbook of Public Health Practice",
+  "UK Health Security Agency guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

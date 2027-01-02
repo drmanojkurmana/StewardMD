@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-organ-dysfunction-dosing",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Dosing in renal and hepatic dysfunction",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Gabapentin renal dosing.** Gabapentin and pregabalin are excreted unchanged by the kidney, so accumulation in renal impairment causes sedation, ataxia and respiratory depression, especially with opioids. Dose and frequency are reduced by creatinine clearance bands, with slow titration in older adults. Abrupt withdrawal after prolonged use can precipitate seizures or withdrawal symptoms. Many drug labels were developed using Cockcroft-Gault creatinine clearance, incorporating age, weight, sex and serum creatinine, whereas eGFR equations are normalised to body surface area and may mislead at extremes of weight or muscle mass.",
+   "say": "Gabapentin renal dosing. Gabapentin and pregabalin are excreted unchanged by the kidney, so accumulation in renal impairment causes sedation, ataxia and respiratory depression, especially with opioids. Dose and frequency are reduced by creatinine clearance bands, with slow titration in older adults. Abrupt withdrawal after prolonged use can precipitate seizures or withdrawal symptoms. Many drug labels were developed using Cockcroft-Gault creatinine clearance, incorporating age, weight, sex and serum creatinine, whereas eGFR equations are normalised to body surface area and may mislead at extremes of weight or muscle mass.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Gabapentin renal dosing",
+      "Gabapentin is renally cleared unchanged; dose and interval must reduce in renal impairment"
+     ],
+     [
+      "Creatinine clearance for dosing",
+      "Creatinine clearance by Cockcroft-Gault using actual patient variables as labelled"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatic dysfunction pharmacokinetics.** Cirrhosis reduces hepatocellular metabolism, portosystemic shunts bypass first-pass extraction, and hypoalbuminaemia increases free fraction of bound drugs, so sedatives, opioids and other hepatically cleared medicines have prolonged and exaggerated effects. Start with reduced doses, longer intervals, avoid sedative burden where possible and monitor for encephalopathy, which sedatives can precipitate. Small, water-soluble, low protein-binding drugs with small volume of distribution are efficiently dialysed, so dosing after haemodialysis or supplemental post-dialysis doses maintain exposure.",
+   "say": "Hepatic dysfunction pharmacokinetics. Cirrhosis reduces hepatocellular metabolism, portosystemic shunts bypass first-pass extraction, and hypoalbuminaemia increases free fraction of bound drugs, so sedatives, opioids and other hepatically cleared medicines have prolonged and exaggerated effects. Start with reduced doses, longer intervals, avoid sedative burden where possible and monitor for encephalopathy, which sedatives can precipitate. Small, water-soluble, low protein-binding drugs with small volume of distribution are efficiently dialysed, so dosing after haemodialysis or supplemental post-dialysis doses maintain exposure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Hepatic dysfunction pharmacokinetics",
+      "Reduced metabolic clearance, hypoalbuminaemia raising free fraction, portosystemic shunting"
+     ],
+     [
+      "Dialysis drug clearance",
+      "After dialysis, or with a supplemental dose, because dialysis removes the drug"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metformin lactic acidosis.** Metformin accumulation during acute kidney injury and tissue hypoperfusion increases lactic acidosis risk, a rare but high-mortality complication. Stop metformin during acute illness with AKI, hypoxia or hypotension, restore perfusion, treat sepsis and monitor lactate, electrolytes and renal recovery. Restart only when eating, haemodynamically stable and renal function has recovered to an acceptable level. NSAIDs reduce prostaglandin-mediated renal perfusion and can worsen kidney injury, hyperkalaemia and fluid retention.",
+   "say": "Metformin lactic acidosis. Metformin accumulation during acute kidney injury and tissue hypoperfusion increases lactic acidosis risk, a rare but high-mortality complication. Stop metformin during acute illness with AKI, hypoxia or hypotension, restore perfusion, treat sepsis and monitor lactate, electrolytes and renal recovery. Restart only when eating, haemodynamically stable and renal function has recovered to an acceptable level. NSAIDs reduce prostaglandin-mediated renal perfusion and can worsen kidney injury, hyperkalaemia and fluid retention.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Metformin lactic acidosis",
+      "Stop metformin, treat sepsis and perfusion, monitor lactate and acid-base, seek critical care advice"
+     ],
+     [
+      "Analgesia in renal failure",
+      "Paracetamol within dose limits, avoiding NSAIDs and codeine accumulation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DOACs in liver failure.** DOACs undergo hepatic metabolism to varying degrees and cirrhosis alters coagulation unpredictably, so product labelling restricts use in moderate to severe hepatic impairment, especially with coagulopathy or varices. Warfarin monitoring is also confounded by baseline INR elevation in cirrhosis. Anticoagulation in advanced liver disease needs hepatology and haematology shared decisions. Contrast-associated kidney injury risk rises with pre-existing renal impairment, dehydration, hypotension and concurrent nephrotoxins such as aminoglycosides, NSAIDs and ACE inhibitors during acute illness.",
+   "say": "DOACs in liver failure. DOACs undergo hepatic metabolism to varying degrees and cirrhosis alters coagulation unpredictably, so product labelling restricts use in moderate to severe hepatic impairment, especially with coagulopathy or varices. Warfarin monitoring is also confounded by baseline INR elevation in cirrhosis. Anticoagulation in advanced liver disease needs hepatology and haematology shared decisions. Contrast-associated kidney injury risk rises with pre-existing renal impairment, dehydration, hypotension and concurrent nephrotoxins such as aminoglycosides, NSAIDs and ACE inhibitors during acute illness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "DOACs in liver failure",
+      "DOACs are generally avoided or contraindicated in moderate-severe hepatic impairment with coagulopathy"
+     ],
+     [
+      "Stacked nephrotoxins",
+      "Review necessity, hydration, dose by renal function, levels and avoid stacking nephrotoxins"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Creatinine and muscle mass.** Creatinine derives from muscle, so sarcopenia, amputation, malnutrition or chronic illness lower creatinine generation and a value in the reference range can hide substantially reduced GFR. Cystatin C, measured clearance, urine output, trend and clinical context help. Drug dosing in frail older adults should use cautious estimates and monitoring rather than creatinine alone. Propranolol undergoes extensive hepatic first-pass metabolism, which cirrhosis and portosystemic shunting reduce, increasing bioavailability and beta-blockade.",
+   "say": "Creatinine and muscle mass. Creatinine derives from muscle, so sarcopenia, amputation, malnutrition or chronic illness lower creatinine generation and a value in the reference range can hide substantially reduced GFR. Cystatin C, measured clearance, urine output, trend and clinical context help. Drug dosing in frail older adults should use cautious estimates and monitoring rather than creatinine alone. Propranolol undergoes extensive hepatic first-pass metabolism, which cirrhosis and portosystemic shunting reduce, increasing bioavailability and beta-blockade.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Creatinine and muscle mass",
+      "Low creatinine generation masks reduced glomerular filtration"
+     ],
+     [
+      "Propranolol in cirrhosis",
+      "Reduced first-pass metabolism increasing oral propranolol bioavailability"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Allopurinol renal starting dose.** Allopurinol and its active metabolite oxypurinol accumulate in renal impairment, and starting dose is a risk factor for severe cutaneous and systemic hypersensitivity. Start low, titrate to urate target with renal function monitoring, counsel about rash, and consider HLA-B*58:01 risk in relevant ancestries. Do not start or stop urate lowering casually during acute gout without a plan. Valproate can cause hepatotoxicity and hyperammonaemic encephalopathy, and is contraindicated in significant hepatic disease and urea cycle disorders.",
+   "say": "Allopurinol renal starting dose. Allopurinol and its active metabolite oxypurinol accumulate in renal impairment, and starting dose is a risk factor for severe cutaneous and systemic hypersensitivity. Start low, titrate to urate target with renal function monitoring, counsel about rash, and consider HLA-B star 58:01 risk in relevant ancestries. Do not start or stop urate lowering casually during acute gout without a plan. Valproate can cause hepatotoxicity and hyperammonaemic encephalopathy, and is contraindicated in significant hepatic disease and urea cycle disorders.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Allopurinol renal starting dose",
+      "Start allopurinol low in renal impairment and titrate slowly; hypersensitivity risk rises"
+     ],
+     [
+      "Valproate hepatic caution",
+      "Valproate in patients with urea cycle disorders or significant liver disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CRRT drug dosing.** Continuous renal replacement clearance depends on effluent dose, convection versus diffusion, membrane, drug size, protein binding and volume of distribution, plus non-renal and residual renal clearance. Underdosing antibiotics in critical illness is common. Dosing references for CRRT, therapeutic drug monitoring where available and microbiology input should guide regimens, reviewed as effluent rates change. Enoxaparin and other low-molecular-weight heparins are renally cleared and accumulate when creatinine clearance is very low, increasing bleeding.",
+   "say": "CRRT drug dosing. Continuous renal replacement clearance depends on effluent dose, convection versus diffusion, membrane, drug size, protein binding and volume of distribution, plus non-renal and residual renal clearance. Underdosing antibiotics in critical illness is common. Dosing references for CRRT, therapeutic drug monitoring where available and microbiology input should guide regimens, reviewed as effluent rates change. Enoxaparin and other low-molecular-weight heparins are renally cleared and accumulate when creatinine clearance is very low, increasing bleeding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "CRRT drug dosing",
+      "Effluent flow rate, filter properties, protein binding and residual renal function"
+     ],
+     [
+      "LMWH in renal failure",
+      "Low-molecular-weight heparin accumulates in severe renal impairment; dose reduction or unfractionated heparin "
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Child-Pugh limits for dosing.** Child-Pugh combines bilirubin, albumin, INR, ascites and encephalopathy to grade cirrhosis prognosis, but no single score predicts metabolism of a given drug, which depends on enzyme pathway, extraction ratio, protein binding and shunting. Product labelling, starting low, slow titration and monitoring effect and toxicity remain essential, with hepatology pharmacy input. Digoxin is predominantly renally excreted, so renal impairment prolongs half-life and toxicity risk, compounded by hypokalaemia, hypomagnesaemia, hypercalcaemia and interacting drugs.",
+   "say": "Child-Pugh limits for dosing. Child-Pugh combines bilirubin, albumin, INR, ascites and encephalopathy to grade cirrhosis prognosis, but no single score predicts metabolism of a given drug, which depends on enzyme pathway, extraction ratio, protein binding and shunting. Product labelling, starting low, slow titration and monitoring effect and toxicity remain essential, with hepatology pharmacy input. Digoxin is predominantly renally excreted, so renal impairment prolongs half-life and toxicity risk, compounded by hypokalaemia, hypomagnesaemia, hypercalcaemia and interacting drugs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Child-Pugh limits for dosing",
+      "It grades cirrhosis severity, not clearance of any specific drug pathway"
+     ],
+     [
+      "Digoxin renal dosing",
+      "Reduce digoxin dose and monitor level, potassium, magnesium and renal function"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary",
+  "KDIGO guidance on drug dosing in kidney disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

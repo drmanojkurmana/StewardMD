@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "der-skin-cancer",
+ "subject": "plab-dermatology",
+ "title": "Melanoma and keratinocyte skin cancers",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Melanoma referral pathway.** ABCDE features, change, itch, bleeding or ugly duckling sign warrant urgent suspected cancer referral. Excisional biopsy with 2 mm clinical margin provides Breslow thickness for staging; shave or cryotherapy destroys architecture and delays diagnosis. Photography and dermoscopy aid but do not replace histology when suspicious. Key discriminator: changing ABCDE lesion needs urgent excisional biopsy for melanoma exclusion. Contrast: steroid masks inflammation and delays cancer diagnosis.",
+   "say": "Melanoma referral pathway. ABCDE features, change, itch, bleeding or ugly duckling sign warrant urgent suspected cancer referral. Excisional biopsy with 2 mm clinical margin provides Breslow thickness for staging; shave or cryotherapy destroys architecture and delays diagnosis. Photography and dermoscopy aid but do not replace histology when suspicious. Key discriminator: changing ABCDE lesion needs urgent excisional biopsy for melanoma exclusion. Contrast: steroid masks inflammation and delays cancer diagnosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Melanoma referral pathway",
+      "Urgent suspected cancer referral to dermatology for dermoscopy and excisional biopsy with narrow margin"
+     ],
+     [
+      "Why it fits",
+      "changing ABCDE lesion needs urgent excisional biopsy for melanoma exclusion."
+     ],
+     [
+      "Common confusion",
+      "Topical steroid and review three months because itch and bleeding in pigmented lesion indicate eczema primarily \u2014 steroid masks inflammation and delays cancer diagnosis."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Squamous cell carcinoma urgency.** Cutaneous squamous cell carcinoma grows rapidly, tender hyperkeratotic or ulcerated nodule on sun-exposed sites, higher risk with immunosuppression, size, depth, perineural invasion and poor differentiation. Urgent excision and histology, nodal assessment and follow-up are needed; keratoacanthoma is regarded as SCC variant. Sun protection and surveillance reduce further keratinocyte cancers and melanoma risk. Key discriminator: rapid tender hyperkeratotic nodule in transplant patient is high-risk SCC. Contrast: keratoacanthoma cannot be safely distinguished clinically from SCC.",
+   "say": "Squamous cell carcinoma urgency. Cutaneous squamous cell carcinoma grows rapidly, tender hyperkeratotic or ulcerated nodule on sun-exposed sites, higher risk with immunosuppression, size, depth, perineural invasion and poor differentiation. Urgent excision and histology, nodal assessment and follow-up are needed; keratoacanthoma is regarded as SCC variant. Sun protection and surveillance reduce further keratinocyte cancers and melanoma risk. Key discriminator: rapid tender hyperkeratotic nodule in transplant patient is high-risk SCC. Contrast: keratoacanthoma cannot be safely distinguished clinically from SCC.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Squamous cell carcinoma urgency",
+      "Squamous cell carcinoma high risk; urgent suspected cancer referral, excision with margins, staging assessment"
+     ],
+     [
+      "Why it fits",
+      "rapid tender hyperkeratotic nodule in transplant patient is high-risk SCC."
+     ],
+     [
+      "Common confusion",
+      "Keratoacanthoma benign; observe six months because rapid growth in transplant recipient excludes squamous carcinoma \u2014 keratoacanthoma cannot be safely distinguished clinically from SCC."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Melanoma staging adjuvant.** Melanoma prognosis depends on Breslow thickness, ulceration, mitotic rate, nodal status and stage. Thick or ulcerated melanoma warrants sentinel node discussion, staging investigations and oncology assessment for adjuvant anti-PD1 or BRAF/MEK therapy if eligible. Long-term skin surveillance and family risk advice are essential. Key discriminator: thick ulcerated melanoma needs nodal staging and adjuvant oncology assessment. Contrast: 2.8 mm ulcerated melanoma has substantial nodal and distant risk.",
+   "say": "Melanoma staging adjuvant. Melanoma prognosis depends on Breslow thickness, ulceration, mitotic rate, nodal status and stage. Thick or ulcerated melanoma warrants sentinel node discussion, staging investigations and oncology assessment for adjuvant anti-PD1 or BRAF/MEK therapy if eligible. Long-term skin surveillance and family risk advice are essential. Key discriminator: thick ulcerated melanoma needs nodal staging and adjuvant oncology assessment. Contrast: 2.8 mm ulcerated melanoma has substantial nodal and distant risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Melanoma staging adjuvant",
+      "Sentinel lymph node biopsy discussion, staging imaging per thickness and symptoms, oncology referral"
+     ],
+     [
+      "Why it fits",
+      "thick ulcerated melanoma needs nodal staging and adjuvant oncology assessment."
+     ],
+     [
+      "Common confusion",
+      "No further staging because Breslow thickness below three millimetres excludes nodal metastasis or recurrence risk \u2014 2.8 mm ulcerated melanoma has substantial nodal and distant risk."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lentigo maligna management.** Lentigo maligna is melanoma in situ on chronically sun-exposed skin of elderly, with risk of invasive lentigo maligna melanoma. Complete excision with histological margin control is preferred when feasible; radiotherapy or imiquimod are alternatives for selected patients with close surveillance. Change, non-healing and the ugly-duckling sign should prompt biopsy rather than reassurance. Key discriminator: lentigo maligna needs margin-controlled treatment and surveillance for invasion. Contrast: cryotherapy gives no histology and high recurrence in lentigo maligna.",
+   "say": "Lentigo maligna management. Lentigo maligna is melanoma in situ on chronically sun-exposed skin of elderly, with risk of invasive lentigo maligna melanoma. Complete excision with histological margin control is preferred when feasible; radiotherapy or imiquimod are alternatives for selected patients with close surveillance. Change, non-healing and the ugly-duckling sign should prompt biopsy rather than reassurance. Key discriminator: lentigo maligna needs margin-controlled treatment and surveillance for invasion. Contrast: cryotherapy gives no histology and high recurrence in lentigo maligna.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Lentigo maligna management",
+      "Dermatology surgical excision with margins or staged excision, radiotherapy or topical imiquimod selected non-surgical cases, long follow-up for invasive recurrence"
+     ],
+     [
+      "Why it fits",
+      "lentigo maligna needs margin-controlled treatment and surveillance for invasion."
+     ],
+     [
+      "Common confusion",
+      "Cryotherapy once and discharge because melanoma in situ on face has no risk of invasive lentigo maligna melanoma \u2014 cryotherapy gives no histology and high recurrence in lentigo maligna."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Xeroderma pigmentosum care.** Xeroderma pigmentosum is autosomal recessive defective DNA repair after ultraviolet damage, causing severe photosensitivity, freckling, premature ageing, ocular and neurological features and early skin cancers. Absolute photoprotection, protective clothing, window films, vitamin D, cancer surveillance and family genetics are core. Change, non-healing and the ugly-duckling sign should prompt biopsy rather than reassurance. Key discriminator: UV DNA repair defect causes extreme photosensitivity and early skin cancers. Contrast: pigment excess is not mechanism; unrepaired UV mutations drive cancers.",
+   "say": "Xeroderma pigmentosum care. Xeroderma pigmentosum is autosomal recessive defective DNA repair after ultraviolet damage, causing severe photosensitivity, freckling, premature ageing, ocular and neurological features and early skin cancers. Absolute photoprotection, protective clothing, window films, vitamin D, cancer surveillance and family genetics are core. Change, non-healing and the ugly-duckling sign should prompt biopsy rather than reassurance. Key discriminator: UV DNA repair defect causes extreme photosensitivity and early skin cancers. Contrast: pigment excess is not mechanism; unrepaired UV mutations drive cancers.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Xeroderma pigmentosum care",
+      "Defective nucleotide excision repair of UV DNA damage; rigorous photoprotection, vitamin D supplementation"
+     ],
+     [
+      "Why it fits",
+      "UV DNA repair defect causes extreme photosensitivity and early skin cancers."
+     ],
+     [
+      "Common confusion",
+      "Melanin overproduction disorder; depigmenting creams because freckling and cancers result from excess pigment synthesis \u2014 pigment excess is not mechanism; unrepaired UV mutations drive cancers."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-risk SCC follow-up.** High-risk cutaneous SCC features include size over 2 cm, depth, poor differentiation, perineural invasion, immunosuppression and site. Multidisciplinary discussion considers adjuvant radiotherapy, imaging, nodal surveillance and closer follow-up. Field cancerisation treatment and sun protection reduce new primaries. Histology, subtype, site and patient immune status together determine definitive management. Key discriminator: perineural, large, poorly differentiated SCC in immunosuppression is high risk needing MDT follow-up. Contrast: high-risk features predict local recurrence and nodal metastasis after excision.",
+   "say": "High-risk SCC follow-up. High-risk cutaneous SCC features include size over 2 cm, depth, poor differentiation, perineural invasion, immunosuppression and site. Multidisciplinary discussion considers adjuvant radiotherapy, imaging, nodal surveillance and closer follow-up. Field cancerisation treatment and sun protection reduce new primaries. Histology, subtype, site and patient immune status together determine definitive management. Key discriminator: perineural, large, poorly differentiated SCC in immunosuppression is high risk needing MDT follow-up. Contrast: high-risk features predict local recurrence and nodal metastasis after excision.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "High-risk SCC follow-up",
+      "High-risk SCC multidisciplinary discussion, consider adjuvant radiotherapy, nodal imaging or examination surveillance"
+     ],
+     [
+      "Why it fits",
+      "perineural, large, poorly differentiated SCC in immunosuppression is high risk needing MDT follow-up."
+     ],
+     [
+      "Common confusion",
+      "Discharge no follow-up because excision of SCC cures regardless of perineural invasion size differentiation or immune status \u2014 high-risk features predict local recurrence and nodal metastasis after excision."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Kaposi sarcoma management.** Kaposi sarcoma is HHV-8 driven vascular tumour associated with HIV immunosuppression, causing violaceous plaques, lymphoedema and visceral disease. Effective antiretroviral therapy is cornerstone, with local treatments for limited lesions and systemic liposomal doxorubicin or other chemotherapy for extensive disease under specialist care. Key discriminator: ART immune restoration plus oncology therapy controls HIV Kaposi sarcoma. Contrast: violaceous vascular plaques in HIV are Kaposi sarcoma until proven otherwise.",
+   "say": "Kaposi sarcoma management. Kaposi sarcoma is HHV-8 driven vascular tumour associated with HIV immunosuppression, causing violaceous plaques, lymphoedema and visceral disease. Effective antiretroviral therapy is cornerstone, with local treatments for limited lesions and systemic liposomal doxorubicin or other chemotherapy for extensive disease under specialist care. Key discriminator: ART immune restoration plus oncology therapy controls HIV Kaposi sarcoma. Contrast: violaceous vascular plaques in HIV are Kaposi sarcoma until proven otherwise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Kaposi sarcoma management",
+      "Antiretroviral therapy optimisation, HIV specialist and oncology input, local therapy or liposomal doxorubicin for extensive visceral disease, opportunistic infection prophylaxis review"
+     ],
+     [
+      "Why it fits",
+      "ART immune restoration plus oncology therapy controls HIV Kaposi sarcoma."
+     ],
+     [
+      "Common confusion",
+      "Topical steroid alone because violaceous plaques in HIV indicate eczema rather than HHV-8 vascular tumour \u2014 violaceous vascular plaques in HIV are Kaposi sarcoma until proven otherwise."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Atypical fibroxanthoma excision.** Atypical fibroxanthoma is pleomorphic dermal tumour on sun-damaged head neck of elderly, usually low metastatic risk if completely excised and confined to dermis. Deeper invasion, necrosis or lymphovascular invasion suggests pleomorphic dermal sarcoma with higher risk. Margin-controlled excision and follow-up are standard. Key discriminator: complete excision distinguishes AFX from pleomorphic dermal sarcoma and prevents recurrence. Contrast: AFX is dermal pleomorphic tumour, not epidermal actinic keratosis.",
+   "say": "Atypical fibroxanthoma excision. Atypical fibroxanthoma is pleomorphic dermal tumour on sun-damaged head neck of elderly, usually low metastatic risk if completely excised and confined to dermis. Deeper invasion, necrosis or lymphovascular invasion suggests pleomorphic dermal sarcoma with higher risk. Margin-controlled excision and follow-up are standard. Key discriminator: complete excision distinguishes AFX from pleomorphic dermal sarcoma and prevents recurrence. Contrast: AFX is dermal pleomorphic tumour, not epidermal actinic keratosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Atypical fibroxanthoma excision",
+      "Complete surgical excision with margins or Mohs, dermatology pathology review"
+     ],
+     [
+      "Why it fits",
+      "complete excision distinguishes AFX from pleomorphic dermal sarcoma and prevents recurrence."
+     ],
+     [
+      "Common confusion",
+      "Topical fluorouracil because atypical fibroxanthoma is actinic keratosis variant confined to epidermis \u2014 AFX is dermal pleomorphic tumour, not epidermal actinic keratosis."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE Clinical Knowledge Summaries: Dermatology",
+  "British Association of Dermatologists guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

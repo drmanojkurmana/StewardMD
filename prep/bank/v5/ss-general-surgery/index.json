@@ -1,1 +1,244 @@
-{"id": "ss-general-surgery", "v": 1, "source": "stewardmd", "licence": "StewardMD", "citation": "StewardMD PrepNucleus", "modifications": "AI-generated, auto-checked (Layer B)", "subject": null, "branch": "ss-surgery", "title": {"en": "General Surgery (SS)"}, "ex": ["neet-ss", "ini-ss"], "counts": {"total": 0, "all": 0, "d1": 0, "d2": 0, "d3": 0, "flagged": 0}, "usmle": 0, "flagLegend": {"exp-letter": {"en": "The explanation names a different option letter than the key", "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"}, "exp-text": {"en": "The explanation restates a different option than the key", "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"}, "dup-key": {"en": "The source holds this question twice with different keys", "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"}, "dup-stem": {"en": "The same question stem appears elsewhere with a different key", "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"}, "disputed": {"en": "An independent blind solve chose a different answer than the key", "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"}}, "groups": [{"id": "ss-general-surgery-g", "title": {"en": "General Surgery (SS)"}}], "topics": [{"id": "sgs-gi", "title": {"en": "Gastrointestinal surgery"}, "group": "ss-general-surgery-g", "count": 0, "all": 0, "usmle": 0, "file": "mcq/sgs-gi.json", "size": "l", "target": 80, "lic": null, "cite": null}, {"id": "sgs-trauma", "title": {"en": "Trauma and emergency surgery"}, "group": "ss-general-surgery-g", "count": 0, "all": 0, "usmle": 0, "file": "mcq/sgs-trauma.json", "size": "l", "target": 80, "lic": null, "cite": null}, {"id": "sgs-breast-endocrine", "title": {"en": "Breast and endocrine surgery"}, "group": "ss-general-surgery-g", "count": 0, "all": 0, "usmle": 0, "file": "mcq/sgs-breast-endocrine.json", "size": "l", "target": 80, "lic": null, "cite": null}, {"id": "sgs-colorectal", "title": {"en": "Colorectal surgery"}, "group": "ss-general-surgery-g", "count": 0, "all": 0, "usmle": 0, "file": "mcq/sgs-colorectal.json", "size": "l", "target": 80, "lic": null, "cite": null}, {"id": "sgs-vascular-transplant", "title": {"en": "Vascular surgery and transplantation"}, "group": "ss-general-surgery-g", "count": 0, "all": 0, "usmle": 0, "file": "mcq/sgs-vascular-transplant.json", "size": "l", "target": 80, "lic": null, "cite": null}, {"id": "sgs-oncology-principles", "title": {"en": "Surgical oncology principles"}, "group": "ss-general-surgery-g", "count": 0, "all": 0, "usmle": 0, "file": "mcq/sgs-oncology-principles.json", "size": "l", "target": 80, "lic": null, "cite": null}]}
+{
+ "id": "ss-general-surgery",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); expanded topics in overlay set maikgold4",
+ "subject": null,
+ "branch": "ss-surgery",
+ "title": {
+  "en": "General Surgery (SS)"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u092e\u0947\u0902 \u092c\u0924\u093e\u092f\u093e \u0917\u092f\u093e \u0935\u093f\u0915\u0932\u094d\u092a-\u0905\u0915\u094d\u0937\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0939\u0948"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0935\u093f\u0915\u0932\u094d\u092a \u0915\u093e \u0909\u0932\u094d\u0932\u0947\u0916 \u0915\u0930\u0924\u0940 \u0939\u0948"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "\u0938\u094d\u0930\u094b\u0924 \u092e\u0947\u0902 \u092f\u0939 \u092a\u094d\u0930\u0936\u094d\u0928 \u0926\u094b \u092c\u093e\u0930 \u0939\u0948 \u0914\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0905\u0932\u0917-\u0905\u0932\u0917 \u0939\u0948\u0902"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "\u092f\u0939\u0940 \u092a\u094d\u0930\u0936\u094d\u0928-\u0935\u093e\u0915\u094d\u092f \u0915\u0939\u0940\u0902 \u0914\u0930 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0915\u0947 \u0938\u093e\u0925 \u092e\u093f\u0932\u0924\u093e \u0939\u0948"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "\u0938\u094d\u0935\u0924\u0902\u0924\u094d\u0930 \u091c\u093e\u0901\u091a \u0928\u0947 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930 \u091a\u0941\u0928\u093e"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-general-surgery-g",
+   "title": {
+    "en": "General Surgery (SS)"
+   }
+  },
+  {
+   "id": "ss-general-surgery-gold5",
+   "title": {
+    "en": "General Surgery (SS) \u2014 expanded topics"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "sgs-gi",
+   "title": {
+    "en": "Gastrointestinal surgery"
+   },
+   "group": "ss-general-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-gi.json",
+   "size": "l",
+   "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-trauma",
+   "title": {
+    "en": "Trauma and emergency surgery"
+   },
+   "group": "ss-general-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-trauma.json",
+   "size": "l",
+   "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-breast-endocrine",
+   "title": {
+    "en": "Breast and endocrine surgery"
+   },
+   "group": "ss-general-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-breast-endocrine.json",
+   "size": "l",
+   "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-colorectal",
+   "title": {
+    "en": "Colorectal surgery"
+   },
+   "group": "ss-general-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-colorectal.json",
+   "size": "l",
+   "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-vascular-transplant",
+   "title": {
+    "en": "Vascular surgery and transplantation"
+   },
+   "group": "ss-general-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-vascular-transplant.json",
+   "size": "l",
+   "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-oncology-principles",
+   "title": {
+    "en": "Surgical oncology principles"
+   },
+   "group": "ss-general-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-oncology-principles.json",
+   "size": "l",
+   "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-hernia-abdominal-wall",
+   "title": {
+    "en": "Hernias and Abdominal Wall Surgery"
+   },
+   "group": "ss-general-surgery-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-hernia-abdominal-wall.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-hpb-surgery",
+   "title": {
+    "en": "Hepatobiliary and Pancreatic Surgery"
+   },
+   "group": "ss-general-surgery-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-hpb-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-upper-gi-bariatric",
+   "title": {
+    "en": "Upper Gastrointestinal and Bariatric Surgery"
+   },
+   "group": "ss-general-surgery-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-upper-gi-bariatric.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-perioperative-care",
+   "title": {
+    "en": "Perioperative Care, ERAS and Surgical Sepsis"
+   },
+   "group": "ss-general-surgery-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-perioperative-care.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-skin-soft-tissue",
+   "title": {
+    "en": "Skin, Soft Tissue, Melanoma and Burns Surgery"
+   },
+   "group": "ss-general-surgery-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-skin-soft-tissue.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "sgs-laparoscopy-endoscopy",
+   "title": {
+    "en": "Minimally Invasive Surgery and Surgical Endoscopy"
+   },
+   "group": "ss-general-surgery-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/sgs-laparoscopy-endoscopy.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

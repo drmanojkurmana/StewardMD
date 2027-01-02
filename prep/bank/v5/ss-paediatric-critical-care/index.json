@@ -4,7 +4,7 @@
  "source": "stewardmd",
  "licence": "StewardMD",
  "citation": "StewardMD PrepNucleus",
- "modifications": "AI-generated, auto-checked (Layer B)",
+ "modifications": "AI-generated, auto-checked (Layer B); expanded topics in overlay set maikgold4",
  "subject": null,
  "branch": "ss-paediatrics",
  "title": {
@@ -26,23 +26,23 @@
  "flagLegend": {
   "exp-letter": {
    "en": "The explanation names a different option letter than the key",
-   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u092e\u0947\u0902 \u092c\u0924\u093e\u092f\u093e \u0917\u092f\u093e \u0935\u093f\u0915\u0932\u094d\u092a-\u0905\u0915\u094d\u0937\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0939\u0948"
   },
   "exp-text": {
    "en": "The explanation restates a different option than the key",
-   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0935\u093f\u0915\u0932\u094d\u092a \u0915\u093e \u0909\u0932\u094d\u0932\u0947\u0916 \u0915\u0930\u0924\u0940 \u0939\u0948"
   },
   "dup-key": {
    "en": "The source holds this question twice with different keys",
-   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+   "hi": "\u0938\u094d\u0930\u094b\u0924 \u092e\u0947\u0902 \u092f\u0939 \u092a\u094d\u0930\u0936\u094d\u0928 \u0926\u094b \u092c\u093e\u0930 \u0939\u0948 \u0914\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0905\u0932\u0917-\u0905\u0932\u0917 \u0939\u0948\u0902"
   },
   "dup-stem": {
    "en": "The same question stem appears elsewhere with a different key",
-   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+   "hi": "\u092f\u0939\u0940 \u092a\u094d\u0930\u0936\u094d\u0928-\u0935\u093e\u0915\u094d\u092f \u0915\u0939\u0940\u0902 \u0914\u0930 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0915\u0947 \u0938\u093e\u0925 \u092e\u093f\u0932\u0924\u093e \u0939\u0948"
   },
   "disputed": {
    "en": "An independent blind solve chose a different answer than the key",
-   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+   "hi": "\u0938\u094d\u0935\u0924\u0902\u0924\u094d\u0930 \u091c\u093e\u0901\u091a \u0928\u0947 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930 \u091a\u0941\u0928\u093e"
   }
  },
  "groups": [
@@ -50,6 +50,12 @@
    "id": "ss-paediatric-critical-care-g",
    "title": {
     "en": "Paediatric Critical Care"
+   }
+  },
+  {
+   "id": "ss-paediatric-critical-care-gold5",
+   "title": {
+    "en": "Paediatric Critical Care \u2014 expanded topics"
    }
   }
  ],
@@ -81,6 +87,156 @@
    "file": "mcq/pcc-ventilation-sedation.json",
    "size": "l",
    "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-ards-respiratory-failure",
+   "title": {
+    "en": "ARDS and refractory hypoxaemia in children"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-ards-respiratory-failure.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-asthma-bronchiolitis-croup",
+   "title": {
+    "en": "Acute severe asthma, bronchiolitis and croup in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-asthma-bronchiolitis-croup.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-status-epilepticus",
+   "title": {
+    "en": "Status epilepticus and neurocritical emergencies"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-status-epilepticus.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-dka-endocrine",
+   "title": {
+    "en": "DKA and endocrine emergencies in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-dka-endocrine.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-aki-crrt",
+   "title": {
+    "en": "AKI, electrolytes and renal replacement in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-aki-crrt.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-cardiac-arrhythmia",
+   "title": {
+    "en": "Cardiac dysfunction, arrhythmia and post-arrest care"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-cardiac-arrhythmia.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-trauma-burns",
+   "title": {
+    "en": "Major trauma, burns and drowning in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-trauma-burns.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-poisoning-envenomation",
+   "title": {
+    "en": "Poisoning, envenomation and toxicology in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-poisoning-envenomation.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-nutrition-gi-liver",
+   "title": {
+    "en": "Nutrition, GI bleeding and acute liver failure in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-nutrition-gi-liver.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pcc-transfusion-haem-onc",
+   "title": {
+    "en": "Transfusion, DIC and oncologic emergencies in PICU"
+   },
+   "group": "ss-paediatric-critical-care-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pcc-transfusion-haem-onc.json",
+   "size": "m",
+   "target": 20,
    "lic": null,
    "cite": null
   }
