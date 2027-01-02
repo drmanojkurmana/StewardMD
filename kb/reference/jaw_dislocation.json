@@ -1,0 +1,157 @@
+{
+  "id": "jaw_dislocation",
+  "name": "Jaw (mandibular) dislocation",
+  "hyTerms": [
+    "Clinical examination",
+    "Jaw fracture",
+    "Temporomandibular joint disorder",
+    "Press down on the lower back teeth and guide the jaw back",
+    "Local anaesthetic or sedation",
+    "Support bandage",
+    "Oral surgery review"
+  ],
+  "aliases": [
+    "mandibular dislocation",
+    "locked open jaw",
+    "TMJ dislocation"
+  ],
+  "class": "non_infective",
+  "system": "Dental / Trauma",
+  "specialty": "Dentistry / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Safar J. Mandibular dislocation. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mouth stuck wide open after a yawn, a big bite or dental treatment",
+      "Painful, and the person cannot close it",
+      "Chin pointing to one side means only one side is out",
+      "Put it back soon: the longer it is out, the harder it gets",
+      "Once it has happened, it tends to happen again"
+    ],
+    "pathophysiology": "Opening wide and then biting hard is the usual trigger. Loose ligaments of the jaw joint make it easier.",
+    "additionalDifferentials": [
+      "Jaw fracture",
+      "Temporomandibular joint disorder"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Open mouth that will not close; chin off centre if one side is out"
+    ],
+    "redFlags": [
+      "Out for a long time: harder to put back",
+      "Cannot be put back, or keeps coming out"
+    ],
+    "prognosis": "Good. Repeated dislocation may need an operation.",
+    "pitfalls": [
+      "Operator's thumbs left unprotected over the teeth",
+      "No advice about yawning"
+    ],
+    "management": [
+      "Press down on the lower back teeth and guide the jaw back: By trained staff; usually no sedation",
+      "Local anaesthetic or sedation: If spasm prevents it",
+      "Support bandage: 2 to 3 days if needed",
+      "No wide opening for 6 weeks; fist under the chin when yawning; small bites: Everyone",
+      "Oral surgery review: Repeated dislocation"
+    ],
+    "references": [
+      "Safar J. Mandibular dislocation. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/dental-disorders/dental-emergencies/mandibular-dislocation"
+    ],
+    "crossLinks": [
+      "tmj_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Safar J. Mandibular dislocation. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dental-disorders/dental-emergencies/mandibular-dislocation"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "jaw_dislocation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Open mouth that will not close; chin off centre if one side is out"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "jaw_dislocation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Press down on the lower back teeth and guide the jaw back",
+          "cells": [
+            {
+              "text": "By trained staff; usually no sedation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Local anaesthetic or sedation",
+          "cells": [
+            {
+              "text": "If spasm prevents it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support bandage",
+          "cells": [
+            {
+              "text": "2 to 3 days if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No wide opening for 6 weeks; fist under the chin when yawning; small bites",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral surgery review",
+          "cells": [
+            {
+              "text": "Repeated dislocation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
