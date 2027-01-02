@@ -1291,6 +1291,8 @@
       '.icu-vc-tap:active .icu-vc-edit,.icu-vc-tap:hover .icu-vc-edit{opacity:.9}' +
       '.icu-vc .vl{font:600 11.5px var(--font);letter-spacing:.005em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.icu-vc .vv{font:600 19px/1.1 var(--mono);margin-top:4px;letter-spacing:-.01em}.icu-vc .vu{font:500 11px var(--font);color:var(--muted);margin-left:3px}.icu-vc .vu-tight{margin-left:0}' +
+      '.icu-btn .icu-btn-sub{display:block;margin-top:2px;font:600 12px/1.35 var(--font);opacity:.85}' +
+      '#icuRoot .icu-vc .vv.vw{font:600 14px/1.25 var(--font);overflow-wrap:anywhere}' +   // a drug name is a word, not a reading: it ran over the next tile
       '.icu-vc.crit .vv{color:var(--danger)}' +
       '.icu-vc.warn .vv{color:var(--warn)}' +
       '.icu-vc.ok .vv{color:var(--ink)}' +
@@ -1602,6 +1604,8 @@
       // Unit header: ONE flat deep-teal band, no gradient. It is the app's masthead, so it stays
       // still and lets the acuity colours below be the only things that move.
       '#icuRoot.icu-v2 .icu-v2-uhead{background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}' +
+      // The unit header scrolls away with the board; the strip behind the clock and camera stays, so rows never run under them.
+      '#icuRoot.icu-v2 .icu-v2-uhead::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:inherit;z-index:6}' +
       '#icuRoot.icu-v2 .icu-v2-uhead-top{display:flex;align-items:center;gap:10px}' +
       '#icuRoot.icu-v2 .icu-v2-ubtn{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--ease)}#icuRoot.icu-v2 .icu-v2-ubtn:active{background:rgba(255,255,255,.2)}' +
       '#icuRoot.icu-v2 .icu-v2-ubtn .icu-ico{width:20px;height:20px}' +
@@ -1691,7 +1695,7 @@
       '#icuRoot.icu-v2 .icu-v2-empty-cta{width:auto!important;display:inline-block;margin-top:14px;padding:13px 24px}' +
       '#icuRoot.icu-v2 .icu-v2-empty2{font:600 13px var(--font);color:var(--muted);text-align:center;padding:24px 0}' +
       // screen header (alerts / team)
-      '#icuRoot.icu-v2 .icu-v2-shead{background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}' +
+      '#icuRoot.icu-v2 .icu-v2-shead{position:sticky;top:0;z-index:6;background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}' +
       '#icuRoot.icu-v2 .icu-v2-sback{flex:0 0 auto;width:44px;height:44px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:#fff;font-size:18px;cursor:pointer}' +
       '#icuRoot.icu-v2 .icu-v2-shead-h{font:600 16px var(--font)}#icuRoot.icu-v2 .icu-v2-shead-s{font:400 12px var(--font);color:rgba(255,255,255,.78);margin-top:2px}' +
       '#icuRoot.icu-v2 .icu-v2-slist,#icuRoot.icu-v2 .icu-v2-tlist{padding:14px 16px;display:flex;flex-direction:column;gap:9px}' +
@@ -1959,7 +1963,7 @@
       ? ' data-icu-act="editvital:' + edit + '" role="button" tabindex="0" aria-label="' + al + ': tap to edit"'
       : ' role="group" aria-label="' + al + '"';
     var pencil = edit ? '<span class="icu-vc-edit" aria-hidden="true">' + ico("edit", "✎") + '</span>' : '';
-    return '<div class="icu-vc ' + (status || "") + (edit ? " icu-vc-tap" : "") + '"' + attrs + '>' + pencil + '<div class="vl">' + esc(label) + '</div><div class="vv">' + vv + "</div>" + (series ? miniSpark(series) : "") + "</div>";
+    return '<div class="icu-vc ' + (status || "") + (edit ? " icu-vc-tap" : "") + '"' + attrs + '>' + pencil + '<div class="vl">' + esc(label) + '</div><div class="vv' + (/^[A-Za-z]/.test(String(value == null ? "" : value)) ? " vw" : "") + '">' + vv + "</div>" + (series ? miniSpark(series) : "") + "</div>";
   }
   function alertCard(a) { return '<div class="icu-alert ' + esc(a.severity) + '"><div><div class="at">' + esc(a.title) + '</div><div class="am">' + esc(a.msg) + '</div></div></div>'; }
   // BUG #7: group the alert list by TRUE source, in clinical priority order.
@@ -4923,7 +4927,7 @@
     }).join("");
     var sub = (hosp ? esc(hosp) + ' · ' : "") + '<button class="icu-tip" data-icu-act="unithospchg" style="color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0">Change hospital</button>';
     return '<div class="icu-scroll icu-v2-scroll icu-v2-screen">' + shead("close", "Switch unit", sub) +
-      '<div style="padding:14px 16px">' + sections + '</div></div>';
+      '<div class="icu-unit-cats" style="padding:14px 16px">' + sections + '</div></div>';
   }
   /* WhatsApp-style swipe-to-remove: drag a board card left to reveal a red action. The swipe itself
    * NEVER deletes — the action opens a chooser (Discharge · Clear patient · Cancel). Removing a
@@ -9798,8 +9802,8 @@
     modalEl.innerHTML = '<div class="icu-sheet"><h3>Add / import data</h3>' +
       '<p style="margin:0 0 12px;color:var(--muted);font:600 13px var(--font)">Enter, speak, or snap this patient’s details, vitals, labs, ABG or ventilator settings, including a photo of a case sheet or EMR screen to autofill name, age, sex, history and more. Nothing is applied until you review it.</p>' +
       '<div class="icu-grid2">' +
-        '<button class="icu-btn" data-icu-act="voice"' + A + '>' + ico("mic", "🎤") + ' Speak <span style="opacity:.8;font-weight:700">· MaiK Scribe</span></button>' +
-        '<button class="icu-btn ghost" data-icu-act="snapshot"' + A + '>' + ico("camera", "📷") + ' Snap a photo <span style="opacity:.8;font-weight:700">· patient details, vitals, labs, ABG, vent</span></button>' +
+        '<button class="icu-btn" data-icu-act="voice"' + A + '>' + ico("mic", "🎤") + ' <span>Speak<small class="icu-btn-sub">MaiK Scribe</small></span></button>' +
+        '<button class="icu-btn ghost" data-icu-act="snapshot"' + A + '>' + ico("camera", "📷") + ' <span>Snap a photo<small class="icu-btn-sub">Patient details, vitals, labs, ABG, vent</small></span></button>' +
         '<button class="icu-btn ghost" data-icu-act="impmethod:file"' + A + '>' + ico("upload", "📄") + ' Upload PDF / image</button>' +
         '<button class="icu-btn ghost" data-icu-act="wardfetch"' + A + '>' + ico("hospital", "🏥") + ' Import from ward</button>' +
       '</div>' +

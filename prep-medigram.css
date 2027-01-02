@@ -7,6 +7,8 @@
 .pn-root .pn-mg-frame { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--pn-r-md); overflow: hidden; background: #071318; color: #e2f1ee; padding: 0; }
 .pn-root .pn-mg-tag { margin: 0; font-size: 13px; font-weight: 650; color: var(--pn-mut); }
 .pn-root .pn-mg-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* 320px: the tag, a two-line title, the controls, the caption, Like/Save/Share and the gaps. --mgh: prep-medigram.js reelHeight(). */
+.pn-root .pn-mg-vid .pn-mg-frame { width: min(100%, max(240px, calc((var(--mgh, 9999px) - 320px) * 16 / 9))); flex: none; align-self: center; }
 .pn-root .pn-mg-frame { background-size: cover; background-position: center; cursor: pointer; }
 .pn-root .pn-mg-play { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #0d1d23; border: 1px solid #42cdb5; color: #42cdb5; padding-left: 3px; box-sizing: border-box; }
 .pn-root .pn-mg-frame.on .pn-mg-play { display: none; }
@@ -14,7 +16,12 @@
    They sit under the video, never on it, so YouTube's own controls stay fully visible and tappable (embed policy);
    in full screen they sit at the bottom of the screen. The bar's area stays tappable while hidden: a tap there
    brings it back; its buttons only take taps while it shows. */
-.pn-root .pn-mg-frame iframe { z-index: 1; }
+.pn-root .pn-mg-frame iframe { z-index: 1; color-scheme: light; }   /* same scheme as the page inside, or WebKit paints the frame solid white */
+.pn-root .pn-mg-frame.wait iframe { opacity: 0; }
+.pn-root .pn-mg-frame.wait .pn-mg-play { display: inline-flex; animation: pnMgWait 1.2s ease-in-out infinite alternate; }
+@keyframes pnMgWait { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-mg-frame.wait .pn-mg-play { animation: none; } }
+.pn-root .pn-mg-fail { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 8px 12px; border-radius: 12px; background: rgba(7, 19, 24, .82); color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: center; }
 .pn-root .pn-mg-vctl { align-self: center; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(18, 22, 26, 0.55); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 30px rgba(0, 0, 0, 0.22); opacity: 0; transition: opacity 0.25s ease; }
 .pn-root .pn-mg-vid.ctlon .pn-mg-vctl, .pn-root .pn-mg-vctl:focus-within { opacity: 1; }
 .pn-root .pn-mg-vctl button { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.12); color: #fff; pointer-events: none; }
@@ -26,8 +33,8 @@
 .pn-root > .pn-body.pn-mg-fsbody { z-index: 5000; }   /* .pn-body is its own stacking layer (z 1) under the bar (z 2) */
 .pn-root .pn-mg-vid.pn-mg-fs { position: fixed; inset: 0; z-index: 5000; margin: 0; max-width: none; background: #000; justify-content: flex-start; gap: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 /* Sized from the fixed layer, not dvh: the iPad layout zooms the page (smd-refined, zoom 1.15) and dvh ignores it. */
-.pn-root .pn-mg-fs .pn-mg-frame { border-radius: 0; align-self: stretch; flex: 1 1 auto; width: auto; height: auto; min-height: 0; aspect-ratio: auto; margin-bottom: 88px; }
-.pn-root .pn-mg-fs > .pn-mg-tag, .pn-root .pn-mg-fs > .vf-stem, .pn-root .pn-mg-fs > .pn-mut { display: none; }
+.pn-root .pn-mg-vid.pn-mg-fs .pn-mg-frame { border-radius: 0; align-self: stretch; flex: 1 1 auto; width: auto; height: auto; min-height: 0; aspect-ratio: auto; margin-bottom: 88px; }
+.pn-root .pn-mg-vid.pn-mg-fs > :is(.pn-mg-tag, .pn-mg-from, .vf-stem, .pn-mut, .pn-mg-acts2, .pn-mg-share) { display: none; }
 .pn-root .pn-mg-fs .pn-mg-vctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 .pn-root .pn-mg-row { display: flex; gap: 8px; }
 .pn-root .pn-mg-row .pn-btn { flex: 1 1 0; }

@@ -393,6 +393,8 @@
     S.fs = on ? card : null;
     if (card) card.classList.toggle("pn-mg-fs", !!on);
     if (box) { box.classList.toggle("pn-mg-fsbox", !!on); var body = box.closest(".pn-body"); if (body) body.classList.toggle("pn-mg-fsbody", !!on); }
+    // While full screen the card is out of the reel, which then rests on the next card: come back to this one, still playing.
+    if (!on && box && card && box.contains(card)) box.scrollTop = S.top = card.offsetTop - box.offsetTop;
     if (MEDIA && MEDIA.fit) { MEDIA.fit(); G.setTimeout(MEDIA.fit, 50); }   // the box changed size: resize the player to match
     var b = card && card.querySelector("[data-act=mg-fs]");
     if (b) { b.innerHTML = vi(on ? "exit" : "fs"); b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen"); }
@@ -423,11 +425,20 @@
     if (!S || !MEDIA || S.fs || S.mode === "break") return;   // a full-screen video stays put while the reel underneath settles
     var box = H().root() && H().root().querySelector("#pnMgFeed");
     if (!box) return;
+    reelHeight(box);
     var r = box.getBoundingClientRect(), mid = r.top + r.height / 2, on = null;
     [].some.call(box.querySelectorAll(".vf-c"), function (el) { var c = el.getBoundingClientRect(); if (c.top <= mid && c.bottom >= mid) { on = el; return true; } return false; });
     if (on && on.classList.contains("pn-mg-vid")) { var was = MEDIA.current(); playIn(on); if (!was || was !== MEDIA.current()) showCtl(on); } else MEDIA.release();
     if (on && on.classList.contains("pn-mg-les")) lesStart(on); else lesStop();
   }
+  /* The reel's own height, for the video's width in the CSS: full width on a sideways iPad is taller than the card, and
+     the title went under the bar. Not a container unit: that would trap the full-screen layer inside the reel. */
+  function reelHeight(box) { var h = box.clientHeight; if (h > 0) box.style.setProperty("--mgh", h + "px"); }
+  try { G.addEventListener("resize", function () {
+    var box = S && S.host && H().root() && H().root().querySelector("#pnMgFeed");
+    if (!box) return;
+    reelHeight(box); if (MEDIA && MEDIA.fit) MEDIA.fit();
+  }); } catch (e) {}
   function playIn(el) {
     var holder = el && el.querySelector(".pn-mg-frame");
     if (holder) MEDIA.mount(holder, el.getAttribute("data-vid"), el.querySelector(".vf-stem").textContent);

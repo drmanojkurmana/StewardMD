@@ -493,7 +493,7 @@
       if (!visibleCat(c)) return;
       var items = byCat[c.key] || [], pend = !!(ST.async[c.key] && ST.async[c.key].pending), shown = items.slice(0, cap);
       if (!items.length && !pend) {
-        if (!hasQ && ST.cat === c.key) html += '<div class="us-empty"><div class="us-empty-t">Type to search ' + esc(c.label.toLowerCase()) + '</div></div>';
+        if (!hasQ && ST.cat === c.key) html += '<div class="us-empty"><div class="us-empty-t">Type to search ' + esc(c.label.replace(/^[A-Z](?![A-Z])/, function (m) { return m.toLowerCase(); })) + '</div></div>';
         return;
       }
       html += '<div class="us-sec" data-cat="' + c.key + '"><div class="us-sec-h">' + ico(c.icon) + " " + esc(c.label) + '</div>';

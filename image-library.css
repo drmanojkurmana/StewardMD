@@ -183,7 +183,7 @@ body.dark .igl-media-box.kb-fig-loading{background:rgba(255,255,255,.08)}
 .igl-strip-it img.kb-img-loading{opacity:0;visibility:hidden}
 .igl-strip-it img.kb-img-loaded{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}
 @media (prefers-reduced-motion:reduce){.igl-strip-it img.kb-img-loaded{transition:none}}
-.igl-strip-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 8px 8px;font-size:12.5px;line-height:1.3}
+.igl-strip-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 8px;margin-bottom:8px;font-size:12.5px;line-height:1.3}
 .igl-strip-play{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(0,0,0,.55);color:#fff}
 .igl-strip-it:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
 /* Bank pictures in the reading text (SMD_IMGLIB.inline, owner 2026-12-03): one picture reads as a figure with its caption. */

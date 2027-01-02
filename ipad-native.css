@@ -52,6 +52,9 @@
 
 /* 5. Hardware keyboard: a visible focus ring when moving with Tab (keyboard only, never on tap). */
 html.smd-tablet :not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible { outline: 2px solid var(--rds-primary, #0F766E); outline-offset: 2px; }
+/* A heading or panel that only holds the reading place for VoiceOver (tabindex -1) is not a control: no green box round it
+   (owner screenshot of "Listeria", iPad 2027-01-01). */
+html.smd-tablet :is(h1, h2, h3, h4, h5, p, div, section, main, article, header, span)[tabindex="-1"]:not([role="tab"], [role="option"], [role="button"], [role="radio"], [role^="menuitem"]):focus-visible { outline: none; }
 
 /* 6. Keyboard shortcuts card (hold Command, or Command + /), the web version of the iPadOS shortcut overlay. */
 #smdKeyHelp { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, .28); }

@@ -39,9 +39,14 @@
 #
 # frame-ancestors is the modern replacement for X-Frame-Options and browsers honour it in
 # preference when both are present.
+#
+# The two "!" lines drop what /* above already set. Without them Cloudflare Pages sends BOTH policies joined by a comma,
+# and a browser enforces both: since /* gained "frame-ancestors 'self'" (Dec 2026) every lesson video and PrepReels
+# video in the app was an empty white box (iPad, 2027-01-01).
 /_site/yt
-  X-Frame-Options: ALLOWALL
-  Content-Security-Policy: frame-ancestors 'self' capacitor: https://localhost http://localhost https://stewardmd.in
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self' capacitor: https://localhost http://localhost https://stewardmd.in
 
 /*.js
   Cache-Control: public, max-age=31536000, immutable

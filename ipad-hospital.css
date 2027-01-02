@@ -150,3 +150,20 @@
 @media (min-width: 1000px) {
   html.smd-tablet body.opd > main { max-width: 960px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 }
+
+/* ---- Sideways pass (2027-01-02) ---- */
+@media (min-width: 700px) {
+  /* Switch unit: ICU and ward units side by side, and "Create a unit" a normal button (it ran 1,140 px). */
+  html.smd-tablet .icu-unit-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1040px; margin: 0 auto; padding: 24px !important; }
+  html.smd-tablet .icu-unit-cats .icu-empty { min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  /* Lab Watch sheets (watch-lab.js styles them inline): centred cards, not slabs on the bottom edge. */
+  html.smd-tablet body :is(#smdWatchSheet, #smdWatchSignin, #smdWatchMgr) { align-items: center !important; padding: 24px; box-sizing: border-box; }
+  html.smd-tablet body :is(#smdWatchSheet, #smdWatchSignin, #smdWatchMgr) > [role="dialog"] { max-width: 520px !important; border-radius: 20px !important; padding: 24px !important; }
+  /* ICU and ward sheets (.icu-modal): centred form sheets, not slabs on the bottom edge of a sideways iPad. */
+  html.smd-tablet .icu-modal.icu-modal { align-items: center; padding: 24px; box-sizing: border-box; }
+  html.smd-tablet .icu-modal.icu-modal .icu-sheet { border-radius: 24px; border: 1px solid var(--border); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); padding-bottom: 20px; }
+  /* "Create a unit" under "Open a unit" is a normal button, not a bar across the screen. */
+  html.smd-tablet #icuRoot .icu-btn.ghost[data-icu-act="grpnew"] { width: auto; min-width: 200px; max-width: 360px; margin-left: auto; margin-right: auto; }
+  /* Ward bed map: as many beds across as fit, not two 560 px tiles. */
+  html.smd-tablet body #icuRoot#icuRoot.icu-v2 .icu-v7-bedmap { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}

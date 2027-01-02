@@ -9,6 +9,11 @@
     if (document.body && document.body.classList.contains('dark-mode')) document.body.classList.remove('dark-mode');
   }
   light(); de.style.colorScheme = 'light';
+  // iOS enlarges text on its own but leaves the px line heights of these pages alone, so lines printed over each other
+  // (iPad, 2027-01-01). Text enlargement is off here; the reader's larger text setting is applied as zoom instead, which
+  // grows the line height with the letters (solve()).
+  de.style.webkitTextSizeAdjust = '100%';
+  function userText() { var k = 1; try { k = window.parent !== window && window.parent.SMD_TEXT ? window.parent.SMD_TEXT.scale : 1; } catch (e) {} return Math.max(1, Math.min(1.4, +k || 1)); }
   if (window.MutationObserver) new MutationObserver(light).observe(de, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('DOMContentLoaded', light);
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -279,8 +284,8 @@
   function q(sel) { return document.querySelector(sel); }
   function zoomEls(list, z) { for (var i = 0; i < list.length; i++) list[i].style.zoom = z === 1 ? '' : String(z); }
   function kids(el) { var a = [], i; if (!el) return a; for (i = 0; i < el.children.length; i++) a.push(el.children[i]); return a; }
-  function largest(list, ok, steps) { // largest zoom in [TXT_LO, TXT_HI] for which ok() holds (each try is a reflow)
-    var lo = TXT_LO, hi = TXT_HI, m, k;
+  function largest(list, ok, steps) { // largest zoom in [TXT_LO, TXT_HI x the reader's text size] for which ok() holds (each try is a reflow)
+    var lo = TXT_LO, hi = TXT_HI * userText(), m, k;
     zoomEls(list, hi); if (ok()) return hi;
     zoomEls(list, lo); if (!ok()) return lo;
     for (k = 0; k < steps; k++) { m = (lo + hi) / 2; zoomEls(list, m); if (ok()) lo = m; else hi = m; }
@@ -298,7 +303,7 @@
     var cmp = document.getElementById('compare-panel'), left = kids(deck).concat(sum ? [sum] : []), cmpKids = kids(cmp);
     if (!cont || !deck || !read || !sum) return;
     if (!de.classList.contains('pw-wide')) {
-      zoomEls(left, 1); zoomEls(cmpKids, 1); cont.style.gridTemplateColumns = ''; cont.style.gridTemplateRows = ''; setClass('pw-span', false); setClass('pw-stack', false); return;
+      zoomEls(left, userText()); zoomEls(cmpKids, 1); cont.style.gridTemplateColumns = ''; cont.style.gridTemplateRows = ''; setClass('pw-span', false); setClass('pw-stack', false); return;
     }
     if (obsAll) obsAll.disconnect();
     var landscape = window.innerWidth > window.innerHeight;

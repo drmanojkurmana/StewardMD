@@ -5,9 +5,9 @@
 @media (min-width: 700px) {
   /* Lists: a group of three or more rows becomes a grid of row cards, two a row (three from 1100 px). Section
      subheads inside a list keep the full width. Works for the PrepNucleus look (.cx-pn, grouped card) and the teal one. */
-  html.smd-tablet #clinixRoot .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
   html.smd-tablet #clinixRoot .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) > :not(.cx-row) { grid-column: 1 / -1; }
-  html.smd-tablet #clinixRoot.cx-pn .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) > .cx-row { min-width: 0; background: var(--cx-surface); border-radius: var(--cx-r); box-shadow: var(--cx-elev); }
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot.cx-pn .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) > .cx-row { min-width: 0; background: var(--cx-surface); border-radius: var(--cx-r); box-shadow: var(--cx-elev); }
   html.smd-tablet body.dark #clinixRoot.cx-pn .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) > .cx-row { box-shadow: 0 0 0 1px var(--cx-edge); }
   html.smd-tablet #clinixRoot.cx-pn .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) > .cx-row::before { display: none; }
   html.smd-tablet #clinixRoot .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) > .cx-subh { padding-left: 4px; }
@@ -46,7 +46,7 @@
   html.smd-tablet #clinixRoot [data-act="cx-script-gen"] { max-width: 360px; }
 
   /* Chief's ward round: its answers two by two. */
-  html.smd-tablet #clinixRoot .cx-rows:has(> .cx-spotter-opt) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: none; box-shadow: none; overflow: visible; }
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot .cx-rows:has(> .cx-spotter-opt) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: none; box-shadow: none; overflow: visible; }
   html.smd-tablet #clinixRoot .cx-rows:has(> .cx-spotter-opt) > .cx-spotter-opt { min-width: 0; margin: 0; min-height: 52px; }
 
   /* Spotter: the four answers two by two under the stem. */
@@ -61,7 +61,7 @@
 @media (min-width: 1100px) {
   /* Landscape hubs and lists use a 1120 px column, three row cards a row; task screens keep their 760 px. */
   html.smd-tablet #clinixRoot .cx-scroll:not(:has(> .cx-turn, > .cx-spotter-arena, > .cx-station, > .cx-viva-toprow, > .cx-chief-q, > .cx-case-open, > .cx-rail)) > :not(.cx-head):not(.cx-stick) { max-width: 1120px; }
-  html.smd-tablet #clinixRoot .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot .cx-rows:has(> .cx-row ~ .cx-row ~ .cx-row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html.smd-tablet #clinixRoot .cx-sys-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -146,4 +146,30 @@
 }
 @media (min-width: 1100px) {
   html.smd-tablet #kardioxRoot .kx-lib-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---- Sideways pass (2027-01-02) ---- */
+@media (min-width: 1000px) {
+  /* CliniX chapters (numbered lessons of a topic): two columns, so a topic fits on one screen. */
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot .cx-rail:has(> .cx-rail-item ~ .cx-rail-item ~ .cx-rail-item) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot .cx-rail:has(> .cx-rail-item ~ .cx-rail-item ~ .cx-rail-item) > .cx-rail-item::before { display: none; }
+  html.smd-tablet #clinixRoot#clinixRoot#clinixRoot .cx-scroll:has(> .cx-rail) > :not(.cx-head):not(.cx-stick) { max-width: 1120px; }
+  /* PrepNucleus first open: the introduction on the left, the question on the right (it was a 430 px phone column with
+     the choices and Continue below the fold). */
+  html.smd-tablet .pn-root .o2-app .screen-body.o2-s0 { display: block; max-width: 1040px; columns: 2; column-gap: 48px; padding-top: 32px; }
+  html.smd-tablet .pn-root .o2-app .screen-body.o2-s0 > .social { break-after: column; }
+  html.smd-tablet .pn-root .o2-app .screen-body.o2-s0 > .mascot { width: 220px; height: 220px; margin: 24px auto; }
+  html.smd-tablet .pn-root .o2-app .screen-body.o2-s0 > :is(.choices, .cta) { break-inside: avoid; }
+  /* Endoscopy: start a simulation on the left, practice and settings on the right (it was a 520 px phone column). */
+  html.smd-tablet .ev-home .edl-col { position: relative; max-width: 1040px; columns: 2; column-gap: 40px; }
+  html.smd-tablet .ev-home .edl-col > .edl-back { float: none; position: absolute; top: 0; right: 0; }
+  html.smd-tablet .ev-home .edl-col > .ev-start { break-after: column; }
+  html.smd-tablet .ev-home .edl-col > .ev-start + .ev-row { margin-top: 64px; }
+  html.smd-tablet .ev-home .edl-col > :is(.ev-row, details) { break-inside: avoid; }
+}
+@media (min-width: 700px) {
+  html.smd-tablet .pn-root .o2-app .screen-body:not(.o2-s0) { max-width: 600px; }
+  /* Case brief and the other Endoscopy sheets: a centred form sheet. */
+  html.smd-tablet .edl-overlay .edl-scrim { align-items: center; padding: 24px; box-sizing: border-box; }
+  html.smd-tablet .edl-overlay .edl-sheet { border-radius: 20px; border-bottom: 1px solid var(--el-line); padding-bottom: 20px; }
 }

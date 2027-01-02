@@ -143,3 +143,25 @@
   html.smd-tablet #smdKitHost .kit-hfoot { justify-content: flex-end; }
   html.smd-tablet #smdKitHost .kit-hfoot > .kit-hexport { flex: 0 1 auto; min-width: 200px; }
 }
+
+/* ---- Sideways pass (2027-01-02) ---- */
+@media (min-width: 700px) {
+  /* RadioAnatome: 3D Anatomy, Immersive CT, AnatoMotion and AnatoScale are four cards, two across. */
+  html.smd-tablet .atlas-overlay #atlasBrowse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  html.smd-tablet .atlas-overlay #atlasBrowse > * { grid-column: 1 / -1; min-width: 0; }
+  html.smd-tablet .atlas-overlay #atlasBrowse > :is(.atlas-3d-card, .atlas-am-card, .atlas-as-card) { grid-column: auto; }
+  /* AnatoMotion: body areas and the 3D cards two across instead of one 760 px column. */
+  html.smd-tablet .am-root .am-limbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.smd-tablet .am-root .am-limbs > .am-limb:nth-last-child(2) { border-bottom: 0; }
+  html.smd-tablet .am-root .am-limbs > .am-limb:nth-child(odd) { border-right: 1px solid var(--am-line); }
+  html.smd-tablet .am-root .am-scroll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-content: start;
+    padding-left: max(24px, env(safe-area-inset-left, 0px), calc((100% - 1040px) / 2)); padding-right: max(24px, env(safe-area-inset-right, 0px), calc((100% - 1040px) / 2)); }
+  html.smd-tablet .am-root .am-scroll > * { grid-column: 1 / -1; max-width: none; min-width: 0; margin-left: 0; margin-right: 0; }
+  html.smd-tablet .am-root .am-scroll > .am-hero { grid-column: auto; }
+  /* Tokos hub: the big title starts on the same line as the page under it. */
+  html.smd-tablet .tok-root.tok-root .sp-hubtitle { padding-left: max(12px, calc((100vw - 960px) / 2 - 16px)); }
+  /* Code Blue sheets (display settings, code sheet review): centred instead of sitting on the bottom edge. */
+  html.smd-tablet .cb-sheet-ov.cb-sheet-ov { align-items: center; }
+  html.smd-tablet #cbpRoot#cbpRoot { align-items: center; padding: 24px; box-sizing: border-box; }
+  html.smd-tablet #cbpRoot#cbpRoot .cbp-sheet { border: 1px solid var(--cbp-line, #343a40); border-radius: 12px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+}

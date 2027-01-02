@@ -129,18 +129,20 @@
     closeGate();
     var wrap = document.createElement("div"); wrap.id = "drgGate"; wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Patient safety check before dosing " + (drug || ""));
+    // z-index: above the Drugs page (1000), which opens it. At 900 it opened BEHIND that page and only showed over Home once
+    // the page was closed (owner note "Background", iPad 2027-01-01); the Renal dose sheet that follows sits at 2147482000.
     wrap.innerHTML =
-      '<style>#drgGate{position:fixed;inset:0;z-index:900;background:rgba(10,15,20,.45);display:flex;align-items:flex-end;justify-content:center}' +
+      '<style>#drgGate{position:fixed;inset:0;z-index:2147481900;background:rgba(10,15,20,.45);display:flex;align-items:flex-end;justify-content:center}' +
       '#drgGate .dg-card{background:var(--panel,#fff);color:var(--ink,#14202b);width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px;font-family:var(--sans,system-ui)}' +
-      '#drgGate h2{font-size:20px;margin:0 0 4px}#drgGate .dg-sub{font-size:13.5px;color:var(--slate,#43566a);margin-bottom:14px;line-height:1.45}' +
+      '#drgGate h2{font-size:20px;margin:0 0 4px}#drgGate .dg-sub{padding:0;font-size:13.5px;color:var(--slate,#43566a);margin-bottom:14px;line-height:1.45}' +
       '#drgGate label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}' +
       '#drgGate input,#drgGate select{width:100%;min-height:48px;border:1px solid var(--line,#cfd8df);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}' +
-      '#drgGate .dg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+      '#drgGate .dg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0;padding:0;border:0;background:none}' +
       '#drgGate .dg-block{background:#fdecec;border:1px solid #e5a3a3;color:#7a1414;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:14px}' +
       '#drgGate .dg-caution{background:#fff6dd;border:1px solid #e3cf8f;color:#5c4a08;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:10px}' +
       'body.dark #drgGate .dg-block{background:#3a1717;color:#ffb4b4}body.dark #drgGate .dg-caution{background:#38300f;color:#f2dd9a}' +
-      '#drgGate .dg-actions{display:flex;gap:10px;margin-top:18px}#drgGate button{min-height:50px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer}' +
-      '#drgGate .dg-go{flex:1;background:var(--db-acc,#4338ca);color:#fff;border:0}#drgGate .dg-cancel{padding:0 18px;background:transparent;border:1px solid var(--line,#cfd8df);color:inherit}</style>' +
+      'body.dark #drgGate .dg-go{color:#071318}#drgGate .dg-actions{display:flex;gap:10px;margin:18px 0 0;padding:0;border:0;background:none}#drgGate button{min-height:50px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer}' +
+      '#drgGate .dg-go{flex:1;background:var(--teal,#0e6e63);color:#fff;border:0}#drgGate .dg-cancel{padding:0 18px;background:transparent;border:1px solid var(--line,#cfd8df);color:inherit}</style>' +
       '<div class="dg-card"><h2>Patient check first</h2><div class="dg-sub">Adult dosing only for <b>' + esc(drug || "this drug") +
       '</b>. Answer these — if the patient is outside validated adult use, dosing stops here.</div>' +
       '<div class="dg-row"><div><label for="dgAge">Age (years)</label><input id="dgAge" type="number" inputmode="numeric" min="0" placeholder="e.g. 54"></div>' +
