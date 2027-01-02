@@ -17,7 +17,7 @@ const ALL = ['home', 'menu', 'alltools', 'hospital', 'drugmenu', 'dosing', 'star
   'govschemes', 'docs', 'review', 'kxinbox', 'speckit', 'icdsearch', 'dosecalc', 'research', 'neo', 'adultref', 'electrolytes', 'insulin', 'icu', 'ward', 'codeblue', 'queue', 'wardsynq', 'settings',
   'atlas', 'ophthalmos', 'tokos', 'anatomotion', 'endolab', 'prep', 'psyche', 'osteon', 'acctools', 'neuron', 'otos', 'narke', 'kardiox', 'kxlearn', 'oncohome', 'oncotree', 'staging',
   'prescription', 'prescriptionVerify', 'askai', 'antibiogram', 'about', 'aboutfacts', 'dictate', 'retinalscan', 'thorex', 'sknx', 'clinix', 'pglog', 'cme', 'surgx', 'connect', 'connectpatient',
-  'demoward', 'demoicu', 'prephome', 'agentconnect', 'followcare', 'maitri', 'customizetools', 'digest', 'notifications', 'welcome', 'billing'];
+  'demoward', 'demoicu', 'icupt', 'icuboard', 'prephome', 'agentconnect', 'followcare', 'maitri', 'customizetools', 'digest', 'notifications', 'welcome', 'billing'];
 const only = (process.env.ACTS || '').split(',').filter(Boolean);
 const [si, sn] = (process.env.SHARD || '0/1').split('/').map(Number);
 const acts = (only.length ? only : ALL).filter((_, i) => i % sn === si);
@@ -170,6 +170,21 @@ async function openAct(page, act) {
     await page.waitForFunction(() => window.ghisLoadDemoHospital && window.openGHIS && window.ICU, null, { timeout: 20000 }).catch(() => {});
     await page.evaluate(() => { window.openGHIS(); window.showGhisScreen && window.showGhisScreen('hospital'); window.ghisLoadDemoHospital(); }); await page.waitForTimeout(3500);
     if (act === 'demoicu') { await page.evaluate(() => { const g = document.getElementById('ghisModal') || document.getElementById('ghisOverlay'); if (window.closeGHIS) window.closeGHIS(); else if (g) g.style.display = 'none'; window.ICU.open(); }); await page.waitForTimeout(1500); }
+    await settle(page, 1200); return;
+  }
+  if (act === 'icupt' || act === 'icuboard') { // made-up ICU patients typed in through the app's own ICU functions
+    await page.waitForFunction(() => window.ICU && ICU.ingestPatient && ICU.savePatient, null, { timeout: 20000 }).catch(() => {});
+    await page.evaluate((a) => {
+      try { localStorage.setItem('smd_icu_groups', '0'); } catch (e) {}
+      const P = [
+        [{ name: 'Demo Patient A', age: '58', sex: 'M', weight: '70', height: '170', bed: '1', diagnosis: 'Septic shock, pneumonia', icuDay: '3' }, { hr: 112, sbp: 92, dbp: 54, spo2: 93, rr: 26, temp: 38.6 }, { lactate: 3.4, na: 134, k: 4.6, cr: 1.9, hb: 10.2, wbc: 18.4, plt: 142, ph: 7.29, pco2: 38, po2: 72, hco3: 18 }],
+        [{ name: 'Demo Patient B', age: '41', sex: 'F', weight: '62', height: '160', bed: '2', diagnosis: 'Diabetic ketoacidosis' }, { hr: 98, sbp: 124, dbp: 76, spo2: 98, rr: 20 }, { na: 131, k: 3.6, cr: 1.1 }],
+        [{ name: 'Demo Patient C', age: '67', sex: 'M', weight: '75', height: '172', bed: '3', diagnosis: 'Post-operative, day 1' }, { hr: 82, sbp: 138, dbp: 80, spo2: 97, rr: 16 }, { na: 139, k: 4.1, cr: 0.9 }]];
+      P.reverse().forEach((x) => { ICU.reset(); ICU.ingestPatient(x[0]); ICU.ingestMonitor(x[1]); ICU.ingestLabs && ICU.ingestLabs(x[2]); if (x[0].bed === '1' && ICU.ingestInfusion) ICU.ingestInfusion({ drug: 'Noradrenaline', dose: 0.12, unit: 'mcg/kg/min', rateMlHr: 8, source: 'manual' }); ICU.savePatient(); });
+      ICU.open();
+    }, act);
+    await page.waitForTimeout(1200);
+    if (act === 'icupt') { await page.evaluate(() => { const c = document.querySelector('#icuRoot .icu-v2-card'); if (c) { const o = c.querySelector('[data-icu-act^="openpt"]') || c; o.click(); } }); await page.waitForTimeout(1200); }
     await settle(page, 1200); return;
   }
   if (act === 'prephome') { await page.waitForFunction(() => window.PREP || window.SMD_openRoute, null, { timeout: 20000 }); await page.evaluate(() => { if (window.PREP && PREP.open) PREP.open(); else SMD_openRoute('prep'); }); await settle(page, 2500, 'homeV2'); return; }
