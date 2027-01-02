@@ -1,0 +1,180 @@
+{
+  "id": "variant_creutzfeldt_jakob_disease",
+  "name": "Variant Creutzfeldt-Jakob disease",
+  "hyTerms": [
+    "MRI of the brain",
+    "EEG",
+    "Brain tissue examination",
+    "Classic Creutzfeldt-Jakob disease",
+    "Depression or psychosis",
+    "Autoimmune encephalitis",
+    "Wilson disease",
+    "Supportive and palliative care",
+    "Tell public health and a prion centre",
+    "Feed bans and keeping infected cattle out of food"
+  ],
+  "aliases": [
+    "vCJD",
+    "human form of mad cow disease"
+  ],
+  "class": "infective",
+  "system": "Neurology / Infection",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical overview of variant Creutzfeldt-Jakob disease, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fatal prion disease linked to eating beef from cattle with BSE",
+      "Affects young people: median age 28, against 68 in classic CJD",
+      "Starts with low mood, behaviour change or painful odd sensations; unsteadiness and dementia come later",
+      "Bright signal in the pulvinar on MRI in over 75 percent",
+      "Now very rare: 233 deaths worldwide from 1996 to 2023, most in the United Kingdom"
+    ],
+    "pathophysiology": "Prions from cattle with bovine spongiform encephalopathy change normal prion protein in the brain. The likely incubation is about 10 years.",
+    "additionalDifferentials": [
+      "Classic Creutzfeldt-Jakob disease: Older, dementia first, illness of 4 to 5 months",
+      "Depression or psychosis",
+      "Autoimmune encephalitis",
+      "Wilson disease"
+    ],
+    "additionalInvestigations": [
+      "MRI of the brain: Bright pulvinar on both sides",
+      "EEG: Abnormal but without the sharp waves of classic CJD",
+      "Brain tissue examination: The only proof: many florid plaques"
+    ],
+    "redFlags": [
+      "Young person with psychiatric change and then unsteadiness or jerks"
+    ],
+    "prognosis": "Always fatal, at about 13 to 14 months from onset.",
+    "pitfalls": [
+      "Stopping at a psychiatric diagnosis when nerve signs appear"
+    ],
+    "management": [
+      "Supportive and palliative care: No treatment slows it",
+      "Tell public health and a prion centre: Every suspected case",
+      "Feed bans and keeping infected cattle out of food: Prevention"
+    ],
+    "references": [
+      "CDC. Clinical overview of variant Creutzfeldt-Jakob disease, 2024. https://www.cdc.gov/variant-creutzfeldt-jakob/hcp/clinical-overview/index.html"
+    ],
+    "crossLinks": [
+      "prion_diseases",
+      "kuru"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical overview of variant Creutzfeldt-Jakob disease, 2024",
+      "kind": "web",
+      "url": "https://www.cdc.gov/variant-creutzfeldt-jakob/hcp/clinical-overview/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "variant_creutzfeldt_jakob_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of the brain",
+          "cells": [
+            {
+              "text": "Bright pulvinar on both sides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Abnormal but without the sharp waves of classic CJD"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain tissue examination",
+          "cells": [
+            {
+              "text": "The only proof: many florid plaques"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "variant_creutzfeldt_jakob_disease-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Classic Creutzfeldt-Jakob disease",
+          "cells": [
+            {
+              "text": "Older, dementia first, illness of 4 to 5 months"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "variant_creutzfeldt_jakob_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive and palliative care",
+          "cells": [
+            {
+              "text": "No treatment slows it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tell public health and a prion centre",
+          "cells": [
+            {
+              "text": "Every suspected case"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Feed bans and keeping infected cattle out of food",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

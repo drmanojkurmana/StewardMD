@@ -1,0 +1,206 @@
+{
+  "id": "avian_influenza",
+  "name": "Avian influenza (bird flu) in people",
+  "hyTerms": [
+    "RT-PCR on throat and nose swabs",
+    "Deep lung sample",
+    "Repeat samples on different days",
+    "Chest X-ray",
+    "Seasonal influenza",
+    "COVID-19",
+    "Bacterial pneumonia",
+    "Viral or bacterial conjunctivitis",
+    "Oseltamivir as soon as possible",
+    "Add baloxavir",
+    "Do not use amantadine or rimantadine",
+    "Isolate and tell public health",
+    "Hospital and oxygen"
+  ],
+  "aliases": [
+    "bird flu",
+    "H5N1",
+    "avian influenza A",
+    "HPAI"
+  ],
+  "class": "infective",
+  "system": "Infection / Respiratory",
+  "specialty": "Infection / Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Signs and symptoms of bird flu in people, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Influenza caught from infected birds or animals",
+      "Ranges from sore red eyes alone to fatal pneumonia",
+      "Red eyes were the main sign in recent cases in the United States, and there may be no fever",
+      "Ask about contact with birds or other animals in anyone with flu symptoms or red eyes",
+      "Start an antiviral at once; do not wait for the test result"
+    ],
+    "pathophysiology": "Influenza A viruses of birds, such as H5N1, H5N6 and H7N9, sometimes infect people. Breathing symptoms start about 3 days after contact, usually 2 to 7, and eye symptoms after 1 to 2 days.",
+    "additionalDifferentials": [
+      "Seasonal influenza",
+      "COVID-19",
+      "Bacterial pneumonia",
+      "Viral or bacterial conjunctivitis"
+    ],
+    "additionalInvestigations": [
+      "RT-PCR on throat and nose swabs: Tell the laboratory that bird flu is suspected",
+      "Deep lung sample: Preferred in pneumonia; can be positive when swabs are negative",
+      "Repeat samples on different days: Strong suspicion with a negative first test",
+      "Chest X-ray: Breathlessness"
+    ],
+    "redFlags": [
+      "Breathlessness",
+      "Confusion or fits",
+      "High fever with pneumonia"
+    ],
+    "prognosis": "Mild illness lasts a few days to under two weeks. Severe illness can cause respiratory failure, kidney injury, sepsis and brain inflammation.",
+    "pitfalls": [
+      "Not asking about animals",
+      "Waiting for the result before treating",
+      "Accepting one negative swab in severe pneumonia"
+    ],
+    "management": [
+      "Oseltamivir as soon as possible: First choice, including in hospital at any time since onset",
+      "Add baloxavir: Weakened immunity; consider in hospital",
+      "Do not use amantadine or rimantadine: Most of these viruses are resistant",
+      "Isolate and tell public health: Every suspected case",
+      "Hospital and oxygen: Pneumonia"
+    ],
+    "references": [
+      "CDC. Signs and symptoms of bird flu in people, 2024. https://www.cdc.gov/bird-flu/signs-symptoms/index.html",
+      "CDC. Interim guidance on the use of antiviral medications for treatment of human infections with novel influenza A viruses, 2025. https://www.cdc.gov/bird-flu/hcp/clinicians-evaluating-patients/interim-guidance-treatment-humans.html"
+    ],
+    "crossLinks": [
+      "influenza",
+      "ards"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Signs and symptoms of bird flu in people, 2024",
+      "kind": "web",
+      "url": "https://www.cdc.gov/bird-flu/signs-symptoms/index.html"
+    },
+    {
+      "id": "c2",
+      "label": "CDC. Interim guidance on the use of antiviral medications for treatment of human infections with novel influenza A viruses, 2025",
+      "kind": "web",
+      "url": "https://www.cdc.gov/bird-flu/hcp/clinicians-evaluating-patients/interim-guidance-treatment-humans.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "avian_influenza-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "RT-PCR on throat and nose swabs",
+          "cells": [
+            {
+              "text": "Tell the laboratory that bird flu is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Deep lung sample",
+          "cells": [
+            {
+              "text": "Preferred in pneumonia; can be positive when swabs are negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat samples on different days",
+          "cells": [
+            {
+              "text": "Strong suspicion with a negative first test"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Chest X-ray",
+          "cells": [
+            {
+              "text": "Breathlessness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "avian_influenza-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oseltamivir as soon as possible",
+          "cells": [
+            {
+              "text": "First choice, including in hospital at any time since onset"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Add baloxavir",
+          "cells": [
+            {
+              "text": "Weakened immunity; consider in hospital"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Do not use amantadine or rimantadine",
+          "cells": [
+            {
+              "text": "Most of these viruses are resistant"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Isolate and tell public health",
+          "cells": [
+            {
+              "text": "Every suspected case"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital and oxygen",
+          "cells": [
+            {
+              "text": "Pneumonia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

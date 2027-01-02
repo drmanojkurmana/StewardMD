@@ -1,0 +1,215 @@
+{
+  "id": "infant_of_diabetic_mother",
+  "name": "Infant of a diabetic mother",
+  "hyTerms": [
+    "Blood glucose",
+    "Calcium",
+    "Haematocrit",
+    "Bilirubin",
+    "Echocardiogram",
+    "Contrast enema",
+    "Beckwith-Wiedemann syndrome",
+    "Large but healthy baby",
+    "Sepsis",
+    "Early and frequent feeds",
+    "Glucose into a vein",
+    "Calcium and vitamin D",
+    "Partial exchange transfusion",
+    "Good glucose control before and during pregnancy"
+  ],
+  "aliases": [
+    "diabetic embryopathy",
+    "diabetic fetopathy",
+    "baby of mother with diabetes"
+  ],
+  "class": "non_infective",
+  "system": "Neonatology",
+  "specialty": "Neonatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mitanchez D, et al. What neonatal complications should the pediatrician be aware of in case of maternal gestational diabetes? World Journal of Diabetes, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Large baby with low glucose in the first hours is the classic picture",
+      "Also expect breathing trouble, jaundice, low calcium, thick blood and birth injury",
+      "Thick heart septum is common, usually silent, and shrinks within months",
+      "Birth defects come mainly from high glucose around conception, in diabetes that began before pregnancy",
+      "Small left colon can mimic Hirschsprung disease"
+    ],
+    "pathophysiology": "Glucose crosses the placenta and the baby makes extra insulin. Insulin drives growth, then drops the baby's glucose after birth.",
+    "additionalDifferentials": [
+      "Beckwith-Wiedemann syndrome",
+      "Large but healthy baby",
+      "Sepsis"
+    ],
+    "additionalInvestigations": [
+      "Blood glucose: Every 3 to 6 hours in the first day if the baby is very large, very small or unwell",
+      "Calcium: Jitters or fits, usually at 24 to 72 hours",
+      "Haematocrit: Above 65 percent is thick blood",
+      "Bilirubin: Jaundice",
+      "Echocardiogram: Murmur, blue colour or heart failure",
+      "Contrast enema: Bowel not opening"
+    ],
+    "redFlags": [
+      "Jitters, floppiness or fits",
+      "Blue baby or fast breathing",
+      "Arm not moving after a hard delivery"
+    ],
+    "prognosis": "Heart muscle thickening and low glucose usually settle. Later obesity, diabetes and heart disease are more likely.",
+    "pitfalls": [
+      "Waiting for symptoms before checking glucose in a large baby"
+    ],
+    "management": [
+      "Early and frequent feeds: From birth",
+      "Glucose into a vein: Cannot feed, symptoms, or low values that persist",
+      "Calcium and vitamin D: Low calcium with symptoms",
+      "Partial exchange transfusion: Thick blood with symptoms",
+      "Good glucose control before and during pregnancy: Best prevention"
+    ],
+    "references": [
+      "Mitanchez D, et al. What neonatal complications should the pediatrician be aware of in case of maternal gestational diabetes? World Journal of Diabetes, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4458502/"
+    ],
+    "crossLinks": [
+      "neonatal_hypoglycemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mitanchez D, et al. What neonatal complications should the pediatrician be aware of in case of maternal gestational diabetes? World Journal of Diabetes, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4458502/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "infant_of_diabetic_mother-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood glucose",
+          "cells": [
+            {
+              "text": "Every 3 to 6 hours in the first day if the baby is very large, very small or unwell"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium",
+          "cells": [
+            {
+              "text": "Jitters or fits, usually at 24 to 72 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haematocrit",
+          "cells": [
+            {
+              "text": "Above 65 percent is thick blood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bilirubin",
+          "cells": [
+            {
+              "text": "Jaundice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Murmur, blue colour or heart failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contrast enema",
+          "cells": [
+            {
+              "text": "Bowel not opening"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "infant_of_diabetic_mother-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early and frequent feeds",
+          "cells": [
+            {
+              "text": "From birth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose into a vein",
+          "cells": [
+            {
+              "text": "Cannot feed, symptoms, or low values that persist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and vitamin D",
+          "cells": [
+            {
+              "text": "Low calcium with symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Partial exchange transfusion",
+          "cells": [
+            {
+              "text": "Thick blood with symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Good glucose control before and during pregnancy",
+          "cells": [
+            {
+              "text": "Best prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

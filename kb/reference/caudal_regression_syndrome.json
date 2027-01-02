@@ -1,0 +1,227 @@
+{
+  "id": "caudal_regression_syndrome",
+  "name": "Caudal regression syndrome",
+  "hyTerms": [
+    "X-ray or CT of the spine and pelvis",
+    "MRI of the spine",
+    "Kidney and bladder ultrasound",
+    "Urodynamic tests",
+    "Heart and bowel check",
+    "Currarino syndrome",
+    "VACTERL association",
+    "Myelomeningocele",
+    "Tethered cord syndrome",
+    "Arthrogryposis",
+    "Bladder programme, often with catheters",
+    "Cord release",
+    "Casting, braces and orthopaedic surgery",
+    "Bowel programme"
+  ],
+  "aliases": [
+    "sacral agenesis",
+    "caudal dysgenesis"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Orthopaedics",
+  "specialty": "Paediatric Orthopaedics / Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jasiewicz B, Kacki W. Caudal regression syndrome: a narrative review, an orthopedic point of view. Children, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Part or all of the sacrum, and sometimes the lumbar spine, is missing at birth",
+      "Linked to diabetes in the mother",
+      "Small flat buttocks, thin legs, club feet and fixed knees or hips are typical",
+      "Neurogenic bladder is the main threat to the kidneys",
+      "Mild forms show late as failure to toilet train, leaking or constant nappy rash",
+      "Thinking is usually normal"
+    ],
+    "pathophysiology": "The lower end of the embryo fails to form in the first weeks. Most cases are not inherited.",
+    "additionalDifferentials": [
+      "Currarino syndrome: Mass in front of the sacrum",
+      "VACTERL association",
+      "Myelomeningocele",
+      "Tethered cord syndrome",
+      "Arthrogryposis"
+    ],
+    "additionalInvestigations": [
+      "X-ray or CT of the spine and pelvis: Missing sacrum",
+      "MRI of the spine: Blunt high cord end, or a tethered cord",
+      "Kidney and bladder ultrasound: At birth",
+      "Urodynamic tests: Bladder pressure",
+      "Heart and bowel check: Imperforate anus and heart defects"
+    ],
+    "redFlags": [
+      "Repeated urine infections",
+      "New leg weakness or loss of bladder control: tethered cord"
+    ],
+    "prognosis": "Depends on how much of the spine is missing. Many with a partly formed sacrum walk. The most severe form, fused legs (sirenomelia), has a poor outlook.",
+    "pitfalls": [
+      "Missing the bladder problem because the legs look nearly normal"
+    ],
+    "management": [
+      "Bladder programme, often with catheters: Protect the kidneys from birth",
+      "Cord release: Tethered cord with progressive signs",
+      "Casting, braces and orthopaedic surgery: Feet, knees, hips and spine",
+      "Bowel programme: Leaking or constipation",
+      "Good glucose control before pregnancy: Mothers with diabetes"
+    ],
+    "references": [
+      "Jasiewicz B, Kacki W. Caudal regression syndrome: a narrative review, an orthopedic point of view. Children, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10047641/"
+    ],
+    "crossLinks": [
+      "tethered_cord_syndrome",
+      "currarino_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jasiewicz B, Kacki W. Caudal regression syndrome: a narrative review, an orthopedic point of view. Children, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10047641/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "caudal_regression_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray or CT of the spine and pelvis",
+          "cells": [
+            {
+              "text": "Missing sacrum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the spine",
+          "cells": [
+            {
+              "text": "Blunt high cord end, or a tethered cord"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney and bladder ultrasound",
+          "cells": [
+            {
+              "text": "At birth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urodynamic tests",
+          "cells": [
+            {
+              "text": "Bladder pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart and bowel check",
+          "cells": [
+            {
+              "text": "Imperforate anus and heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "caudal_regression_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Currarino syndrome",
+          "cells": [
+            {
+              "text": "Mass in front of the sacrum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "caudal_regression_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Bladder programme, often with catheters",
+          "cells": [
+            {
+              "text": "Protect the kidneys from birth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cord release",
+          "cells": [
+            {
+              "text": "Tethered cord with progressive signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Casting, braces and orthopaedic surgery",
+          "cells": [
+            {
+              "text": "Feet, knees, hips and spine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bowel programme",
+          "cells": [
+            {
+              "text": "Leaking or constipation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Good glucose control before pregnancy",
+          "cells": [
+            {
+              "text": "Mothers with diabetes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

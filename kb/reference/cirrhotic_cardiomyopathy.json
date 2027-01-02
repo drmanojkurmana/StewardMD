@@ -1,0 +1,183 @@
+{
+  "id": "cirrhotic_cardiomyopathy",
+  "name": "Cirrhotic cardiomyopathy",
+  "hyTerms": [
+    "Echocardiogram with tissue Doppler and strain",
+    "ECG",
+    "Troponin and natriuretic peptide",
+    "Tests for other heart disease",
+    "Alcohol-related cardiomyopathy",
+    "Coronary artery disease",
+    "Hypertensive heart disease",
+    "Portopulmonary hypertension",
+    "Haemochromatosis",
+    "No specific medicine is proven",
+    "Repeat echocardiogram about every 6 months",
+    "Follow-up echocardiogram",
+    "Good blood pressure control after transplant"
+  ],
+  "aliases": [
+    "heart dysfunction in cirrhosis"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology / Hepatology",
+  "specialty": "Hepatology / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Izzy M, et al. Redefining cirrhotic cardiomyopathy for the modern era. Hepatology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Heart dysfunction in cirrhosis with no other heart disease",
+      "Often silent at rest; shows under stress such as infection, bleeding, surgery or transplant",
+      "A normal ejection fraction does not exclude it, since low vascular tone hides weak pumping",
+      "May add to hepatorenal syndrome",
+      "A long QT interval is common in cirrhosis but is not enough for the diagnosis"
+    ],
+    "pathophysiology": "Cirrhosis causes low vascular resistance and high output. The heart cannot respond further when stressed.",
+    "additionalDifferentials": [
+      "Alcohol-related cardiomyopathy",
+      "Coronary artery disease",
+      "Hypertensive heart disease",
+      "Portopulmonary hypertension",
+      "Haemochromatosis"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram with tissue Doppler and strain: Ejection fraction 50 percent or less, low strain, or advanced diastolic dysfunction",
+      "ECG: Long QT in up to half; atrial fibrillation",
+      "Troponin and natriuretic peptide: Raised levels go with a worse outlook",
+      "Tests for other heart disease: Needed before this label"
+    ],
+    "redFlags": [
+      "Breathlessness or low blood pressure after transplant, infection or a large fluid load"
+    ],
+    "prognosis": "How common it truly is remains unknown. It can worsen outcome after surgery, infection and transplant.",
+    "pitfalls": [
+      "Trusting a normal ejection fraction",
+      "Calling hypertensive or coronary disease cirrhotic cardiomyopathy"
+    ],
+    "management": [
+      "No specific medicine is proven: Treat liver disease and triggers",
+      "Repeat echocardiogram about every 6 months: On the transplant list with dysfunction",
+      "Follow-up echocardiogram: 6, 12 and 24 months after transplant",
+      "Good blood pressure control after transplant: Limits further heart damage"
+    ],
+    "references": [
+      "Izzy M, et al. Redefining cirrhotic cardiomyopathy for the modern era. Hepatology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7288530/"
+    ],
+    "crossLinks": [
+      "HEPATORENAL_SYNDROME"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Izzy M, et al. Redefining cirrhotic cardiomyopathy for the modern era. Hepatology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288530/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cirrhotic_cardiomyopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram with tissue Doppler and strain",
+          "cells": [
+            {
+              "text": "Ejection fraction 50 percent or less, low strain, or advanced diastolic dysfunction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Long QT in up to half; atrial fibrillation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Troponin and natriuretic peptide",
+          "cells": [
+            {
+              "text": "Raised levels go with a worse outlook"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for other heart disease",
+          "cells": [
+            {
+              "text": "Needed before this label"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cirrhotic_cardiomyopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No specific medicine is proven",
+          "cells": [
+            {
+              "text": "Treat liver disease and triggers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat echocardiogram about every 6 months",
+          "cells": [
+            {
+              "text": "On the transplant list with dysfunction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up echocardiogram",
+          "cells": [
+            {
+              "text": "6, 12 and 24 months after transplant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Good blood pressure control after transplant",
+          "cells": [
+            {
+              "text": "Limits further heart damage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

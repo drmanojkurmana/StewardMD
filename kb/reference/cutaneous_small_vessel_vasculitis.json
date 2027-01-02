@@ -1,0 +1,256 @@
+{
+  "id": "cutaneous_small_vessel_vasculitis",
+  "name": "Cutaneous small vessel vasculitis",
+  "hyTerms": [
+    "Urine dipstick and microscopy",
+    "Skin biopsy of a fresh spot",
+    "Direct immunofluorescence",
+    "Blood count, kidney and liver tests",
+    "Henoch-Schonlein purpura",
+    "ANCA vasculitis",
+    "Polyarteritis nodosa",
+    "Urticarial vasculitis",
+    "Low platelets or meningococcal sepsis",
+    "Stop the trigger and treat infection",
+    "Rest, leg raising and compression",
+    "Pain relief",
+    "Short course of prednisolone",
+    "Colchicine or dapsone"
+  ],
+  "aliases": [
+    "leukocytoclastic vasculitis",
+    "hypersensitivity vasculitis",
+    "cutaneous leukocytoclastic angiitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Rheumatology",
+  "specialty": "Dermatology / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DermNet. Cutaneous small vessel vasculitis, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Raised purple spots on the lower legs that do not fade on pressure",
+      "Most cases stay in the skin, and most have no cause found",
+      "Medicines and infection are the commonest known causes; a drug rash often starts at 7 to 10 days",
+      "Always test the urine, since the kidneys may be involved without symptoms",
+      "Usually settles in weeks"
+    ],
+    "pathophysiology": "Immune complexes or infection damage arterioles and venules. Pooling of blood explains why the legs are worst.",
+    "additionalDifferentials": [
+      "Henoch-Schonlein purpura: IgA, belly and joint pain",
+      "ANCA vasculitis: Kidney, lung or nerve disease",
+      "Polyarteritis nodosa: Larger vessels",
+      "Urticarial vasculitis: Weals",
+      "Low platelets or meningococcal sepsis"
+    ],
+    "additionalInvestigations": [
+      "Urine dipstick and microscopy: Blood, protein or casts mean kidney involvement",
+      "Skin biopsy of a fresh spot: Best at 24 to 48 hours old",
+      "Direct immunofluorescence: IgA points to Henoch-Schonlein purpura",
+      "Blood count, kidney and liver tests: Everyone",
+      "ANA, ANCA, complement, cryoglobulins, hepatitis B and C, HIV: As the history suggests"
+    ],
+    "redFlags": [
+      "Fever and a fast-spreading purple rash",
+      "Blood or protein in urine",
+      "Coughing blood, numbness or belly pain"
+    ],
+    "prognosis": "The first rash fades over 2 to 3 weeks and may leave brown marks. Some have repeated crops, and few become chronic.",
+    "pitfalls": [
+      "Skipping the urine test",
+      "Calling purpura an allergy and repeating the same medicine"
+    ],
+    "management": [
+      "Stop the trigger and treat infection: First step",
+      "Rest, leg raising and compression: First episode",
+      "Pain relief: As needed",
+      "Short course of prednisolone: Severe or ulcerating disease",
+      "Colchicine or dapsone: Repeated or chronic disease"
+    ],
+    "references": [
+      "DermNet. Cutaneous small vessel vasculitis, 2024. https://dermnetnz.org/topics/cutaneous-small-vessel-vasculitis"
+    ],
+    "crossLinks": [
+      "henoch_schonlein_purpura",
+      "urticarial_vasculitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DermNet. Cutaneous small vessel vasculitis, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/cutaneous-small-vessel-vasculitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cutaneous_small_vessel_vasculitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Urine dipstick and microscopy",
+          "cells": [
+            {
+              "text": "Blood, protein or casts mean kidney involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy of a fresh spot",
+          "cells": [
+            {
+              "text": "Best at 24 to 48 hours old"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Direct immunofluorescence",
+          "cells": [
+            {
+              "text": "IgA points to Henoch-Schonlein purpura"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, kidney and liver tests",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ANA, ANCA, complement, cryoglobulins, hepatitis B and C, HIV",
+          "cells": [
+            {
+              "text": "As the history suggests"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cutaneous_small_vessel_vasculitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Henoch-Schonlein purpura",
+          "cells": [
+            {
+              "text": "IgA, belly and joint pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ANCA vasculitis",
+          "cells": [
+            {
+              "text": "Kidney, lung or nerve disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Polyarteritis nodosa",
+          "cells": [
+            {
+              "text": "Larger vessels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urticarial vasculitis",
+          "cells": [
+            {
+              "text": "Weals"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cutaneous_small_vessel_vasculitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop the trigger and treat infection",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rest, leg raising and compression",
+          "cells": [
+            {
+              "text": "First episode"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short course of prednisolone",
+          "cells": [
+            {
+              "text": "Severe or ulcerating disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Colchicine or dapsone",
+          "cells": [
+            {
+              "text": "Repeated or chronic disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

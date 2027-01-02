@@ -1,0 +1,148 @@
+{
+  "id": "majocchi_granuloma",
+  "name": "Majocchi granuloma (deep ringworm)",
+  "hyTerms": [
+    "Skin scrapings and plucked hairs for microscopy and culture",
+    "Skin biopsy",
+    "Bacterial folliculitis",
+    "Nodular vasculitis",
+    "Sporotrichosis",
+    "Cutaneous tuberculosis",
+    "Antifungal tablets for 4 to 6 weeks",
+    "Stop topical steroids",
+    "Treat fungus on feet and nails"
+  ],
+  "aliases": [
+    "granuloma trichophyticum",
+    "tinea profunda",
+    "deep dermatophytosis"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infection",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DermNet. Majocchi granuloma, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Ringworm that has gone down the hair follicles into the deeper skin",
+      "Red scaly patch with bumps, pus spots or lumps, usually on one lower leg",
+      "Think of it when ringworm gets worse on steroid cream or after shaving",
+      "Look for fungus on the feet and toenails as well",
+      "Creams often fail; it needs tablets"
+    ],
+    "pathophysiology": "Damaged hair follicles let the fungus into the dermis. Trichophyton rubrum is the usual cause.",
+    "additionalDifferentials": [
+      "Bacterial folliculitis",
+      "Nodular vasculitis",
+      "Sporotrichosis",
+      "Cutaneous tuberculosis"
+    ],
+    "additionalInvestigations": [
+      "Skin scrapings and plucked hairs for microscopy and culture: Shows the fungus",
+      "Skin biopsy: Granulomas around follicles"
+    ],
+    "redFlags": [
+      "Lumps or plaques in someone with weak immunity"
+    ],
+    "prognosis": "Tablets are usually needed for 4 to 6 weeks.",
+    "pitfalls": [
+      "Strong steroid cream on an unproven scaly patch",
+      "Antifungal cream alone"
+    ],
+    "management": [
+      "Antifungal tablets for 4 to 6 weeks: Terbinafine or itraconazole",
+      "Stop topical steroids: If they have been used",
+      "Treat fungus on feet and nails: If present"
+    ],
+    "references": [
+      "DermNet. Majocchi granuloma, 2018. https://dermnetnz.org/topics/majocchi-granuloma"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DermNet. Majocchi granuloma, 2018",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/majocchi-granuloma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "majocchi_granuloma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin scrapings and plucked hairs for microscopy and culture",
+          "cells": [
+            {
+              "text": "Shows the fungus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Granulomas around follicles"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "majocchi_granuloma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antifungal tablets for 4 to 6 weeks",
+          "cells": [
+            {
+              "text": "Terbinafine or itraconazole"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop topical steroids",
+          "cells": [
+            {
+              "text": "If they have been used"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat fungus on feet and nails",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

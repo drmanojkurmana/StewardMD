@@ -1,0 +1,200 @@
+{
+  "id": "marchiafava_bignami_disease",
+  "name": "Marchiafava-Bignami disease",
+  "hyTerms": [
+    "MRI with diffusion imaging",
+    "Glucose",
+    "Repeat MRI",
+    "Short-lived splenial lesion",
+    "Wernicke encephalopathy",
+    "Stroke of the corpus callosum",
+    "Multiple sclerosis",
+    "Thiamine into a vein at once",
+    "Nutrition and alcohol care",
+    "Steroids",
+    "Rehabilitation"
+  ],
+  "aliases": [
+    "corpus callosum damage in alcoholism",
+    "MBD"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hillbom M, et al. Diagnosis and management of Marchiafava-Bignami disease: a review of CT/MRI confirmed cases. Journal of Neurology, Neurosurgery, and Psychiatry, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Damage to the corpus callosum, nearly always in heavy drinkers",
+      "Confusion or drowsiness, unsteady walking and slurred speech are the usual signs",
+      "Signs of disconnection between the two halves of the brain are a strong clue",
+      "Also seen with malnutrition or long vomiting without alcohol",
+      "Early thiamine is linked to a better outcome"
+    ],
+    "pathophysiology": "Thought to come from thiamine deficiency, with loss of myelin in the corpus callosum.",
+    "additionalDifferentials": [
+      "Short-lived splenial lesion: Younger, mild illness, quick full recovery",
+      "Wernicke encephalopathy: Can occur together",
+      "Stroke of the corpus callosum",
+      "Multiple sclerosis"
+    ],
+    "additionalInvestigations": [
+      "MRI with diffusion imaging: Lesion along the corpus callosum; also white matter or cortex in some",
+      "Glucose: Low glucose can look the same",
+      "Repeat MRI: Lesions that vanish within about a week suggest another cause"
+    ],
+    "redFlags": [
+      "Falling consciousness",
+      "Fits"
+    ],
+    "prognosis": "Full recovery is uncommon in people with alcoholism (about 1 in 10). A lesion of the splenium alone does better.",
+    "pitfalls": [
+      "Waiting for the MRI before giving thiamine"
+    ],
+    "management": [
+      "Thiamine into a vein at once: As for Wernicke encephalopathy, best within two weeks of onset",
+      "Nutrition and alcohol care: Everyone",
+      "Steroids: No clear benefit",
+      "Rehabilitation: Walking, speech and thinking"
+    ],
+    "references": [
+      "Hillbom M, et al. Diagnosis and management of Marchiafava-Bignami disease: a review of CT/MRI confirmed cases. Journal of Neurology, Neurosurgery, and Psychiatry, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4160728/"
+    ],
+    "crossLinks": [
+      "wernicke"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hillbom M, et al. Diagnosis and management of Marchiafava-Bignami disease: a review of CT/MRI confirmed cases. Journal of Neurology, Neurosurgery, and Psychiatry, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4160728/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "marchiafava_bignami_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI with diffusion imaging",
+          "cells": [
+            {
+              "text": "Lesion along the corpus callosum; also white matter or cortex in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose",
+          "cells": [
+            {
+              "text": "Low glucose can look the same"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat MRI",
+          "cells": [
+            {
+              "text": "Lesions that vanish within about a week suggest another cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "marchiafava_bignami_disease-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Short-lived splenial lesion",
+          "cells": [
+            {
+              "text": "Younger, mild illness, quick full recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wernicke encephalopathy",
+          "cells": [
+            {
+              "text": "Can occur together"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "marchiafava_bignami_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Thiamine into a vein at once",
+          "cells": [
+            {
+              "text": "As for Wernicke encephalopathy, best within two weeks of onset"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutrition and alcohol care",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroids",
+          "cells": [
+            {
+              "text": "No clear benefit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rehabilitation",
+          "cells": [
+            {
+              "text": "Walking, speech and thinking"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

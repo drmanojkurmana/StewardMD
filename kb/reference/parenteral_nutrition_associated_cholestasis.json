@@ -1,0 +1,198 @@
+{
+  "id": "parenteral_nutrition_associated_cholestasis",
+  "name": "Parenteral nutrition-associated cholestasis",
+  "hyTerms": [
+    "Conjugated bilirubin",
+    "ALT, ALP, GGT and bile acids",
+    "Ultrasound of the liver",
+    "Blood cultures",
+    "Biliary atresia",
+    "Neonatal hepatitis",
+    "Sepsis",
+    "Alpha-1 antitrypsin deficiency",
+    "Galactosaemia",
+    "Move to gut feeds as early as is safe",
+    "Strict line care",
+    "Limit soya lipid",
+    "Fish oil lipid",
+    "Refer to an intestinal failure or transplant centre"
+  ],
+  "aliases": [
+    "PNAC",
+    "intestinal failure-associated liver disease",
+    "IFALD",
+    "TPN jaundice"
+  ],
+  "class": "non_infective",
+  "system": "Hepatology / Neonatology",
+  "specialty": "Neonatology / Paediatric Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Guthrie G, Burrin D. Impact of parenteral lipid emulsion components on cholestatic liver disease in neonates. Nutrients, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Jaundice from blocked bile flow in someone fed through a vein for weeks",
+      "Preterm babies and those with short bowel are at most risk",
+      "Conjugated bilirubin above 2 mg/dL is the usual marker",
+      "Longer feeding, line infections and a high soya lipid load add risk",
+      "Getting feeds into the gut is the best treatment"
+    ],
+    "pathophysiology": "Plant sterols and omega-6 fats in soya lipid, infection and an unused gut all harm bile flow in an immature liver.",
+    "additionalDifferentials": [
+      "Biliary atresia",
+      "Neonatal hepatitis",
+      "Sepsis",
+      "Alpha-1 antitrypsin deficiency",
+      "Galactosaemia"
+    ],
+    "additionalInvestigations": [
+      "Conjugated bilirubin: Above 2 mg/dL",
+      "ALT, ALP, GGT and bile acids: Raised",
+      "Ultrasound of the liver: Excludes blocked bile ducts",
+      "Blood cultures: Line infection"
+    ],
+    "redFlags": [
+      "Pale stools: exclude biliary atresia quickly",
+      "Bleeding or large spleen"
+    ],
+    "prognosis": "Often clears once full gut feeds are reached. Prolonged disease can go on to cirrhosis and need a transplant.",
+    "pitfalls": [
+      "Blaming the feeds in a baby with pale stools"
+    ],
+    "management": [
+      "Move to gut feeds as early as is safe: All patients",
+      "Strict line care: Prevents sepsis",
+      "Limit soya lipid: Slows damage, but watch for lack of essential fats",
+      "Fish oil lipid: Established cholestasis; specialist choice",
+      "Refer to an intestinal failure or transplant centre: Progressive disease"
+    ],
+    "references": [
+      "Guthrie G, Burrin D. Impact of parenteral lipid emulsion components on cholestatic liver disease in neonates. Nutrients, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7913904/"
+    ],
+    "crossLinks": [
+      "biliary_atresia",
+      "short_bowel_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Guthrie G, Burrin D. Impact of parenteral lipid emulsion components on cholestatic liver disease in neonates. Nutrients, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7913904/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "parenteral_nutrition_associated_cholestasis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Conjugated bilirubin",
+          "cells": [
+            {
+              "text": "Above 2 mg/dL"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ALT, ALP, GGT and bile acids",
+          "cells": [
+            {
+              "text": "Raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound of the liver",
+          "cells": [
+            {
+              "text": "Excludes blocked bile ducts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood cultures",
+          "cells": [
+            {
+              "text": "Line infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "parenteral_nutrition_associated_cholestasis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Move to gut feeds as early as is safe",
+          "cells": [
+            {
+              "text": "All patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Strict line care",
+          "cells": [
+            {
+              "text": "Prevents sepsis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Limit soya lipid",
+          "cells": [
+            {
+              "text": "Slows damage, but watch for lack of essential fats"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fish oil lipid",
+          "cells": [
+            {
+              "text": "Established cholestasis; specialist choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer to an intestinal failure or transplant centre",
+          "cells": [
+            {
+              "text": "Progressive disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

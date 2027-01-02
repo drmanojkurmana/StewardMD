@@ -1,0 +1,192 @@
+{
+  "id": "generalised_arterial_calcification_of_infancy",
+  "name": "Generalised arterial calcification of infancy",
+  "hyTerms": [
+    "CT of the arteries",
+    "Echocardiogram",
+    "ENPP1 and ABCC6 gene tests",
+    "Phosphate and alkaline phosphatase",
+    "Hearing test",
+    "Coarctation of the aorta",
+    "Myocarditis",
+    "Hyperparathyroidism",
+    "Vitamin D excess",
+    "Intensive heart and breathing support",
+    "Bisphosphonate such as etidronate",
+    "Calcitriol and phosphate",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "GACI",
+    "idiopathic infantile arterial calcification",
+    "ENPP1 deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology / Genetics",
+  "specialty": "Paediatric Cardiology / Metabolic Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Boyce AM, et al. Generalized arterial calcification of infancy: new insights, controversies, and approach to management. Current Osteoporosis Reports, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Calcium in the walls of large arteries before birth or in early infancy",
+      "About half present before or soon after birth with swelling, excess fluid or distress",
+      "The rest present at about 3 months with breathing trouble, blue colour or poor feeding",
+      "Weak pulses are a clue",
+      "Survivors may later have low phosphate rickets and hearing loss"
+    ],
+    "pathophysiology": "Both copies of ENPP1, or less often ABCC6, are faulty. Low pyrophosphate lets calcium settle in arteries.",
+    "additionalDifferentials": [
+      "Coarctation of the aorta",
+      "Myocarditis",
+      "Hyperparathyroidism",
+      "Vitamin D excess"
+    ],
+    "additionalInvestigations": [
+      "CT of the arteries: Calcium in the aorta and its branches",
+      "Echocardiogram: Heart function and coronary arteries",
+      "ENPP1 and ABCC6 gene tests: Confirm it",
+      "Phosphate and alkaline phosphatase: Every 6 to 12 months",
+      "Hearing test: Yearly in childhood"
+    ],
+    "redFlags": [
+      "Breathing distress with weak pulses",
+      "Cold or dark limb"
+    ],
+    "prognosis": "Many die within six months of birth. Some who survive reach adult life, and the calcium can clear.",
+    "pitfalls": [
+      "Burosumab for the rickets, which the reference advises against"
+    ],
+    "management": [
+      "Intensive heart and breathing support: At presentation",
+      "Bisphosphonate such as etidronate: Often tried; benefit not proven",
+      "Calcitriol and phosphate: Rickets",
+      "Genetic counselling: Recessive inheritance"
+    ],
+    "references": [
+      "Boyce AM, et al. Generalized arterial calcification of infancy: new insights, controversies, and approach to management. Current Osteoporosis Reports, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC9506683/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Boyce AM, et al. Generalized arterial calcification of infancy: new insights, controversies, and approach to management. Current Osteoporosis Reports, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9506683/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "generalised_arterial_calcification_of_infancy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of the arteries",
+          "cells": [
+            {
+              "text": "Calcium in the aorta and its branches"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart function and coronary arteries"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ENPP1 and ABCC6 gene tests",
+          "cells": [
+            {
+              "text": "Confirm it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Phosphate and alkaline phosphatase",
+          "cells": [
+            {
+              "text": "Every 6 to 12 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Yearly in childhood"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "generalised_arterial_calcification_of_infancy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Intensive heart and breathing support",
+          "cells": [
+            {
+              "text": "At presentation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bisphosphonate such as etidronate",
+          "cells": [
+            {
+              "text": "Often tried; benefit not proven"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcitriol and phosphate",
+          "cells": [
+            {
+              "text": "Rickets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Recessive inheritance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

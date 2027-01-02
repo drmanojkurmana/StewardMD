@@ -1,0 +1,217 @@
+{
+  "id": "new_onset_refractory_status_epilepticus",
+  "name": "New-onset refractory status epilepticus (NORSE)",
+  "hyTerms": [
+    "Continuous EEG",
+    "MRI with contrast within 48 hours",
+    "Autoimmune and paraneoplastic antibodies",
+    "Cancer screen",
+    "Genetic tests",
+    "Autoimmune encephalitis",
+    "Viral encephalitis",
+    "Status epilepticus from missed medicines in known epilepsy",
+    "Metabolic or toxic fits",
+    "Control fits as for any refractory status epilepticus",
+    "Steroids, immunoglobulin or plasma exchange",
+    "Ketogenic diet",
+    "Second-line immune treatment",
+    "Rehabilitation and family support"
+  ],
+  "aliases": [
+    "NORSE",
+    "cryptogenic status epilepticus"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Critical Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sheikh Z, Hirsch LJ. A practical approach to in-hospital management of new-onset refractory status epilepticus/febrile infection related epilepsy syndrome. Frontiers in Neurology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fits that do not stop with treatment, in someone with no earlier epilepsy and no clear cause at first",
+      "FIRES is the form that follows a fever, which began between 2 weeks and 24 hours before the fits",
+      "FIRES makes up most cases in children, but it can happen at any age",
+      "Many cases never have a cause found; inflammation seems to drive them",
+      "Immune treatment is best started within 72 hours once infection is reasonably excluded"
+    ],
+    "pathophysiology": "It is a presentation and not one disease. Causes include infection, autoimmune and paraneoplastic encephalitis, metabolic or mitochondrial disease, genes and toxins.",
+    "additionalDifferentials": [
+      "Autoimmune encephalitis",
+      "Viral encephalitis",
+      "Status epilepticus from missed medicines in known epilepsy",
+      "Metabolic or toxic fits"
+    ],
+    "additionalInvestigations": [
+      "Continuous EEG: Hidden fits without movement",
+      "MRI with contrast within 48 hours: Repeat during the stay",
+      "Blood and spinal fluid for infection, metabolic and rheumatic causes: Save extra samples",
+      "Autoimmune and paraneoplastic antibodies: Treatable encephalitis",
+      "Cancer screen: If no cause is found",
+      "Genetic tests: Consider early in young children"
+    ],
+    "redFlags": [
+      "Fits continuing after two medicines",
+      "Coma with no movement: look for fits on EEG"
+    ],
+    "prognosis": "About 13 to 30 percent die in the acute phase. About two thirds of survivors have epilepsy, and many have lasting disability.",
+    "pitfalls": [
+      "Waiting for antibody results before immune treatment",
+      "Missing silent fits"
+    ],
+    "management": [
+      "Control fits as for any refractory status epilepticus: First 24 to 48 hours, in intensive care",
+      "Steroids, immunoglobulin or plasma exchange: Within 72 hours",
+      "Ketogenic diet: First week in children; consider in adults",
+      "Second-line immune treatment: Within 7 days if the first fails; rituximab, anakinra or tocilizumab by likely cause",
+      "Rehabilitation and family support: From early on"
+    ],
+    "references": [
+      "Sheikh Z, Hirsch LJ. A practical approach to in-hospital management of new-onset refractory status epilepticus/febrile infection related epilepsy syndrome. Frontiers in Neurology, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10213694/"
+    ],
+    "crossLinks": [
+      "febrile_infection_related_epilepsy_syndrome",
+      "STATUS_EPILEPTICUS",
+      "AUTOIMMUNE_ENCEPHALITIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sheikh Z, Hirsch LJ. A practical approach to in-hospital management of new-onset refractory status epilepticus/febrile infection related epilepsy syndrome. Frontiers in Neurology, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213694/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "new_onset_refractory_status_epilepticus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Continuous EEG",
+          "cells": [
+            {
+              "text": "Hidden fits without movement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI with contrast within 48 hours",
+          "cells": [
+            {
+              "text": "Repeat during the stay"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood and spinal fluid for infection, metabolic and rheumatic causes",
+          "cells": [
+            {
+              "text": "Save extra samples"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Autoimmune and paraneoplastic antibodies",
+          "cells": [
+            {
+              "text": "Treatable encephalitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cancer screen",
+          "cells": [
+            {
+              "text": "If no cause is found"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic tests",
+          "cells": [
+            {
+              "text": "Consider early in young children"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "new_onset_refractory_status_epilepticus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Control fits as for any refractory status epilepticus",
+          "cells": [
+            {
+              "text": "First 24 to 48 hours, in intensive care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroids, immunoglobulin or plasma exchange",
+          "cells": [
+            {
+              "text": "Within 72 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ketogenic diet",
+          "cells": [
+            {
+              "text": "First week in children; consider in adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Second-line immune treatment",
+          "cells": [
+            {
+              "text": "Within 7 days if the first fails; rituximab, anakinra or tocilizumab by likely cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rehabilitation and family support",
+          "cells": [
+            {
+              "text": "From early on"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

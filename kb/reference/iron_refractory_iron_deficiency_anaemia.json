@@ -1,0 +1,202 @@
+{
+  "id": "iron_refractory_iron_deficiency_anaemia",
+  "name": "Iron-refractory iron deficiency anaemia (IRIDA)",
+  "hyTerms": [
+    "Full blood count",
+    "Ferritin and transferrin saturation",
+    "Haemoglobin studies",
+    "Coeliac tests and bleeding history",
+    "TMPRSS6 gene test",
+    "Ordinary iron deficiency",
+    "Thalassaemia trait",
+    "Anaemia of inflammation",
+    "DMT1 deficiency",
+    "Intravenous iron",
+    "Trial of oral iron, with vitamin C",
+    "Test brothers and sisters"
+  ],
+  "aliases": [
+    "IRIDA",
+    "TMPRSS6 anaemia"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Yilmaz Keskin E, Yenicesu I. Iron-refractory iron deficiency anemia. Turkish Journal of Haematology, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inherited iron deficiency anaemia that does not respond to iron tablets",
+      "Very small red cells in a child who grows and develops normally",
+      "Transferrin saturation is very low, often under 5 percent, but ferritin is normal or low-normal",
+      "Intravenous iron helps only in part",
+      "Suspect it when good adherence, no bleeding and no malabsorption leave the anaemia unexplained"
+    ],
+    "pathophysiology": "Faulty TMPRSS6 genes leave hepcidin too high. Iron is then poorly absorbed and stays locked in stores. Inheritance is autosomal recessive.",
+    "additionalDifferentials": [
+      "Ordinary iron deficiency: Low ferritin and response to iron",
+      "Thalassaemia trait",
+      "Anaemia of inflammation",
+      "DMT1 deficiency"
+    ],
+    "additionalInvestigations": [
+      "Full blood count: Mild to moderate anaemia with very low MCV",
+      "Ferritin and transferrin saturation: Normal or low-normal ferritin with very low saturation",
+      "Haemoglobin studies: Excludes thalassaemia",
+      "Coeliac tests and bleeding history: Common causes first",
+      "TMPRSS6 gene test: Confirms it"
+    ],
+    "redFlags": [
+      "Falling haemoglobin: look for bleeding"
+    ],
+    "prognosis": "Haemoglobin often improves by adult life, though small cells and low saturation persist.",
+    "pitfalls": [
+      "Endless iron tablets",
+      "Repeated intravenous iron for a small gain"
+    ],
+    "management": [
+      "Intravenous iron: Partial, short-lived rise",
+      "Trial of oral iron, with vitamin C: Helps a few",
+      "Test brothers and sisters: Recessive inheritance"
+    ],
+    "references": [
+      "Yilmaz Keskin E, Yenicesu I. Iron-refractory iron deficiency anemia. Turkish Journal of Haematology, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4439901/"
+    ],
+    "crossLinks": [
+      "iron_deficiency_anemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Yilmaz Keskin E, Yenicesu I. Iron-refractory iron deficiency anemia. Turkish Journal of Haematology, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4439901/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "iron_refractory_iron_deficiency_anaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Mild to moderate anaemia with very low MCV"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ferritin and transferrin saturation",
+          "cells": [
+            {
+              "text": "Normal or low-normal ferritin with very low saturation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin studies",
+          "cells": [
+            {
+              "text": "Excludes thalassaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coeliac tests and bleeding history",
+          "cells": [
+            {
+              "text": "Common causes first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TMPRSS6 gene test",
+          "cells": [
+            {
+              "text": "Confirms it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "iron_refractory_iron_deficiency_anaemia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ordinary iron deficiency",
+          "cells": [
+            {
+              "text": "Low ferritin and response to iron"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "iron_refractory_iron_deficiency_anaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Intravenous iron",
+          "cells": [
+            {
+              "text": "Partial, short-lived rise"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial of oral iron, with vitamin C",
+          "cells": [
+            {
+              "text": "Helps a few"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Test brothers and sisters",
+          "cells": [
+            {
+              "text": "Recessive inheritance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

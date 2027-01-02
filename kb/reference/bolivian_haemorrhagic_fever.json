@@ -1,0 +1,183 @@
+{
+  "id": "bolivian_haemorrhagic_fever",
+  "name": "Bolivian haemorrhagic fever",
+  "hyTerms": [
+    "Travel and rodent contact history",
+    "Virus or antibody tests in a high-containment laboratory",
+    "Blood count, clotting, kidney and liver tests",
+    "Yellow fever",
+    "Dengue",
+    "Malaria",
+    "Leptospirosis",
+    "Hantavirus pulmonary syndrome",
+    "Isolate and call public health",
+    "Careful fluids and blood products",
+    "Ribavirin",
+    "Plasma from survivors",
+    "Keep rodents out of homes and stores"
+  ],
+  "aliases": [
+    "Machupo virus infection",
+    "BHF"
+  ],
+  "class": "infective",
+  "system": "Infection",
+  "specialty": "Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Bolivian hemorrhagic fever, El Beni Department, Bolivia. MMWR, 1994",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Arenavirus fever found only in Bolivia",
+      "Caught by breathing dust with urine of the mouse Calomys callosus",
+      "Starts like flu 1 to 2 weeks after contact, with severe low back pain",
+      "Tremor, slurred speech, low blood pressure and bleeding from gums, nose or gut follow",
+      "About 3 in 10 patients died in the first recorded outbreaks"
+    ],
+    "pathophysiology": "Machupo virus lives in healthy rodents. Spread from person to person has been seen but is unusual.",
+    "additionalDifferentials": [
+      "Yellow fever",
+      "Dengue",
+      "Malaria",
+      "Leptospirosis",
+      "Hantavirus pulmonary syndrome"
+    ],
+    "additionalInvestigations": [
+      "Travel and rodent contact history: Rural Bolivia",
+      "Virus or antibody tests in a high-containment laboratory: Confirm it",
+      "Blood count, clotting, kidney and liver tests: Supportive care"
+    ],
+    "redFlags": [
+      "Bleeding",
+      "Low blood pressure",
+      "Tremor or confusion"
+    ],
+    "prognosis": "Recovery is possible with good supportive care.",
+    "pitfalls": [
+      "Nursing without isolation in a patient back from an affected area"
+    ],
+    "management": [
+      "Isolate and call public health: Every suspected case",
+      "Careful fluids and blood products: Shock and bleeding",
+      "Ribavirin: Has been used; benefit not proven",
+      "Plasma from survivors: Has been used; benefit not proven",
+      "Keep rodents out of homes and stores: Prevention"
+    ],
+    "references": [
+      "CDC. Bolivian hemorrhagic fever, El Beni Department, Bolivia. MMWR, 1994. https://www.cdc.gov/mmwR/preview/mmwrhtml/00035133.htm"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Bolivian hemorrhagic fever, El Beni Department, Bolivia. MMWR, 1994",
+      "kind": "web",
+      "url": "https://www.cdc.gov/mmwR/preview/mmwrhtml/00035133.htm"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bolivian_haemorrhagic_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Travel and rodent contact history",
+          "cells": [
+            {
+              "text": "Rural Bolivia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Virus or antibody tests in a high-containment laboratory",
+          "cells": [
+            {
+              "text": "Confirm it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, clotting, kidney and liver tests",
+          "cells": [
+            {
+              "text": "Supportive care"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bolivian_haemorrhagic_fever-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Isolate and call public health",
+          "cells": [
+            {
+              "text": "Every suspected case"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Careful fluids and blood products",
+          "cells": [
+            {
+              "text": "Shock and bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ribavirin",
+          "cells": [
+            {
+              "text": "Has been used; benefit not proven"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plasma from survivors",
+          "cells": [
+            {
+              "text": "Has been used; benefit not proven"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep rodents out of homes and stores",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

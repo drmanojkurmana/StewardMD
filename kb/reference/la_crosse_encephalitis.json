@@ -1,0 +1,191 @@
+{
+  "id": "la_crosse_encephalitis",
+  "name": "La Crosse encephalitis",
+  "hyTerms": [
+    "Spinal fluid",
+    "Blood count",
+    "CT of the brain",
+    "EEG",
+    "Herpes simplex encephalitis",
+    "West Nile virus disease",
+    "Bacterial meningitis",
+    "Enterovirus meningitis",
+    "Supportive hospital care",
+    "Watch for raised brain pressure, fits and an unsafe airway",
+    "Pain relief, antiemetics and fluids",
+    "Avoid mosquito bites and fill tree holes"
+  ],
+  "aliases": [
+    "La Crosse virus disease",
+    "LACV infection"
+  ],
+  "class": "infective",
+  "system": "Neurology / Infection",
+  "specialty": "Infection / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical signs and symptoms of La Crosse virus disease, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mosquito-borne brain infection, mostly in children under 16",
+      "Most infections cause no illness",
+      "Fever, headache, vomiting and sleepiness start 5 to 15 days after the bite",
+      "Fits, trouble speaking, weakness and confusion mark brain involvement",
+      "The EEG can look like herpes encephalitis"
+    ],
+    "pathophysiology": "The virus is carried mainly by Aedes triseriatus, a mosquito that lays eggs in tree holes. It can survive the winter in the eggs.",
+    "additionalDifferentials": [
+      "Herpes simplex encephalitis",
+      "West Nile virus disease",
+      "Bacterial meningitis",
+      "Enterovirus meningitis"
+    ],
+    "additionalInvestigations": [
+      "Spinal fluid: Mildly raised white cells, normal glucose; protein raised in about a third",
+      "Blood count: White cells usually raised",
+      "CT of the brain: Usually normal",
+      "EEG: Often abnormal"
+    ],
+    "redFlags": [
+      "Fits",
+      "Drowsiness",
+      "Signs of raised pressure in the brain"
+    ],
+    "prognosis": "Most recover, and about 1 percent of brain infections are fatal. Epilepsy, weakness on one side or learning and behaviour problems follow in 6 to 15 percent.",
+    "pitfalls": [
+      "Not thinking of herpes encephalitis, which can look the same"
+    ],
+    "management": [
+      "Supportive hospital care: No specific treatment",
+      "Watch for raised brain pressure, fits and an unsafe airway: Encephalitis",
+      "Pain relief, antiemetics and fluids: Headache and vomiting",
+      "Avoid mosquito bites and fill tree holes: Prevention; no vaccine"
+    ],
+    "references": [
+      "CDC. Clinical signs and symptoms of La Crosse virus disease, 2026. https://www.cdc.gov/la-crosse-encephalitis/hcp/clinical-signs/index.html",
+      "CDC. Treatment and prevention of La Crosse virus disease, 2026. https://www.cdc.gov/la-crosse-encephalitis/hcp/treatment-prevention/index.html"
+    ],
+    "crossLinks": [
+      "west_nile_virus",
+      "st_louis_encephalitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical signs and symptoms of La Crosse virus disease, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/la-crosse-encephalitis/hcp/clinical-signs/index.html"
+    },
+    {
+      "id": "c2",
+      "label": "CDC. Treatment and prevention of La Crosse virus disease, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/la-crosse-encephalitis/hcp/treatment-prevention/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "la_crosse_encephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Spinal fluid",
+          "cells": [
+            {
+              "text": "Mildly raised white cells, normal glucose; protein raised in about a third"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "White cells usually raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the brain",
+          "cells": [
+            {
+              "text": "Usually normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Often abnormal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "la_crosse_encephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive hospital care",
+          "cells": [
+            {
+              "text": "No specific treatment"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Watch for raised brain pressure, fits and an unsafe airway",
+          "cells": [
+            {
+              "text": "Encephalitis"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Pain relief, antiemetics and fluids",
+          "cells": [
+            {
+              "text": "Headache and vomiting"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Avoid mosquito bites and fill tree holes",
+          "cells": [
+            {
+              "text": "Prevention; no vaccine"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

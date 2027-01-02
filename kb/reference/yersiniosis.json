@@ -1,0 +1,186 @@
+{
+  "id": "yersiniosis",
+  "name": "Yersiniosis",
+  "hyTerms": [
+    "Stool culture",
+    "Blood or other sterile site culture",
+    "Throat swab culture",
+    "Ultrasound",
+    "Appendicitis",
+    "Crohn disease",
+    "Salmonella or Campylobacter infection",
+    "Tuberculosis of the bowel",
+    "Fluids and symptom relief",
+    "Antibiotics",
+    "Avoid penicillins and first-generation cephalosporins",
+    "Review at 48 hours"
+  ],
+  "aliases": [
+    "Yersinia enterocolitica infection",
+    "Yersinia pseudotuberculosis infection",
+    "pseudoappendicitis"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "Infection / Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical overview of yersiniosis, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bowel infection with fever, belly pain and diarrhoea that may last weeks",
+      "Swollen mesenteric glands can mimic appendicitis",
+      "A sore throat can come with the diarrhoea, mostly in children",
+      "People with iron overload, or on iron chelation, are at risk of severe illness",
+      "Joint pain or painful red shin lumps can follow weeks later"
+    ],
+    "pathophysiology": "Yersinia enterocolitica is the usual cause and Y. pseudotuberculosis is less common. Illness starts about 4 to 6 days after infection. Plague is caused by a different Yersinia.",
+    "additionalDifferentials": [
+      "Appendicitis",
+      "Crohn disease",
+      "Salmonella or Campylobacter infection",
+      "Tuberculosis of the bowel"
+    ],
+    "additionalInvestigations": [
+      "Stool culture: Tell the laboratory what you suspect, since special culture helps",
+      "Blood or other sterile site culture: Severe illness",
+      "Throat swab culture: If the throat is sore",
+      "Ultrasound: When appendicitis is possible"
+    ],
+    "redFlags": [
+      "Severe illness in thalassaemia or haemochromatosis",
+      "Signs of peritonitis",
+      "Ill baby with bloody stools"
+    ],
+    "prognosis": "Most get better without antibiotics. Reactive arthritis usually clears in 1 to 6 months and erythema nodosum within about 1 month.",
+    "pitfalls": [
+      "Removing a normal appendix",
+      "Antimotility medicines when stools are bloody"
+    ],
+    "management": [
+      "Fluids and symptom relief: Most patients",
+      "Antibiotics: Severe infection: co-trimoxazole, a fluoroquinolone, a third-generation cephalosporin or an aminoglycoside by sensitivity",
+      "Avoid penicillins and first-generation cephalosporins: Usually resistant",
+      "Review at 48 hours: If no better"
+    ],
+    "references": [
+      "CDC. Clinical overview of yersiniosis, 2026. https://www.cdc.gov/yersinia/hcp/clinical-overview/index.html"
+    ],
+    "crossLinks": [
+      "REACTIVE_ARTHRITIS",
+      "ERYTHEMA_NODOSUM"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical overview of yersiniosis, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/yersinia/hcp/clinical-overview/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "yersiniosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Stool culture",
+          "cells": [
+            {
+              "text": "Tell the laboratory what you suspect, since special culture helps"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood or other sterile site culture",
+          "cells": [
+            {
+              "text": "Severe illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Throat swab culture",
+          "cells": [
+            {
+              "text": "If the throat is sore"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "When appendicitis is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "yersiniosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids and symptom relief",
+          "cells": [
+            {
+              "text": "Most patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics",
+          "cells": [
+            {
+              "text": "Severe infection: co-trimoxazole, a fluoroquinolone, a third-generation cephalosporin or an aminoglycoside by sensitivity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid penicillins and first-generation cephalosporins",
+          "cells": [
+            {
+              "text": "Usually resistant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review at 48 hours",
+          "cells": [
+            {
+              "text": "If no better"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

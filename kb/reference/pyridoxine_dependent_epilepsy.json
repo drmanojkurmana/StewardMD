@@ -1,0 +1,172 @@
+{
+  "id": "pyridoxine_dependent_epilepsy",
+  "name": "Pyridoxine-dependent epilepsy",
+  "hyTerms": [
+    "Alpha-AASA or pipecolic acid in blood or urine",
+    "ALDH7A1 gene test, including deletions",
+    "MRI of the brain",
+    "Birth asphyxia",
+    "Low glucose or calcium",
+    "Infection of the brain",
+    "Other genetic epilepsies",
+    "Trial of pyridoxine",
+    "Lifelong daily pyridoxine",
+    "Lysine-lowering diet or arginine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "vitamin B6-dependent epilepsy",
+    "ALDH7A1 deficiency",
+    "antiquitin deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Metabolic",
+  "specialty": "Paediatric Neurology / Metabolic Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Coughlin CR, Gospe SM. Pyridoxine-dependent epilepsy: current perspectives and questions for future research. Annals of the Child Neurology Society, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fits in the first days of life that do not stop with the usual medicines but respond to vitamin B6",
+      "It can start as late as 3 years, and rarely in the teens",
+      "Mothers may recall rhythmic jerks in the womb",
+      "It can look like birth asphyxia",
+      "Treatment is for life"
+    ],
+    "pathophysiology": "Faulty ALDH7A1 genes block the breakdown of lysine, and harmful products build up. The patient depends on extra vitamin B6 but does not lack it. Inheritance is autosomal recessive. Rarer forms involve PNPO and PLPBP.",
+    "additionalDifferentials": [
+      "Birth asphyxia",
+      "Low glucose or calcium",
+      "Infection of the brain",
+      "Other genetic epilepsies"
+    ],
+    "additionalInvestigations": [
+      "Alpha-AASA or pipecolic acid in blood or urine: Raised, but not specific",
+      "ALDH7A1 gene test, including deletions: Confirms it",
+      "MRI of the brain: Thin back part of the corpus callosum"
+    ],
+    "redFlags": [
+      "Status epilepticus in a newborn"
+    ],
+    "prognosis": "About 3 in 4 have some developmental problem, most often in speech, even with fits controlled. Early treatment helps.",
+    "pitfalls": [
+      "Not trying vitamin B6 in a baby with unexplained resistant fits",
+      "Very high long-term doses, which can damage nerves"
+    ],
+    "management": [
+      "Trial of pyridoxine: Unexplained resistant fits; do not wait for the gene result",
+      "Lifelong daily pyridoxine: Once confirmed",
+      "Lysine-lowering diet or arginine: Added by a metabolic team, best started early",
+      "Genetic counselling: 1 in 4 risk in each later pregnancy"
+    ],
+    "references": [
+      "Coughlin CR, Gospe SM. Pyridoxine-dependent epilepsy: current perspectives and questions for future research. Annals of the Child Neurology Society, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC12360241/"
+    ],
+    "crossLinks": [
+      "neonatal_seizures"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Coughlin CR, Gospe SM. Pyridoxine-dependent epilepsy: current perspectives and questions for future research. Annals of the Child Neurology Society, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12360241/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pyridoxine_dependent_epilepsy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Alpha-AASA or pipecolic acid in blood or urine",
+          "cells": [
+            {
+              "text": "Raised, but not specific"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ALDH7A1 gene test, including deletions",
+          "cells": [
+            {
+              "text": "Confirms it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the brain",
+          "cells": [
+            {
+              "text": "Thin back part of the corpus callosum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pyridoxine_dependent_epilepsy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Trial of pyridoxine",
+          "cells": [
+            {
+              "text": "Unexplained resistant fits; do not wait for the gene result"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lifelong daily pyridoxine",
+          "cells": [
+            {
+              "text": "Once confirmed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lysine-lowering diet or arginine",
+          "cells": [
+            {
+              "text": "Added by a metabolic team, best started early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "1 in 4 risk in each later pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

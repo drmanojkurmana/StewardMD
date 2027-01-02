@@ -1,0 +1,193 @@
+{
+  "id": "diencephalic_syndrome",
+  "name": "Diencephalic syndrome",
+  "hyTerms": [
+    "MRI of the brain with contrast",
+    "MRI of the whole spine",
+    "Eye examination",
+    "Pituitary hormone tests",
+    "Coeliac disease",
+    "Gastro-oesophageal reflux or food allergy",
+    "Cystic fibrosis",
+    "Craniopharyngioma",
+    "Hyperthyroidism",
+    "Chemotherapy",
+    "Targeted medicines for BRAF or MEK",
+    "Surgery",
+    "Tube feeding",
+    "Radiotherapy"
+  ],
+  "aliases": [
+    "Russell syndrome of infancy",
+    "wasting from a hypothalamic tumour"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Paediatrics",
+  "specialty": "Paediatric Oncology / Neurosurgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ruggiero A, et al. Diencephalic syndrome: clinical features, pathophysiology, and long-term outcomes. Children, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Baby who wastes severely but eats well, grows in length and is alert and cheerful",
+      "Jerky eyes or squint in nearly all",
+      "Caused by a tumour near the hypothalamus and optic chiasm, usually a slow-growing glioma",
+      "Starts at about 6 to 7 months; 9 in 10 present before 2 years",
+      "Diagnosis is often almost a year late"
+    ],
+    "pathophysiology": "The tumour disturbs hypothalamic control of energy use and hormones. Growth hormone is often high.",
+    "additionalDifferentials": [
+      "Coeliac disease",
+      "Gastro-oesophageal reflux or food allergy",
+      "Cystic fibrosis",
+      "Craniopharyngioma",
+      "Hyperthyroidism"
+    ],
+    "additionalInvestigations": [
+      "MRI of the brain with contrast: Mass in the hypothalamus or chiasm",
+      "MRI of the whole spine: Spread along the nervous system",
+      "Eye examination: Nystagmus, squint or pale discs",
+      "Pituitary hormone tests: Deficiencies are common"
+    ],
+    "redFlags": [
+      "Vomiting or a fast-growing head: hydrocephalus",
+      "Failing vision"
+    ],
+    "prognosis": "Older children do well. Babies under 1 year do worse, and poor vision, hormone problems and later obesity are common.",
+    "pitfalls": [
+      "Repeated bowel tests in a thin baby with nystagmus and no brain scan"
+    ],
+    "management": [
+      "Chemotherapy: First choice in young children",
+      "Targeted medicines for BRAF or MEK: Selected tumours",
+      "Surgery: Mainly biopsy or draining fluid",
+      "Tube feeding: Until the tumour responds",
+      "Radiotherapy: Kept in reserve because of late harm"
+    ],
+    "references": [
+      "Ruggiero A, et al. Diencephalic syndrome: clinical features, pathophysiology, and long-term outcomes. Children, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC12939502/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ruggiero A, et al. Diencephalic syndrome: clinical features, pathophysiology, and long-term outcomes. Children, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12939502/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diencephalic_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of the brain with contrast",
+          "cells": [
+            {
+              "text": "Mass in the hypothalamus or chiasm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the whole spine",
+          "cells": [
+            {
+              "text": "Spread along the nervous system"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Nystagmus, squint or pale discs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pituitary hormone tests",
+          "cells": [
+            {
+              "text": "Deficiencies are common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diencephalic_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Chemotherapy",
+          "cells": [
+            {
+              "text": "First choice in young children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Targeted medicines for BRAF or MEK",
+          "cells": [
+            {
+              "text": "Selected tumours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Mainly biopsy or draining fluid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tube feeding",
+          "cells": [
+            {
+              "text": "Until the tumour responds"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Kept in reserve because of late harm"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "microtia",
+  "name": "Microtia and anotia",
+  "hyTerms": [
+    "Hearing test of both ears in early infancy",
+    "Full examination for a syndrome",
+    "CT of the temporal bone",
+    "Genetic review",
+    "Goldenhar syndrome",
+    "Treacher Collins syndrome",
+    "Branchio-oto-renal syndrome",
+    "Hearing support",
+    "Ear reconstruction with rib cartilage",
+    "Artificial ear or implant",
+    "Psychological support"
+  ],
+  "aliases": [
+    "small or missing outer ear",
+    "congenital ear deformity",
+    "aural atresia"
+  ],
+  "class": "non_infective",
+  "system": "ENT / Paediatrics",
+  "specialty": "ENT / Plastic Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hellies F, et al. Systematic review on microtia: current knowledge and future directions. Children, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Outer ear that is small, misshapen or missing at birth",
+      "About 9 in 10 are one-sided, more often on the right and in boys",
+      "The ear canal is often closed too, with conductive hearing loss",
+      "About 4 in 10 have another anomaly, so examine the whole child",
+      "Seen in Goldenhar, Treacher Collins, 22q11 deletion and branchio-oto-renal syndromes"
+    ],
+    "pathophysiology": "Genes and environment both play a part. Grades run from a slightly small ear (I) to no ear at all (IV).",
+    "additionalDifferentials": [
+      "Goldenhar syndrome",
+      "Treacher Collins syndrome",
+      "Branchio-oto-renal syndrome"
+    ],
+    "additionalInvestigations": [
+      "Hearing test of both ears in early infancy: Type and degree of loss",
+      "Full examination for a syndrome: Jaw, eyes, neck, heart and spine",
+      "CT of the temporal bone: Before canal or middle ear surgery",
+      "Genetic review: Other anomalies or family history"
+    ],
+    "redFlags": [
+      "Hearing loss in both ears",
+      "Small jaw with noisy breathing"
+    ],
+    "prognosis": "Hearing and appearance can both be helped. Low mood, anxiety and teasing are common, so ask about them.",
+    "pitfalls": [
+      "Assuming that the normal-looking ear hears well without a test"
+    ],
+    "management": [
+      "Hearing support: Hearing loss, most of all if both ears are affected",
+      "Ear reconstruction with rib cartilage: Often from about 10 years",
+      "Artificial ear or implant: Alternative to rib cartilage",
+      "Psychological support: Child and family"
+    ],
+    "references": [
+      "Hellies F, et al. Systematic review on microtia: current knowledge and future directions. Children, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12026268/"
+    ],
+    "crossLinks": [
+      "treacher_collins_syndrome",
+      "goldenhar_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hellies F, et al. Systematic review on microtia: current knowledge and future directions. Children, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12026268/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "microtia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test of both ears in early infancy",
+          "cells": [
+            {
+              "text": "Type and degree of loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full examination for a syndrome",
+          "cells": [
+            {
+              "text": "Jaw, eyes, neck, heart and spine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the temporal bone",
+          "cells": [
+            {
+              "text": "Before canal or middle ear surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic review",
+          "cells": [
+            {
+              "text": "Other anomalies or family history"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "microtia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing support",
+          "cells": [
+            {
+              "text": "Hearing loss, most of all if both ears are affected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ear reconstruction with rib cartilage",
+          "cells": [
+            {
+              "text": "Often from about 10 years"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Artificial ear or implant",
+          "cells": [
+            {
+              "text": "Alternative to rib cartilage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Psychological support",
+          "cells": [
+            {
+              "text": "Child and family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

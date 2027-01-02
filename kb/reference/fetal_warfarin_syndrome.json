@@ -1,0 +1,176 @@
+{
+  "id": "fetal_warfarin_syndrome",
+  "name": "Fetal warfarin syndrome",
+  "hyTerms": [
+    "Skeletal X-ray",
+    "Airway examination",
+    "Echocardiogram",
+    "Brain ultrasound",
+    "Chondrodysplasia punctata",
+    "Lupus in the mother",
+    "Binder syndrome",
+    "Support the airway",
+    "Plan before pregnancy",
+    "Heparin near delivery"
+  ],
+  "aliases": [
+    "warfarin embryopathy",
+    "coumarin embryopathy"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Paediatrics",
+  "specialty": "Obstetrics / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Nyesiga S, et al. Facial abnormalities following warfarin exposure in utero. Cureus, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Birth defects after the mother took warfarin in early pregnancy",
+      "Small flat nose with deep grooves beside it, or speckled bone ends on X-ray, makes the diagnosis",
+      "Weeks 6 to 14 are the risky time for these defects",
+      "About 6 percent of exposed babies; risk is higher when the mother needs more than 5 mg a day",
+      "Later exposure can cause bleeding in the baby's brain"
+    ],
+    "pathophysiology": "Warfarin crosses the placenta and blocks proteins that need vitamin K, which bone and cartilage need to grow.",
+    "additionalDifferentials": [
+      "Chondrodysplasia punctata",
+      "Lupus in the mother",
+      "Binder syndrome"
+    ],
+    "additionalInvestigations": [
+      "Skeletal X-ray: Stippled bone ends; can be normal",
+      "Airway examination: Narrow nose or soft larynx and windpipe",
+      "Echocardiogram: Septal defects or open duct",
+      "Brain ultrasound: Bleeding or hydrocephalus"
+    ],
+    "redFlags": [
+      "Noisy or hard breathing at birth"
+    ],
+    "prognosis": "Babies with only the nose affected can grow and develop normally. Bleeding in the brain can leave lasting disability.",
+    "pitfalls": [
+      "Stopping warfarin in a woman with a mechanical valve without a replacement plan"
+    ],
+    "management": [
+      "Support the airway: Small nose at birth",
+      "Plan before pregnancy: Women on warfarin need contraception and early advice",
+      "Change to low molecular weight heparin in the first trimester, with monitoring: Option when the warfarin dose is high; cardiology decision",
+      "Heparin near delivery: Lowers bleeding risk"
+    ],
+    "references": [
+      "Nyesiga S, et al. Facial abnormalities following warfarin exposure in utero. Cureus, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12554995/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Nyesiga S, et al. Facial abnormalities following warfarin exposure in utero. Cureus, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12554995/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fetal_warfarin_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skeletal X-ray",
+          "cells": [
+            {
+              "text": "Stippled bone ends; can be normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Airway examination",
+          "cells": [
+            {
+              "text": "Narrow nose or soft larynx and windpipe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Septal defects or open duct"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain ultrasound",
+          "cells": [
+            {
+              "text": "Bleeding or hydrocephalus"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fetal_warfarin_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Support the airway",
+          "cells": [
+            {
+              "text": "Small nose at birth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plan before pregnancy",
+          "cells": [
+            {
+              "text": "Women on warfarin need contraception and early advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Change to low molecular weight heparin in the first trimester, with monitoring",
+          "cells": [
+            {
+              "text": "Option when the warfarin dose is high; cardiology decision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heparin near delivery",
+          "cells": [
+            {
+              "text": "Lowers bleeding risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
