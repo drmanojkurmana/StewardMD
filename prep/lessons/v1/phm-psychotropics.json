@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "phm-psychotropics",
+ "subject": "plab-pharmacology",
+ "title": "Psychotropic drugs and their monitoring",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**SSRIs and SNRIs.** SSRIs commonly cause transient nausea, headache, sleep disturbance and anxiety before antidepressant benefit emerges over weeks. Citalopram and escitalopram cause dose-dependent QT prolongation, amplified by macrolides, antipsychotics, methadone, electrolyte disturbance and cardiac disease. Counselling covers adherence, discontinuation symptoms, hyponatraemia, bleeding with NSAIDs, sexual dysfunction and increased suicidal thoughts early in treatment, especially in young people.",
+   "say": "SSRIs and SNRIs. SSRIs commonly cause transient nausea, headache, sleep disturbance and anxiety before antidepressant benefit emerges over weeks. Citalopram and escitalopram cause dose-dependent QT prolongation, amplified by macrolides, antipsychotics, methadone, electrolyte disturbance and cardiac disease. Counselling covers adherence, discontinuation symptoms, hyponatraemia, bleeding with NSAIDs, sexual dysfunction and increased suicidal thoughts early in treatment, especially in young people.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "SSRI early adverse effects counselling",
+      "Early adverse effects often settle; continue, safety plan, review suicidal thoughts and seek help if worsening"
+     ],
+     [
+      "Citalopram QT clarithromycin interaction",
+      "Additive QT prolongation and CYP inhibition increasing arrhythmia risk; ECG and drug review needed"
+     ],
+     [
+      "Watch for",
+      "Tardive dyskinesia antipsychotic movements"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tricyclic toxicity.** Tricyclic overdose causes anticholinergic effects, sodium channel blockade with wide QRS, arrhythmia, seizures and coma. Antipsychotics block dopamine D2 receptors in tuberoinfundibular pathway, removing prolactin inhibition and causing hyperprolactinaemia, galactorrhoea, menstrual disturbance, sexual dysfunction and bone loss. Resuscitation, continuous ECG, correction of acidosis and electrolytes, sodium bicarbonate for cardiotoxicity and intensive care with toxicology advice are required, avoiding physostigmine risks.",
+   "say": "Tricyclic toxicity. Tricyclic overdose causes anticholinergic effects, sodium channel blockade with wide QRS, arrhythmia, seizures and coma. Antipsychotics block dopamine D2 receptors in tuberoinfundibular pathway, removing prolactin inhibition and causing hyperprolactinaemia, galactorrhoea, menstrual disturbance, sexual dysfunction and bone loss. Resuscitation, continuous ECG, correction of acidosis and electrolytes, sodium bicarbonate for cardiotoxicity and intensive care with toxicology advice are required, avoiding physostigmine risks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Tricyclic overdose wide QRS treatment",
+      "Airway support, ECG monitoring, sodium bicarbonate for QRS widening and toxicology advice"
+     ],
+     [
+      "Risperidone hyperprolactinaemia mechanism",
+      "Dopamine D2 blockade raising prolactin secretion"
+     ],
+     [
+      "Watch for",
+      "Lithium long-term monitoring effects"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antipsychotics.** Antipsychotics, especially olanzapine and clozapine, cause weight gain, insulin resistance, dyslipidaemia and cardiovascular risk contributing to premature mortality in schizophrenia. Neuroleptic malignant syndrome is rare idiosyncratic reaction to dopamine blockade with lead-pipe rigidity, hyperthermia, autonomic instability, confusion and rhabdomyolysis. Baseline and regular metabolic monitoring, smoking cessation, diet, activity, metformin consideration and switching balance relapse risk against physical health.",
+   "say": "Antipsychotics. Antipsychotics, especially olanzapine and clozapine, cause weight gain, insulin resistance, dyslipidaemia and cardiovascular risk contributing to premature mortality in schizophrenia. Neuroleptic malignant syndrome is rare idiosyncratic reaction to dopamine blockade with lead-pipe rigidity, hyperthermia, autonomic instability, confusion and rhabdomyolysis. Baseline and regular metabolic monitoring, smoking cessation, diet, activity, metformin consideration and switching balance relapse risk against physical health.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Olanzapine metabolic syndrome monitoring",
+      "Weight, waist, glucose or HbA1c, lipids, blood pressure, lifestyle"
+     ],
+     [
+      "Neuroleptic malignant syndrome recognition",
+      "Neuroleptic malignant syndrome; stop antipsychotic"
+     ],
+     [
+      "Watch for",
+      "SSRI early adverse effects counselling"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lithium.** Clozapine can cause agranulocytosis, requiring mandatory blood monitoring and immediate interruption with specialist advice when neutrophils fall below thresholds or infection symptoms occur. Lithium has narrow therapeutic index and toxicity causes coarse tremor, ataxia, confusion, seizures, renal failure and coma, precipitated by dehydration, NSAIDs, ACE inhibitors, diuretics and infection. Fever and sore throat may indicate neutropenic sepsis needing urgent assessment, cultures and antibiotics.",
+   "say": "Lithium. Clozapine can cause agranulocytosis, requiring mandatory blood monitoring and immediate interruption with specialist advice when neutrophils fall below thresholds or infection symptoms occur. Lithium has narrow therapeutic index and toxicity causes coarse tremor, ataxia, confusion, seizures, renal failure and coma, precipitated by dehydration, NSAIDs, ACE inhibitors, diuretics and infection. Fever and sore throat may indicate neutropenic sepsis needing urgent assessment, cultures and antibiotics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Clozapine agranulocytosis fever action",
+      "Withhold clozapine, haematology and psychiatry advice, infection assessment and blood monitoring protocol"
+     ],
+     [
+      "Lithium toxicity dehydration NSAID",
+      "Lithium toxicity precipitated by dehydration and reduced"
+     ],
+     [
+      "Watch for",
+      "Tricyclic overdose wide QRS treatment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Valproate and carbamazepine.** Valproate exposure in pregnancy causes congenital malformations and neurodevelopmental disorders, so use in girls and women requires pregnancy prevention programme, annual risk acknowledgement and specialist review. Carbamazepine can cause severe cutaneous adverse reactions including DRESS, Stevens-Johnson syndrome and toxic epidermal necrolysis, with HLA associations in some ancestries. Pre-conception switching to safer alternatives balances relapse risk, with folate and fetal monitoring if exposure occurs.",
+   "say": "Valproate and carbamazepine. Valproate exposure in pregnancy causes congenital malformations and neurodevelopmental disorders, so use in girls and women requires pregnancy prevention programme, annual risk acknowledgement and specialist review. Carbamazepine can cause severe cutaneous adverse reactions including DRESS, Stevens-Johnson syndrome and toxic epidermal necrolysis, with HLA associations in some ancestries. Pre-conception switching to safer alternatives balances relapse risk, with folate and fetal monitoring if exposure occurs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Valproate pregnancy prevention counselling",
+      "High teratogenic and neurodevelopmental risk; specialist switch before conception and pregnancy prevention programme"
+     ],
+     [
+      "Carbamazepine DRESS reaction recognition",
+      "Drug reaction with eosinophilia and systemic symptoms"
+     ],
+     [
+      "Watch for",
+      "Olanzapine metabolic syndrome monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Benzodiazepines and Z-drugs.** Benzodiazepine dependence causes withdrawal anxiety, insomnia, tremor, perceptual symptoms and seizures after abrupt cessation, especially with long-term or high-dose use. Z-drugs such as zopiclone and zolpidem cause dependence, tolerance, morning sedation, falls, cognitive impairment and complex sleep behaviours, especially in older people. Gradual dose reduction, conversion to longer-acting agent where appropriate, psychological therapy and treatment of underlying anxiety support safe discontinuation.",
+   "say": "Benzodiazepines and Z-drugs. Benzodiazepine dependence causes withdrawal anxiety, insomnia, tremor, perceptual symptoms and seizures after abrupt cessation, especially with long-term or high-dose use. Z-drugs such as zopiclone and zolpidem cause dependence, tolerance, morning sedation, falls, cognitive impairment and complex sleep behaviours, especially in older people. Gradual dose reduction, conversion to longer-acting agent where appropriate, psychological therapy and treatment of underlying anxiety support safe discontinuation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Benzodiazepine dependence gradual taper",
+      "Gradual taper with psychological support, seizure precautions and review of anxiety treatment"
+     ],
+     [
+      "Zopiclone dependence falls prescribing",
+      "Short-term use only, sleep hygiene, CBT for insomnia, taper and falls review in older people"
+     ],
+     [
+      "Watch for",
+      "Clozapine agranulocytosis fever action"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Serotonin syndrome.** Mirtazapine antagonises presynaptic alpha-2 autoreceptors and 5-HT2, 5-HT3 and H1 receptors, improving depression and sleep with appetite and weight gain and sedation. Venlafaxine and paroxetine have short half-lives and commonly cause discontinuation symptoms including dizziness, paraesthesia, nausea, anxiety and flu-like feelings after abrupt stopping. Monitor metabolic effects, blood dyscrasia symptoms, hyponatraemia and interactions with serotonergic or sedative drugs.",
+   "say": "Serotonin syndrome. Mirtazapine antagonises presynaptic alpha-2 autoreceptors and 5-HT2, 5-HT3 and H1 receptors, improving depression and sleep with appetite and weight gain and sedation. Venlafaxine and paroxetine have short half-lives and commonly cause discontinuation symptoms including dizziness, paraesthesia, nausea, anxiety and flu-like feelings after abrupt stopping. Monitor metabolic effects, blood dyscrasia symptoms, hyponatraemia and interactions with serotonergic or sedative drugs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Mirtazapine mechanism weight sedation",
+      "Alpha-2, serotonin 5-HT2/3 and histamine H1 antagonism"
+     ],
+     [
+      "Venlafaxine discontinuation syndrome taper",
+      "Antidepressant discontinuation syndrome requiring gradual taper"
+     ],
+     [
+      "Watch for",
+      "Valproate pregnancy prevention counselling"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Withdrawal syndromes.** Gabapentinoids combined with opioids, benzodiazepines or alcohol increase sedation, respiratory depression, overdose and death, especially with misuse or renal impairment. Akathisia is subjective inner restlessness with objective pacing caused by dopamine blockade, distressing and associated with non-adherence and suicide risk. Review indication, dose, dependence, driving, storage and taper plans, and counsel patients to seek help for excessive sleepiness.",
+   "say": "Withdrawal syndromes. Gabapentinoids combined with opioids, benzodiazepines or alcohol increase sedation, respiratory depression, overdose and death, especially with misuse or renal impairment. Akathisia is subjective inner restlessness with objective pacing caused by dopamine blockade, distressing and associated with non-adherence and suicide risk. Review indication, dose, dependence, driving, storage and taper plans, and counsel patients to seek help for excessive sleepiness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Pregabalin opioid respiratory depression interaction",
+      "Additive central nervous system depression increasing overdose"
+     ],
+     [
+      "Antipsychotic akathisia management",
+      "Akathisia; review dose, switch antipsychotic, consider beta blocker"
+     ],
+     [
+      "Watch for",
+      "Benzodiazepine dependence gradual taper"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG222 depression in adults",
+  "British National Formulary"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

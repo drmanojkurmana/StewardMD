@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "pl-med-diabetes",
+ "subject": "plab-medicine",
+ "title": "Diabetes mellitus and diabetic emergencies",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diabetes diagnosis** uses symptoms with glucose or HbA1c at least 48 mmol/mol, confirmed when asymptomatic, while HbA1c 42-47 is non-diabetic hyperglycaemia. Type 1 presents with weight loss and ketosis; type 2 with obesity and gradual hyperglycaemia. HbA1c can mislead with anaemia, haemoglobin variants, pregnancy, CKD or recent transfusion, so glucose readings, fructosamine or continuous monitoring patterns should resolve discordance before intensifying therapy.",
+   "say": "Diabetes diagnosis uses symptoms with glucose or HbA1c at least 48 mmol/mol, confirmed when asymptomatic, while HbA1c 42-47 is non-diabetic hyperglycaemia. Type 1 presents with weight loss and ketosis; type 2 with obesity and gradual hyperglycaemia. HbA1c can mislead with anaemia, haemoglobin variants, pregnancy, CKD or recent transfusion, so glucose readings, fructosamine or continuous monitoring patterns should resolve discordance before intensifying therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Diabetes",
+      "HbA1c 48 or above"
+     ],
+     [
+      "Prediabetes",
+      "42-47"
+     ],
+     [
+      "Type 1",
+      "Ketosis, weight loss"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DKA** is ketonaemia with acidosis in diabetes, treated by fluids, fixed-rate insulin, potassium monitoring and precipitant search. Euglycaemic DKA occurs with SGLT2 inhibitors during illness despite modest glucose. HHS is extreme hyperglycaemia and hyperosmolality without major ketosis. DKA resolution requires ketones cleared, acidosis corrected, eating and drinking and subcutaneous insulin overlap, not glucose normalisation alone, because stopping infusion early relapses ketogenesis.",
+   "say": "DKA is ketonaemia with acidosis in diabetes, treated by fluids, fixed-rate insulin, potassium monitoring and precipitant search. Euglycaemic DKA occurs with SGLT2 inhibitors during illness despite modest glucose. HHS is extreme hyperglycaemia and hyperosmolality without major ketosis. DKA resolution requires ketones cleared, acidosis corrected, eating and drinking and subcutaneous insulin overlap, not glucose normalisation alone, because stopping infusion early relapses ketogenesis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "DKA",
+      "Ketones plus acidosis"
+     ],
+     [
+      "HHS",
+      "Hyperosmolality, dehydration"
+     ],
+     [
+      "Euglycaemic",
+      "SGLT2 illness risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Type 2 therapy** starts with lifestyle and metformin, adding SGLT2 inhibitors for kidney or heart failure protection, GLP-1 agonists for weight and cardiovascular benefit, and other agents by hypoglycaemia risk, weight, renal function and preference. HHS fluid replacement is slower and osmolality-guided because rapid shifts risk cerebral oedema, thrombosis and electrolyte disturbance in elderly dehydrated patients with comorbidities.",
+   "say": "Type 2 therapy starts with lifestyle and metformin, adding SGLT2 inhibitors for kidney or heart failure protection, GLP-1 agonists for weight and cardiovascular benefit, and other agents by hypoglycaemia risk, weight, renal function and preference. HHS fluid replacement is slower and osmolality-guided because rapid shifts risk cerebral oedema, thrombosis and electrolyte disturbance in elderly dehydrated patients with comorbidities.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Metformin",
+      "First line"
+     ],
+     [
+      "SGLT2",
+      "Kidney, heart protection"
+     ],
+     [
+      "GLP-1",
+      "Weight benefit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Type 1 therapy** requires basal-bolus insulin or pump therapy, carbohydrate counting, continuous glucose monitoring and sick-day ketone rules. Severe hypoglycaemia with unsafe swallow needs glucagon or IV glucose and regimen review. SGLT2 inhibitor sick-day rules pause therapy during vomiting, fasting, surgery or acute illness, restart when eating and ketones clear, and seek help for nausea or abdominal pain even if glucose is modest.",
+   "say": "Type 1 therapy requires basal-bolus insulin or pump therapy, carbohydrate counting, continuous glucose monitoring and sick-day ketone rules. Severe hypoglycaemia with unsafe swallow needs glucagon or IV glucose and regimen review. SGLT2 inhibitor sick-day rules pause therapy during vomiting, fasting, surgery or acute illness, restart when eating and ketones clear, and seek help for nausea or abdominal pain even if glucose is modest.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Insulin",
+      "Lifelong requirement"
+     ],
+     [
+      "CGM",
+      "Reduces hypoglycaemia"
+     ],
+     [
+      "Sick day",
+      "Check ketones"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications** include retinopathy, nephropathy with albuminuria, peripheral and autonomic neuropathy, foot ulceration, cardiovascular disease and erectile dysfunction. Annual screening, foot checks, retinal photography, urine albumin and eGFR detect early disease. GLP-1 therapy counselling covers dose escalation nausea, gallbladder symptoms, pancreatitis red flags, contraception and oral drug absorption, plus stopping rules before anaesthesia by local guidance.",
+   "say": "Complications include retinopathy, nephropathy with albuminuria, peripheral and autonomic neuropathy, foot ulceration, cardiovascular disease and erectile dysfunction. Annual screening, foot checks, retinal photography, urine albumin and eGFR detect early disease. GLP-1 therapy counselling covers dose escalation nausea, gallbladder symptoms, pancreatitis red flags, contraception and oral drug absorption, plus stopping rules before anaesthesia by local guidance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Screen",
+      "Eye, kidney, foot"
+     ],
+     [
+      "Albuminuria",
+      "Kidney and heart risk"
+     ],
+     [
+      "Foot",
+      "Infection emergency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiovascular prevention** in diabetes targets smoking, lipids, blood pressure, weight and activity alongside glucose. Statins, antiplatelet therapy after events, ACE inhibitors for albuminuria or hypertension and SGLT2 or GLP-1 therapy reduce events. Hypoglycaemia awareness training includes driving notification rules, carrying glucose and identification, glucagon for household contacts and review of alcohol, exercise, renal impairment and insulin injection sites.",
+   "say": "Cardiovascular prevention in diabetes targets smoking, lipids, blood pressure, weight and activity alongside glucose. Statins, antiplatelet therapy after events, ACE inhibitors for albuminuria or hypertension and SGLT2 or GLP-1 therapy reduce events. Hypoglycaemia awareness training includes driving notification rules, carrying glucose and identification, glucagon for household contacts and review of alcohol, exercise, renal impairment and insulin injection sites.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Events",
+      "Heart disease leading"
+     ],
+     [
+      "Statin",
+      "High intensity after MI"
+     ],
+     [
+      "Smoking",
+      "Cessation support"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special situations** include pregnancy preconception optimisation with high-dose folate and stopping teratogens, steroid hyperglycaemia needing escalation, frailty targets relaxed to avoid hypoglycaemia and type 3c pancreatic diabetes with enzyme replacement. Diabetic foot risk stratification by neuropathy, ischaemia, deformity and previous ulcer determines podiatry frequency, footwear, offloading and urgent access routes before infection threatens limb.",
+   "say": "Special situations include pregnancy preconception optimisation with high-dose folate and stopping teratogens, steroid hyperglycaemia needing escalation, frailty targets relaxed to avoid hypoglycaemia and type 3c pancreatic diabetes with enzyme replacement. Diabetic foot risk stratification by neuropathy, ischaemia, deformity and previous ulcer determines podiatry frequency, footwear, offloading and urgent access routes before infection threatens limb.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pregnancy",
+      "Optimise before conception"
+     ],
+     [
+      "Steroids",
+      "Glucose rises"
+     ],
+     [
+      "Frailty",
+      "Relax targets"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Self-management** education covers hypoglycaemia treatment, driving rules, sick-day guidance, foot care, injection technique and when to seek help for vomiting, ketones, foot infection or visual loss. Psychosocial support reduces recurrent DKA admissions. Annual review should bundle retinal screening, urine albumin, eGFR, foot risk, lipids, blood pressure, smoking, mood, sexual health and vaccination rather than treating HbA1c as the whole consultation.",
+   "say": "Self-management education covers hypoglycaemia treatment, driving rules, sick-day guidance, foot care, injection technique and when to seek help for vomiting, ketones, foot infection or visual loss. Psychosocial support reduces recurrent DKA admissions. Annual review should bundle retinal screening, urine albumin, eGFR, foot risk, lipids, blood pressure, smoking, mood, sexual health and vaccination rather than treating HbA1c as the whole consultation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypo",
+      "Treat, recheck, carbohydrate"
+     ],
+     [
+      "Driving",
+      "Safety rules"
+     ],
+     [
+      "Recurrent DKA",
+      "Psychosocial assessment"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG28 Type 2 diabetes in adults",
+  "NICE NG17 Type 1 diabetes in adults",
+  "Joint British Diabetes Societies DKA guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

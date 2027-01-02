@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-skin-melanoma",
+ "subject": "ss-onco-pathology",
+ "title": "Melanoma and skin tumour pathology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Breslow T3b sentinel node**. Melanoma T category uses Breslow thickness and ulceration: over 2.0-4.0 mm with ulceration is T3b, without ulceration T3a; 1-2 mm is T2, over 4 mm T4. Melanoma in situ is T is confined epidermis without invasion.",
+   "say": "Breslow T3b sentinel node. Melanoma T category uses Breslow thickness and ulceration: over 2.0-4.0 mm with ulceration is T3b, without ulceration T3a; 1-2 mm is T2, over 4 mm T4. Melanoma in situ is T is confined epidermis without invasion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Breslow T3b sentinel node"
+     ],
+     [
+      "Key discriminator",
+      "pT3b, sentinel lymph node biopsy discussion"
+     ],
+     [
+      "Common confusion",
+      "pT2a, wide excision only without nodal staging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acral melanoma molecular profile**. Acral melanoma on palms/soles/nail unit has lower ultraviolet signature and tumour mutational burden, fewer BRAF V600E mutations, more KIT, NRAS, NF1 alterations and structural rearrangements including CCND1/CDK4 amplifications, with later presentation and worse prognosis partly stage-related. Sun-exposed superficial spreading melanoma commonly BRAF mutated with UV signature. HPV drives squamous carcinoma, not melanoma. KIT-mutant acral/mucosal melanoma may respond to imatinib in selected patients.",
+   "say": "Acral melanoma molecular profile. Acral melanoma on palms/soles/nail unit has lower ultraviolet signature and tumour mutational burden, fewer BRAF V600E mutations, more KIT, NRAS, NF1 alterations and structural rearrangements including CCND1/CDK4 amplifications, with later presentation and worse prognosis partly stage-related. Sun-exposed superficial spreading melanoma commonly BRAF mutated with UV signature. HPV drives squamous carcinoma, not melanoma. KIT-mutant acral/mucosal melanoma may respond to imatinib in selected patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Acral melanoma molecular profile"
+     ],
+     [
+      "Key discriminator",
+      "Lower BRAF, higher KIT/NRAS and structural variants, lower UV signature"
+     ],
+     [
+      "Common confusion",
+      "Higher BRAF V600E frequency than superficial spreading type"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Keratoacanthoma as SCC**. Keratoacanthoma is now regarded as well-differentiated squamous cell carcinoma, keratoacanthoma type, especially in immunosuppressed patients where behaviour is aggressive, requiring complete excision with margins and risk stratification by size, depth, perineural invasion and differentiation. Spontaneous regression can occur in immunocompetent classic lesions but cannot be relied upon, and partial biopsy cannot exclude invasive SCC at base.",
+   "say": "Keratoacanthoma as SCC. Keratoacanthoma is now regarded as well-differentiated squamous cell carcinoma, keratoacanthoma type, especially in immunosuppressed patients where behaviour is aggressive, requiring complete excision with margins and risk stratification by size, depth, perineural invasion and differentiation. Spontaneous regression can occur in immunocompetent classic lesions but cannot be relied upon, and partial biopsy cannot exclude invasive SCC at base.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Keratoacanthoma as SCC"
+     ],
+     [
+      "Key discriminator",
+      "Complete excision as squamous cell carcinoma"
+     ],
+     [
+      "Common confusion",
+      "Observation because keratoacanthoma always regresses harmlessly"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DFSP margin principle**. Dermatofibrosarcoma protuberans infiltrates far beyond visible tumour with tentacle-like extensions in fat and fascia, requiring wide local excision with 2-3 cm margins where feasible or Mohs micrographic surgery/modified margin control to reduce recurrence, especially head/neck/genital sites. Nodal spread is rare, sentinel biopsy not routine; fibrosarcomatous transformation raises metastatic risk. Topical therapy ineffective for deep sarcoma. Imatinib shrinks unresectable tumours via PDGFR inhibition.",
+   "say": "DFSP margin principle. Dermatofibrosarcoma protuberans infiltrates far beyond visible tumour with tentacle-like extensions in fat and fascia, requiring wide local excision with 2-3 cm margins where feasible or Mohs micrographic surgery/modified margin control to reduce recurrence, especially head/neck/genital sites. Nodal spread is rare, sentinel biopsy not routine; fibrosarcomatous transformation raises metastatic risk. Topical therapy ineffective for deep sarcoma. Imatinib shrinks unresectable tumours via PDGFR inhibition.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "DFSP margin principle"
+     ],
+     [
+      "Key discriminator",
+      "Wide excision 2-3 cm or Mohs with margin control"
+     ],
+     [
+      "Common confusion",
+      "Narrow 2 mm excision as for benign naevus"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Desmoplastic melanoma immunotherapy**. Desmoplastic melanoma arises sun-damaged head/neck skin in older patients, amelanotic spindle cells in collagenous stroma, S100/SOX10 positive but melanocytic markers HMB45/Melan-A often negative, neurotropic with local recurrence, high ultraviolet mutational burden and NF1 mutations, showing high response rates to PD-1 inhibitors including neoadjuvant pembrolizumab pathological responses. It is often mistaken scar or fibroma.",
+   "say": "Desmoplastic melanoma immunotherapy. Desmoplastic melanoma arises sun-damaged head/neck skin in older patients, amelanotic spindle cells in collagenous stroma, S100/SOX10 positive but melanocytic markers HMB45/Melan-A often negative, neurotropic with local recurrence, high ultraviolet mutational burden and NF1 mutations, showing high response rates to PD-1 inhibitors including neoadjuvant pembrolizumab pathological responses. It is often mistaken scar or fibroma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Desmoplastic melanoma immunotherapy"
+     ],
+     [
+      "Key discriminator",
+      "High response to PD-1 immunotherapy in advanced/neoadjuvant setting"
+     ],
+     [
+      "Common confusion",
+      "Resistance to immunotherapy due to low mutational burden"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lentigo maligna margins**. Lentigo maligna is melanoma in situ on chronically sun-damaged head/neck skin of older patients, slow radial growth with subclinical extension beyond visible pigment and adnexal involvement, making margin assessment difficult and recurrence common after standard excision; staged excision/Mohs with immunostains improves clearance. Invasive component lentigo maligna melanoma may be focal and missed on partial biopsy.",
+   "say": "Lentigo maligna margins. Lentigo maligna is melanoma in situ on chronically sun-damaged head/neck skin of older patients, slow radial growth with subclinical extension beyond visible pigment and adnexal involvement, making margin assessment difficult and recurrence common after standard excision; staged excision/Mohs with immunostains improves clearance. Invasive component lentigo maligna melanoma may be focal and missed on partial biopsy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Lentigo maligna margins"
+     ],
+     [
+      "Key discriminator",
+      "Subclinical extension"
+     ],
+     [
+      "Common confusion",
+      "Rapid vertical growth phase with early nodal metastasis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Angiosarcoma MYC prognosis**. Cutaneous angiosarcoma of scalp/face in elderly or radiation-associated breast/chest wall is aggressive with multifocal subclinical spread, high local recurrence and lung metastasis, MYC amplification in post-radiation cases, treated wide surgery/radiation where feasible and systemic taxanes, anthracyclines, pazopanib or immunotherapy trials for advanced disease. Narrow excision inadequate due to dissecting channels beyond visible lesion. Hedgehog inhibitors treat basal cell carcinoma.",
+   "say": "Angiosarcoma MYC prognosis. Cutaneous angiosarcoma of scalp/face in elderly or radiation-associated breast/chest wall is aggressive with multifocal subclinical spread, high local recurrence and lung metastasis, MYC amplification in post-radiation cases, treated wide surgery/radiation where feasible and systemic taxanes, anthracyclines, pazopanib or immunotherapy trials for advanced disease. Narrow excision inadequate due to dissecting channels beyond visible lesion. Hedgehog inhibitors treat basal cell carcinoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Angiosarcoma MYC prognosis"
+     ],
+     [
+      "Key discriminator",
+      "Aggressive, high recurrence/metastasis, taxane and immunotherapy considerations"
+     ],
+     [
+      "Common confusion",
+      "Benign vascular tumour cured by narrow excision alone"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Muir-Torre sebaceous carcinoma**. Sebaceous neoplasms, especially multiple or extraocular, with MMR deficiency indicate Muir-Torre syndrome, Lynch syndrome variant with sebaceous adenoma/carcinoma, keratoacanthomas and colorectal/endometrial cancers, prompting germline MMR testing and surveillance. Eyelid sebaceous carcinoma also occurs sporadically in older patients with pagetoid spread requiring map biopsies and wide excision/exenteration decisions. BAP1 syndrome uveal melanoma/mesothelioma, Gorlin basal cell carcinomas, Cowden PTEN hamartomas differ.",
+   "say": "Muir-Torre sebaceous carcinoma. Sebaceous neoplasms, especially multiple or extraocular, with MMR deficiency indicate Muir-Torre syndrome, Lynch syndrome variant with sebaceous adenoma/carcinoma, keratoacanthomas and colorectal/endometrial cancers, prompting germline MMR testing and surveillance. Eyelid sebaceous carcinoma also occurs sporadically in older patients with pagetoid spread requiring map biopsies and wide excision/exenteration decisions. BAP1 syndrome uveal melanoma/mesothelioma, Gorlin basal cell carcinomas, Cowden PTEN hamartomas differ.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Muir-Torre sebaceous carcinoma"
+     ],
+     [
+      "Key discriminator",
+      "Muir-Torre variant of Lynch syndrome germline testing"
+     ],
+     [
+      "Common confusion",
+      "BAP1 tumour predisposition germline testing pathway"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO Classification of Tumours: Skin Tumours and AJCC melanoma staging / ESMO melanoma guidance",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

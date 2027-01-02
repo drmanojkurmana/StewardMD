@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "sbs-bayesian-adaptive",
+ "subject": "ss-biostatistics",
+ "title": "Bayesian methods and adaptive trial designs",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Bayesian inference** posterior parameter probability conditional prior/model/data, credible intervals, probability clinically important benefit/harm and predictive success. Prior provenance/effective sample, sceptical sensitivity, simulations decision error/power and effect magnitude are reported. Posterior threshold is not automatically frequentist alpha in adaptive/borrowing designs. Key contrasts are posterior (benefit magnitude, credible interval), prior (provenance, ESS, sceptical sensitivity) and calibrate (simulations type I/power/bias). Related points include posterior probability interpretation and dynamic borrowing conflict, which follow from the mechanism described above.",
+   "say": "Bayesian inference posterior parameter probability conditional prior/model/data, credible intervals, probability clinically important benefit/harm and predictive success. Prior provenance/effective sample, sceptical sensitivity, simulations decision error/power and effect magnitude are reported. Posterior threshold is not automatically frequentist alpha in adaptive/borrowing designs. Key contrasts are posterior (benefit magnitude, credible interval), prior (provenance, ESS, sceptical sensitivity) and calibrate (simulations type I/power/bias). Related points include posterior probability interpretation and dynamic borrowing conflict, which follow from the mechanism described above.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Posterior",
+      "Benefit magnitude, credible interval"
+     ],
+     [
+      "Prior",
+      "Provenance, ESS, sceptical sensitivity"
+     ],
+     [
+      "Calibrate",
+      "Simulations type I/power/bias"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Borrowing/external controls** historical, basket hierarchical, synthetic controls can improve rare disease efficiency but drift, selection, outcome ascertainment and unmeasured confounding threaten exchangeability. Dynamic down-weighting, concurrent controls, target trial emulation, negative controls and no-borrowing sensitivity are safeguards. For revision, compare borrow (dynamic commensurate, cap influence) with external (eligibility/time zero, balance, drift) and sensitivity (no borrowing, tipping point, negative controls). This also underpins response adaptive randomisation and basket trial hierarchical borrowing in clinical and examination practice.",
+   "say": "Borrowing/external controls historical, basket hierarchical, synthetic controls can improve rare disease efficiency but drift, selection, outcome ascertainment and unmeasured confounding threaten exchangeability. Dynamic down-weighting, concurrent controls, target trial emulation, negative controls and no-borrowing sensitivity are safeguards. For revision, compare borrow (dynamic commensurate, cap influence) with external (eligibility/time zero, balance, drift) and sensitivity (no borrowing, tipping point, negative controls). This also underpins response adaptive randomisation and basket trial hierarchical borrowing in clinical and examination practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Borrow",
+      "Dynamic commensurate, cap influence"
+     ],
+     [
+      "External",
+      "Eligibility/time zero, balance, drift"
+     ],
+     [
+      "Sensitivity",
+      "No borrowing, tipping point, negative controls"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adaptive randomisation/enrichment** response allocation, biomarker population selection, dose/arm dropping, sample re-estimation require pre-specified rules, simulations, alpha/combination tests, DSMB firewall and time trend adjustment. Ad hoc unblinded changes, post hoc subgroups/cutoffs and naive pooled p values invalidate confirmatory claims. The table summarises adapt (rules, simulations, decision thresholds), protect (alpha control, DSMB, concurrent controls) and report (arm/population changes, allocation, estimand) side by side. The same principles explain umbrella trial biomarker subgroups and platform adaptation safeguards, so link them when revising this topic.",
+   "say": "Adaptive randomisation/enrichment response allocation, biomarker population selection, dose/arm dropping, sample re-estimation require pre-specified rules, simulations, alpha/combination tests, DSMB firewall and time trend adjustment. Ad hoc unblinded changes, post hoc subgroups/cutoffs and naive pooled p values invalidate confirmatory claims. The table summarises adapt (rules, simulations, decision thresholds), protect (alpha control, DSMB, concurrent controls) and report (arm/population changes, allocation, estimand) side by side. The same principles explain umbrella trial biomarker subgroups and platform adaptation safeguards, so link them when revising this topic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Adapt",
+      "Rules, simulations, decision thresholds"
+     ],
+     [
+      "Protect",
+      "Alpha control, DSMB, concurrent controls"
+     ],
+     [
+      "Report",
+      "Arm/population changes, allocation, estimand"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Master protocols** basket one drug/biomarker many diseases, umbrella one disease many biomarker arms, platform multiple treatments shared control over time. Assay validity, screening burden, heterogeneity/exchangeability, multiplicity, concurrent controls and arm entry/exit reporting determine tissue-agnostic or subgroup claims. Remember the distinctions between basket (drug/biomarker, histology heterogeneity), umbrella (disease, biomarker arms, screening) and platform (shared concurrent control, time trends). Candidates should also connect this with CRM overdose control and seamless phase II III alpha when working through scenarios.",
+   "say": "Master protocols basket one drug/biomarker many diseases, umbrella one disease many biomarker arms, platform multiple treatments shared control over time. Assay validity, screening burden, heterogeneity/exchangeability, multiplicity, concurrent controls and arm entry/exit reporting determine tissue-agnostic or subgroup claims. Remember the distinctions between basket (drug/biomarker, histology heterogeneity), umbrella (disease, biomarker arms, screening) and platform (shared concurrent control, time trends). Candidates should also connect this with CRM overdose control and seamless phase II III alpha when working through scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Basket",
+      "Drug/biomarker, histology heterogeneity"
+     ],
+     [
+      "Umbrella",
+      "Disease, biomarker arms, screening"
+     ],
+     [
+      "Platform",
+      "Shared concurrent control, time trends"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dose finding** CRM/model-based efficacy-toxicity utility, overdose control, delayed DLT, cohort simulations and recommended phase II dose beyond MTD. Traditional 3+3 imprecise; prior skeleton, target toxicity, patient heterogeneity, PK/cumulative toxicity and stopping rules transparent. Useful anchors here are CRM (dose-toxicity posterior, overdose control), utility (efficacy/toxicity trade-off explicit) and simulate (MTD selection, toxic exposure, sample). Further applications include prior elicitation sensitivity ESS and predictive probability futility, both dependent on the distinctions made here.",
+   "say": "Dose finding CRM/model-based efficacy-toxicity utility, overdose control, delayed DLT, cohort simulations and recommended phase II dose beyond MTD. Traditional 3+3 imprecise; prior skeleton, target toxicity, patient heterogeneity, PK/cumulative toxicity and stopping rules transparent. Useful anchors here are CRM (dose-toxicity posterior, overdose control), utility (efficacy/toxicity trade-off explicit) and simulate (MTD selection, toxic exposure, sample). Further applications include prior elicitation sensitivity ESS and predictive probability futility, both dependent on the distinctions made here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CRM",
+      "Dose-toxicity posterior, overdose control"
+     ],
+     [
+      "Utility",
+      "Efficacy/toxicity trade-off explicit"
+     ],
+     [
+      "Simulate",
+      "MTD selection, toxic exposure, sample"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Interim decisions** group sequential alpha spending, predictive probability futility, conditional power, Bayesian safety posterior thresholds, promising zone sample increase. DSMB charter, firewall, simulations false/true stopping, delayed outcomes and adjusted final inference preserve ethics/validity; optional stopping exaggerates effects. In short: efficacy/futility means alpha spending, predictive probability, safety means posterior toxicity, delay, clinical context, and sample means conditional error/combination test. This framework also helps interpret adaptive enrichment alpha and bayesian meta-analysis tau prior without memorising isolated facts.",
+   "say": "Interim decisions group sequential alpha spending, predictive probability futility, conditional power, Bayesian safety posterior thresholds, promising zone sample increase. DSMB charter, firewall, simulations false/true stopping, delayed outcomes and adjusted final inference preserve ethics/validity; optional stopping exaggerates effects. In short: efficacy/futility means alpha spending, predictive probability, safety means posterior toxicity, delay, clinical context, and sample means conditional error/combination test. This framework also helps interpret adaptive enrichment alpha and bayesian meta-analysis tau prior without memorising isolated facts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Efficacy/futility",
+      "Alpha spending, predictive probability"
+     ],
+     [
+      "Safety",
+      "Posterior toxicity, delay, clinical context"
+     ],
+     [
+      "Sample",
+      "Conditional error/combination test"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hierarchical/meta-analysis** partial pooling centres/tumours/studies, tau priors, prediction intervals, network transitivity/consistency and ranking uncertainty. Few units prior influential; shrinkage estimates, heterogeneity and absolute effects reported, SUCRA not clinical superiority proof. The pattern to retain is partial pooling (shrinkage precision, exchangeability), meta-analysis (tau prior, prediction interval) and network (transitivity, inconsistency, certainty). When applying this at the bedside, keep bayesian design simulations calibration and N-of-1 Bayesian aggregation in mind alongside the main pattern.",
+   "say": "Hierarchical/meta-analysis partial pooling centres/tumours/studies, tau priors, prediction intervals, network transitivity/consistency and ranking uncertainty. Few units prior influential; shrinkage estimates, heterogeneity and absolute effects reported, SUCRA not clinical superiority proof. The pattern to retain is partial pooling (shrinkage precision, exchangeability), meta-analysis (tau prior, prediction interval) and network (transitivity, inconsistency, certainty). When applying this at the bedside, keep bayesian design simulations calibration and N-of-1 Bayesian aggregation in mind alongside the main pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Partial pooling",
+      "Shrinkage precision, exchangeability"
+     ],
+     [
+      "Meta-analysis",
+      "Tau prior, prediction interval"
+     ],
+     [
+      "Network",
+      "Transitivity, inconsistency, certainty"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Value/implementation** assurance, expected value sample information, cost/delay, population benefit, assay/screening burden and uptake inform optimal design beyond power. Protocols/SAP, simulation code/scenarios, prior elicitation, adaptation logs and decision rules reproducibility are regulatory essentials. Examination answers should separate assurance (predictive success uncertainty), EVSI (net benefit, cost, delay, population) and governance (protocol, simulations, DSMB, adaptation log). The reasoning extends to external synthetic control bias and promising zone sample re-estimation, which are common variations on this theme.",
+   "say": "Value/implementation assurance, expected value sample information, cost/delay, population benefit, assay/screening burden and uptake inform optimal design beyond power. Protocols/SAP, simulation code/scenarios, prior elicitation, adaptation logs and decision rules reproducibility are regulatory essentials. Examination answers should separate assurance (predictive success uncertainty), EVSI (net benefit, cost, delay, population) and governance (protocol, simulations, DSMB, adaptation log). The reasoning extends to external synthetic control bias and promising zone sample re-estimation, which are common variations on this theme.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assurance",
+      "Predictive success uncertainty"
+     ],
+     [
+      "EVSI",
+      "Net benefit, cost, delay, population"
+     ],
+     [
+      "Governance",
+      "Protocol, simulations, DSMB, adaptation log"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Berry DA et al. Bayesian Adaptive Methods for Clinical Trials",
+  "FDA guidance: Adaptive Design Clinical Trials"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

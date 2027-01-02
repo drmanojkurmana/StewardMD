@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "phm-analgesia-anaesthetic",
+ "subject": "mrcs-pharmacology",
+ "title": "Analgesics, opioids and perioperative drugs",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Analgesic ladder and multimodal care** paracetamol, NSAID risk assessment, topical agents, regional anaesthesia, epidural, opioids rescue, antiemetics, laxatives, physiotherapy and psychological pain management combine opioid-sparing benefit against sedation, respiratory depression, constipation, renal, cardiac and gastrointestinal harms. Pain score, function, sedation, respiratory rate, bowel, nausea and mobilisation guide titration, not dose alone. Remember paracetamol, topical nsaid: Opioid sparing, liver dose, skin irritation.",
+   "say": "Analgesic ladder and multimodal care paracetamol, NSAID risk assessment, topical agents, regional anaesthesia, epidural, opioids rescue, antiemetics, laxatives, physiotherapy and psychological pain management combine opioid-sparing benefit against sedation, respiratory depression, constipation, renal, cardiac and gastrointestinal harms. Pain score, function, sedation, respiratory rate, bowel, nausea and mobilisation guide titration, not dose alone. Remember paracetamol, topical nsaid: Opioid sparing, liver dose, skin irritation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Modality",
+     "Benefit, harm"
+    ],
+    "rows": [
+     [
+      "Paracetamol, topical NSAID",
+      "Opioid sparing, liver dose, skin irritation"
+     ],
+     [
+      "Systemic NSAID",
+      "Anti-inflammatory, GI renal cardiac bleeding risk"
+     ],
+     [
+      "Opioid",
+      "Severe pain, respiratory depression constipation dependence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opioid safety** tolerance, dependence, hyperalgesia, endocrine suppression, sleep apnoea, falls, constipation and overdose with benzodiazepines, gabapentinoids, alcohol and renal impairment require benefit harm review, taper plans, naloxone counselling, bowel regimen, driving advice and dependence treatment. Acute respiratory depression needs opioid cessation, airway oxygen, naloxone titration and renarcotisation monitoring. Remember chronic high dose, function unchanged: Taper, multimodal pain, dependence review.",
+   "say": "Opioid safety tolerance, dependence, hyperalgesia, endocrine suppression, sleep apnoea, falls, constipation and overdose with benzodiazepines, gabapentinoids, alcohol and renal impairment require benefit harm review, taper plans, naloxone counselling, bowel regimen, driving advice and dependence treatment. Acute respiratory depression needs opioid cessation, airway oxygen, naloxone titration and renarcotisation monitoring. Remember chronic high dose, function unchanged: Taper, multimodal pain, dependence review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Opioid harm",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Respiratory rate low, sedation, miosis",
+      "Stop opioid, oxygen, naloxone assessment"
+     ],
+     [
+      "Chronic high dose, function unchanged",
+      "Taper, multimodal pain, dependence review"
+     ],
+     [
+      "Methadone maintenance surgery",
+      "Continue baseline, add acute analgesia monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Perioperative drug continuation** levodopa, steroids, beta-blockers, statins, antiepileptics, methadone and inhalers often continue; anticoagulants, antiplatelets, ACE inhibitors, diuretics, metformin, SGLT2 inhibitors and NSAIDs stop or adjust by bleeding, renal, hypotension, ketoacidosis and surgery magnitude. Anaesthetics, surgical, pharmacy and specialty plans document restart timing, bridging and monitoring. Remember sglt2 inhibitor, metformin: Stop fasting surgery, ketoacidosis renal assessment.",
+   "say": "Perioperative drug continuation levodopa, steroids, beta-blockers, statins, antiepileptics, methadone and inhalers often continue; anticoagulants, antiplatelets, ACE inhibitors, diuretics, metformin, SGLT2 inhibitors and NSAIDs stop or adjust by bleeding, renal, hypotension, ketoacidosis and surgery magnitude. Anaesthetics, surgical, pharmacy and specialty plans document restart timing, bridging and monitoring. Remember sglt2 inhibitor, metformin: Stop fasting surgery, ketoacidosis renal assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Perioperative principle"
+    ],
+    "rows": [
+     [
+      "Levodopa, steroids, methadone",
+      "Continue, avoid withdrawal crisis"
+     ],
+     [
+      "DOAC, warfarin",
+      "Stop interval, reversal bridging by thrombotic bleeding risk"
+     ],
+     [
+      "SGLT2 inhibitor, metformin",
+      "Stop fasting surgery, ketoacidosis renal assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anaesthetic emergencies** malignant hyperthermia volatile suxamethonium rigidity hypercarbia dantrolene, local anaesthetic toxicity seizures arrhythmia lipid emulsion, suxamethonium apnoea pseudocholinesterase ventilation sedation, high spinal block hypotension bradycardia vasopressor airway support and anaphylaxis adrenaline airway fluids each need trigger cessation, call help, specific antidote or support and critical care follow-up. Remember malignant hyperthermia: Stop triggers, dantrolene, cooling.",
+   "say": "Anaesthetic emergencies malignant hyperthermia volatile suxamethonium rigidity hypercarbia dantrolene, local anaesthetic toxicity seizures arrhythmia lipid emulsion, suxamethonium apnoea pseudocholinesterase ventilation sedation, high spinal block hypotension bradycardia vasopressor airway support and anaphylaxis adrenaline airway fluids each need trigger cessation, call help, specific antidote or support and critical care follow-up. Remember malignant hyperthermia: Stop triggers, dantrolene, cooling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Emergency",
+     "Antidote or key action"
+    ],
+    "rows": [
+     [
+      "Malignant hyperthermia",
+      "Stop triggers, dantrolene, cooling"
+     ],
+     [
+      "Local anaesthetic toxicity",
+      "Lipid emulsion, benzodiazepine seizures, modified ALS"
+     ],
+     [
+      "Anaphylaxis",
+      "IM adrenaline, airway, fluids, trigger removal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Regional and epidural analgesia** spinal, epidural and peripheral blocks provide opioid sparing but cause hypotension, motor weakness, urinary retention, respiratory depression opioid component, infection, haematoma with anticoagulation and local anaesthetic toxicity. Block height, Bromage, sedation, respiratory rate, blood pressure, catheter site, anticoagulant timing and mobilisation assessment are routine safety monitoring. Remember epidural infusion: Hypotension, motor block, retention, haematoma signs.",
+   "say": "Regional and epidural analgesia spinal, epidural and peripheral blocks provide opioid sparing but cause hypotension, motor weakness, urinary retention, respiratory depression opioid component, infection, haematoma with anticoagulation and local anaesthetic toxicity. Block height, Bromage, sedation, respiratory rate, blood pressure, catheter site, anticoagulant timing and mobilisation assessment are routine safety monitoring. Remember epidural infusion: Hypotension, motor block, retention, haematoma signs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Technique",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Spinal pregnancy",
+      "Uterine displacement, phenylephrine, block height"
+     ],
+     [
+      "Epidural infusion",
+      "Hypotension, motor block, retention, haematoma signs"
+     ],
+     [
+      "Peripheral block",
+      "Toxicity symptoms, compartment pain masking"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antiemetic and bowel care** PONV risk female non-smoker motion sickness previous PONV opioids guides multimodal ondansetron dexamethasone cyclizine dopamine antagonist prophylaxis, hydration opioid sparing and rescue different class. Opioid constipation prophylaxis stimulant osmotic laxatives, mobilisation, hydration and ileus assessment prevent vomiting, distension, delirium and discharge delay. Remember postoperative ileus: Early feeding mobilisation, opioid minimisation, electrolytes.",
+   "say": "Antiemetic and bowel care PONV risk female non-smoker motion sickness previous PONV opioids guides multimodal ondansetron dexamethasone cyclizine dopamine antagonist prophylaxis, hydration opioid sparing and rescue different class. Opioid constipation prophylaxis stimulant osmotic laxatives, mobilisation, hydration and ileus assessment prevent vomiting, distension, delirium and discharge delay. Remember postoperative ileus: Early feeding mobilisation, opioid minimisation, electrolytes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "High PONV risk",
+      "Combination antiemetics, opioid sparing"
+     ],
+     [
+      "Opioid constipation",
+      "Laxative co-prescription, mobilisation, hydration"
+     ],
+     [
+      "Postoperative ileus",
+      "Early feeding mobilisation, opioid minimisation, electrolytes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sedative anticholinergic burden** opioids, gabapentinoids, benzodiazepines, tricyclics, oxybutynin, antihistamines and antipsychotics combine confusion, falls, fractures, retention, constipation and respiratory depression in older renal impairment. Structured deprescribing, renal dosing, topical physiotherapy psychological pain care, bowel falls cognition monitoring and pharmacy geriatrics input reduce harm without abandoning pain control.",
+   "say": "Sedative anticholinergic burden opioids, gabapentinoids, benzodiazepines, tricyclics, oxybutynin, antihistamines and antipsychotics combine confusion, falls, fractures, retention, constipation and respiratory depression in older renal impairment. Structured deprescribing, renal dosing, topical physiotherapy psychological pain care, bowel falls cognition monitoring and pharmacy geriatrics input reduce harm without abandoning pain control.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Burden",
+     "Review"
+    ],
+    "rows": [
+     [
+      "Codeine gabapentin amitriptyline oxybutynin",
+      "Taper, renal dose, bowel falls cognition"
+     ],
+     [
+      "Benzodiazepine opioid alcohol",
+      "Overdose dependence taper, naloxone counselling"
+     ],
+     [
+      "Anticholinergic confusion retention",
+      "Stop culprits, bladder bowel assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Withdrawal perioperative care** alcohol benzodiazepine symptom-triggered thiamine electrolytes, opioid maintenance continuation, nicotine replacement, steroid stress cover and levodopa continuation prevent seizures, delirium tremens, pain crisis, adrenal crisis and parkinsonism hyperpyrexia. Addiction, neurology, endocrine, anaesthetics and pain team plans, monitoring and relapse prevention continue after discharge. Perioperative medication reconciliation should list analgesics, opioids, sedatives, anticoagulants, diabetes, steroid, Parkinson, epilepsy, psychiatric and herbal drugs with continue, stop, dose adjust and restart instructions.",
+   "say": "Withdrawal perioperative care alcohol benzodiazepine symptom-triggered thiamine electrolytes, opioid maintenance continuation, nicotine replacement, steroid stress cover and levodopa continuation prevent seizures, delirium tremens, pain crisis, adrenal crisis and parkinsonism hyperpyrexia. Addiction, neurology, endocrine, anaesthetics and pain team plans, monitoring and relapse prevention continue after discharge. Perioperative medication reconciliation should list analgesics, opioids, sedatives, anticoagulants, diabetes, steroid, Parkinson, epilepsy, psychiatric and herbal drugs with continue, stop, dose adjust and restart instructions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Withdrawal risk",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "Alcohol dependence",
+      "Benzodiazepine regimen, Pabrinex, electrolytes"
+     ],
+     [
+      "Opioid dependence",
+      "Continue methadone buprenorphine, multimodal analgesia"
+     ],
+     [
+      "Chronic steroids",
+      "Continue dose, stress hydrocortisone assessment"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary analgesia and anaesthesia guidance",
+  "Association of Anaesthetists perioperative medicine guidance",
+  "Faculty of Pain Medicine opioid prescribing guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

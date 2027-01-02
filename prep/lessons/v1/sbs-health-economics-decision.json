@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "sbs-health-economics-decision",
+ "subject": "ss-biostatistics",
+ "title": "Health economics, decision analysis and Markov modelling",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cost-effectiveness** ICER incremental cost/QALY, dominance, net monetary benefit threshold, budget impact affordability separate. Perspective NHS/PSS reference, societal sensitivity, price year, resource/unit costs, discount 3.5% costs/QALYs, lifetime horizon chronic/prevention and severity/equity/uncertainty modifiers committee decision. Key contrasts are ICER (incremental cost divided QALY gain), budget impact (population, uptake, total affordability) and perspective (NHS/PSS reference, societal scenario). Related points include ICER calculation threshold and markov model assumptions, which follow from the mechanism described above.",
+   "say": "Cost-effectiveness ICER incremental cost/QALY, dominance, net monetary benefit threshold, budget impact affordability separate. Perspective NHS/PSS reference, societal sensitivity, price year, resource/unit costs, discount 3.5% costs/QALYs, lifetime horizon chronic/prevention and severity/equity/uncertainty modifiers committee decision. Key contrasts are ICER (incremental cost divided QALY gain), budget impact (population, uptake, total affordability) and perspective (NHS/PSS reference, societal scenario). Related points include ICER calculation threshold and markov model assumptions, which follow from the mechanism described above.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ICER",
+      "Incremental cost divided QALY gain"
+     ],
+     [
+      "Budget impact",
+      "Population, uptake, total affordability"
+     ],
+     [
+      "Perspective",
+      "NHS/PSS reference, societal scenario"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Decision models** decision tree acute pathways, Markov states memoryless/tunnel, partitioned survival oncology, microsimulation heterogeneity/history, dynamic transmission infection/AMR. Structure conceptual model, calibration/validation, extrapolation plausibility, half-cycle, competing mortality and structural sensitivity are as important parameter PSA. For revision, compare tree/Markov (acute pathway, chronic states transitions) with microsimulation (history, heterogeneity, Monte Carlo error) and dynamic (transmission, resistance, herd externalities). This also underpins trial CEA bootstrap CEAC and discounting costs QALYs horizon in clinical and examination practice.",
+   "say": "Decision models decision tree acute pathways, Markov states memoryless/tunnel, partitioned survival oncology, microsimulation heterogeneity/history, dynamic transmission infection/AMR. Structure conceptual model, calibration/validation, extrapolation plausibility, half-cycle, competing mortality and structural sensitivity are as important parameter PSA. For revision, compare tree/Markov (acute pathway, chronic states transitions) with microsimulation (history, heterogeneity, Monte Carlo error) and dynamic (transmission, resistance, herd externalities). This also underpins trial CEA bootstrap CEAC and discounting costs QALYs horizon in clinical and examination practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Tree/Markov",
+      "Acute pathway, chronic states transitions"
+     ],
+     [
+      "Microsimulation",
+      "History, heterogeneity, Monte Carlo error"
+     ],
+     [
+      "Dynamic",
+      "Transmission, resistance, herd externalities"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Uncertainty** PSA parameter distributions/correlations CE plane/CEAC expected net benefit, deterministic threshold/scenario structural assumptions, EVPI/EVPPI research value, managed access evidence generation. Probability cost-effective not patient benefit/p value; expected magnitude losses/gains decision criterion. The table summarises PSA (correlated parameters, CEAC, net benefit), structural (model, horizon, discount, extrapolation scenarios) and research value (EVPI, managed access, stopping/adoption) side by side. The same principles explain budget impact versus ICER and decision tree expected value, so link them when revising this topic.",
+   "say": "Uncertainty PSA parameter distributions/correlations CE plane/CEAC expected net benefit, deterministic threshold/scenario structural assumptions, EVPI/EVPPI research value, managed access evidence generation. Probability cost-effective not patient benefit/p value; expected magnitude losses/gains decision criterion. The table summarises PSA (correlated parameters, CEAC, net benefit), structural (model, horizon, discount, extrapolation scenarios) and research value (EVPI, managed access, stopping/adoption) side by side. The same principles explain budget impact versus ICER and decision tree expected value, so link them when revising this topic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "PSA",
+      "Correlated parameters, CEAC, net benefit"
+     ],
+     [
+      "Structural",
+      "Model, horizon, discount, extrapolation scenarios"
+     ],
+     [
+      "Research value",
+      "EVPI, managed access, stopping/adoption"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Trial economics** resource use, unit costs, utility EQ-5D, missing/censoring imputation, baseline adjustment, bootstrap joint costs/QALYs, subgroup/heterogeneity and extrapolation beyond trial. Skew mean costs budget relevant, outliers retained, price/confidential discounts sensitivity, generalisability pathway/population. Remember the distinctions between collect (resource, utility, harms, productivity scenario), analyse (bootstrap, net benefit, imputation) and extrapolate (survival, waning, subsequent therapy). Candidates should also connect this with microsimulation heterogeneity and PSA CEAC EVPI interpretation when working through scenarios.",
+   "say": "Trial economics resource use, unit costs, utility EQ-5D, missing/censoring imputation, baseline adjustment, bootstrap joint costs/QALYs, subgroup/heterogeneity and extrapolation beyond trial. Skew mean costs budget relevant, outliers retained, price/confidential discounts sensitivity, generalisability pathway/population. Remember the distinctions between collect (resource, utility, harms, productivity scenario), analyse (bootstrap, net benefit, imputation) and extrapolate (survival, waning, subsequent therapy). Candidates should also connect this with microsimulation heterogeneity and PSA CEAC EVPI interpretation when working through scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Collect",
+      "Resource, utility, harms, productivity scenario"
+     ],
+     [
+      "Analyse",
+      "Bootstrap, net benefit, imputation"
+     ],
+     [
+      "Extrapolate",
+      "Survival, waning, subsequent therapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Screening/diagnostics/genomics** natural history, test accuracy/prevalence, false results, overdiagnosis, turnaround, cascade, VUS, treatment linked evidence and capacity/equity. Detection/stage shift not mortality benefit; pathway model downstream costs/harms and implementation uptake determine value. Useful anchors here are screening (mortality, overdiagnosis, false positives, equity), diagnostic (accuracy, prevalence, linked treatment) and genomics (cascade, VUS, reanalysis, ancestry equity). Further applications include utility mapping uncertainty and perspective societal costs, both dependent on the distinctions made here.",
+   "say": "Screening/diagnostics/genomics natural history, test accuracy/prevalence, false results, overdiagnosis, turnaround, cascade, VUS, treatment linked evidence and capacity/equity. Detection/stage shift not mortality benefit; pathway model downstream costs/harms and implementation uptake determine value. Useful anchors here are screening (mortality, overdiagnosis, false positives, equity), diagnostic (accuracy, prevalence, linked treatment) and genomics (cascade, VUS, reanalysis, ancestry equity). Further applications include utility mapping uncertainty and perspective societal costs, both dependent on the distinctions made here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Screening",
+      "Mortality, overdiagnosis, false positives, equity"
+     ],
+     [
+      "Diagnostic",
+      "Accuracy, prevalence, linked treatment"
+     ],
+     [
+      "Genomics",
+      "Cascade, VUS, reanalysis, ancestry equity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Equity/severity** distributional CEA gains/losses opportunity costs deprivation/severity, inequality aversion normative, access implementation, caregiver spillover, rare/end-of-life modifiers. Total QALY maximisation may widen inequality; deliberative transparent value judgements and equality duties supplement ICER. In short: distribution means who gains, who displaced, baseline health, severity means absolute/proportional QALY shortfall, and deliberate means equity weights, uncertainty, innovation uncaptured. This framework also helps interpret survival extrapolation model selection and NICE severity modifier decision factors without memorising isolated facts.",
+   "say": "Equity/severity distributional CEA gains/losses opportunity costs deprivation/severity, inequality aversion normative, access implementation, caregiver spillover, rare/end-of-life modifiers. Total QALY maximisation may widen inequality; deliberative transparent value judgements and equality duties supplement ICER. In short: distribution means who gains, who displaced, baseline health, severity means absolute/proportional QALY shortfall, and deliberate means equity weights, uncertainty, innovation uncaptured. This framework also helps interpret survival extrapolation model selection and NICE severity modifier decision factors without memorising isolated facts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Distribution",
+      "Who gains, who displaced, baseline health"
+     ],
+     [
+      "Severity",
+      "Absolute/proportional QALY shortfall"
+     ],
+     [
+      "Deliberate",
+      "Equity weights, uncertainty, innovation uncaptured"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**AMR/public health** dynamic transmission, herd protection, resistance option value, future externalities, long horizon/discount sensitivity, global equity. Static models underestimate vaccination/stewardship; surveillance resistance trajectories, behaviour uptake and implementation costs scenario analysis. The pattern to retain is externalities (transmission, herd, resistance preservation), horizon (long-term, discount sensitivity) and implementation (uptake, behaviour, capacity, equity). When applying this at the bedside, keep screening CEA overdiagnosis model and AMR dynamic economic model in mind alongside the main pattern.",
+   "say": "AMR/public health dynamic transmission, herd protection, resistance option value, future externalities, long horizon/discount sensitivity, global equity. Static models underestimate vaccination/stewardship; surveillance resistance trajectories, behaviour uptake and implementation costs scenario analysis. The pattern to retain is externalities (transmission, herd, resistance preservation), horizon (long-term, discount sensitivity) and implementation (uptake, behaviour, capacity, equity). When applying this at the bedside, keep screening CEA overdiagnosis model and AMR dynamic economic model in mind alongside the main pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Externalities",
+      "Transmission, herd, resistance preservation"
+     ],
+     [
+      "Horizon",
+      "Long-term, discount sensitivity"
+     ],
+     [
+      "Implementation",
+      "Uptake, behaviour, capacity, equity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Reporting/appraisal** CHEERS, model conceptualisation, data sources, assumptions, validation/calibration, code, sensitivity, budget impact, commercial/managed access and conflicts. Reproducibility, patient/public involvement, equality impact and evidence gaps research recommendations make economic model decision-grade. Examination answers should separate report (CHEERS, assumptions, validation, code), appraise (ICER, uncertainty, severity, equity, budget) and evidence (managed access, EVPI, research design). The reasoning extends to opportunity cost disinvestment threshold and cost minimisation equivalence condition, which are common variations on this theme.",
+   "say": "Reporting/appraisal CHEERS, model conceptualisation, data sources, assumptions, validation/calibration, code, sensitivity, budget impact, commercial/managed access and conflicts. Reproducibility, patient/public involvement, equality impact and evidence gaps research recommendations make economic model decision-grade. Examination answers should separate report (CHEERS, assumptions, validation, code), appraise (ICER, uncertainty, severity, equity, budget) and evidence (managed access, EVPI, research design). The reasoning extends to opportunity cost disinvestment threshold and cost minimisation equivalence condition, which are common variations on this theme.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Report",
+      "CHEERS, assumptions, validation, code"
+     ],
+     [
+      "Appraise",
+      "ICER, uncertainty, severity, equity, budget"
+     ],
+     [
+      "Evidence",
+      "Managed access, EVPI, research design"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE health technology evaluations: methods guide",
+  "Drummond MF et al. Methods for the Economic Evaluation of Health Care Programmes"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

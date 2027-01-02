@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "sbs-measurement-scales",
+ "subject": "ss-biostatistics",
+ "title": "Measurement validity, reliability and patient-reported outcomes",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Validity** content, criterion, construct, predictive, responsiveness and cross-cultural invariance for intended population/use. Reliability test-retest ICC, inter-rater kappa/agreement, internal consistency factor structure; measurement error SEM/SDC and minimal important change anchor triangulation. Reliable does not mean valid, correlation does not mean agreement. Key contrasts are validity (content, construct, criterion, responsiveness), reliability (ICC, kappa, alpha/omega, SEM/SDC) and agreement (bland-Altman limits, not correlation). Related points include validity types questionnaire and ICC alpha reliability distinction, which follow from the mechanism described above.",
+   "say": "Validity content, criterion, construct, predictive, responsiveness and cross-cultural invariance for intended population/use. Reliability test-retest ICC, inter-rater kappa/agreement, internal consistency factor structure; measurement error SEM/SDC and minimal important change anchor triangulation. Reliable does not mean valid, correlation does not mean agreement. Key contrasts are validity (content, construct, criterion, responsiveness), reliability (ICC, kappa, alpha/omega, SEM/SDC) and agreement (bland-Altman limits, not correlation). Related points include validity types questionnaire and ICC alpha reliability distinction, which follow from the mechanism described above.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Validity",
+      "Content, construct, criterion, responsiveness"
+     ],
+     [
+      "Reliability",
+      "ICC, kappa, alpha/omega, SEM/SDC"
+     ],
+     [
+      "Agreement",
+      "Bland-Altman limits, not correlation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PROM development** patient concept elicitation, cognitive interviews, item generation/reduction, factor/IRT scoring, translation/invariance, floor/ceiling, missing/proxy/mode effects and meaningful change. COSMIN content validity, structural validity, hypotheses testing, responsiveness and interpretability; burden/accessibility/language equity implementation. For revision, compare develop (patients, cognitive interviews, content validity) with score (factor/IRT, subscales, invariance/DIF) and interpret (MIC, SDC, responder, missing/proxy). This also underpins kappa prevalence paradox and MIC versus SDC PROM in clinical and examination practice.",
+   "say": "PROM development patient concept elicitation, cognitive interviews, item generation/reduction, factor/IRT scoring, translation/invariance, floor/ceiling, missing/proxy/mode effects and meaningful change. COSMIN content validity, structural validity, hypotheses testing, responsiveness and interpretability; burden/accessibility/language equity implementation. For revision, compare develop (patients, cognitive interviews, content validity) with score (factor/IRT, subscales, invariance/DIF) and interpret (MIC, SDC, responder, missing/proxy). This also underpins kappa prevalence paradox and MIC versus SDC PROM in clinical and examination practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Develop",
+      "Patients, cognitive interviews, content validity"
+     ],
+     [
+      "Score",
+      "Factor/IRT, subscales, invariance/DIF"
+     ],
+     [
+      "Interpret",
+      "MIC, SDC, responder, missing/proxy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Endpoints** core outcome sets standardise domains, composite components hierarchy/absolute, surrogate trial-level validation/net harms, clinician adjudication blinding, timing windows/intercurrent events. Patient-important outcomes, harms, quality life and resource use accompany biomarkers/mechanistic endpoints registration/reporting. The table summarises core outcomes (consensus domains, instruments, timing), composite (components, hierarchy, absolute risks) and surrogate (trial-level, off-target harms, confirmatory) side by side. The same principles explain cross-cultural scale adaptation invariance and composite endpoint components, so link them when revising this topic.",
+   "say": "Endpoints core outcome sets standardise domains, composite components hierarchy/absolute, surrogate trial-level validation/net harms, clinician adjudication blinding, timing windows/intercurrent events. Patient-important outcomes, harms, quality life and resource use accompany biomarkers/mechanistic endpoints registration/reporting. The table summarises core outcomes (consensus domains, instruments, timing), composite (components, hierarchy, absolute risks) and surrogate (trial-level, off-target harms, confirmatory) side by side. The same principles explain cross-cultural scale adaptation invariance and composite endpoint components, so link them when revising this topic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core outcomes",
+      "Consensus domains, instruments, timing"
+     ],
+     [
+      "Composite",
+      "Components, hierarchy, absolute risks"
+     ],
+     [
+      "Surrogate",
+      "Trial-level, off-target harms, confirmatory"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diagnostic measurement** sensitivity/specificity spectrum, predictive values prevalence, ROC/calibration/threshold net benefit, verification/reference standard bias, reader reliability. AUC ranking not PPV/clinical utility; screening downstream false positives, overdiagnosis, treatment efficacy and equity programme evaluation. Remember the distinctions between accuracy (sensitivity, specificity, spectrum, reference), predictive (prevalence Bayes PPV/NPV) and utility (threshold net benefit, harms, overdiagnosis). Candidates should also connect this with surrogate endpoint validity harms and core outcome set benefits when working through scenarios.",
+   "say": "Diagnostic measurement sensitivity/specificity spectrum, predictive values prevalence, ROC/calibration/threshold net benefit, verification/reference standard bias, reader reliability. AUC ranking not PPV/clinical utility; screening downstream false positives, overdiagnosis, treatment efficacy and equity programme evaluation. Remember the distinctions between accuracy (sensitivity, specificity, spectrum, reference), predictive (prevalence Bayes PPV/NPV) and utility (threshold net benefit, harms, overdiagnosis). Candidates should also connect this with surrogate endpoint validity harms and core outcome set benefits when working through scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Accuracy",
+      "Sensitivity, specificity, spectrum, reference"
+     ],
+     [
+      "Predictive",
+      "Prevalence Bayes PPV/NPV"
+     ],
+     [
+      "Utility",
+      "Threshold net benefit, harms, overdiagnosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Devices/digital biomarkers** analytical/clinical validation intended population, algorithm version, placement, skin/gait subgroup bias, wear/missing/reactivity, meaningful change and privacy. Wearable/objective labels do not remove systematic measurement error; criterion standards and drift monitoring deployment. Useful anchors here are validate (population/context, criterion, subgroup bias), data (wear time, missing, algorithm drift) and use (responsiveness, meaningful change, equity). Further applications include PROM missing data proxy and PPV low prevalence AUC, both dependent on the distinctions made here.",
+   "say": "Devices/digital biomarkers analytical/clinical validation intended population, algorithm version, placement, skin/gait subgroup bias, wear/missing/reactivity, meaningful change and privacy. Wearable/objective labels do not remove systematic measurement error; criterion standards and drift monitoring deployment. Useful anchors here are validate (population/context, criterion, subgroup bias), data (wear time, missing, algorithm drift) and use (responsiveness, meaningful change, equity). Further applications include PROM missing data proxy and PPV low prevalence AUC, both dependent on the distinctions made here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Validate",
+      "Population/context, criterion, subgroup bias"
+     ],
+     [
+      "Data",
+      "Wear time, missing, algorithm drift"
+     ],
+     [
+      "Use",
+      "Responsiveness, meaningful change, equity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Assay/biomarker measurement** pre-analytic handling, batch randomisation/blinding, QC standards/replicates, accuracy/precision/limits, calibration drift and REMARK reporting. Batch-case confounding, storage differences and cutoff optimisation overfit prognostic/predictive claims; external validation assay transportability. In short: pre-analytic means collection, storage, freeze-thaw, batch means randomise plates, QC, blinded, and cutoff means pre-specify, validate, continuous analysis. This framework also helps interpret bland Altman device agreement and factor analysis subscale scoring without memorising isolated facts.",
+   "say": "Assay/biomarker measurement pre-analytic handling, batch randomisation/blinding, QC standards/replicates, accuracy/precision/limits, calibration drift and REMARK reporting. Batch-case confounding, storage differences and cutoff optimisation overfit prognostic/predictive claims; external validation assay transportability. In short: pre-analytic means collection, storage, freeze-thaw, batch means randomise plates, QC, blinded, and cutoff means pre-specify, validate, continuous analysis. This framework also helps interpret bland Altman device agreement and factor analysis subscale scoring without memorising isolated facts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pre-analytic",
+      "Collection, storage, freeze-thaw"
+     ],
+     [
+      "Batch",
+      "Randomise plates, QC, blinded"
+     ],
+     [
+      "Cutoff",
+      "Pre-specify, validate, continuous analysis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Analysis measurement** baseline ANCOVA continuous, responder cumulative curves, ordinal/floor-ceiling models, missing imputation/sensitivity, measurement error regression calibration, multiplicity outcomes/timepoints. Dichotomisation, change scores, complete case and selective timepoint reporting lose power/bias. The pattern to retain is continuous (ANCOVA baseline, distribution, splines), responder (threshold validation, cumulative curves) and missing/error (imputation, MNAR sensitivity, calibration). When applying this at the bedside, keep responder analysis baseline ANCOVA and EQ-5D utility QALY in mind alongside the main pattern.",
+   "say": "Analysis measurement baseline ANCOVA continuous, responder cumulative curves, ordinal/floor-ceiling models, missing imputation/sensitivity, measurement error regression calibration, multiplicity outcomes/timepoints. Dichotomisation, change scores, complete case and selective timepoint reporting lose power/bias. The pattern to retain is continuous (ANCOVA baseline, distribution, splines), responder (threshold validation, cumulative curves) and missing/error (imputation, MNAR sensitivity, calibration). When applying this at the bedside, keep responder analysis baseline ANCOVA and EQ-5D utility QALY in mind alongside the main pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Continuous",
+      "ANCOVA baseline, distribution, splines"
+     ],
+     [
+      "Responder",
+      "Threshold validation, cumulative curves"
+     ],
+     [
+      "Missing/error",
+      "Imputation, MNAR sensitivity, calibration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Utility/quality life** EQ-5D preference tariff QALY, ceiling/sensitivity, mapping uncertainty, death/missing estimand and distributional equity. Condition-specific PROM, capability/wellbeing, caregiver spillover and patient experience supplement QALY cost-effectiveness, not replace clinical outcomes/harms. Examination answers should separate EQ-5D (utility tariff, worse-than-death, ceiling), QALY (duration utility, discount, missing/death) and supplement (condition PROM, capability, caregiver). The reasoning extends to wearable validity frail population and blinded outcome adjudication bias, which are common variations on this theme.",
+   "say": "Utility/quality life EQ-5D preference tariff QALY, ceiling/sensitivity, mapping uncertainty, death/missing estimand and distributional equity. Condition-specific PROM, capability/wellbeing, caregiver spillover and patient experience supplement QALY cost-effectiveness, not replace clinical outcomes/harms. Examination answers should separate EQ-5D (utility tariff, worse-than-death, ceiling), QALY (duration utility, discount, missing/death) and supplement (condition PROM, capability, caregiver). The reasoning extends to wearable validity frail population and blinded outcome adjudication bias, which are common variations on this theme.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "EQ-5D",
+      "Utility tariff, worse-than-death, ceiling"
+     ],
+     [
+      "QALY",
+      "Duration utility, discount, missing/death"
+     ],
+     [
+      "Supplement",
+      "Condition PROM, capability, caregiver"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "COSMIN methodology for health measurement instruments",
+  "FDA guidance: patient-reported outcome measures"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

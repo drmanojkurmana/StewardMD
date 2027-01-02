@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-gi-pathology",
+ "subject": "ss-onco-pathology",
+ "title": "Colorectal and gastric cancer pathology, MMR and MSI",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Sporadic MSI mechanism**. Loss of MLH1/PMS2 with BRAF V600E mutation and MLH1 promoter hypermethylation indicates sporadic microsatellite-unstable colorectal cancer, common in older patients with right-sided, mucinous or poorly differentiated tumours and CpG island methylator phenotype. Lynch syndrome MLH1 cancers are usually BRAF wild-type and unmethylated. Reflex BRAF/methylation triage avoids unnecessary germline testing.",
+   "say": "Sporadic MSI mechanism. Loss of MLH1/PMS2 with BRAF V600E mutation and MLH1 promoter hypermethylation indicates sporadic microsatellite-unstable colorectal cancer, common in older patients with right-sided, mucinous or poorly differentiated tumours and CpG island methylator phenotype. Lynch syndrome MLH1 cancers are usually BRAF wild-type and unmethylated. Reflex BRAF/methylation triage avoids unnecessary germline testing.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Sporadic MSI mechanism"
+     ],
+     [
+      "Key discriminator",
+      "Sporadic MLH1 promoter hypermethylation"
+     ],
+     [
+      "Common confusion",
+      "Germline MLH1 Lynch syndrome variant"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Colorectal TNM categories**. Invasion into but not through muscularis propria is pT2; invasion through muscularis into pericolorectal tissues is pT3, and serosal penetration is pT4a. Two to three positive regional nodes is pN1b, while pN2a is 4-6 nodes. At least 12 nodes should be examined for reliable staging, and 18 here is adequate. Stage grouping combines T, N and M to guide adjuvant chemotherapy, with node-positive colon cancer generally receiving fluoropyrimidine-oxaliplatin therapy.",
+   "say": "Colorectal TNM categories. Invasion into but not through muscularis propria is pT2; invasion through muscularis into pericolorectal tissues is pT3, and serosal penetration is pT4a. Two to three positive regional nodes is pN1b, while pN2a is 4-6 nodes. At least 12 nodes should be examined for reliable staging, and 18 here is adequate. Stage grouping combines T, N and M to guide adjuvant chemotherapy, with node-positive colon cancer generally receiving fluoropyrimidine-oxaliplatin therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Colorectal TNM categories"
+     ],
+     [
+      "Key discriminator",
+      "pT2 pN1b"
+     ],
+     [
+      "Common confusion",
+      "pT3 pN1b"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Gastric HER2 scoring**. Gastric HER2 scoring differs from breast because glandular tumour cells show basolateral membrane staining without apical staining, so incomplete membrane reactivity counts. IHC 3+ in at least 10% of tumour cells in resection, or a cluster of at least 5 cells in biopsy, is positive and eligible for trastuzumab-based therapy. Heterogeneity is common, requiring adequate sampling. ISH is reflex for IHC 2+ equivocal cases, not mandatory for clear 3+ positivity.",
+   "say": "Gastric HER2 scoring. Gastric HER2 scoring differs from breast because glandular tumour cells show basolateral membrane staining without apical staining, so incomplete membrane reactivity counts. IHC 3+ in at least 10% of tumour cells in resection, or a cluster of at least 5 cells in biopsy, is positive and eligible for trastuzumab-based therapy. Heterogeneity is common, requiring adequate sampling. ISH is reflex for IHC 2+ equivocal cases, not mandatory for clear 3+ positivity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Gastric HER2 scoring"
+     ],
+     [
+      "Key discriminator",
+      "Positive; incomplete basolateral staining counts in gastric cancer"
+     ],
+     [
+      "Common confusion",
+      "Negative because staining must be circumferential complete"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pathological complete response**. The y prefix denotes staging after neoadjuvant therapy; absence of viable tumour in primary and nodes is ypT0 ypN0, a pathological complete response associated with excellent prognosis and interest in organ-preservation strategies. Tumour regression grade should be reported. Carcinoma in situ would require residual neoplastic epithelium confined to mucosa. Omitting the y prefix misrepresents treatment effect and invalidates comparison with untreated staging cohorts in audits and trials.",
+   "say": "Pathological complete response. The y prefix denotes staging after neoadjuvant therapy; absence of viable tumour in primary and nodes is ypT0 ypN0, a pathological complete response associated with excellent prognosis and interest in organ-preservation strategies. Tumour regression grade should be reported. Carcinoma in situ would require residual neoplastic epithelium confined to mucosa. Omitting the y prefix misrepresents treatment effect and invalidates comparison with untreated staging cohorts in audits and trials.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Pathological complete response"
+     ],
+     [
+      "Key discriminator",
+      "ypT0 ypN0, pathological complete response"
+     ],
+     [
+      "Common confusion",
+      "pTis pN0, carcinoma in situ residual"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**p53 in Barrett oesophagus**. Abnormal p53 immunohistochemistry, either strong diffuse overexpression or complete null pattern, reflects TP53 mutation and predicts progression of Barrett oesophagus to high-grade dysplasia and adenocarcinoma, aiding risk stratification alongside dysplasia grade. Barrett adenocarcinoma follows chromosomal instability pathway with early TP53 loss.",
+   "say": "p53 in Barrett oesophagus. Abnormal p53 immunohistochemistry, either strong diffuse overexpression or complete null pattern, reflects TP53 mutation and predicts progression of Barrett oesophagus to high-grade dysplasia and adenocarcinoma, aiding risk stratification alongside dysplasia grade. Barrett adenocarcinoma follows chromosomal instability pathway with early TP53 loss.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "p53 in Barrett oesophagus"
+     ],
+     [
+      "Key discriminator",
+      "TP53 mutation with abnormal p53 immunohistochemistry"
+     ],
+     [
+      "Common confusion",
+      "BRAF V600E mutation with serrated morphology"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PanIN molecular sequence**. Conventional pancreatic ductal adenocarcinoma arises from pancreatic intraepithelial neoplasia with early KRAS activation and CDKN2A loss, later TP53 and SMAD4 inactivation marking invasive progression. SMAD4 loss correlates with widespread metastatic pattern. IPMN is a grossly visible mucinous precursor often GNAS/RNF43 mutated, mucinous cystic neoplasm has ovarian-type stroma in women, and serous cystadenoma is benign glycogen-rich with VHL alteration.",
+   "say": "PanIN molecular sequence. Conventional pancreatic ductal adenocarcinoma arises from pancreatic intraepithelial neoplasia with early KRAS activation and CDKN2A loss, later TP53 and SMAD4 inactivation marking invasive progression. SMAD4 loss correlates with widespread metastatic pattern. IPMN is a grossly visible mucinous precursor often GNAS/RNF43 mutated, mucinous cystic neoplasm has ovarian-type stroma in women, and serous cystadenoma is benign glycogen-rich with VHL alteration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "PanIN molecular sequence"
+     ],
+     [
+      "Key discriminator",
+      "Pancreatic intraepithelial neoplasia with KRAS early, TP53/SMAD4 late"
+     ],
+     [
+      "Common confusion",
+      "Intraductal papillary mucinous neoplasm with GNAS mutation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anal cancer chemoradiation**. Anal squamous carcinoma is HPV-driven in most cases, p16 block positivity serving as surrogate, and curative treatment is definitive chemoradiotherapy with mitomycin plus 5-fluorouracil or capecitabine, preserving sphincter function. Surgery is salvage for persistent/recurrent disease. Node positivity is included in radiation fields rather than mandating resection. Imatinib is for GIST.",
+   "say": "Anal cancer chemoradiation. Anal squamous carcinoma is HPV-driven in most cases, p16 block positivity serving as surrogate, and curative treatment is definitive chemoradiotherapy with mitomycin plus 5-fluorouracil or capecitabine, preserving sphincter function. Surgery is salvage for persistent/recurrent disease. Node positivity is included in radiation fields rather than mandating resection. Imatinib is for GIST.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Anal cancer chemoradiation"
+     ],
+     [
+      "Key discriminator",
+      "Definitive chemoradiotherapy with mitomycin and fluoropyrimidine"
+     ],
+     [
+      "Common confusion",
+      "Abdominoperineal resection as primary treatment approach"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tumour deposits pN1c**. Tumour deposits are discrete nodules in lymphatic drainage area without residual node, vessel or nerve structure; when regional nodes are negative they are categorised pN1c, upstaging to stage III and prompting adjuvant consideration. If nodes are already positive, deposits are recorded but do not change N category count.",
+   "say": "Tumour deposits pN1c. Tumour deposits are discrete nodules in lymphatic drainage area without residual node, vessel or nerve structure; when regional nodes are negative they are categorised pN1c, upstaging to stage III and prompting adjuvant consideration. If nodes are already positive, deposits are recorded but do not change N category count.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Tumour deposits pN1c"
+     ],
+     [
+      "Key discriminator",
+      "pN1c when nodes are negative"
+     ],
+     [
+      "Common confusion",
+      "Ignored as vascular invasion only"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO Classification of Tumours: Digestive System Tumours and ESMO/NCCN colorectal and gastric cancer guidance",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "phm-antibacterials",
+ "subject": "mrcs-pharmacology",
+ "title": "Antibacterial drugs: mechanisms, spectrum and resistance",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Antibacterial mechanisms** beta-lactams inhibit penicillin-binding protein cell wall synthesis, glycopeptides bind D-Ala-D-Ala, aminoglycosides and tetracyclines 30S protein synthesis, macrolides, clindamycin, linezolid and chloramphenicol 50S, fluoroquinolones DNA gyrase topoisomerase, trimethoprim-sulfamethoxazole folate synthesis, rifampicin RNA polymerase, polymyxins and daptomycin membrane disruption. Mechanism predicts spectrum, bactericidal activity, resistance and toxicity. Remember beta-lactam: Penicillin-binding proteins, cell wall.",
+   "say": "Antibacterial mechanisms beta-lactams inhibit penicillin-binding protein cell wall synthesis, glycopeptides bind D-Ala-D-Ala, aminoglycosides and tetracyclines 30S protein synthesis, macrolides, clindamycin, linezolid and chloramphenicol 50S, fluoroquinolones DNA gyrase topoisomerase, trimethoprim-sulfamethoxazole folate synthesis, rifampicin RNA polymerase, polymyxins and daptomycin membrane disruption. Mechanism predicts spectrum, bactericidal activity, resistance and toxicity. Remember beta-lactam: Penicillin-binding proteins, cell wall.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Class",
+     "Target"
+    ],
+    "rows": [
+     [
+      "Beta-lactam",
+      "Penicillin-binding proteins, cell wall"
+     ],
+     [
+      "Macrolide, linezolid",
+      "50S ribosome protein synthesis"
+     ],
+     [
+      "Fluoroquinolone",
+      "DNA gyrase, topoisomerase IV"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Resistance mechanisms** beta-lactamases ESBL carbapenemases, altered PBP2a MRSA, ribosomal methylation macrolide clindamycin, efflux, porin loss, target mutation fluoroquinolone, vancomycin resistance operons and biofilm prosthetic infection determine empirical cover, source control, de-escalation and stewardship. Culture before antibiotics where possible, local resistance data and duration review limit selection pressure. Remember mrsa pbp2a: Beta-lactam resistance, vancomycin daptomycin linezolid assessment.",
+   "say": "Resistance mechanisms beta-lactamases ESBL carbapenemases, altered PBP2a MRSA, ribosomal methylation macrolide clindamycin, efflux, porin loss, target mutation fluoroquinolone, vancomycin resistance operons and biofilm prosthetic infection determine empirical cover, source control, de-escalation and stewardship. Culture before antibiotics where possible, local resistance data and duration review limit selection pressure. Remember mrsa pbp2a: Beta-lactam resistance, vancomycin daptomycin linezolid assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Resistance",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "ESBL",
+      "Cephalosporin failure, carbapenem assessment in shock"
+     ],
+     [
+      "MRSA PBP2a",
+      "Beta-lactam resistance, vancomycin daptomycin linezolid assessment"
+     ],
+     [
+      "Biofilm prosthesis",
+      "Device removal or revision source control"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Spectrum and site penetration** pneumonia atypical cover, meningitis CNS penetration, urinary nitrofurantoin concentration without tissue levels, prostate, bone, abscess drainage, endocarditis prolonged IV therapy and C. difficile oral vancomycin colonic delivery illustrate drug choice by organism, site, severity, allergy, renal function, pregnancy and interactions, not spectrum alone. Remember abscess, empyema, prosthesis: Drainage or device source control plus antibiotics.",
+   "say": "Spectrum and site penetration pneumonia atypical cover, meningitis CNS penetration, urinary nitrofurantoin concentration without tissue levels, prostate, bone, abscess drainage, endocarditis prolonged IV therapy and C. difficile oral vancomycin colonic delivery illustrate drug choice by organism, site, severity, allergy, renal function, pregnancy and interactions, not spectrum alone. Remember abscess, empyema, prosthesis: Drainage or device source control plus antibiotics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Prescribing point"
+    ],
+    "rows": [
+     [
+      "Meningitis",
+      "High-dose CNS penetrating beta-lactam, Listeria cover at risk"
+     ],
+     [
+      "Urinary cystitis",
+      "Nitrofurantoin urine levels, not pyelonephritis or bacteraemia"
+     ],
+     [
+      "Abscess, empyema, prosthesis",
+      "Drainage or device source control plus antibiotics"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Toxicity monitoring** aminoglycoside renal ototoxicity levels, vancomycin renal infusion reaction levels, beta-lactam seizures allergy C. difficile, fluoroquinolone tendon QT CNS aortic effects, macrolide QT liver interactions, linezolid marrow serotonin neuropathy, trimethoprim hyperkalaemia creatinine folate, nitrofurantoin lung liver neuropathy and rifampicin enzyme induction hepatotoxicity require baseline, follow-up and patient counselling. Remember gentamicin, vancomycin: Levels, creatinine, hearing balance.",
+   "say": "Toxicity monitoring aminoglycoside renal ototoxicity levels, vancomycin renal infusion reaction levels, beta-lactam seizures allergy C. difficile, fluoroquinolone tendon QT CNS aortic effects, macrolide QT liver interactions, linezolid marrow serotonin neuropathy, trimethoprim hyperkalaemia creatinine folate, nitrofurantoin lung liver neuropathy and rifampicin enzyme induction hepatotoxicity require baseline, follow-up and patient counselling. Remember gentamicin, vancomycin: Levels, creatinine, hearing balance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Gentamicin, vancomycin",
+      "Levels, creatinine, hearing balance"
+     ],
+     [
+      "Fluoroquinolone",
+      "Tendon, QT, CNS, glucose, aorta symptoms"
+     ],
+     [
+      "Linezolid",
+      "Blood count, serotonin drugs, vision neuropathy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Allergy assessment** immediate anaphylaxis, severe cutaneous reactions Stevens-Johnson, DRESS and organ injury require avoidance documentation specialist pathways, while remote rash intolerance labels often allow delabelling and first-line beta-lactam use. Cross-reactivity cephalosporin carbapenem is side-chain specific low but individualised after anaphylaxis. Incorrect allergy labels drive broader, toxic, less effective antibiotics and resistance. Remember remote mild rash, gi upset: Allergy assessment, possible delabelling.",
+   "say": "Allergy assessment immediate anaphylaxis, severe cutaneous reactions Stevens-Johnson, DRESS and organ injury require avoidance documentation specialist pathways, while remote rash intolerance labels often allow delabelling and first-line beta-lactam use. Cross-reactivity cephalosporin carbapenem is side-chain specific low but individualised after anaphylaxis. Incorrect allergy labels drive broader, toxic, less effective antibiotics and resistance. Remember remote mild rash, gi upset: Allergy assessment, possible delabelling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Reaction",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Anaphylaxis, SJS, DRESS",
+      "Avoid culprit, specialist alternatives"
+     ],
+     [
+      "Remote mild rash, GI upset",
+      "Allergy assessment, possible delabelling"
+     ],
+     [
+      "Sulfonamide SJS",
+      "Avoid co-trimoxazole, alternative MRSA therapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stewardship** indication, cultures, empirical spectrum by severity and local resistance, review 48-72 hours, de-escalation, IV oral switch, duration, renal dose, interactions and stop dates balance cure against resistance, C. difficile, toxicity and cost. Source control abscess drainage, infected device removal, urinary obstruction relief, biliary drainage and debridement determine success beyond antibiotic choice.",
+   "say": "Stewardship indication, cultures, empirical spectrum by severity and local resistance, review 48-72 hours, de-escalation, IV oral switch, duration, renal dose, interactions and stop dates balance cure against resistance, C. difficile, toxicity and cost. Source control abscess drainage, infected device removal, urinary obstruction relief, biliary drainage and debridement determine success beyond antibiotic choice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stewardship step",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Culture before antibiotics where possible",
+      "Target therapy, de-escalation"
+     ],
+     [
+      "Review spectrum duration",
+      "Resistance, toxicity, C. difficile reduction"
+     ],
+     [
+      "Source control",
+      "Abscess, device, obstruction, necrotic tissue"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special populations** pregnancy syphilis penicillin desensitisation, UTI trimester drug safety, older renal polypharmacy, immunocompromise opportunistic cover, cystic fibrosis Pseudomonas, diabetes foot polymicrobial ischaemia and prosthetic material biofilm need specialist infection, pharmacy, obstetric, surgical and microbiology input. Dose, route, duration and monitoring adapt physiology and comorbidity, not standard adult regimen alone.",
+   "say": "Special populations pregnancy syphilis penicillin desensitisation, UTI trimester drug safety, older renal polypharmacy, immunocompromise opportunistic cover, cystic fibrosis Pseudomonas, diabetes foot polymicrobial ischaemia and prosthetic material biofilm need specialist infection, pharmacy, obstetric, surgical and microbiology input. Dose, route, duration and monitoring adapt physiology and comorbidity, not standard adult regimen alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Population",
+     "Consideration"
+    ],
+    "rows": [
+     [
+      "Pregnancy",
+      "Fetal safety, syphilis penicillin, UTI trimester choice"
+     ],
+     [
+      "Older renal impairment",
+      "Dose interval, levels, nephrotoxin combinations"
+     ],
+     [
+      "Immunocompromise",
+      "Opportunistic organisms, prophylaxis, interactions"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Public health antibacterials** tuberculosis RIPE adherence resistance, gonorrhoea ceftriaxone test cure partner treatment, syphilis penicillin partner serology, meningococcal prophylaxis, C. difficile isolation and antimicrobial resistance surveillance link individual prescribing to transmission, outbreak and future treatment options. Notification, contact tracing, vaccination and harm reduction accompany curative therapy where infection spreads person to person. Every antibiotic prescription should record indication, severity, culture taken, allergy reaction, renal hepatic dose, interacting drugs, spectrum, route, review stop date and de-escalation plan.",
+   "say": "Public health antibacterials tuberculosis RIPE adherence resistance, gonorrhoea ceftriaxone test cure partner treatment, syphilis penicillin partner serology, meningococcal prophylaxis, C. difficile isolation and antimicrobial resistance surveillance link individual prescribing to transmission, outbreak and future treatment options. Notification, contact tracing, vaccination and harm reduction accompany curative therapy where infection spreads person to person. Every antibiotic prescription should record indication, severity, culture taken, allergy reaction, renal hepatic dose, interacting drugs, spectrum, route, review stop date and de-escalation plan.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Infection",
+     "Public health action"
+    ],
+    "rows": [
+     [
+      "Tuberculosis",
+      "Isolation, notification, contact tracing, adherence support"
+     ],
+     [
+      "Gonorrhoea, syphilis",
+      "Partner treatment, test cure, HIV screening"
+     ],
+     [
+      "C. difficile",
+      "Isolation, culprit antibiotic review, cleaning"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary antibacterial drugs guidance",
+  "IDSA antimicrobial resistant treatment guidance",
+  "NICE NG15 Antimicrobial stewardship guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

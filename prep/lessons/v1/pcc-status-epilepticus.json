@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-status-epilepticus",
+ "subject": "ss-paediatric-critical-care",
+ "title": "Status epilepticus and neurocritical emergencies",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**First-line status epilepticus therapy.** Convulsive status epilepticus is operationally treated from five minutes because prolonged seizures become self-sustaining and benzodiazepine responsiveness falls. IV lorazepam or diazepam, or buccal midazolam without access, is first line with airway, oxygen, glucose check and timing. A second benzodiazepine dose may be given before second-line therapy. Key discriminator: benzodiazepine at five minutes stops seizures before pharmacoresistance develops. Contrast: waiting thirty minutes allows excitotoxic injury and treatment resistance.",
+   "say": "First-line status epilepticus therapy. Convulsive status epilepticus is operationally treated from five minutes because prolonged seizures become self-sustaining and benzodiazepine responsiveness falls. IV lorazepam or diazepam, or buccal midazolam without access, is first line with airway, oxygen, glucose check and timing. A second benzodiazepine dose may be given before second-line therapy. Key discriminator: benzodiazepine at five minutes stops seizures before pharmacoresistance develops. Contrast: waiting thirty minutes allows excitotoxic injury and treatment resistance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "First-line status epilepticus therapy",
+      "IV lorazepam or diazepam immediately as first-line benzodiazepine"
+     ],
+     [
+      "Why it fits",
+      "benzodiazepine at five minutes stops seizures before pharmacoresistance develops."
+     ],
+     [
+      "Common confusion",
+      "Oral levetiracetam and observe thirty minutes because status epilepticus begins only after one hour \u2014 waiting thirty minutes allows excitotoxic injury and treatment resistance."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Febrile status with sepsis signs.** Prolonged febrile seizure with petechiae, meningism and shock suggests invasive bacterial infection, not simple febrile seizure. Resuscitation, blood cultures, glucose, lactate and empiric ceftriaxone per local guidance should not wait for lumbar puncture or imaging. LP is deferred in shock, reduced consciousness, focal signs or coagulopathy. Key discriminator: rash, meningism and shock demand sepsis treatment before invasive diagnostics. Contrast: simple febrile seizure does not cause petechiae, shock or neck stiffness.",
+   "say": "Febrile status with sepsis signs. Prolonged febrile seizure with petechiae, meningism and shock suggests invasive bacterial infection, not simple febrile seizure. Resuscitation, blood cultures, glucose, lactate and empiric ceftriaxone per local guidance should not wait for lumbar puncture or imaging. LP is deferred in shock, reduced consciousness, focal signs or coagulopathy. Key discriminator: rash, meningism and shock demand sepsis treatment before invasive diagnostics. Contrast: simple febrile seizure does not cause petechiae, shock or neck stiffness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Febrile status with sepsis signs",
+      "Treat as possible meningococcal sepsis or meningitis: cultures, lactate, broad-spectrum antibiotics"
+     ],
+     [
+      "Why it fits",
+      "rash, meningism and shock demand sepsis treatment before invasive diagnostics."
+     ],
+     [
+      "Common confusion",
+      "Discharge after observation because febrile seizures are benign even with rash, shock and meningism \u2014 simple febrile seizure does not cause petechiae, shock or neck stiffness."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Secondary brain injury prevention.** Secondary brain injury is worsened by hypoxia, hypotension, hypercapnia or hypocapnia, fever, seizures and glucose extremes. Neuroprotective care maintains oxygenation, age-appropriate blood pressure and cerebral perfusion, normocapnia, temperature and glucose control, head elevation and timely neurosurgery. Steroids increase mortality in head injury and prolonged hyperventilation causes ischaemia. Key discriminator: preventing hypoxia, hypotension and CO2 extremes limits secondary brain injury. Contrast: hypotension and hypercapnia reduce cerebral perfusion and raise ICP.",
+   "say": "Secondary brain injury prevention. Secondary brain injury is worsened by hypoxia, hypotension, hypercapnia or hypocapnia, fever, seizures and glucose extremes. Neuroprotective care maintains oxygenation, age-appropriate blood pressure and cerebral perfusion, normocapnia, temperature and glucose control, head elevation and timely neurosurgery. Steroids increase mortality in head injury and prolonged hyperventilation causes ischaemia. Key discriminator: preventing hypoxia, hypotension and CO2 extremes limits secondary brain injury. Contrast: hypotension and hypercapnia reduce cerebral perfusion and raise ICP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Secondary brain injury prevention",
+      "Secure airway, avoid hypoxia and hypotension, normocapnia, normoglycaemia, treat seizures"
+     ],
+     [
+      "Why it fits",
+      "preventing hypoxia, hypotension and CO2 extremes limits secondary brain injury."
+     ],
+     [
+      "Common confusion",
+      "Permissive hypotension and hypercapnia to reduce cerebral oedema formation after severe head injury \u2014 hypotension and hypercapnia reduce cerebral perfusion and raise ICP."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DKA cerebral oedema.** Headache, altered consciousness, bradycardia and hypertension during DKA treatment suggest cerebral oedema, the major cause of DKA mortality in children. Management includes hypertonic saline or mannitol, fluid adjustment, head elevation, neuroimaging after stabilisation and PICU care. Rapid extra fluids can worsen oedema, and oral intake is unsafe when drowsy. Key discriminator: neurological deterioration during DKA treatment is cerebral oedema until proven otherwise. Contrast: oral juice risks aspiration and does not treat raised ICP.",
+   "say": "DKA cerebral oedema. Headache, altered consciousness, bradycardia and hypertension during DKA treatment suggest cerebral oedema, the major cause of DKA mortality in children. Management includes hypertonic saline or mannitol, fluid adjustment, head elevation, neuroimaging after stabilisation and PICU care. Rapid extra fluids can worsen oedema, and oral intake is unsafe when drowsy. Key discriminator: neurological deterioration during DKA treatment is cerebral oedema until proven otherwise. Contrast: oral juice risks aspiration and does not treat raised ICP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "DKA cerebral oedema",
+      "Cerebral oedema; stop or reduce fluids per protocol, hyperosmolar therapy, head elevation and urgent PICU or neurosurgical advice"
+     ],
+     [
+      "Why it fits",
+      "neurological deterioration during DKA treatment is cerebral oedema until proven otherwise."
+     ],
+     [
+      "Common confusion",
+      "Hypoglycaemia alone; give oral juice despite drowsiness and signs of raised intracranial pressure \u2014 oral juice risks aspiration and does not treat raised ICP."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HSV encephalitis empiric therapy.** Fever, encephalopathy, seizures and temporal lobe involvement suggest herpes simplex encephalitis, where delayed aciclovir worsens outcome. Empiric IV aciclovir, seizure control, MRI, EEG, CSF PCR and bacterial cover when meningitis is possible are standard. Steroids are adjuncts in selected autoimmune or HSV cases under specialist guidance, not substitutes. Key discriminator: early aciclovir improves HSV encephalitis outcome and should not await PCR. Contrast: influenza can cause encephalopathy but temporal changes point to HSV first.",
+   "say": "HSV encephalitis empiric therapy. Fever, encephalopathy, seizures and temporal lobe involvement suggest herpes simplex encephalitis, where delayed aciclovir worsens outcome. Empiric IV aciclovir, seizure control, MRI, EEG, CSF PCR and bacterial cover when meningitis is possible are standard. Steroids are adjuncts in selected autoimmune or HSV cases under specialist guidance, not substitutes. Key discriminator: early aciclovir improves HSV encephalitis outcome and should not await PCR. Contrast: influenza can cause encephalopathy but temporal changes point to HSV first.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "HSV encephalitis empiric therapy",
+      "IV aciclovir for possible herpes simplex encephalitis alongside antibiotics if bacterial meningitis not"
+     ],
+     [
+      "Why it fits",
+      "early aciclovir improves HSV encephalitis outcome and should not await PCR."
+     ],
+     [
+      "Common confusion",
+      "Oral oseltamivir alone because temporal lobe changes prove influenza encephalitis in every febrile child \u2014 influenza can cause encephalopathy but temporal changes point to HSV first."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Guillain-Barre respiratory failure.** Bulbar weakness, weak cough and declining vital capacity predict respiratory failure in Guillain-Barre syndrome; elective airway control is safer than emergency intubation during crisis. Autonomic instability needs monitoring. IV immunoglobulin or plasma exchange are disease-modifying options; steroids alone are not effective. Physiotherapy, nutrition and thrombosis prophylaxis matter. Key discriminator: declining respiratory reserve needs planned airway support before crisis. Contrast: areflexia with ascending weakness can progress to diaphragmatic failure.",
+   "say": "Guillain-Barre respiratory failure. Bulbar weakness, weak cough and declining vital capacity predict respiratory failure in Guillain-Barre syndrome; elective airway control is safer than emergency intubation during crisis. Autonomic instability needs monitoring. IV immunoglobulin or plasma exchange are disease-modifying options; steroids alone are not effective. Physiotherapy, nutrition and thrombosis prophylaxis matter. Key discriminator: declining respiratory reserve needs planned airway support before crisis. Contrast: areflexia with ascending weakness can progress to diaphragmatic failure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Guillain-Barre respiratory failure",
+      "Elective intubation and ventilation before respiratory failure, with autonomic monitoring"
+     ],
+     [
+      "Why it fits",
+      "declining respiratory reserve needs planned airway support before crisis."
+     ],
+     [
+      "Common confusion",
+      "Discharge home because reflex loss excludes respiratory muscle involvement in Guillain-Barre syndrome \u2014 areflexia with ascending weakness can progress to diaphragmatic failure."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Post-benzodiazepine apnoea.** Benzodiazepines plus postictal state can cause hypoventilation; airway support and ventilation take priority. Flumazenil can precipitate seizures, especially in epilepsy or benzodiazepine dependence, and is generally avoided after status treatment. Continuous EEG helps if consciousness does not recover, but oxygenation and ventilation come first. Key discriminator: ventilation corrects drug and postictal hypoventilation safely. Contrast: flumazenil risks recurrent seizures in epileptic patients after status.",
+   "say": "Post-benzodiazepine apnoea. Benzodiazepines plus postictal state can cause hypoventilation; airway support and ventilation take priority. Flumazenil can precipitate seizures, especially in epilepsy or benzodiazepine dependence, and is generally avoided after status treatment. Continuous EEG helps if consciousness does not recover, but oxygenation and ventilation come first. Key discriminator: ventilation corrects drug and postictal hypoventilation safely. Contrast: flumazenil risks recurrent seizures in epileptic patients after status.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Post-benzodiazepine apnoea",
+      "Open airway, bag-mask ventilate with oxygen, monitor capnography and prepare intubation if hypoventilation persists"
+     ],
+     [
+      "Why it fits",
+      "ventilation corrects drug and postictal hypoventilation safely."
+     ],
+     [
+      "Common confusion",
+      "Give flumazenil routinely to reverse benzodiazepine effect in a child with epilepsy and recent status \u2014 flumazenil risks recurrent seizures in epileptic patients after status."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyponatraemic seizures.** Symptomatic hyponatraemia with seizures needs hypertonic saline to raise sodium by a few mmol/L and stop cerebral oedema, while avoiding overcorrection that risks osmotic demyelination. Hypotonic fluids stop, electrolytes and neurology are monitored closely, and benzodiazepines treat seizures but may fail until sodium improves. Key discriminator: small controlled sodium rise treats cerebral oedema without overcorrection injury. Contrast: rapid full normalisation risks osmotic demyelination syndrome.",
+   "say": "Hyponatraemic seizures. Symptomatic hyponatraemia with seizures needs hypertonic saline to raise sodium by a few mmol/L and stop cerebral oedema, while avoiding overcorrection that risks osmotic demyelination. Hypotonic fluids stop, electrolytes and neurology are monitored closely, and benzodiazepines treat seizures but may fail until sodium improves. Key discriminator: small controlled sodium rise treats cerebral oedema without overcorrection injury. Contrast: rapid full normalisation risks osmotic demyelination syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hyponatraemic seizures",
+      "Hypertonic saline bolus for symptomatic hyponatraemia with controlled sodium rise"
+     ],
+     [
+      "Why it fits",
+      "small controlled sodium rise treats cerebral oedema without overcorrection injury."
+     ],
+     [
+      "Common confusion",
+      "Rapid normalisation of sodium to 140 within two hours using large hypertonic volumes without monitoring \u2014 rapid full normalisation risks osmotic demyelination syndrome."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Neurocritical Care Society Guideline on Status Epilepticus",
+  "ISPAD Clinical Practice Consensus Guidelines: Diabetic Ketoacidosis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

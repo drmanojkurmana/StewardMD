@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-cardiac-arrhythmia",
+ "subject": "ss-paediatric-critical-care",
+ "title": "Cardiac dysfunction, arrhythmia and post-arrest care",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**VF arrest management.** Pulseless VF or pulseless VT needs immediate defibrillation, high-quality CPR with minimal pauses, adrenaline at algorithm intervals and reversible cause treatment such as hypoxia, electrolytes, toxins or tamponade. Synchronisation is for perfusing tachyarrhythmia; adenosine treats SVT, not VF. Key discriminator: defibrillation plus CPR is definitive initial therapy for pulseless VF. Contrast: synchronisation delays shock and is impossible without organised QRS and pulse.",
+   "say": "VF arrest management. Pulseless VF or pulseless VT needs immediate defibrillation, high-quality CPR with minimal pauses, adrenaline at algorithm intervals and reversible cause treatment such as hypoxia, electrolytes, toxins or tamponade. Synchronisation is for perfusing tachyarrhythmia; adenosine treats SVT, not VF. Key discriminator: defibrillation plus CPR is definitive initial therapy for pulseless VF. Contrast: synchronisation delays shock and is impossible without organised QRS and pulse.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "VF arrest management",
+      "Defibrillate promptly, resume CPR immediately, adrenaline per arrest algorithm, search reversible causes"
+     ],
+     [
+      "Why it fits",
+      "defibrillation plus CPR is definitive initial therapy for pulseless VF."
+     ],
+     [
+      "Common confusion",
+      "Synchronised cardioversion with sedation because VF with no pulse requires rhythm synchronisation before shock \u2014 synchronisation delays shock and is impossible without organised QRS and pulse."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stable SVT adenosine.** Stable SVT management starts with vagal manoeuvres appropriate to age, then adenosine rapid push with continuous ECG to capture termination and mechanism. Verapamil can cause cardiovascular collapse in infants and is avoided. Digoxin acts slowly and is not acute termination therapy. Key discriminator: vagal then adenosine is standard stable SVT sequence with ECG capture. Contrast: unsynchronised shock is for pulseless VF or VT, not stable SVT.",
+   "say": "Stable SVT adenosine. Stable SVT management starts with vagal manoeuvres appropriate to age, then adenosine rapid push with continuous ECG to capture termination and mechanism. Verapamil can cause cardiovascular collapse in infants and is avoided. Digoxin acts slowly and is not acute termination therapy. Key discriminator: vagal then adenosine is standard stable SVT sequence with ECG capture. Contrast: unsynchronised shock is for pulseless VF or VT, not stable SVT.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Stable SVT adenosine",
+      "Vagal manoeuvres, then rapid IV adenosine with ECG recording, followed by cardiology advice"
+     ],
+     [
+      "Why it fits",
+      "vagal then adenosine is standard stable SVT sequence with ECG capture."
+     ],
+     [
+      "Common confusion",
+      "Immediate defibrillation unsynchronised because all tachycardias above 200 require shock regardless of perfusion \u2014 unsynchronised shock is for pulseless VF or VT, not stable SVT."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Myocarditis cardiogenic shock.** Myocarditis with cardiogenic shock needs careful fluid restriction or small boluses with reassessment, inotropic support such as milrinone or adrenaline depending on perfusion and blood pressure, ventilation to reduce work and afterload, and arrhythmia vigilance. Fulminant myocarditis may need mechanical circulatory support as bridge to recovery. Key discriminator: cardiogenic shock needs inotropy and congestion control, not liberal fluids. Contrast: large boluses worsen pulmonary oedema in failing ventricle.",
+   "say": "Myocarditis cardiogenic shock. Myocarditis with cardiogenic shock needs careful fluid restriction or small boluses with reassessment, inotropic support such as milrinone or adrenaline depending on perfusion and blood pressure, ventilation to reduce work and afterload, and arrhythmia vigilance. Fulminant myocarditis may need mechanical circulatory support as bridge to recovery. Key discriminator: cardiogenic shock needs inotropy and congestion control, not liberal fluids. Contrast: large boluses worsen pulmonary oedema in failing ventricle.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Myocarditis cardiogenic shock",
+      "Cautious fluids, inotrope or vasoactive support, respiratory support, arrhythmia monitoring, echo"
+     ],
+     [
+      "Why it fits",
+      "cardiogenic shock needs inotropy and congestion control, not liberal fluids."
+     ],
+     [
+      "Common confusion",
+      "Large fluid boluses repeatedly because shock in children typically requires 60 mL/kg before vasoactives \u2014 large boluses worsen pulmonary oedema in failing ventricle."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cold shock inotrope choice.** Cold shock with myocardial dysfunction needs inotropic support; adrenaline provides inotropy and vasoconstriction at higher doses. Milrinone improves contractility and afterload reduction but requires adequate blood pressure. Pure vasoconstriction raises afterload on failing ventricle and can reduce stroke volume. Key discriminator: adrenaline supports contractility and perfusion in cold low-output shock. Contrast: afterload increase without inotropy can worsen low-output state.",
+   "say": "Cold shock inotrope choice. Cold shock with myocardial dysfunction needs inotropic support; adrenaline provides inotropy and vasoconstriction at higher doses. Milrinone improves contractility and afterload reduction but requires adequate blood pressure. Pure vasoconstriction raises afterload on failing ventricle and can reduce stroke volume. Key discriminator: adrenaline supports contractility and perfusion in cold low-output shock. Contrast: afterload increase without inotropy can worsen low-output state.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Cold shock inotrope choice",
+      "Adrenaline infusion for inotropy and perfusion, cautious fluids, ventilation support and reassess for milrinone once blood pressure adequate"
+     ],
+     [
+      "Why it fits",
+      "adrenaline supports contractility and perfusion in cold low-output shock."
+     ],
+     [
+      "Common confusion",
+      "Noradrenaline alone escalating without inotrope despite low output and poor contractility on echocardiography \u2014 afterload increase without inotropy can worsen low-output state."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long QT arrest evaluation.** Exertional VF with prolonged QT suggests congenital long QT syndrome, possibly unmasked by drugs or electrolytes. Management includes removing QT prolongers, correcting potassium and magnesium, cardiology and genetics assessment, activity advice, beta-blockade and ICD consideration after arrest, plus cascade family screening. Key discriminator: long QT after arrest needs drug removal, electrolyte correction and family evaluation. Contrast: exertional VF is not vasovagal syncope and sport risks recurrence.",
+   "say": "Long QT arrest evaluation. Exertional VF with prolonged QT suggests congenital long QT syndrome, possibly unmasked by drugs or electrolytes. Management includes removing QT prolongers, correcting potassium and magnesium, cardiology and genetics assessment, activity advice, beta-blockade and ICD consideration after arrest, plus cascade family screening. Key discriminator: long QT after arrest needs drug removal, electrolyte correction and family evaluation. Contrast: exertional VF is not vasovagal syncope and sport risks recurrence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Long QT arrest evaluation",
+      "Stop QT-prolonging drugs, correct electrolytes, cardiology genetics evaluation for long QT syndrome"
+     ],
+     [
+      "Why it fits",
+      "long QT after arrest needs drug removal, electrolyte correction and family evaluation."
+     ],
+     [
+      "Common confusion",
+      "Return to competitive sport immediately because VF during exertion in teenagers is usually benign vasovagal syncope \u2014 exertional VF is not vasovagal syncope and sport risks recurrence."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Kawasaki IVIG therapy.** Kawasaki disease is a medium-vessel vasculitis with coronary artery aneurysm risk. Timely IVIG, ideally within ten days, plus aspirin reduces aneurysm formation; refractory cases may need steroids, infliximab or other immunotherapy under specialist care. Echocardiographic surveillance and antiplatelet or anticoagulation depend on coronary dimensions. Key discriminator: IVIG within ten days reduces coronary aneurysm risk in Kawasaki disease. Contrast: antibiotics do not treat vasculitic coronary inflammation.",
+   "say": "Kawasaki IVIG therapy. Kawasaki disease is a medium-vessel vasculitis with coronary artery aneurysm risk. Timely IVIG, ideally within ten days, plus aspirin reduces aneurysm formation; refractory cases may need steroids, infliximab or other immunotherapy under specialist care. Echocardiographic surveillance and antiplatelet or anticoagulation depend on coronary dimensions. Key discriminator: IVIG within ten days reduces coronary aneurysm risk in Kawasaki disease. Contrast: antibiotics do not treat vasculitic coronary inflammation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Kawasaki IVIG therapy",
+      "IV immunoglobulin plus aspirin per cardiology guidance, with echo surveillance"
+     ],
+     [
+      "Why it fits",
+      "IVIG within ten days reduces coronary aneurysm risk in Kawasaki disease."
+     ],
+     [
+      "Common confusion",
+      "Antibiotics alone because fever with rash and conjunctivitis in toddlers typically indicates bacterial sepsis \u2014 antibiotics do not treat vasculitic coronary inflammation."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pulmonary hypertensive crisis.** Pulmonary hypertensive crisis is triggered by hypoxia, acidosis, hypercapnia, pain or agitation raising PVR, causing RV failure and systemic hypotension. Oxygen, ventilation correction, sedation, inhaled nitric oxide and systemic vasopressors to preserve RV coronary perfusion are core. Suctioning is minimised and pre-treated. Key discriminator: oxygen, alkalosis tendency and nitric oxide lower PVR; systemic pressure protects RV. Contrast: acidosis and hypercapnia potentiate pulmonary vasoconstriction.",
+   "say": "Pulmonary hypertensive crisis. Pulmonary hypertensive crisis is triggered by hypoxia, acidosis, hypercapnia, pain or agitation raising PVR, causing RV failure and systemic hypotension. Oxygen, ventilation correction, sedation, inhaled nitric oxide and systemic vasopressors to preserve RV coronary perfusion are core. Suctioning is minimised and pre-treated. Key discriminator: oxygen, alkalosis tendency and nitric oxide lower PVR; systemic pressure protects RV. Contrast: acidosis and hypercapnia potentiate pulmonary vasoconstriction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Pulmonary hypertensive crisis",
+      "Oxygen, correct acidosis and hypercapnia, adequate sedation analgesia, inhaled nitric oxide, maintain systemic pressure for RV coronary perfusion"
+     ],
+     [
+      "Why it fits",
+      "oxygen, alkalosis tendency and nitric oxide lower PVR; systemic pressure protects RV."
+     ],
+     [
+      "Common confusion",
+      "Hypercapnia and acidosis deliberately to vasodilate pulmonary vessels and unload right ventricle during crisis \u2014 acidosis and hypercapnia potentiate pulmonary vasoconstriction."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Septic cardiomyopathy monitoring.** Septic shock physiology evolves between vasodilation and myocardial dysfunction. Perfusion markers, lactate clearance, urine output, mental state, echocardiography and venous oxygen saturation guide fluid, noradrenaline, adrenaline or milrinone choices. MAP alone can mask low cardiac output with intense vasoconstriction. Key discriminator: multimodal perfusion monitoring detects low output despite acceptable MAP. Contrast: vasoconstriction can preserve pressure while tissues remain hypoperfused.",
+   "say": "Septic cardiomyopathy monitoring. Septic shock physiology evolves between vasodilation and myocardial dysfunction. Perfusion markers, lactate clearance, urine output, mental state, echocardiography and venous oxygen saturation guide fluid, noradrenaline, adrenaline or milrinone choices. MAP alone can mask low cardiac output with intense vasoconstriction. Key discriminator: multimodal perfusion monitoring detects low output despite acceptable MAP. Contrast: vasoconstriction can preserve pressure while tissues remain hypoperfused.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Septic cardiomyopathy monitoring",
+      "Serial perfusion assessment with lactate, urine output, echo, ScvO2 or capillary refill"
+     ],
+     [
+      "Why it fits",
+      "multimodal perfusion monitoring detects low output despite acceptable MAP."
+     ],
+     [
+      "Common confusion",
+      "Blood pressure alone because normal MAP guarantees adequate cardiac output and tissue perfusion in septic shock \u2014 vasoconstriction can preserve pressure while tissues remain hypoperfused."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
+  "Pediatric Continuous Renal Replacement Therapy guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

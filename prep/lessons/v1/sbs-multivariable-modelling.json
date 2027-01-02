@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "sbs-multivariable-modelling",
+ "subject": "ss-biostatistics",
+ "title": "Multivariable modelling, interaction, missing data and model validation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Model purpose** prediction accuracy/calibration versus causal effect identification determines variables, timing, validation and interpretation. Pre-specify predictors/estimand, degrees freedom, nonlinear splines, interactions, penalisation/shrinkage and missing data. Stepwise selection, dichotomisation, Table 2 causal coefficients and training AUC are common failure modes. Key contrasts are prediction (calibration, discrimination, net benefit), causal (DAG, timing, exchangeability, positivity) and avoid (stepwise, dichotomise, post-treatment adjust). Related points include overfitting stepwise logistic and calibration versus discrimination, which follow from the mechanism described above.",
+   "say": "Model purpose prediction accuracy/calibration versus causal effect identification determines variables, timing, validation and interpretation. Pre-specify predictors/estimand, degrees freedom, nonlinear splines, interactions, penalisation/shrinkage and missing data. Stepwise selection, dichotomisation, Table 2 causal coefficients and training AUC are common failure modes. Key contrasts are prediction (calibration, discrimination, net benefit), causal (DAG, timing, exchangeability, positivity) and avoid (stepwise, dichotomise, post-treatment adjust). Related points include overfitting stepwise logistic and calibration versus discrimination, which follow from the mechanism described above.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Prediction",
+      "Calibration, discrimination, net benefit"
+     ],
+     [
+      "Causal",
+      "DAG, timing, exchangeability, positivity"
+     ],
+     [
+      "Avoid",
+      "Stepwise, dichotomise, post-treatment adjust"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Overfitting** low events/parameters, high-dimensional omics/ML, data-driven cutoffs/subgroups produce optimism. Penalisation, shrinkage, bootstrap/nested cross-validation preprocessing inside folds, external validation and model updating/recalibration assess transportability. Sample size prediction calibration, R2, shrinkage and events, not EPV rule alone. For revision, compare internal (bootstrap optimism, nested CV) with external (case-mix, calibration, fairness, drift) and update (intercept/slope revision then revalidate). This also underpins splines nonlinear predictor and predictive biomarker interaction in clinical and examination practice.",
+   "say": "Overfitting low events/parameters, high-dimensional omics/ML, data-driven cutoffs/subgroups produce optimism. Penalisation, shrinkage, bootstrap/nested cross-validation preprocessing inside folds, external validation and model updating/recalibration assess transportability. Sample size prediction calibration, R2, shrinkage and events, not EPV rule alone. For revision, compare internal (bootstrap optimism, nested CV) with external (case-mix, calibration, fairness, drift) and update (intercept/slope revision then revalidate). This also underpins splines nonlinear predictor and predictive biomarker interaction in clinical and examination practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Internal",
+      "Bootstrap optimism, nested CV"
+     ],
+     [
+      "External",
+      "Case-mix, calibration, fairness, drift"
+     ],
+     [
+      "Update",
+      "Intercept/slope revision then revalidate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Missing data** mechanism MCAR/MAR/MNAR, prevention, estimand intercurrent events, multiple imputation outcome/auxiliaries/interactions, Rubin pooling and MNAR tipping-point sensitivity. Complete case, mean/missing indicator and LOCF generally biased; missing predictors deployment pipeline must match validation. The table summarises MAR (multiple imputation, auxiliary variables), MNAR (delta/tipping-point sensitivity) and avoid (mean imputation, LOCF, indicator routine) side by side. The same principles explain multiple imputation MAR and mixed model longitudinal BP, so link them when revising this topic.",
+   "say": "Missing data mechanism MCAR/MAR/MNAR, prevention, estimand intercurrent events, multiple imputation outcome/auxiliaries/interactions, Rubin pooling and MNAR tipping-point sensitivity. Complete case, mean/missing indicator and LOCF generally biased; missing predictors deployment pipeline must match validation. The table summarises MAR (multiple imputation, auxiliary variables), MNAR (delta/tipping-point sensitivity) and avoid (mean imputation, LOCF, indicator routine) side by side. The same principles explain multiple imputation MAR and mixed model longitudinal BP, so link them when revising this topic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "MAR",
+      "Multiple imputation, auxiliary variables"
+     ],
+     [
+      "MNAR",
+      "Delta/tipping-point sensitivity"
+     ],
+     [
+      "Avoid",
+      "Mean imputation, LOCF, indicator routine"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Longitudinal/survival/count/ordinal** mixed/GEE correlation estimands, non-proportional hazards RMST/time-varying, competing risks cumulative incidence, negative binomial overdispersion, ordinal proportional odds checks. Model assumptions diagnostics, absolute predictions and clinically interpretable summaries accompany relative coefficients. Remember the distinctions between longitudinal (mixed random effects, MAR, trajectory), survival (PH check, RMST, competing incidence) and counts/ordinal (overdispersion, proportional odds). Candidates should also connect this with non-proportional hazards Cox and negative binomial overdispersion counts when working through scenarios.",
+   "say": "Longitudinal/survival/count/ordinal mixed/GEE correlation estimands, non-proportional hazards RMST/time-varying, competing risks cumulative incidence, negative binomial overdispersion, ordinal proportional odds checks. Model assumptions diagnostics, absolute predictions and clinically interpretable summaries accompany relative coefficients. Remember the distinctions between longitudinal (mixed random effects, MAR, trajectory), survival (PH check, RMST, competing incidence) and counts/ordinal (overdispersion, proportional odds). Candidates should also connect this with non-proportional hazards Cox and negative binomial overdispersion counts when working through scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Longitudinal",
+      "Mixed random effects, MAR, trajectory"
+     ],
+     [
+      "Survival",
+      "PH check, RMST, competing incidence"
+     ],
+     [
+      "Counts/ordinal",
+      "Overdispersion, proportional odds"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Interaction/heterogeneity** pre-specify effect modifiers, interaction scale relative/absolute, biomarker predictive versus prognostic, shrinkage/hierarchical subgroup, causal forest honest splitting/CATE calibration. Significant one subgroup/non-significant another is not interaction; personalised rules need policy value/external randomised validation. Useful anchors here are interaction (estimate CI, absolute subgroup effects), biomarker (predictive treatment modification, assay cutoff) and HTE (cross-fit, calibration, replication). Further applications include ordinal proportional odds violation and lasso omics validation leakage, both dependent on the distinctions made here.",
+   "say": "Interaction/heterogeneity pre-specify effect modifiers, interaction scale relative/absolute, biomarker predictive versus prognostic, shrinkage/hierarchical subgroup, causal forest honest splitting/CATE calibration. Significant one subgroup/non-significant another is not interaction; personalised rules need policy value/external randomised validation. Useful anchors here are interaction (estimate CI, absolute subgroup effects), biomarker (predictive treatment modification, assay cutoff) and HTE (cross-fit, calibration, replication). Further applications include ordinal proportional odds violation and lasso omics validation leakage, both dependent on the distinctions made here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Interaction",
+      "Estimate CI, absolute subgroup effects"
+     ],
+     [
+      "Biomarker",
+      "Predictive treatment modification, assay cutoff"
+     ],
+     [
+      "HTE",
+      "Cross-fit, calibration, replication"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Time-varying causal methods** treatment-confounder feedback requires g-formula, marginal structural IPTW, structural nested models; weak instruments robust inference; measurement error regression calibration/SIMEX. Weight positivity/truncation, model specification, bootstrap and sensitivity unmeasured confounding are reported. In short: G-methods means sustained strategies, feedback, IV means strength, exclusion, weak-IV CI, and measurement means reliability, calibration, latent models. This framework also helps interpret ML importance not causal and external validation recalibration TRIPOD without memorising isolated facts.",
+   "say": "Time-varying causal methods treatment-confounder feedback requires g-formula, marginal structural IPTW, structural nested models; weak instruments robust inference; measurement error regression calibration/SIMEX. Weight positivity/truncation, model specification, bootstrap and sensitivity unmeasured confounding are reported. In short: G-methods means sustained strategies, feedback, IV means strength, exclusion, weak-IV CI, and measurement means reliability, calibration, latent models. This framework also helps interpret ML importance not causal and external validation recalibration TRIPOD without memorising isolated facts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "G-methods",
+      "Sustained strategies, feedback"
+     ],
+     [
+      "IV",
+      "Strength, exclusion, weak-IV CI"
+     ],
+     [
+      "Measurement",
+      "Reliability, calibration, latent models"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Machine learning** random forest, boosting, lasso, neural nets need leakage-free nested validation, calibration, fairness, drift, missing/deployment data, explainability limits and net benefit. Variable importance/SHAP explain predictions, not causal intervention effects; high AUC alone insufficient clinical implementation. The pattern to retain is validate (nested CV, external, calibration, fairness), explain (importance/SHAP prediction attribution) and deploy (drift, workflow, governance, monitoring). When applying this at the bedside, keep marginal structural model feedback and weak instrument bias in mind alongside the main pattern.",
+   "say": "Machine learning random forest, boosting, lasso, neural nets need leakage-free nested validation, calibration, fairness, drift, missing/deployment data, explainability limits and net benefit. Variable importance/SHAP explain predictions, not causal intervention effects; high AUC alone insufficient clinical implementation. The pattern to retain is validate (nested CV, external, calibration, fairness), explain (importance/SHAP prediction attribution) and deploy (drift, workflow, governance, monitoring). When applying this at the bedside, keep marginal structural model feedback and weak instrument bias in mind alongside the main pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Validate",
+      "Nested CV, external, calibration, fairness"
+     ],
+     [
+      "Explain",
+      "Importance/SHAP prediction attribution"
+     ],
+     [
+      "Deploy",
+      "Drift, workflow, governance, monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Reporting** TRIPOD+AI prediction, CONSORT/STROBE causal/observational, protocol/SAP, data provenance, predictor timing, missing, sample size, model equation/code, validation, subgroup fairness and limitations. Reproducibility, calibration plots, decision curves and absolute effects make models assessable rather than black-box claims. Examination answers should separate report (TRIPOD+AI, protocol, code/model), show (calibration plot, decision curve, subgroups) and limit (transportability, bias, uncertainty). The reasoning extends to hierarchical partial pooling centres and fine Gray interpretation, which are common variations on this theme.",
+   "say": "Reporting TRIPOD+AI prediction, CONSORT/STROBE causal/observational, protocol/SAP, data provenance, predictor timing, missing, sample size, model equation/code, validation, subgroup fairness and limitations. Reproducibility, calibration plots, decision curves and absolute effects make models assessable rather than black-box claims. Examination answers should separate report (TRIPOD+AI, protocol, code/model), show (calibration plot, decision curve, subgroups) and limit (transportability, bias, uncertainty). The reasoning extends to hierarchical partial pooling centres and fine Gray interpretation, which are common variations on this theme.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Report",
+      "TRIPOD+AI, protocol, code/model"
+     ],
+     [
+      "Show",
+      "Calibration plot, decision curve, subgroups"
+     ],
+     [
+      "Limit",
+      "Transportability, bias, uncertainty"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Harrell FE. Regression Modeling Strategies",
+  "Steyerberg EW. Clinical Prediction Models"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

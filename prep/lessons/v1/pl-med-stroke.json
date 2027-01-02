@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "pl-med-stroke",
+ "subject": "plab-medicine",
+ "title": "Stroke and transient ischaemic attack",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute ischaemic stroke** needs immediate CT to exclude haemorrhage, glucose check, thrombolysis eligibility within window and CT angiography for thrombectomy in large vessel occlusion. Aspirin follows haemorrhage exclusion and thrombolysis timing. Thrombolysis checklists cover onset time, glucose, blood pressure, anticoagulant use, recent surgery or bleeding, platelet count when indicated and CT exclusion of haemorrhage or established large infarct. Remember ct first: Exclude haemorrhage.",
+   "say": "Acute ischaemic stroke needs immediate CT to exclude haemorrhage, glucose check, thrombolysis eligibility within window and CT angiography for thrombectomy in large vessel occlusion. Aspirin follows haemorrhage exclusion and thrombolysis timing. Thrombolysis checklists cover onset time, glucose, blood pressure, anticoagulant use, recent surgery or bleeding, platelet count when indicated and CT exclusion of haemorrhage or established large infarct. Remember ct first: Exclude haemorrhage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CT first",
+      "Exclude haemorrhage"
+     ],
+     [
+      "Reperfusion",
+      "Thrombolysis, thrombectomy"
+     ],
+     [
+      "Time",
+      "Brain tissue lost"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**TIA** is transient focal neurology without infarction, but early stroke risk is high. Same-day assessment, MRI, carotid imaging, ECG and secondary prevention, including anticoagulation for AF and endarterectomy for severe symptomatic stenosis, prevent disabling stroke. TIA clinics should not be delayed by normal examination; crescendo symptoms, AF, carotid bruit, retinal ischaemia and posterior circulation signs change urgency and investigation sequence. Remember af: Anticoagulate.",
+   "say": "TIA is transient focal neurology without infarction, but early stroke risk is high. Same-day assessment, MRI, carotid imaging, ECG and secondary prevention, including anticoagulation for AF and endarterectomy for severe symptomatic stenosis, prevent disabling stroke. TIA clinics should not be delayed by normal examination; crescendo symptoms, AF, carotid bruit, retinal ischaemia and posterior circulation signs change urgency and investigation sequence. Remember af: Anticoagulate.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "TIA",
+      "Emergency assessment"
+     ],
+     [
+      "AF",
+      "Anticoagulate"
+     ],
+     [
+      "Carotid",
+      "Urgent surgery if severe symptomatic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Localisation** separates MCA dysphasia or neglect, ACA leg weakness, posterior circulation vertigo and crossed signs, lacunar pure motor or sensory syndromes and retinal amaurosis fugax. Localisation guides imaging and cause investigation. Subarachnoid haemorrhage grading, hydrocephalus, vasospasm monitoring and nimodipine adherence influence outcome, while securing the aneurysm early prevents catastrophic rebleed during the highest-risk period. Remember lacunar: No cortical signs.",
+   "say": "Localisation separates MCA dysphasia or neglect, ACA leg weakness, posterior circulation vertigo and crossed signs, lacunar pure motor or sensory syndromes and retinal amaurosis fugax. Localisation guides imaging and cause investigation. Subarachnoid haemorrhage grading, hydrocephalus, vasospasm monitoring and nimodipine adherence influence outcome, while securing the aneurysm early prevents catastrophic rebleed during the highest-risk period. Remember lacunar: No cortical signs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "MCA",
+      "Dysphasia or neglect"
+     ],
+     [
+      "Posterior",
+      "Vertigo, crossed signs"
+     ],
+     [
+      "Lacunar",
+      "No cortical signs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Haemorrhage** includes intracerebral bleed needing anticoagulation reversal and controlled pressure lowering, and subarachnoid haemorrhage needing nimodipine and urgent aneurysm coiling or clipping. Thrombolysis is contraindicated with haemorrhage. Stroke localisation guides vessel imaging: carotid disease for anterior circulation, vertebral dissection or basilar occlusion for posterior signs, and cardiac rhythm monitoring when embolic pattern crosses territories.",
+   "say": "Haemorrhage includes intracerebral bleed needing anticoagulation reversal and controlled pressure lowering, and subarachnoid haemorrhage needing nimodipine and urgent aneurysm coiling or clipping. Thrombolysis is contraindicated with haemorrhage. Stroke localisation guides vessel imaging: carotid disease for anterior circulation, vertebral dissection or basilar occlusion for posterior signs, and cardiac rhythm monitoring when embolic pattern crosses territories.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ICH",
+      "Reverse anticoagulation"
+     ],
+     [
+      "SAH",
+      "Nimodipine, secure aneurysm"
+     ],
+     [
+      "Thrombolysis",
+      "No if bleed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Secondary prevention** combines antiplatelet therapy, short-course DAPT after minor stroke or high-risk TIA, statin, blood pressure and diabetes control, smoking cessation and anticoagulation for AF timed by infarct size. Lacunar stroke still needs AF and carotid assessment in selected patients because small vessel disease and embolic sources coexist, especially when infarct pattern or history is atypical.",
+   "say": "Secondary prevention combines antiplatelet therapy, short-course DAPT after minor stroke or high-risk TIA, statin, blood pressure and diabetes control, smoking cessation and anticoagulation for AF timed by infarct size. Lacunar stroke still needs AF and carotid assessment in selected patients because small vessel disease and embolic sources coexist, especially when infarct pattern or history is atypical.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Minor stroke",
+      "Short DAPT"
+     ],
+     [
+      "AF",
+      "Anticoagulation timing"
+     ],
+     [
+      "Risk factors",
+      "Pressure, lipids, smoking"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stroke unit care** improves outcomes through swallow screening, fever, glucose and hydration control, early mobilisation, VTE and pressure prevention and multidisciplinary rehabilitation. Dysphagia screening before oral intake prevents aspiration pneumonia. Anticoagulation after stroke requires repeat imaging when infarct is large, blood pressure control and patient counselling on bleeding, adherence and reversal or perioperative plans for DOAC therapy.",
+   "say": "Stroke unit care improves outcomes through swallow screening, fever, glucose and hydration control, early mobilisation, VTE and pressure prevention and multidisciplinary rehabilitation. Dysphagia screening before oral intake prevents aspiration pneumonia. Anticoagulation after stroke requires repeat imaging when infarct is large, blood pressure control and patient counselling on bleeding, adherence and reversal or perioperative plans for DOAC therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Swallow",
+      "Screen before intake"
+     ],
+     [
+      "Physiology",
+      "Glucose, fever, hydration"
+     ],
+     [
+      "Rehab",
+      "Multidisciplinary team"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications** include malignant MCA oedema with herniation, aspiration pneumonia, seizures, depression, spasticity, shoulder pain and recurrent stroke. Deterioration days after large stroke needs imaging and neurosurgical assessment. Carotid endarterectomy benefit falls rapidly with delay after symptoms, so referral, imaging confirmation and fitness assessment should run in parallel rather than sequential outpatient queues.",
+   "say": "Complications include malignant MCA oedema with herniation, aspiration pneumonia, seizures, depression, spasticity, shoulder pain and recurrent stroke. Deterioration days after large stroke needs imaging and neurosurgical assessment. Carotid endarterectomy benefit falls rapidly with delay after symptoms, so referral, imaging confirmation and fitness assessment should run in parallel rather than sequential outpatient queues.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Oedema",
+      "Days 2-4 peak"
+     ],
+     [
+      "Aspiration",
+      "Swallow failure"
+     ],
+     [
+      "Mood",
+      "Screen and treat"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Young stroke** causes include dissection, patent foramen ovale, antiphospholipid syndrome, vasculitis, drugs and inherited thrombophilia in selected cases. Neck pain with Horner syndrome suggests carotid dissection needing vessel imaging and antithrombotic specialist advice. Rehabilitation goals should be set with patient and family around mobility, communication, swallowing, cognition, mood, driving, work and home adaptations, reviewed as recovery trajectory becomes clearer.",
+   "say": "Young stroke causes include dissection, patent foramen ovale, antiphospholipid syndrome, vasculitis, drugs and inherited thrombophilia in selected cases. Neck pain with Horner syndrome suggests carotid dissection needing vessel imaging and antithrombotic specialist advice. Rehabilitation goals should be set with patient and family around mobility, communication, swallowing, cognition, mood, driving, work and home adaptations, reviewed as recovery trajectory becomes clearer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Dissection",
+      "Neck pain, Horner"
+     ],
+     [
+      "APS",
+      "Miscarriage, livedo"
+     ],
+     [
+      "PFO",
+      "Selected closure assessment"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG236 Stroke and transient ischaemic attack",
+  "National Clinical Guideline for Stroke",
+  "BNF thrombolysis guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

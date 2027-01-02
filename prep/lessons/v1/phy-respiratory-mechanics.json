@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "phy-respiratory-mechanics",
+ "subject": "plab-physiology",
+ "title": "Lung volumes, compliance and ventilation-perfusion",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Obstructive spirometry ratio.** Obstruction reduces expiratory flow disproportionately, FEV1 falls more FVC, ratio below 0.7, residual volume total lung capacity rise air trapping. Restriction reduces FVC total lung capacity ratio normal high. Reversibility supports asthma, fixed obstruction smoking COPD. Compliance, resistance and lung volume together determine work of breathing and gas exchange. Key discriminator: low FEV1 FVC ratio defines obstructive ventilatory defect air trapping. Contrast: restriction ratio preserved high, total lung capacity reduced stiff lungs.",
+   "say": "Obstructive spirometry ratio. Obstruction reduces expiratory flow disproportionately, FEV1 falls more FVC, ratio below 0.7, residual volume total lung capacity rise air trapping. Restriction reduces FVC total lung capacity ratio normal high. Reversibility supports asthma, fixed obstruction smoking COPD. Compliance, resistance and lung volume together determine work of breathing and gas exchange. Key discriminator: low FEV1 FVC ratio defines obstructive ventilatory defect air trapping. Contrast: restriction ratio preserved high, total lung capacity reduced stiff lungs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Obstructive spirometry ratio",
+      "Obstructive defect reduced FEV1 FVC ratio below 0.7, air trapping hyperinflation, asthma or COPD physiology"
+     ],
+     [
+      "Why it fits",
+      "low FEV1 FVC ratio defines obstructive ventilatory defect air trapping."
+     ],
+     [
+      "Common confusion",
+      "Restrictive defect reduced FVC preserved ratio because ratio 0.40 indicates stiff lungs small volumes primarily \u2014 restriction ratio preserved high, total lung capacity reduced stiff lungs."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Surfactant Laplace law.** Laplace pressure equals twice surface tension divided radius, small alveoli higher collapsing pressure. Surfactant type II pneumocytes reduces surface tension more at low volumes stabilising alveoli, increasing compliance preventing atelectasis. Prematurity deficiency causes RDS, CPAP exogenous surfactant therapy. Airway radius has a disproportionate effect because resistance varies with the fourth power. Key discriminator: surfactant lowers surface tension prevents small alveoli collapse Laplace law. Contrast: surfactant reduces, not increases, surface tension alveolar stability.",
+   "say": "Surfactant Laplace law. Laplace pressure equals twice surface tension divided radius, small alveoli higher collapsing pressure. Surfactant type II pneumocytes reduces surface tension more at low volumes stabilising alveoli, increasing compliance preventing atelectasis. Prematurity deficiency causes RDS, CPAP exogenous surfactant therapy. Airway radius has a disproportionate effect because resistance varies with the fourth power. Key discriminator: surfactant lowers surface tension prevents small alveoli collapse Laplace law. Contrast: surfactant reduces, not increases, surface tension alveolar stability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Surfactant Laplace law",
+      "Surfactant lowers alveolar surface tension especially small alveoli, deficiency raises collapsing pressure inversely radius causing"
+     ],
+     [
+      "Why it fits",
+      "surfactant lowers surface tension prevents small alveoli collapse Laplace law."
+     ],
+     [
+      "Common confusion",
+      "Surfactant increases surface tension stabilising alveoli, deficiency lowers collapsing pressure causing overdistension emphysema pattern \u2014 surfactant reduces, not increases, surface tension alveolar stability."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alveolar ventilation calculation.** Alveolar ventilation equals tidal volume minus dead space times respiratory rate, (500-150)x12=4200 mL/min. Total minute ventilation 6 L/min includes dead space wasted ventilation. Rapid shallow breathing increases dead space fraction, alveolar hypoventilation hypercapnia despite normal minute ventilation. Airway radius has a disproportionate effect because resistance varies with the fourth power. Key discriminator: tidal minus dead space times rate gives alveolar ventilation 4.2 litres. Contrast: six litres total minute ventilation includes dead space gas not alveoli.",
+   "say": "Alveolar ventilation calculation. Alveolar ventilation equals tidal volume minus dead space times respiratory rate, (500-150)x12=4200 mL/min. Total minute ventilation 6 L/min includes dead space wasted ventilation. Rapid shallow breathing increases dead space fraction, alveolar hypoventilation hypercapnia despite normal minute ventilation. Airway radius has a disproportionate effect because resistance varies with the fourth power. Key discriminator: tidal minus dead space times rate gives alveolar ventilation 4.2 litres. Contrast: six litres total minute ventilation includes dead space gas not alveoli.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Alveolar ventilation calculation",
+      "4.2 litres per minute, tidal minus dead space 350 mL multiplied rate twelve"
+     ],
+     [
+      "Why it fits",
+      "tidal minus dead space times rate gives alveolar ventilation 4.2 litres."
+     ],
+     [
+      "Common confusion",
+      "6.0 litres per minute, total minute ventilation tidal volume rate ignoring anatomical dead space \u2014 six litres total minute ventilation includes dead space gas not alveoli."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Shunt pneumonia hypoxaemia.** Shunt units perfusion without ventilation, venous blood mixes arterial lowering PaO2, supplemental oxygen limited because blood from ventilated units already saturated. Pneumonia, atelectasis, ARDS, pulmonary oedema cause shunt physiology; PEEP recruitment improves. Regional ventilation-perfusion differences explain hypoxaemia despite a normal minute ventilation. Key discriminator: perfused unventilated consolidation shunt refractory hypoxaemia oxygen limited. Contrast: dead space ventilated unperfused opposite consolidation perfusion pattern.",
+   "say": "Shunt pneumonia hypoxaemia. Shunt units perfusion without ventilation, venous blood mixes arterial lowering PaO2, supplemental oxygen limited because blood from ventilated units already saturated. Pneumonia, atelectasis, ARDS, pulmonary oedema cause shunt physiology; PEEP recruitment improves. Regional ventilation-perfusion differences explain hypoxaemia despite a normal minute ventilation. Key discriminator: perfused unventilated consolidation shunt refractory hypoxaemia oxygen limited. Contrast: dead space ventilated unperfused opposite consolidation perfusion pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Shunt pneumonia hypoxaemia",
+      "Intrapulmonary shunt low zero VQ blood bypasses ventilated alveoli, oxygen response limited because shunted blood does not contact alveolar gas"
+     ],
+     [
+      "Why it fits",
+      "perfused unventilated consolidation shunt refractory hypoxaemia oxygen limited."
+     ],
+     [
+      "Common confusion",
+      "Alveolar dead space high VQ because consolidated alveoli ventilated normally but capillaries obstructed exudate \u2014 dead space ventilated unperfused opposite consolidation perfusion pattern."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Poiseuille airway resistance.** Poiseuille resistance 8 viscosity length divided pi radius fourth, halving radius increases resistance sixteenfold laminar flow. Asthma bronchoconstriction, mucosal oedema mucus small radius changes severe obstruction, expiratory flow limitation dynamic compression air trapping. Regional ventilation-perfusion differences explain hypoxaemia despite a normal minute ventilation. Key discriminator: resistance inverse radius fourth Poiseuille small narrowing huge resistance rise. Contrast: narrowing increases resistance expiratory flow falls, opposite direct relation claim.",
+   "say": "Poiseuille airway resistance. Poiseuille resistance 8 viscosity length divided pi radius fourth, halving radius increases resistance sixteenfold laminar flow. Asthma bronchoconstriction, mucosal oedema mucus small radius changes severe obstruction, expiratory flow limitation dynamic compression air trapping. Regional ventilation-perfusion differences explain hypoxaemia despite a normal minute ventilation. Key discriminator: resistance inverse radius fourth Poiseuille small narrowing huge resistance rise. Contrast: narrowing increases resistance expiratory flow falls, opposite direct relation claim.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Poiseuille airway resistance",
+      "Poiseuille law resistance inversely proportional radius fourth power"
+     ],
+     [
+      "Why it fits",
+      "resistance inverse radius fourth Poiseuille small narrowing huge resistance rise."
+     ],
+     [
+      "Common confusion",
+      "Resistance directly proportional radius squared, narrowing bronchioles reduces resistance improving expiratory flow asthma \u2014 narrowing increases resistance expiratory flow falls, opposite direct relation claim."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Residual volume measurement.** Spirometry measures volume changes not absolute residual gas. Body plethysmography Boyle law, helium dilution, nitrogen washout determine FRC, derive TLC RV. Plethysmography includes trapped gas, dilution may underestimate severe obstruction bullae. Compliance, resistance and lung volume together determine work of breathing and gas exchange. Key discriminator: plethysmography gas dilution measure absolute lung volumes residual capacity. Contrast: forced expiration leaves residual volume, peak flow measures flow not volume remaining.",
+   "say": "Residual volume measurement. Spirometry measures volume changes not absolute residual gas. Body plethysmography Boyle law, helium dilution, nitrogen washout determine FRC, derive TLC RV. Plethysmography includes trapped gas, dilution may underestimate severe obstruction bullae. Compliance, resistance and lung volume together determine work of breathing and gas exchange. Key discriminator: plethysmography gas dilution measure absolute lung volumes residual capacity. Contrast: forced expiration leaves residual volume, peak flow measures flow not volume remaining.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Residual volume measurement",
+      "Body plethysmography helium dilution nitrogen washout measure functional residual capacity total lung capacity"
+     ],
+     [
+      "Why it fits",
+      "plethysmography gas dilution measure absolute lung volumes residual capacity."
+     ],
+     [
+      "Common confusion",
+      "Peak flow meter forced expiration measures residual volume directly because maximal blow empties lungs completely \u2014 forced expiration leaves residual volume, peak flow measures flow not volume remaining."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Flattened diaphragm disadvantage.** Hyperinflation flattens diaphragm, fibres shortened, radius curvature increased Laplace pressure generation falls, zone apposition reduced. Accessory muscles inefficient, oxygen consumption rises, fatigue hypercapnia. Bronchodilation deflation restores mechanics. Compliance, resistance and lung volume together determine work of breathing and gas exchange. Key discriminator: flattened shortened diaphragm poor length tension pressure generation hyperinflation. Contrast: hyperinflation shortens diaphragm fibres below optimal length force falls.",
+   "say": "Flattened diaphragm disadvantage. Hyperinflation flattens diaphragm, fibres shortened, radius curvature increased Laplace pressure generation falls, zone apposition reduced. Accessory muscles inefficient, oxygen consumption rises, fatigue hypercapnia. Bronchodilation deflation restores mechanics. Compliance, resistance and lung volume together determine work of breathing and gas exchange. Key discriminator: flattened shortened diaphragm poor length tension pressure generation hyperinflation. Contrast: hyperinflation shortens diaphragm fibres below optimal length force falls.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Flattened diaphragm disadvantage",
+      "Shortened flattened fibres reduced length tension curvature, less pressure generation volume displacement, increased oxygen cost breathing fatigue"
+     ],
+     [
+      "Why it fits",
+      "flattened shortened diaphragm poor length tension pressure generation hyperinflation."
+     ],
+     [
+      "Common confusion",
+      "Flattened diaphragm lengthened sarcomeres optimal force because hyperinflation stretches muscle beyond normal resting length \u2014 hyperinflation shortens diaphragm fibres below optimal length force falls."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alveolar gas equation calculation.** PAO2 = FiO2(Patm-PH2O)-PaCO2/R, 0.21x713=150, minus 50=100 mmHg. A-a gradient PAO2 minus PaO2 assesses VQ shunt diffusion, normal increases age. Hypoventilation raises PaCO2 lowers PAO2 normal A-a gradient. Airway radius has a disproportionate effect because resistance varies with the fourth power. Key discriminator: alveolar gas equation gives PAO2 about one hundred room air. Contrast: one fifty inspired PO2 before CO2 displacement alveolar gas.",
+   "say": "Alveolar gas equation calculation. PAO2 = FiO2(Patm-PH2O)-PaCO2/R, 0.21x713=150, minus 50=100 mmHg. A-a gradient PAO2 minus PaO2 assesses VQ shunt diffusion, normal increases age. Hypoventilation raises PaCO2 lowers PAO2 normal A-a gradient. Airway radius has a disproportionate effect because resistance varies with the fourth power. Key discriminator: alveolar gas equation gives PAO2 about one hundred room air. Contrast: one fifty inspired PO2 before CO2 displacement alveolar gas.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Alveolar gas equation calculation",
+      "About 100 mmHg, inspired oxygen 150 minus PaCO2 divided respiratory quotient 50"
+     ],
+     [
+      "Why it fits",
+      "alveolar gas equation gives PAO2 about one hundred room air."
+     ],
+     [
+      "Common confusion",
+      "About 150 mmHg, inspired oxygen pressure without subtracting alveolar carbon dioxide dilution effect \u2014 one fifty inspired PO2 before CO2 displacement alveolar gas."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Guyton and Hall Textbook of Medical Physiology",
+  "West's Respiratory Physiology: The Essentials"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

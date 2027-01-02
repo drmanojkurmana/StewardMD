@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-cns-pathology",
+ "subject": "ss-onco-pathology",
+ "title": "CNS tumour classification, WHO molecular criteria",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**IDH astrocytoma classification**. Adult diffuse gliomas are classified molecularly: IDH-mutant astrocytoma shows ATRX loss and TP53 mutation without 1p/19q codeletion, graded 2-4 by histology and CDKN2A/B homozygous deletion upgrading to grade 4. Oligodendroglioma requires IDH mutation plus whole-arm 1p/19q codeletion and retains ATRX. Glioblastoma is IDH-wildtype with microvascular proliferation/necrosis or molecular features TERT promoter mutation, EGFR amplification or +7/-10. H3-altered diffuse midline glioma occurs in thalamus, pons or spinal cord in younger patients.",
+   "say": "IDH astrocytoma classification. Adult diffuse gliomas are classified molecularly: IDH-mutant astrocytoma shows ATRX loss and TP53 mutation without 1p/19q codeletion, graded 2-4 by histology and CDKN2A/B homozygous deletion upgrading to grade 4. Oligodendroglioma requires IDH mutation plus whole-arm 1p/19q codeletion and retains ATRX. Glioblastoma is IDH-wildtype with microvascular proliferation/necrosis or molecular features TERT promoter mutation, EGFR amplification or +7/-10. H3-altered diffuse midline glioma occurs in thalamus, pons or spinal cord in younger patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "IDH astrocytoma classification"
+     ],
+     [
+      "Key discriminator",
+      "Astrocytoma, IDH-mutant, grade 3"
+     ],
+     [
+      "Common confusion",
+      "Oligodendroglioma, IDH-mutant, 1p/19q codeleted"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Glioblastoma MGMT methylation**. Glioblastoma, IDH-wildtype, grade 4 shows necrosis/microvascular proliferation or molecular hallmarks EGFR amplification, TERT promoter mutation or chromosome +7/-10, even without high-grade histology. MGMT promoter methylation silences DNA repair enzyme and predicts benefit from temozolomide added to radiation, especially in elderly hypofractionated regimens. IDH-mutant grade 4 astrocytoma is separate entity with better prognosis. Metastasis usually circumscribed at grey-white junction with known primary.",
+   "say": "Glioblastoma MGMT methylation. Glioblastoma, IDH-wildtype, grade 4 shows necrosis/microvascular proliferation or molecular hallmarks EGFR amplification, TERT promoter mutation or chromosome +7/-10, even without high-grade histology. MGMT promoter methylation silences DNA repair enzyme and predicts benefit from temozolomide added to radiation, especially in elderly hypofractionated regimens. IDH-mutant grade 4 astrocytoma is separate entity with better prognosis. Metastasis usually circumscribed at grey-white junction with known primary.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Glioblastoma MGMT methylation"
+     ],
+     [
+      "Key discriminator",
+      "Glioblastoma IDH-wildtype"
+     ],
+     [
+      "Common confusion",
+      "Astrocytoma IDH-mutant grade 4, MGMT irrelevant to therapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diffuse midline glioma H3**. Diffuse midline glioma, H3-altered, is infiltrative glioma of midline structures thalamus, pons, spinal cord with H3 K27M mutation or EZHIP overexpression causing loss of K27 trimethylation, assigned grade 4 regardless of histological grade, with dismal prognosis and radiation as mainstay.",
+   "say": "Diffuse midline glioma H3. Diffuse midline glioma, H3-altered, is infiltrative glioma of midline structures thalamus, pons, spinal cord with H3 K27M mutation or EZHIP overexpression causing loss of K27 trimethylation, assigned grade 4 regardless of histological grade, with dismal prognosis and radiation as mainstay.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Diffuse midline glioma H3"
+     ],
+     [
+      "Key discriminator",
+      "Diffuse midline glioma, H3-altered, grade 4"
+     ],
+     [
+      "Common confusion",
+      "Pilocytic astrocytoma, grade 1 circumscribed tumour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Meningioma molecular grade 3**. WHO 2021 CNS classification assigns meningioma grade 3 if TERT promoter mutation and/or CDKN2A/B homozygous deletion present, even without anaplastic histology, because these predict recurrence similar to grade 3. Mitoses at least 20 per 10 high-power fields or frank anaplasia also grade 3; this case mitoses 18 alone would be grade 2 range but CDKN2A/B deletion upgrades to 3.",
+   "say": "Meningioma molecular grade 3. WHO 2021 CNS classification assigns meningioma grade 3 if TERT promoter mutation and/or CDKN2A/B homozygous deletion present, even without anaplastic histology, because these predict recurrence similar to grade 3. Mitoses at least 20 per 10 high-power fields or frank anaplasia also grade 3; this case mitoses 18 alone would be grade 2 range but CDKN2A/B deletion upgrades to 3.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Meningioma molecular grade 3"
+     ],
+     [
+      "Key discriminator",
+      "Grade 3 meningioma"
+     ],
+     [
+      "Common confusion",
+      "Grade 2 atypical meningioma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary CNS lymphoma therapy**. Primary CNS lymphoma is diffuse large B-cell lymphoma confined to brain, leptomeninges, eye or spinal cord, periventricular, MYD88/CD79B mutations frequent, treated with high-dose methotrexate-based chemotherapy and consolidation, not primary resection which worsens outcome, and steroids should be avoided before biopsy if possible because they cause tumour regression and nondiagnostic tissue.",
+   "say": "Primary CNS lymphoma therapy. Primary CNS lymphoma is diffuse large B-cell lymphoma confined to brain, leptomeninges, eye or spinal cord, periventricular, MYD88/CD79B mutations frequent, treated with high-dose methotrexate-based chemotherapy and consolidation, not primary resection which worsens outcome, and steroids should be avoided before biopsy if possible because they cause tumour regression and nondiagnostic tissue.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Primary CNS lymphoma therapy"
+     ],
+     [
+      "Key discriminator",
+      "Primary CNS lymphoma"
+     ],
+     [
+      "Common confusion",
+      "Glioblastoma, resection plus chemoradiation standard therapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ganglioglioma features BRAF**. Ganglioglioma is grade 1 glioneuronal tumour of young patients with temporal lobe epilepsy, dysplastic ganglion cells plus neoplastic glial component, eosinophilic granular bodies, perivascular lymphocytes, CD34 expression and BRAF V600E mutation in many, cured by resection with seizure control.",
+   "say": "Ganglioglioma features BRAF. Ganglioglioma is grade 1 glioneuronal tumour of young patients with temporal lobe epilepsy, dysplastic ganglion cells plus neoplastic glial component, eosinophilic granular bodies, perivascular lymphocytes, CD34 expression and BRAF V600E mutation in many, cured by resection with seizure control.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Ganglioglioma features BRAF"
+     ],
+     [
+      "Key discriminator",
+      "Ganglioglioma, grade 1 glioneuronal tumour"
+     ],
+     [
+      "Common confusion",
+      "Diffuse astrocytoma IDH-mutant, grade 2 tumour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Vestibular schwannoma NF2**. Vestibular schwannoma arises from Schwann cells of eighth cranial nerve, biphasic Antoni A hypercellular with Verocay palisading and Antoni B loose areas, diffuse S100/SOX10, grade 1, causing hearing loss/tinnitus. Bilateral vestibular schwannomas define NF2-related schwannomatosis with meningiomas and spinal ependymomas. Meningioma is dural EMA/SSTR2A positive, ependymoma intraventricular perivascular pseudorosettes, haemangioblastoma cerebellar vascular tumour with inhibin-positive stromal cells in VHL.",
+   "say": "Vestibular schwannoma NF2. Vestibular schwannoma arises from Schwann cells of eighth cranial nerve, biphasic Antoni A hypercellular with Verocay palisading and Antoni B loose areas, diffuse S100/SOX10, grade 1, causing hearing loss/tinnitus. Bilateral vestibular schwannomas define NF2-related schwannomatosis with meningiomas and spinal ependymomas. Meningioma is dural EMA/SSTR2A positive, ependymoma intraventricular perivascular pseudorosettes, haemangioblastoma cerebellar vascular tumour with inhibin-positive stromal cells in VHL.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Vestibular schwannoma NF2"
+     ],
+     [
+      "Key discriminator",
+      "Vestibular schwannoma, NF2-related schwannomatosis if bilateral"
+     ],
+     [
+      "Common confusion",
+      "Meningioma, NF2 mutation also common in convexity type"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lung metastasis EGFR osimertinib**. TTF-1/napsin-positive adenocarcinoma with EGFR L858R mutation indicates lung primary, and osimertinib has excellent CNS penetration treating brain metastases and leptomeningeal disease, sometimes deferring whole-brain radiation. Breast carcinoma expresses GATA3/ER/HER2, melanoma S100/SOX10/HMB45 with BRAF mutation, colorectal SATB2/CDX2 with RAS/BRAF alterations. Brain metastasis pathology should include molecular profiling matching systemic therapy, and unknown primary workup with CT chest/abdomen/pelvis.",
+   "say": "Lung metastasis EGFR osimertinib. TTF-1/napsin-positive adenocarcinoma with EGFR L858R mutation indicates lung primary, and osimertinib has excellent CNS penetration treating brain metastases and leptomeningeal disease, sometimes deferring whole-brain radiation. Breast carcinoma expresses GATA3/ER/HER2, melanoma S100/SOX10/HMB45 with BRAF mutation, colorectal SATB2/CDX2 with RAS/BRAF alterations. Brain metastasis pathology should include molecular profiling matching systemic therapy, and unknown primary workup with CT chest/abdomen/pelvis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Lung metastasis EGFR osimertinib"
+     ],
+     [
+      "Key discriminator",
+      "Lung adenocarcinoma"
+     ],
+     [
+      "Common confusion",
+      "Breast carcinoma, HER2-directed therapy for brain metastasis"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO Classification of Tumours: Central Nervous System Tumours, 5th edition",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

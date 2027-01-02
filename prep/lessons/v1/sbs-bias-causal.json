@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "sbs-bias-causal",
+ "subject": "ss-biostatistics",
+ "title": "Bias, confounding and causal inference",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Causal inference** begins estimand and target trial: eligibility, treatment strategies, time zero, follow-up, outcome, intercurrent events. DAGs encode assumptions confounders, mediators, colliders, selection and measurement. Randomisation exchangeability benchmark; observational designs emulate trial, assess positivity, consistency, unmeasured confounding sensitivity and triangulation different biases. Key contrasts are target trial (eligibility, strategies, time zero), DAG (confounder, mediator, collider) and assumptions (exchangeability, positivity, consistency). Related points include DAG confounding adjustment and berkson selection bias, which follow from the mechanism described above.",
+   "say": "Causal inference begins estimand and target trial: eligibility, treatment strategies, time zero, follow-up, outcome, intercurrent events. DAGs encode assumptions confounders, mediators, colliders, selection and measurement. Randomisation exchangeability benchmark; observational designs emulate trial, assess positivity, consistency, unmeasured confounding sensitivity and triangulation different biases. Key contrasts are target trial (eligibility, strategies, time zero), DAG (confounder, mediator, collider) and assumptions (exchangeability, positivity, consistency). Related points include DAG confounding adjustment and berkson selection bias, which follow from the mechanism described above.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Target trial",
+      "Eligibility, strategies, time zero"
+     ],
+     [
+      "DAG",
+      "Confounder, mediator, collider"
+     ],
+     [
+      "Assumptions",
+      "Exchangeability, positivity, consistency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Selection bias** arises conditioning participation, hospitalisation, survival, live birth or loss follow-up common effects exposure/outcome. Population source, high response, inverse probability selection/censoring weights, bounds and negative controls assess. Berkson hospital controls and collider stratification can create associations absent causal effect. For revision, compare sources (participation, hospital, survival, dropout) with collider (condition common effect opens path) and mitigate (weights, bounds, source population). This also underpins recall bias mitigation and immortal time bias in clinical and examination practice.",
+   "say": "Selection bias arises conditioning participation, hospitalisation, survival, live birth or loss follow-up common effects exposure/outcome. Population source, high response, inverse probability selection/censoring weights, bounds and negative controls assess. Berkson hospital controls and collider stratification can create associations absent causal effect. For revision, compare sources (participation, hospital, survival, dropout) with collider (condition common effect opens path) and mitigate (weights, bounds, source population). This also underpins recall bias mitigation and immortal time bias in clinical and examination practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Sources",
+      "Participation, hospital, survival, dropout"
+     ],
+     [
+      "Collider",
+      "Condition common effect opens path"
+     ],
+     [
+      "Mitigate",
+      "Weights, bounds, source population"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Information bias** misclassification exposure/outcome differential or non-differential, recall, surveillance, outcome adjudication unblinded. Records, biomarkers, blinded assessment, validation substudies and quantitative bias analysis mitigate. Non-differential binary misclassification often toward null, exceptions correlated errors, polytomous exposure and covariate misclassification residual confounding. The table summarises differential (recall, surveillance, unblinded adjudication), mitigate (records, biomarkers, blinding, validation) and effect (often null, exceptions important) side by side. The same principles explain lead-time length bias screening and propensity unmeasured confounding, so link them when revising this topic.",
+   "say": "Information bias misclassification exposure/outcome differential or non-differential, recall, surveillance, outcome adjudication unblinded. Records, biomarkers, blinded assessment, validation substudies and quantitative bias analysis mitigate. Non-differential binary misclassification often toward null, exceptions correlated errors, polytomous exposure and covariate misclassification residual confounding. The table summarises differential (recall, surveillance, unblinded adjudication), mitigate (records, biomarkers, blinding, validation) and effect (often null, exceptions important) side by side. The same principles explain lead-time length bias screening and propensity unmeasured confounding, so link them when revising this topic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Differential",
+      "Recall, surveillance, unblinded adjudication"
+     ],
+     [
+      "Mitigate",
+      "Records, biomarkers, blinding, validation"
+     ],
+     [
+      "Effect",
+      "Often null, exceptions important"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Time-related biases** immortal time exposure after follow-up, lead-time screening diagnosis, length bias slow cases, prevalent user depletion susceptibles, time-varying confounding affected prior treatment. Align time zero, new-user active comparator, landmark/clone-censor-weight, mortality endpoints screening and g-methods longitudinal treatment strategies. Remember the distinctions between immortal time (survival before prescription credited exposed), screening (lead-time, length, overdiagnosis) and longitudinal (G-formula, marginal structural models). Candidates should also connect this with instrumental variable assumptions and mediation overadjustment when working through scenarios.",
+   "say": "Time-related biases immortal time exposure after follow-up, lead-time screening diagnosis, length bias slow cases, prevalent user depletion susceptibles, time-varying confounding affected prior treatment. Align time zero, new-user active comparator, landmark/clone-censor-weight, mortality endpoints screening and g-methods longitudinal treatment strategies. Remember the distinctions between immortal time (survival before prescription credited exposed), screening (lead-time, length, overdiagnosis) and longitudinal (G-formula, marginal structural models). Candidates should also connect this with instrumental variable assumptions and mediation overadjustment when working through scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Immortal time",
+      "Survival before prescription credited exposed"
+     ],
+     [
+      "Screening",
+      "Lead-time, length, overdiagnosis"
+     ],
+     [
+      "Longitudinal",
+      "G-formula, marginal structural models"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Confounding control** restriction, matching, stratification, regression, propensity weighting/matching, standardisation/g-formula, doubly robust estimators. Balance diagnostics, overlap positivity, model specification and unmeasured confounding sensitivity E-value/negative controls are mandatory. Adjust pre-exposure confounders, not mediators/colliders total effect. Useful anchors here are methods (regression, propensity, standardisation, doubly robust), check (balance, overlap, specification) and sensitivity (E-value, negative controls, triangulation). Further applications include collider stratification bias and negative control residual confounding, both dependent on the distinctions made here.",
+   "say": "Confounding control restriction, matching, stratification, regression, propensity weighting/matching, standardisation/g-formula, doubly robust estimators. Balance diagnostics, overlap positivity, model specification and unmeasured confounding sensitivity E-value/negative controls are mandatory. Adjust pre-exposure confounders, not mediators/colliders total effect. Useful anchors here are methods (regression, propensity, standardisation, doubly robust), check (balance, overlap, specification) and sensitivity (E-value, negative controls, triangulation). Further applications include collider stratification bias and negative control residual confounding, both dependent on the distinctions made here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Methods",
+      "Regression, propensity, standardisation, doubly robust"
+     ],
+     [
+      "Check",
+      "Balance, overlap, specification"
+     ],
+     [
+      "Sensitivity",
+      "E-value, negative controls, triangulation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Quasi-experiments** instrumental variables physician preference, Mendelian randomisation genetic variants, difference-in-differences parallel trends, regression discontinuity threshold continuity, interrupted time series, synthetic control. Each estimates local/complier/policy effect under untestable assumptions; falsification, pre-trends, pleiotropy, manipulation and spillover checks are integral. In short: IV/MR means relevance, independence, exclusion, diD means parallel trends, staggered adoption, and RD means continuity, no manipulation, local effect. This framework also helps interpret ITT estimand noncompliance and healthy vaccinee bias without memorising isolated facts.",
+   "say": "Quasi-experiments instrumental variables physician preference, Mendelian randomisation genetic variants, difference-in-differences parallel trends, regression discontinuity threshold continuity, interrupted time series, synthetic control. Each estimates local/complier/policy effect under untestable assumptions; falsification, pre-trends, pleiotropy, manipulation and spillover checks are integral. In short: IV/MR means relevance, independence, exclusion, diD means parallel trends, staggered adoption, and RD means continuity, no manipulation, local effect. This framework also helps interpret ITT estimand noncompliance and healthy vaccinee bias without memorising isolated facts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "IV/MR",
+      "Relevance, independence, exclusion"
+     ],
+     [
+      "DiD",
+      "Parallel trends, staggered adoption"
+     ],
+     [
+      "RD",
+      "Continuity, no manipulation, local effect"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Effect measures/estimands** risk difference/ratio, odds ratio rare outcome, hazard ratio non-collapsible/time-varying selection, cumulative incidence competing risks, ITT assignment versus per-protocol/complier adherence. Absolute effects, baseline risk, interaction scale and intercurrent events determine clinical/policy interpretation beyond p values. The pattern to retain is absolute (risk difference, NNT baseline dependent), relative (RR, OR rare, HR caution) and estimand (ITT, per-protocol, complier, treatment policy). When applying this at the bedside, keep mendelian randomisation pleiotropy and difference in differences parallel trends in mind alongside the main pattern.",
+   "say": "Effect measures/estimands risk difference/ratio, odds ratio rare outcome, hazard ratio non-collapsible/time-varying selection, cumulative incidence competing risks, ITT assignment versus per-protocol/complier adherence. Absolute effects, baseline risk, interaction scale and intercurrent events determine clinical/policy interpretation beyond p values. The pattern to retain is absolute (risk difference, NNT baseline dependent), relative (RR, OR rare, HR caution) and estimand (ITT, per-protocol, complier, treatment policy). When applying this at the bedside, keep mendelian randomisation pleiotropy and difference in differences parallel trends in mind alongside the main pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Absolute",
+      "Risk difference, NNT baseline dependent"
+     ],
+     [
+      "Relative",
+      "RR, OR rare, HR caution"
+     ],
+     [
+      "Estimand",
+      "ITT, per-protocol, complier, treatment policy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Reporting causal studies** pre-register protocol/analysis, DAG, eligibility/time zero, missing data, balance, positivity, sensitivity, negative controls, subgroup interaction and code/data availability. Table 2 fallacy, subgroup significance fallacy and prediction AUC causal claims are avoided; conclusions calibrated assumption strength and triangulation. Examination answers should separate protocol (estimand, DAG, analysis pre-specified), diagnostics (balance, overlap, missing, sensitivity) and interpret (assumptions, absolute effect, uncertainty). The reasoning extends to regression discontinuity manipulation and E-value interpretation, which are common variations on this theme.",
+   "say": "Reporting causal studies pre-register protocol/analysis, DAG, eligibility/time zero, missing data, balance, positivity, sensitivity, negative controls, subgroup interaction and code/data availability. Table 2 fallacy, subgroup significance fallacy and prediction AUC causal claims are avoided; conclusions calibrated assumption strength and triangulation. Examination answers should separate protocol (estimand, DAG, analysis pre-specified), diagnostics (balance, overlap, missing, sensitivity) and interpret (assumptions, absolute effect, uncertainty). The reasoning extends to regression discontinuity manipulation and E-value interpretation, which are common variations on this theme.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Protocol",
+      "Estimand, DAG, analysis pre-specified"
+     ],
+     [
+      "Diagnostics",
+      "Balance, overlap, missing, sensitivity"
+     ],
+     [
+      "Interpret",
+      "Assumptions, absolute effect, uncertainty"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Hern\u00e1n MA, Robins JM. Causal Inference: What If",
+  "Rothman KJ. Modern Epidemiology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
