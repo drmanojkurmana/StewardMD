@@ -1,0 +1,181 @@
+{
+  "id": "supracondylar_humerus_fracture",
+  "name": "Supracondylar fracture of the humerus",
+  "hyTerms": [
+    "Pulse, circulation and nerve examination",
+    "Radiograph, front and true side view",
+    "Anterior humeral line",
+    "Oblique views or other imaging",
+    "Other elbow fracture",
+    "Elbow dislocation",
+    "Splint in the position found and call orthopaedics early",
+    "Splint and close follow-up",
+    "Operation to reduce and fix",
+    "Admit and watch the circulation and nerves"
+  ],
+  "aliases": [
+    "distal humeral fracture",
+    "elbow fracture in a child"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Trauma",
+  "specialty": "Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Campagne D. Distal humeral fractures. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Common elbow fracture of children aged 3 to 11, after a fall on an outstretched hand",
+      "The brachial artery and the median or radial nerve are at risk",
+      "Check pulses against the other arm and test the nerves in every patient",
+      "The fracture line may not show: a posterior fat pad or a large anterior one (sail sign) means treat as a fracture",
+      "Missed compartment syndrome leads to Volkmann contracture"
+    ],
+    "pathophysiology": "The thin bone just above the elbow breaks when the straight elbow is forced back. The lower piece usually moves backwards.",
+    "additionalDifferentials": [
+      "Other elbow fracture",
+      "Elbow dislocation"
+    ],
+    "additionalInvestigations": [
+      "Pulse, circulation and nerve examination: Compare pulses with the other arm",
+      "Radiograph, front and true side view: Posterior fat pad is always abnormal",
+      "Anterior humeral line: Should cross the middle of the capitellum",
+      "Oblique views or other imaging: If still unclear"
+    ],
+    "redFlags": [
+      "Weak or absent pulse",
+      "Compartment syndrome of the forearm",
+      "Bruising on the front of the forearm: artery injury"
+    ],
+    "prognosis": "Artery and nerve injury and stiffness are long-term risks, so most children are watched in hospital.",
+    "pitfalls": [
+      "Trying to straighten a displaced fracture without an orthopaedic surgeon",
+      "Passing a film as normal when the posterior fat pad shows"
+    ],
+    "management": [
+      "Splint in the position found and call orthopaedics early: Every displaced fracture",
+      "Splint and close follow-up: Undisplaced or hidden fracture",
+      "Operation to reduce and fix: Often needed if displaced",
+      "Admit and watch the circulation and nerves: Most patients"
+    ],
+    "references": [
+      "Campagne D. Distal humeral fractures. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/injuries-poisoning/fractures/distal-humeral-fractures"
+    ],
+    "crossLinks": [
+      "volkmann_contracture",
+      "nursemaids_elbow"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Campagne D. Distal humeral fractures. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/fractures/distal-humeral-fractures"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "supracondylar_humerus_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Pulse, circulation and nerve examination",
+          "cells": [
+            {
+              "text": "Compare pulses with the other arm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiograph, front and true side view",
+          "cells": [
+            {
+              "text": "Posterior fat pad is always abnormal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anterior humeral line",
+          "cells": [
+            {
+              "text": "Should cross the middle of the capitellum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oblique views or other imaging",
+          "cells": [
+            {
+              "text": "If still unclear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "supracondylar_humerus_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Splint in the position found and call orthopaedics early",
+          "cells": [
+            {
+              "text": "Every displaced fracture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Splint and close follow-up",
+          "cells": [
+            {
+              "text": "Undisplaced or hidden fracture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Operation to reduce and fix",
+          "cells": [
+            {
+              "text": "Often needed if displaced"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Admit and watch the circulation and nerves",
+          "cells": [
+            {
+              "text": "Most patients"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

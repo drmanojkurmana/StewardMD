@@ -1,0 +1,167 @@
+{
+  "id": "paederus_dermatitis",
+  "name": "Paederus dermatitis (rove beetle burn)",
+  "hyTerms": [
+    "Clinical examination",
+    "Shingles",
+    "Herpes simplex",
+    "Contact dermatitis or plant and sun burn",
+    "Chemical burn or scald",
+    "Bullous impetigo",
+    "Wash at once with soap and water",
+    "Cold wet compress and steroid cream",
+    "Calamine",
+    "Antibiotic",
+    "Prevention"
+  ],
+  "aliases": [
+    "rove beetle dermatitis",
+    "Nairobi fly",
+    "spider lick",
+    "night burn",
+    "blister beetle rash"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ghani M, Oakley A. Paederus dermatitis. DermNet, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Streaky, burning red rash with blisters after a small beetle is crushed on the skin",
+      "Appears 24 to 48 hours later, so the beetle is often not remembered",
+      "Worst in warm rainy weather, when beetles fly to lights at night",
+      "Mirror-image patches where skin folds touch are a strong clue",
+      "The eye and genitals can be burned by toxin carried on the fingers"
+    ],
+    "pathophysiology": "The beetle's body fluid holds paederin, a toxin made by bacteria living in it. It breaks the links between skin cells and stops them making protein.",
+    "additionalDifferentials": [
+      "Shingles",
+      "Herpes simplex",
+      "Contact dermatitis or plant and sun burn",
+      "Chemical burn or scald",
+      "Bullous impetigo"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Exposed skin, streaks and other people with the same rash"
+    ],
+    "redFlags": [
+      "Eye pain or swelling",
+      "Pus or spreading redness: infection"
+    ],
+    "prognosis": "Heals over a few weeks. Dark marks may last for months.",
+    "pitfalls": [
+      "Mistaking it for shingles or herpes",
+      "Crushing the beetle while brushing it off"
+    ],
+    "management": [
+      "Wash at once with soap and water: All skin the beetle touched",
+      "Cold wet compress and steroid cream: Settles the burning and redness",
+      "Calamine: Soothes",
+      "Antibiotic: Only if infected",
+      "Prevention: Bed nets, screens, lights off at night; take a beetle off without crushing it"
+    ],
+    "references": [
+      "Ghani M, Oakley A. Paederus dermatitis. DermNet, 2019. https://dermnetnz.org/topics/paederus-dermatitis"
+    ],
+    "crossLinks": [
+      "varicella_zoster",
+      "contact_dermatitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ghani M, Oakley A. Paederus dermatitis. DermNet, 2019",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/paederus-dermatitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "paederus_dermatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Exposed skin, streaks and other people with the same rash"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paederus_dermatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wash at once with soap and water",
+          "cells": [
+            {
+              "text": "All skin the beetle touched"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cold wet compress and steroid cream",
+          "cells": [
+            {
+              "text": "Settles the burning and redness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calamine",
+          "cells": [
+            {
+              "text": "Soothes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Only if infected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Bed nets, screens, lights off at night; take a beetle off without crushing it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

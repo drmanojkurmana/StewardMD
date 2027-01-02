@@ -1,0 +1,191 @@
+{
+  "id": "subclinical_hypothyroidism",
+  "name": "Subclinical hypothyroidism",
+  "hyTerms": [
+    "Repeat TSH and free T4",
+    "Thyroid peroxidase antibodies",
+    "Medicine and illness review",
+    "Overt hypothyroidism",
+    "Recovery from another illness",
+    "Medicine effect",
+    "Watch and repeat",
+    "Consider levothyroxine",
+    "In pregnancy",
+    "Explain the result"
+  ],
+  "aliases": [
+    "raised TSH with normal T4",
+    "borderline thyroid",
+    "mild thyroid failure"
+  ],
+  "class": "non_infective",
+  "system": "Endocrine / Metabolic",
+  "specialty": "Endocrinology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Wilson SA, Stem LA, Bruehlman RD. Hypothyroidism: diagnosis and treatment. American Family Physician, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Raised TSH with a normal free T4",
+      "Found in about 4 percent of adults, more often after 65",
+      "It often goes away: over half of people over 55 with TSH between 5 and 10 return to normal",
+      "Most people with TSH below 10 get no benefit from tablets",
+      "Repeat the test before starting treatment"
+    ],
+    "pathophysiology": "The pituitary makes more TSH to keep thyroid hormone normal. Thyroid antibodies make later failure more likely.",
+    "additionalDifferentials": [
+      "Overt hypothyroidism: Low free T4",
+      "Recovery from another illness",
+      "Medicine effect"
+    ],
+    "additionalInvestigations": [
+      "Repeat TSH and free T4: In 6 to 12 months",
+      "Thyroid peroxidase antibodies: Predict who progresses",
+      "Medicine and illness review: Look for a passing cause"
+    ],
+    "redFlags": [
+      "TSH above 10 mIU/L",
+      "Pregnancy or planning pregnancy: specialist advice"
+    ],
+    "prognosis": "About 5 to 6 percent a year go on to overt hypothyroidism when TSH is above 6.",
+    "pitfalls": [
+      "Starting tablets on a single raised TSH",
+      "Treating older people with TSH below 10, which was linked with higher mortality in one study"
+    ],
+    "management": [
+      "Watch and repeat: Most people with TSH below 10",
+      "Consider levothyroxine: TSH above 10, or positive antibodies",
+      "In pregnancy: Benefit unclear; decide with a specialist",
+      "Explain the result: Pooled trials showed no better quality of life or symptoms, though one trial in middle-aged adults found less tiredness"
+    ],
+    "references": [
+      "Wilson SA, Stem LA, Bruehlman RD. Hypothyroidism: diagnosis and treatment. American Family Physician, 2021. https://www.aafp.org/afp/2021/0515/p605"
+    ],
+    "crossLinks": [
+      "hypothyroidism"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Wilson SA, Stem LA, Bruehlman RD. Hypothyroidism: diagnosis and treatment. American Family Physician, 2021",
+      "kind": "web",
+      "url": "https://www.aafp.org/afp/2021/0515/p605"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "subclinical_hypothyroidism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Repeat TSH and free T4",
+          "cells": [
+            {
+              "text": "In 6 to 12 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid peroxidase antibodies",
+          "cells": [
+            {
+              "text": "Predict who progresses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine and illness review",
+          "cells": [
+            {
+              "text": "Look for a passing cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "subclinical_hypothyroidism-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Overt hypothyroidism",
+          "cells": [
+            {
+              "text": "Low free T4"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "subclinical_hypothyroidism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch and repeat",
+          "cells": [
+            {
+              "text": "Most people with TSH below 10"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Consider levothyroxine",
+          "cells": [
+            {
+              "text": "TSH above 10, or positive antibodies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "In pregnancy",
+          "cells": [
+            {
+              "text": "Benefit unclear; decide with a specialist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Explain the result",
+          "cells": [
+            {
+              "text": "Pooled trials showed no better quality of life or symptoms, though one trial in middle-aged adults found less tiredness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "herpetic_whitlow",
+  "name": "Herpetic whitlow",
+  "hyTerms": [
+    "Clinical examination",
+    "Felon",
+    "Paronychia",
+    "Coxsackie virus infection",
+    "Cover open blisters",
+    "Aciclovir cream",
+    "Oral aciclovir at the first sign"
+  ],
+  "aliases": [
+    "herpes of the finger",
+    "HSV finger infection"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infection",
+  "specialty": "General Medicine / Hand Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Steinberg DR. Herpetic whitlow. Merck Manual Professional, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very painful red, swollen fingertip with small blisters that come 2 to 3 days after the pain",
+      "Caused by herpes simplex virus",
+      "The pulp stays soft, unlike a pus-filled felon",
+      "Do not cut it open",
+      "It clears by itself but can return"
+    ],
+    "pathophysiology": "Herpes simplex virus infects the soft tissue of the fingertip.",
+    "additionalDifferentials": [
+      "Felon: Tense pulp",
+      "Paronychia",
+      "Coxsackie virus infection"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Blisters and a soft pulp"
+    ],
+    "redFlags": [
+      "Tense pulp: think of a felon, which needs drainage",
+      "Open or draining blisters: infectious"
+    ],
+    "prognosis": "Clears by itself, but may come back.",
+    "pitfalls": [
+      "Cutting it open as an abscess",
+      "Leaving it uncovered, which spreads the virus"
+    ],
+    "management": [
+      "Cover open blisters: Stops spread",
+      "Aciclovir cream: May shorten a first attack",
+      "Oral aciclovir at the first sign: May stop a repeat attack"
+    ],
+    "references": [
+      "Steinberg DR. Herpetic whitlow. Merck Manual Professional, 2024. https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/hand-disorders/herpetic-whitlow"
+    ],
+    "crossLinks": [
+      "herpes_simplex",
+      "hand_infections"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Steinberg DR. Herpetic whitlow. Merck Manual Professional, 2024",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/hand-disorders/herpetic-whitlow"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "herpetic_whitlow-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Blisters and a soft pulp"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "herpetic_whitlow-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Felon",
+          "cells": [
+            {
+              "text": "Tense pulp"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "herpetic_whitlow-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cover open blisters",
+          "cells": [
+            {
+              "text": "Stops spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aciclovir cream",
+          "cells": [
+            {
+              "text": "May shorten a first attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral aciclovir at the first sign",
+          "cells": [
+            {
+              "text": "May stop a repeat attack"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

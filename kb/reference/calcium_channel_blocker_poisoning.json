@@ -1,0 +1,215 @@
+{
+  "id": "calcium_channel_blocker_poisoning",
+  "name": "Calcium channel blocker poisoning",
+  "hyTerms": [
+    "ECG and continuous monitoring",
+    "Glucose",
+    "Echocardiogram",
+    "Blood gas, lactate, potassium, calcium and kidney function",
+    "Paracetamol level",
+    "Beta-blocker overdose",
+    "Septic or cardiogenic shock from another cause",
+    "Activated charcoal or bowel washout",
+    "Fluids, then vasopressor by type of shock",
+    "Calcium into a vein",
+    "High-dose insulin with glucose",
+    "Lipid emulsion, methylene blue or ECMO",
+    "Dialysis"
+  ],
+  "aliases": [
+    "amlodipine overdose",
+    "verapamil overdose",
+    "diltiazem overdose",
+    "CCB overdose"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Alshaya OA, et al. Calcium channel blocker toxicity: a practical approach. Journal of Multidisciplinary Healthcare, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Low blood pressure with a slow pulse and high glucose after an overdose",
+      "Verapamil and diltiazem hit the heart and are the most dangerous",
+      "Amlodipine and nifedipine widen vessels: the pulse may be fast at first",
+      "Slow-release tablets can take up to 16 hours to cause harm",
+      "High-dose insulin with glucose is a central treatment"
+    ],
+    "pathophysiology": "Blocked calcium channels weaken the heartbeat, slow the pulse and relax arteries. Insulin release also falls, so glucose rises.",
+    "additionalDifferentials": [
+      "Beta-blocker overdose",
+      "Septic or cardiogenic shock from another cause"
+    ],
+    "additionalInvestigations": [
+      "ECG and continuous monitoring: Slow rhythm or heart block",
+      "Glucose: High values match severity",
+      "Echocardiogram: Weak pump or wide vessels",
+      "Blood gas, lactate, potassium, calcium and kidney function: Repeat",
+      "Paracetamol level: Mixed overdose"
+    ],
+    "redFlags": [
+      "Falling blood pressure or heart block",
+      "Drowsiness",
+      "Any slow-release tablet"
+    ],
+    "prognosis": "Can be fatal. In Danish data about 2 percent died within 30 days.",
+    "pitfalls": [
+      "Sending home someone who looks well after slow-release tablets",
+      "Relying on atropine or glucagon"
+    ],
+    "management": [
+      "Activated charcoal or bowel washout: Early, if stable with a safe airway; washout for slow-release tablets",
+      "Fluids, then vasopressor by type of shock: Watch for lung oedema",
+      "Calcium into a vein: Short-lived help",
+      "High-dose insulin with glucose: Central treatment, in intensive care",
+      "Lipid emulsion, methylene blue or ECMO: Shock that does not respond",
+      "Dialysis: Does not help"
+    ],
+    "references": [
+      "Alshaya OA, et al. Calcium channel blocker toxicity: a practical approach. Journal of Multidisciplinary Healthcare, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9440664/"
+    ],
+    "crossLinks": [
+      "beta_blocker_overdose"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Alshaya OA, et al. Calcium channel blocker toxicity: a practical approach. Journal of Multidisciplinary Healthcare, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440664/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "calcium_channel_blocker_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ECG and continuous monitoring",
+          "cells": [
+            {
+              "text": "Slow rhythm or heart block"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose",
+          "cells": [
+            {
+              "text": "High values match severity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Weak pump or wide vessels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood gas, lactate, potassium, calcium and kidney function",
+          "cells": [
+            {
+              "text": "Repeat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Paracetamol level",
+          "cells": [
+            {
+              "text": "Mixed overdose"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "calcium_channel_blocker_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Activated charcoal or bowel washout",
+          "cells": [
+            {
+              "text": "Early, if stable with a safe airway; washout for slow-release tablets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids, then vasopressor by type of shock",
+          "cells": [
+            {
+              "text": "Watch for lung oedema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium into a vein",
+          "cells": [
+            {
+              "text": "Short-lived help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-dose insulin with glucose",
+          "cells": [
+            {
+              "text": "Central treatment, in intensive care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lipid emulsion, methylene blue or ECMO",
+          "cells": [
+            {
+              "text": "Shock that does not respond"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dialysis",
+          "cells": [
+            {
+              "text": "Does not help"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

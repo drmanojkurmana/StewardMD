@@ -1,0 +1,204 @@
+{
+  "id": "stillbirth",
+  "name": "Stillbirth (intrauterine fetal death)",
+  "hyTerms": [
+    "Syphilis and other infection tests",
+    "Antiphospholipid antibodies",
+    "Chromosome and gene tests",
+    "Placental abruption",
+    "Pre-eclampsia",
+    "Infection in the womb",
+    "Emotional support",
+    "Birth by induction with medicine",
+    "Dilation and evacuation",
+    "Blood products",
+    "Talk about the next pregnancy"
+  ],
+  "aliases": [
+    "intrauterine fetal death",
+    "IUFD",
+    "fetal demise"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dulay AT. Stillbirth. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Death of the baby before birth: after 28 weeks by the WHO definition, and from 20 weeks in the United States",
+      "Nearly 2 million happen each year worldwide",
+      "Placental problems, high blood pressure, diabetes, infection and malformation are leading causes",
+      "Often no cause is found even after full tests",
+      "Parents need time, kindness and clear information"
+    ],
+    "pathophysiology": "The baby dies because the placenta or cord fails, the mother is ill, or the baby has an infection, malformation or gene problem.",
+    "additionalDifferentials": [
+      "Placental abruption",
+      "Pre-eclampsia",
+      "Infection in the womb"
+    ],
+    "additionalInvestigations": [
+      "Examination of baby and placenta, with autopsy if parents agree: Looks for the cause",
+      "Mother's blood count, Kleihauer test, HbA1c and thyroid function: Bleeding from baby to mother, diabetes and thyroid disease",
+      "Syphilis and other infection tests: Treatable causes",
+      "Antiphospholipid antibodies: Clotting disorder",
+      "Chromosome and gene tests: Cause and advice for the next pregnancy"
+    ],
+    "redFlags": [
+      "Clotting failure if the baby is retained for weeks",
+      "Infection in the womb",
+      "Severe grief"
+    ],
+    "prognosis": "Risk is higher in the next pregnancy and depends on the cause.",
+    "pitfalls": [
+      "Leaving out emotional support",
+      "Not offering examination of the baby and placenta"
+    ],
+    "management": [
+      "Emotional support: Counselling if needed",
+      "Birth by induction with medicine: One way to empty the womb",
+      "Dilation and evacuation: Surgical choice",
+      "Blood products: Clotting failure",
+      "Talk about the next pregnancy: Risks depend on the cause"
+    ],
+    "references": [
+      "Dulay AT. Stillbirth. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/gynecology-and-obstetrics/antenatal-complications/stillbirth"
+    ],
+    "crossLinks": [
+      "placental_abruption",
+      "gestational_diabetes_mellitus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dulay AT. Stillbirth. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/antenatal-complications/stillbirth"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "stillbirth-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of baby and placenta, with autopsy if parents agree",
+          "cells": [
+            {
+              "text": "Looks for the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mother's blood count, Kleihauer test, HbA1c and thyroid function",
+          "cells": [
+            {
+              "text": "Bleeding from baby to mother, diabetes and thyroid disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Syphilis and other infection tests",
+          "cells": [
+            {
+              "text": "Treatable causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiphospholipid antibodies",
+          "cells": [
+            {
+              "text": "Clotting disorder"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome and gene tests",
+          "cells": [
+            {
+              "text": "Cause and advice for the next pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stillbirth-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emotional support",
+          "cells": [
+            {
+              "text": "Counselling if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Birth by induction with medicine",
+          "cells": [
+            {
+              "text": "One way to empty the womb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dilation and evacuation",
+          "cells": [
+            {
+              "text": "Surgical choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood products",
+          "cells": [
+            {
+              "text": "Clotting failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Talk about the next pregnancy",
+          "cells": [
+            {
+              "text": "Risks depend on the cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "idiopathic_toe_walking",
+  "name": "Idiopathic toe walking",
+  "hyTerms": [
+    "History and examination",
+    "Ankle bend",
+    "Cerebral palsy",
+    "Muscular dystrophy",
+    "Autism spectrum disorder",
+    "Congenital clubfoot",
+    "Watch and explain",
+    "Calf stretches, footwear or splints",
+    "Plaster casts in series",
+    "Tendon lengthening surgery"
+  ],
+  "aliases": [
+    "habitual toe walking",
+    "tip-toe walking in children"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Orthopaedics",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Caserta AJ, et al. Interventions for idiopathic toe walking. Cochrane Database of Systematic Reviews, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A healthy child who goes on walking on the toes with no cause found",
+      "Affects about 5 percent of children, more boys",
+      "It is a diagnosis made by excluding other causes",
+      "Cerebral palsy, muscular dystrophy and autism must be looked for",
+      "Many children improve by themselves"
+    ],
+    "pathophysiology": "The cause is unknown. Inheritance has been suggested. Calf muscles are often tight.",
+    "additionalDifferentials": [
+      "Cerebral palsy",
+      "Muscular dystrophy",
+      "Autism spectrum disorder",
+      "Congenital clubfoot"
+    ],
+    "additionalInvestigations": [
+      "History and examination: To exclude nerve, muscle and developmental causes",
+      "Ankle bend: Shows calf tightness"
+    ],
+    "redFlags": [
+      "Any sign of a nerve or muscle disorder",
+      "Delay in language or learning",
+      "Ankle that will not bend up"
+    ],
+    "prognosis": "Many improve without treatment. Long-term effects of leaving it are not clear.",
+    "pitfalls": [
+      "Calling it a habit without an examination",
+      "Promising that casts or botulinum toxin will cure it"
+    ],
+    "management": [
+      "Watch and explain: Most young children",
+      "Calf stretches, footwear or splints: If tight",
+      "Plaster casts in series: Tight calf; whether botulinum toxin adds anything is uncertain",
+      "Tendon lengthening surgery: Older child with a fixed tight calf"
+    ],
+    "references": [
+      "Caserta AJ, et al. Interventions for idiopathic toe walking. Cochrane Database of Systematic Reviews, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6778693/"
+    ],
+    "crossLinks": [
+      "cerebral_palsy",
+      "autism_spectrum_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Caserta AJ, et al. Interventions for idiopathic toe walking. Cochrane Database of Systematic Reviews, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6778693/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "idiopathic_toe_walking-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and examination",
+          "cells": [
+            {
+              "text": "To exclude nerve, muscle and developmental causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ankle bend",
+          "cells": [
+            {
+              "text": "Shows calf tightness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "idiopathic_toe_walking-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch and explain",
+          "cells": [
+            {
+              "text": "Most young children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calf stretches, footwear or splints",
+          "cells": [
+            {
+              "text": "If tight"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plaster casts in series",
+          "cells": [
+            {
+              "text": "Tight calf; whether botulinum toxin adds anything is uncertain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tendon lengthening surgery",
+          "cells": [
+            {
+              "text": "Older child with a fixed tight calf"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

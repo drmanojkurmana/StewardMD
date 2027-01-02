@@ -1,0 +1,214 @@
+{
+  "id": "retinal_migraine",
+  "name": "Retinal migraine",
+  "hyTerms": [
+    "Detailed history and a drawing of the visual loss",
+    "Eye examination with fields and OCT",
+    "Carotid ultrasound",
+    "Blood markers of inflammation",
+    "Amaurosis fugax",
+    "Migraine with aura",
+    "Giant cell arteritis",
+    "Retinal artery or vein blockage",
+    "Papilloedema",
+    "Treat as transient visual loss until proved otherwise",
+    "Watch only",
+    "Migraine medicines"
+  ],
+  "aliases": [
+    "ocular migraine",
+    "monocular migraine aura"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Ophthalmology",
+  "specialty": "Neurology / Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chong YJ, et al. Current perspective on retinal migraine. Vision, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated, fully reversible loss of vision or flashes in one eye, with migraine",
+      "Very rare, so it is a diagnosis made only after other causes are excluded",
+      "Most visual aura is in both eyes, even when the person says one",
+      "Ask the person to draw what is missing during an attack, one eye at a time",
+      "Exclude a carotid clot and giant cell arteritis first"
+    ],
+    "pathophysiology": "The cause is disputed. Spasm of the retinal or eye artery and a wave of depressed nerve activity have both been suggested.",
+    "additionalDifferentials": [
+      "Amaurosis fugax: Brief loss of sight from a clot or poor flow",
+      "Migraine with aura: Both eyes, though people often blame one",
+      "Giant cell arteritis: Raised inflammation markers",
+      "Retinal artery or vein blockage",
+      "Papilloedema"
+    ],
+    "additionalInvestigations": [
+      "Detailed history and a drawing of the visual loss: One eye or one side of both",
+      "Eye examination with fields and OCT: Exclude retinal disease",
+      "Carotid ultrasound: Narrowing or clot",
+      "Blood markers of inflammation: Giant cell arteritis"
+    ],
+    "redFlags": [
+      "First attack",
+      "Vision that does not come back within an hour",
+      "Suspected giant cell arteritis"
+    ],
+    "prognosis": "Attacks usually pass fully, but lasting visual loss has been reported in some series.",
+    "pitfalls": [
+      "Calling it migraine before other causes are excluded",
+      "Taking loss on one side of both eyes for loss in one eye"
+    ],
+    "management": [
+      "Treat as transient visual loss until proved otherwise: First attack",
+      "Watch only: Enough for some people",
+      "Migraine medicines: Evidence is limited to case reports"
+    ],
+    "references": [
+      "Chong YJ, et al. Current perspective on retinal migraine. Vision, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8396291/"
+    ],
+    "crossLinks": [
+      "amaurosis_fugax",
+      "migraine"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chong YJ, et al. Current perspective on retinal migraine. Vision, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8396291/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "retinal_migraine-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Detailed history and a drawing of the visual loss",
+          "cells": [
+            {
+              "text": "One eye or one side of both"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination with fields and OCT",
+          "cells": [
+            {
+              "text": "Exclude retinal disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carotid ultrasound",
+          "cells": [
+            {
+              "text": "Narrowing or clot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood markers of inflammation",
+          "cells": [
+            {
+              "text": "Giant cell arteritis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "retinal_migraine-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Amaurosis fugax",
+          "cells": [
+            {
+              "text": "Brief loss of sight from a clot or poor flow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Migraine with aura",
+          "cells": [
+            {
+              "text": "Both eyes, though people often blame one"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Giant cell arteritis",
+          "cells": [
+            {
+              "text": "Raised inflammation markers"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "retinal_migraine-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat as transient visual loss until proved otherwise",
+          "cells": [
+            {
+              "text": "First attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch only",
+          "cells": [
+            {
+              "text": "Enough for some people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Migraine medicines",
+          "cells": [
+            {
+              "text": "Evidence is limited to case reports"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

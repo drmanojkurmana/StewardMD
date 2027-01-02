@@ -1,0 +1,257 @@
+{
+  "id": "solitary_pulmonary_nodule",
+  "name": "Solitary pulmonary nodule",
+  "hyTerms": [
+    "Old chest films",
+    "Thin-slice CT",
+    "Risk of cancer",
+    "PET-CT",
+    "Biopsy or removal",
+    "Granuloma from TB or fungus",
+    "Hamartoma",
+    "Primary lung cancer",
+    "Secondary from breast, bowel or kidney",
+    "Arteriovenous malformation",
+    "Under 8 mm",
+    "8 mm or more, chance of cancer under 5 percent",
+    "8 mm or more, chance 5 to 65 percent",
+    "8 mm or more, chance over 65 percent"
+  ],
+  "aliases": [
+    "lung nodule",
+    "coin lesion",
+    "pulmonary nodule"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory",
+  "specialty": "Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kikano GE, Fabien A, Schilz R. Evaluation of the solitary pulmonary nodule. American Family Physician, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "One round shadow up to 3 cm, surrounded by lung, usually found by chance",
+      "Anything larger is a mass and is treated as cancer until proved otherwise",
+      "Old infection such as TB explains about 80 percent of the harmless ones",
+      "Size matters most: about 1 percent of nodules of 2 to 5 mm are cancer, against about 80 percent of those over 20 mm",
+      "Compare with old films first"
+    ],
+    "pathophysiology": "May be an infectious granuloma, a hamartoma, a primary lung cancer or a secondary from another cancer.",
+    "additionalDifferentials": [
+      "Granuloma from TB or fungus: Central or concentric calcium",
+      "Hamartoma",
+      "Primary lung cancer: Spiky edge, upper lobe",
+      "Secondary from breast, bowel or kidney",
+      "Arteriovenous malformation: Rare"
+    ],
+    "additionalInvestigations": [
+      "Old chest films: No growth over 2 years favours a harmless nodule if it is solid",
+      "Thin-slice CT: Edge, density and calcium",
+      "Risk of cancer: Age, smoking, past cancer, size, spiky edge and upper lobe",
+      "PET-CT: Solid nodules of 8 mm or more with intermediate risk",
+      "Biopsy or removal: High risk, growing, or PET positive"
+    ],
+    "redFlags": [
+      "Growth on repeat scan",
+      "Spiky edge or over 20 mm",
+      "Past cancer"
+    ],
+    "prognosis": "Depends on the cause. A solid nodule that stays the same size for two years is probably harmless.",
+    "pitfalls": [
+      "Stopping follow-up of a ground-glass nodule at 2 years",
+      "Biopsy of every tiny nodule"
+    ],
+    "management": [
+      "Under 8 mm: Repeat CT at planned intervals",
+      "8 mm or more, chance of cancer under 5 percent: Repeat CT",
+      "8 mm or more, chance 5 to 65 percent: PET-CT, then biopsy or removal if positive",
+      "8 mm or more, chance over 65 percent: Surgical removal",
+      "Ground-glass nodule over 5 mm: CT at 3 months, then by size and any solid part",
+      "Check current local guidance: Cut-offs have been revised since this 2015 review"
+    ],
+    "references": [
+      "Kikano GE, Fabien A, Schilz R. Evaluation of the solitary pulmonary nodule. American Family Physician, 2015. https://aafp.org/afp/2015/1215/p1084.html"
+    ],
+    "crossLinks": [
+      "neoplasms_of_the_lung",
+      "PULMONARY_TB"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kikano GE, Fabien A, Schilz R. Evaluation of the solitary pulmonary nodule. American Family Physician, 2015",
+      "kind": "web",
+      "url": "https://aafp.org/afp/2015/1215/p1084.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "solitary_pulmonary_nodule-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Old chest films",
+          "cells": [
+            {
+              "text": "No growth over 2 years favours a harmless nodule if it is solid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thin-slice CT",
+          "cells": [
+            {
+              "text": "Edge, density and calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Risk of cancer",
+          "cells": [
+            {
+              "text": "Age, smoking, past cancer, size, spiky edge and upper lobe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PET-CT",
+          "cells": [
+            {
+              "text": "Solid nodules of 8 mm or more with intermediate risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or removal",
+          "cells": [
+            {
+              "text": "High risk, growing, or PET positive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "solitary_pulmonary_nodule-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Granuloma from TB or fungus",
+          "cells": [
+            {
+              "text": "Central or concentric calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Primary lung cancer",
+          "cells": [
+            {
+              "text": "Spiky edge, upper lobe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Arteriovenous malformation",
+          "cells": [
+            {
+              "text": "Rare"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "solitary_pulmonary_nodule-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Under 8 mm",
+          "cells": [
+            {
+              "text": "Repeat CT at planned intervals"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "8 mm or more, chance of cancer under 5 percent",
+          "cells": [
+            {
+              "text": "Repeat CT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "8 mm or more, chance 5 to 65 percent",
+          "cells": [
+            {
+              "text": "PET-CT, then biopsy or removal if positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "8 mm or more, chance over 65 percent",
+          "cells": [
+            {
+              "text": "Surgical removal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ground-glass nodule over 5 mm",
+          "cells": [
+            {
+              "text": "CT at 3 months, then by size and any solid part"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check current local guidance",
+          "cells": [
+            {
+              "text": "Cut-offs have been revised since this 2015 review"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

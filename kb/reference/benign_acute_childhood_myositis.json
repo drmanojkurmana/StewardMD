@@ -1,0 +1,200 @@
+{
+  "id": "benign_acute_childhood_myositis",
+  "name": "Benign acute childhood myositis (viral myositis)",
+  "hyTerms": [
+    "Examination",
+    "Creatine kinase",
+    "Urine output",
+    "Influenza test",
+    "Rhabdomyolysis",
+    "Polyneuropathy, such as Guillain-Barre syndrome",
+    "Fluids, rest and simple pain relief",
+    "Watch urine output",
+    "Oseltamivir"
+  ],
+  "aliases": [
+    "viral myositis",
+    "influenza myositis",
+    "acute calf pain in children"
+  ],
+  "class": "infective",
+  "system": "Paediatrics / Infection",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Majava E, Renko M, Kuitunen I. Benign acute childhood myositis. European Journal of Pediatrics, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "School-age child, more often a boy, who suddenly refuses to walk because both calves hurt, a few days into flu",
+      "Influenza B is the commonest cause",
+      "Creatine kinase is high",
+      "Recovers in about a week without treatment",
+      "Serious problems such as kidney failure are very rare"
+    ],
+    "pathophysiology": "The mechanism is unclear. It follows a viral infection, mostly influenza B, then influenza A.",
+    "additionalDifferentials": [
+      "Rhabdomyolysis: Muscle breakdown that can harm the kidney",
+      "Polyneuropathy, such as Guillain-Barre syndrome: True weakness"
+    ],
+    "additionalInvestigations": [
+      "Examination: Painful calves on both sides",
+      "Creatine kinase: High",
+      "Urine output: Followed while the child recovers",
+      "Influenza test: Many children are positive"
+    ],
+    "redFlags": [
+      "Little urine",
+      "True weakness",
+      "No better after a week, or repeated attacks"
+    ],
+    "prognosis": "Excellent. Most walk normally within a week, and recurrence is rare.",
+    "pitfalls": [
+      "Large numbers of tests in a typical case",
+      "Missing rhabdomyolysis"
+    ],
+    "management": [
+      "Fluids, rest and simple pain relief: All that is usually needed",
+      "Watch urine output: Shows that fluids are enough",
+      "Oseltamivir: Shortened recovery by about a day; little practical gain"
+    ],
+    "references": [
+      "Majava E, Renko M, Kuitunen I. Benign acute childhood myositis. European Journal of Pediatrics, 2024. https://link.springer.com/article/10.1007/s00431-024-05786-y"
+    ],
+    "crossLinks": [
+      "gbs",
+      "influenza_covid_viral_long_case"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Majava E, Renko M, Kuitunen I. Benign acute childhood myositis. European Journal of Pediatrics, 2024",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s00431-024-05786-y"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "benign_acute_childhood_myositis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Painful calves on both sides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creatine kinase",
+          "cells": [
+            {
+              "text": "High"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine output",
+          "cells": [
+            {
+              "text": "Followed while the child recovers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Influenza test",
+          "cells": [
+            {
+              "text": "Many children are positive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "benign_acute_childhood_myositis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Rhabdomyolysis",
+          "cells": [
+            {
+              "text": "Muscle breakdown that can harm the kidney"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Polyneuropathy, such as Guillain-Barre syndrome",
+          "cells": [
+            {
+              "text": "True weakness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "benign_acute_childhood_myositis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids, rest and simple pain relief",
+          "cells": [
+            {
+              "text": "All that is usually needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch urine output",
+          "cells": [
+            {
+              "text": "Shows that fluids are enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oseltamivir",
+          "cells": [
+            {
+              "text": "Shortened recovery by about a day; little practical gain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
