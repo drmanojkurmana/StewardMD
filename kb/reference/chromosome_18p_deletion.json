@@ -1,0 +1,128 @@
+{
+  "id": "chromosome_18p_deletion",
+  "name": "18p deletion syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "MRI brain",
+    "Pituitary hormones",
+    "Turner syndrome",
+    "Ring chromosome 18",
+    "18q deletion syndrome",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "monosomy 18p",
+    "18p minus syndrome",
+    "de Grouchy syndrome type 1",
+    "del(18p)"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 18, Monosomy 18p. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short stature, late speech, broad flat nose, wide down-turned mouth and large low ears",
+      "About one in ten has a brain that failed to divide (holoprosencephaly)",
+      "Single upper front tooth is a clue"
+    ],
+    "pathophysiology": "Part of one arm is missing. Usually a new event; sometimes a parent carries a balanced rearrangement.",
+    "additionalDifferentials": [
+      "Turner syndrome",
+      "Ring chromosome 18",
+      "18q deletion syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "MRI brain: Holoprosencephaly",
+      "Pituitary hormones"
+    ],
+    "redFlags": [
+      "Low sodium, low glucose or seizures: pituitary failure"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Missing growth hormone deficiency"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 18, Monosomy 18p. NORD, 2009. https://rarediseases.org/rare-diseases/chromosome-18-monosomy-18p/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 18, Monosomy 18p. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-18-monosomy-18p/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_18p_deletion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Holoprosencephaly"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_18p_deletion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

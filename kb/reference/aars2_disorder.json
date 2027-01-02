@@ -1,0 +1,156 @@
+{
+  "id": "aars2_disorder",
+  "name": "AARS2-related disorder",
+  "hyTerms": [
+    "MRI brain",
+    "AARS2 or leukodystrophy panel",
+    "Echocardiogram and ECG",
+    "Lactate",
+    "FSH and oestradiol",
+    "CSF1R leukodystrophy",
+    "Vanishing white matter disease",
+    "Multiple sclerosis",
+    "Pompe or Barth syndrome",
+    "Heart, feeding and breathing support",
+    "Hormone replacement",
+    "Seizure, spasticity and mood care",
+    "Early care planning",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "AARS2 ovarioleukodystrophy",
+    "combined oxidative phosphorylation deficiency 8"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Metabolic",
+  "specialty": "Neurology / Metabolic Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "AARS2-Related Disorder. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Baby: thick failing heart, floppy muscles and high lactate",
+      "Adult: mood change, dementia, stiffness and unsteadiness with white matter disease",
+      "Early ovarian failure in a woman with leukodystrophy is the clue"
+    ],
+    "pathophysiology": "Autosomal recessive AARS2 change stops mitochondria making proteins.",
+    "additionalDifferentials": [
+      "CSF1R leukodystrophy",
+      "Vanishing white matter disease",
+      "Multiple sclerosis",
+      "Pompe or Barth syndrome"
+    ],
+    "additionalInvestigations": [
+      "MRI brain: White matter lesions",
+      "AARS2 or leukodystrophy panel: Confirms",
+      "Echocardiogram and ECG: Thick heart",
+      "Lactate",
+      "FSH and oestradiol: Ovarian failure"
+    ],
+    "redFlags": [
+      "Heart failure in a baby",
+      "Rapid mental decline"
+    ],
+    "prognosis": "Gets worse. The infant form is often fatal in the first year.",
+    "pitfalls": [
+      "Calling it multiple sclerosis",
+      "Not asking about periods"
+    ],
+    "management": [
+      "Heart, feeding and breathing support",
+      "Hormone replacement: Ovarian failure, if suitable",
+      "Seizure, spasticity and mood care",
+      "Early care planning",
+      "Genetic counselling"
+    ],
+    "references": [
+      "AARS2-Related Disorder. NORD, 2025. https://rarediseases.org/rare-diseases/alanyl-transfer-rna-trna-synthetase-2-aars2-related-disorder-aars2-rd/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "AARS2-Related Disorder. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/alanyl-transfer-rna-trna-synthetase-2-aars2-related-disorder-aars2-rd/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "aars2_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "White matter lesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "AARS2 or leukodystrophy panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram and ECG",
+          "cells": [
+            {
+              "text": "Thick heart"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FSH and oestradiol",
+          "cells": [
+            {
+              "text": "Ovarian failure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "aars2_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hormone replacement",
+          "cells": [
+            {
+              "text": "Ovarian failure, if suitable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

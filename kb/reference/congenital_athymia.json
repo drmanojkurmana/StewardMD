@@ -1,0 +1,153 @@
+{
+  "id": "congenital_athymia",
+  "name": "Congenital athymia",
+  "hyTerms": [
+    "TREC newborn screen",
+    "Lymphocyte subsets with naive T cells",
+    "22q11, CHD7, TBX1, FOXN1 and PAX1 tests",
+    "Calcium and echocardiogram",
+    "Severe combined immunodeficiency",
+    "Omenn syndrome",
+    "Partial DiGeorge syndrome",
+    "Isolation, preventive antimicrobials and immunoglobulin",
+    "Irradiated, CMV-safe blood only",
+    "Cultured thymus tissue implant",
+    "Calcium and heart care"
+  ],
+  "aliases": [
+    "thymic aplasia",
+    "complete DiGeorge anomaly"
+  ],
+  "class": "non_infective",
+  "system": "Immunology",
+  "specialty": "Paediatric Immunology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenital Athymia. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn screen shows almost no T cells",
+      "Comes with 22q11.2 deletion, CHARGE syndrome, a diabetic mother or retinoic acid exposure",
+      "Thrush, diarrhoea, chest infection and poor growth; some have a red rash and large glands"
+    ],
+    "pathophysiology": "There is no thymus, so T cells cannot mature. B and NK cells are usually present.",
+    "additionalDifferentials": [
+      "Severe combined immunodeficiency",
+      "Omenn syndrome",
+      "Partial DiGeorge syndrome"
+    ],
+    "additionalInvestigations": [
+      "TREC newborn screen: Very low",
+      "Lymphocyte subsets with naive T cells: Almost none",
+      "22q11, CHD7, TBX1, FOXN1 and PAX1 tests: Cause",
+      "Calcium and echocardiogram: Linked problems"
+    ],
+    "redFlags": [
+      "Any fever or breathing trouble",
+      "Seizure from low calcium"
+    ],
+    "prognosis": "Often fatal in early childhood without a thymus implant.",
+    "pitfalls": [
+      "Sending for stem cell transplant as if it were SCID: it does not replace the thymus",
+      "Live vaccines",
+      "Trusting a chest scan to prove there is no thymus"
+    ],
+    "management": [
+      "Isolation, preventive antimicrobials and immunoglobulin",
+      "Irradiated, CMV-safe blood only",
+      "Cultured thymus tissue implant: Main treatment, few centres",
+      "Calcium and heart care"
+    ],
+    "references": [
+      "Congenital Athymia. NORD, 2024. https://rarediseases.org/rare-diseases/congenital-athymia/"
+    ],
+    "crossLinks": [
+      "digeorge_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenital Athymia. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/congenital-athymia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_athymia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "TREC newborn screen",
+          "cells": [
+            {
+              "text": "Very low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphocyte subsets with naive T cells",
+          "cells": [
+            {
+              "text": "Almost none"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "22q11, CHD7, TBX1, FOXN1 and PAX1 tests",
+          "cells": [
+            {
+              "text": "Cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and echocardiogram",
+          "cells": [
+            {
+              "text": "Linked problems"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_athymia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cultured thymus tissue implant",
+          "cells": [
+            {
+              "text": "Main treatment, few centres"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "dup15q_syndrome",
+  "name": "Dup15q syndrome",
+  "hyTerms": [
+    "Chromosome microarray",
+    "Karyotype or FISH",
+    "Parent-of-origin methylation test",
+    "EEG",
+    "Angelman syndrome",
+    "Prader-Willi syndrome",
+    "Rett syndrome",
+    "CDKL5 disorder",
+    "Urgent treatment of spasms",
+    "Seizure medicine and a rescue plan",
+    "Sleep and behaviour support",
+    "Speech, occupational and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "15q11-q13 duplication syndrome",
+    "isodicentric chromosome 15 syndrome",
+    "idic(15)",
+    "inverted duplicated chromosome 15"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics / Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dup15q Syndrome. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Floppy baby with delay and autism; few odd features",
+      "Epilepsy in more than half, often starting as infantile spasms"
+    ],
+    "pathophysiology": "Extra maternal copies of 15q11.2 to q13.1, most often as a small extra chromosome (80%). That form is more severe.",
+    "additionalDifferentials": [
+      "Angelman syndrome",
+      "Prader-Willi syndrome",
+      "Rett syndrome",
+      "CDKL5 disorder"
+    ],
+    "additionalInvestigations": [
+      "Chromosome microarray: Shows extra copies",
+      "Karyotype or FISH: Extra chromosome or tandem copy",
+      "Parent-of-origin methylation test: Maternal copy causes disease",
+      "EEG: Infantile spasms"
+    ],
+    "redFlags": [
+      "Clusters of sudden bends or nods: infantile spasms",
+      "Long seizures"
+    ],
+    "prognosis": "Varies. Sudden death in epilepsy is a known risk.",
+    "pitfalls": [
+      "Autism and epilepsy with no microarray",
+      "Not talking about sudden death in epilepsy"
+    ],
+    "management": [
+      "Urgent treatment of spasms",
+      "Seizure medicine and a rescue plan",
+      "Sleep and behaviour support",
+      "Speech, occupational and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Dup15q Syndrome. NORD, 2024. https://rarediseases.org/rare-diseases/dup15q-syndrome/"
+    ],
+    "crossLinks": [
+      "angelman_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dup15q Syndrome. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/dup15q-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dup15q_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome microarray",
+          "cells": [
+            {
+              "text": "Shows extra copies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Karyotype or FISH",
+          "cells": [
+            {
+              "text": "Extra chromosome or tandem copy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parent-of-origin methylation test",
+          "cells": [
+            {
+              "text": "Maternal copy causes disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Infantile spasms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

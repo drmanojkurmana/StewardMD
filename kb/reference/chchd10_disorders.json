@@ -1,0 +1,132 @@
+{
+  "id": "chchd10_disorders",
+  "name": "CHCHD10-related disorders",
+  "hyTerms": [
+    "CHCHD10 or ALS and dementia gene panel",
+    "EMG and nerve conduction",
+    "Breathing tests",
+    "Memory and behaviour tests",
+    "Motor neurone disease of other cause",
+    "C9orf72 disease",
+    "Charcot-Marie-Tooth disease",
+    "Mitochondrial myopathy",
+    "Team care with physical, speech and breathing therapy",
+    "Breathing support at night",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "CHCHD10 mitochondrial disease",
+    "spinal muscular atrophy, Jokela type",
+    "FTDALS2"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CHCHD10-Related Disorders. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "One family can have motor neurone disease, dementia, muscle disease, nerve disease or ataxia",
+      "Mostly adult onset, 30s to 60s",
+      "Jokela type is slow, with cramps, and most people walk for decades"
+    ],
+    "pathophysiology": "Dominant CHCHD10 change harms mitochondria.",
+    "additionalDifferentials": [
+      "Motor neurone disease of other cause",
+      "C9orf72 disease",
+      "Charcot-Marie-Tooth disease",
+      "Mitochondrial myopathy"
+    ],
+    "additionalInvestigations": [
+      "CHCHD10 or ALS and dementia gene panel: Confirms",
+      "EMG and nerve conduction",
+      "Breathing tests: Weakness",
+      "Memory and behaviour tests"
+    ],
+    "redFlags": [
+      "Breathlessness lying flat or morning headache",
+      "Choking"
+    ],
+    "prognosis": "Ranges widely. Motor neurone disease here often lasts 5 to 10 years.",
+    "pitfalls": [
+      "No family history of dementia taken in motor neurone disease"
+    ],
+    "management": [
+      "Team care with physical, speech and breathing therapy",
+      "Breathing support at night: Weak breathing muscles",
+      "Genetic counselling"
+    ],
+    "references": [
+      "CHCHD10-Related Disorders. NORD, 2025. https://rarediseases.org/rare-diseases/chchd10-related-disorders/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CHCHD10-Related Disorders. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chchd10-related-disorders/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chchd10_disorders-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CHCHD10 or ALS and dementia gene panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing tests",
+          "cells": [
+            {
+              "text": "Weakness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chchd10_disorders-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Breathing support at night",
+          "cells": [
+            {
+              "text": "Weak breathing muscles"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

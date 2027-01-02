@@ -1,0 +1,107 @@
+{
+  "id": "frontofacionasal_dysplasia",
+  "name": "Frontofacionasal dysplasia",
+  "hyTerms": [
+    "CT or MRI of the head and face",
+    "Eye examination",
+    "Frontonasal dysplasia",
+    "Craniofrontonasal dysplasia",
+    "Goldenhar syndrome",
+    "Lubricate and protect the eyes",
+    "Feeding support",
+    "Staged cleft, eyelid and skull surgery",
+    "Dental, ear and speech care",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "frontofacionasal dysostosis"
+  ],
+  "class": "non_infective",
+  "system": "Craniofacial / Genetics",
+  "specialty": "Plastic Surgery / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Frontofacionasal Dysplasia. NORD, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cleft lip and palate, small nose, wide-set eyes and eyelids that do not close",
+      "Short broad head and gaps in the eye"
+    ],
+    "pathophysiology": "Probably autosomal recessive.",
+    "additionalDifferentials": [
+      "Frontonasal dysplasia",
+      "Craniofrontonasal dysplasia",
+      "Goldenhar syndrome"
+    ],
+    "additionalInvestigations": [
+      "CT or MRI of the head and face: Skull gaps",
+      "Eye examination: Coloboma, cornea at risk"
+    ],
+    "redFlags": [
+      "Red, painful or cloudy eye",
+      "Breathing or feeding difficulty"
+    ],
+    "prognosis": "Few people are reported. The reference gives no life span.",
+    "pitfalls": [
+      "Leaving the cornea bare before surgery"
+    ],
+    "management": [
+      "Lubricate and protect the eyes",
+      "Feeding support",
+      "Staged cleft, eyelid and skull surgery",
+      "Dental, ear and speech care",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Frontofacionasal Dysplasia. NORD, 2020. https://rarediseases.org/rare-diseases/frontofacionasal-dysplasia/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Frontofacionasal Dysplasia. NORD, 2020",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/frontofacionasal-dysplasia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "frontofacionasal_dysplasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or MRI of the head and face",
+          "cells": [
+            {
+              "text": "Skull gaps"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Coloboma, cornea at risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

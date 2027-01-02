@@ -1,0 +1,135 @@
+{
+  "id": "ring_chromosome_18",
+  "name": "Ring chromosome 18 syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Immunoglobulins",
+    "Hearing and eye tests",
+    "Echocardiogram",
+    "18q deletion syndrome",
+    "18p deletion syndrome",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "r(18) syndrome",
+    "ring 18 syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 18 Ring. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Low tone, small head, wide-set eyes and learning disability",
+      "Many early infections, often with low IgA",
+      "Hearing, eye, heart and kidney problems can occur"
+    ],
+    "pathophysiology": "Both ends of the chromosome break off and the rest joins into a ring. Usually a chance event. Loss at either end mixes features of 18p and 18q deletion.",
+    "additionalDifferentials": [
+      "18q deletion syndrome",
+      "18p deletion syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Immunoglobulins: Low IgA",
+      "Hearing and eye tests",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Repeated chest or ear infection"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Not testing hearing and IgA"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 18 Ring. NORD, 2009. https://rarediseases.org/rare-diseases/chromosome-18-ring/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 18 Ring. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-18-ring/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ring_chromosome_18-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunoglobulins",
+          "cells": [
+            {
+              "text": "Low IgA"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ring_chromosome_18-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

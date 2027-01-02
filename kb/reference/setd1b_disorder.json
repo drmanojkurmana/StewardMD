@@ -1,0 +1,126 @@
+{
+  "id": "setd1b_disorder",
+  "name": "SETD1B-related neurodevelopmental disorder",
+  "hyTerms": [
+    "Exome or gene panel",
+    "EEG",
+    "12q24 deletion",
+    "Isolated autism or epilepsy",
+    "Other dominant learning disability genes",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "SETD1B syndrome",
+    "IDDSELD"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "SETD1B-Related Neurodevelopmental Disorder. NORD, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mild to moderate learning disability with late speech and autism",
+      "Seizures that can be hard to control",
+      "Overactive, anxious or aggressive behaviour and poor sleep"
+    ],
+    "pathophysiology": "One SETD1B copy is changed, mostly new.",
+    "additionalDifferentials": [
+      "12q24 deletion",
+      "Isolated autism or epilepsy",
+      "Other dominant learning disability genes"
+    ],
+    "additionalInvestigations": [
+      "Exome or gene panel: Confirms",
+      "EEG: If attacks occur"
+    ],
+    "redFlags": [
+      "Seizures"
+    ],
+    "prognosis": "Varies. Some children catch up in speech.",
+    "pitfalls": [
+      "Ordering a single gene test in place of a panel"
+    ],
+    "management": [
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "SETD1B-Related Neurodevelopmental Disorder. NORD, 2023. https://rarediseases.org/rare-diseases/setd1b-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "SETD1B-Related Neurodevelopmental Disorder. NORD, 2023",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/setd1b-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "setd1b_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome or gene panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "setd1b_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

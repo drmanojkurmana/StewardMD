@@ -1,0 +1,133 @@
+{
+  "id": "chromosome_3q_duplication",
+  "name": "3q duplication syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "Kidney ultrasound",
+    "Cornelia de Lange syndrome",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "3q2 trisomy",
+    "partial trisomy 3q",
+    "dup(3q) syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 3, Trisomy 3q2. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Looks like Cornelia de Lange syndrome: hairy baby with joined brows, short head and limb defects",
+      "Delay, low tone, heart, kidney and genital defects"
+    ],
+    "pathophysiology": "An extra copy of part of one arm. Often a parent carries a balanced rearrangement. This is so in about 75%.",
+    "additionalDifferentials": [
+      "Cornelia de Lange syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects",
+      "Kidney ultrasound"
+    ],
+    "redFlags": [
+      "Blue spells or poor feeding"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Diagnosing Cornelia de Lange syndrome without a microarray"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 3, Trisomy 3q2. NORD, 2008. https://rarediseases.org/rare-diseases/chromosome-3-trisomy-3q2/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 3, Trisomy 3q2. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-3-trisomy-3q2/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_3q_duplication-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_3q_duplication-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

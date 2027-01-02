@@ -1,0 +1,144 @@
+{
+  "id": "congenital_pulmonary_lymphangiectasia",
+  "name": "Congenital pulmonary lymphangiectasia",
+  "hyTerms": [
+    "Echocardiogram",
+    "High-resolution CT",
+    "Pleural fluid count and triglycerides",
+    "Genetic test",
+    "Lung biopsy",
+    "Surfactant deficiency",
+    "Alveolar capillary dysplasia",
+    "Congenital chylothorax",
+    "Total anomalous pulmonary venous connection",
+    "Ventilation and oxygen",
+    "Chest drain",
+    "MCT feeds or feeding through a vein",
+    "Replace protein and immunoglobulin",
+    "Treat heart disease"
+  ],
+  "aliases": [
+    "pulmonary lymphangiectasia",
+    "CPL"
+  ],
+  "class": "non_infective",
+  "system": "Neonatology / Respiratory",
+  "specialty": "Neonatology / Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenital Pulmonary Lymphangiectasia. NORD, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn with severe breathing trouble and milky fluid round the lungs",
+      "May come with Noonan, Turner or Down syndrome or a blocked pulmonary vein"
+    ],
+    "pathophysiology": "Lymph channels in the lung are too wide. They failed to shrink before birth, or drainage is blocked.",
+    "additionalDifferentials": [
+      "Surfactant deficiency",
+      "Alveolar capillary dysplasia",
+      "Congenital chylothorax",
+      "Total anomalous pulmonary venous connection"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram",
+      "High-resolution CT",
+      "Pleural fluid count and triglycerides: Chyle",
+      "Genetic test",
+      "Lung biopsy: If unsure"
+    ],
+    "redFlags": [
+      "Worsening oxygen levels"
+    ],
+    "prognosis": "Often fatal when severe at birth. Survivors can improve with age.",
+    "pitfalls": [
+      "Missing blocked pulmonary veins, which can be repaired"
+    ],
+    "management": [
+      "Ventilation and oxygen",
+      "Chest drain: Large effusion",
+      "MCT feeds or feeding through a vein",
+      "Replace protein and immunoglobulin: Large losses",
+      "Treat heart disease"
+    ],
+    "references": [
+      "Congenital Pulmonary Lymphangiectasia. NORD, 2012. https://rarediseases.org/rare-diseases/congenital-pulmonary-lymphangiectasia/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenital Pulmonary Lymphangiectasia. NORD, 2012",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/congenital-pulmonary-lymphangiectasia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_pulmonary_lymphangiectasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Pleural fluid count and triglycerides",
+          "cells": [
+            {
+              "text": "Chyle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lung biopsy",
+          "cells": [
+            {
+              "text": "If unsure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_pulmonary_lymphangiectasia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest drain",
+          "cells": [
+            {
+              "text": "Large effusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Replace protein and immunoglobulin",
+          "cells": [
+            {
+              "text": "Large losses"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

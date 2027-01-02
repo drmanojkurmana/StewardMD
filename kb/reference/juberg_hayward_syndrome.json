@@ -1,0 +1,120 @@
+{
+  "id": "juberg_hayward_syndrome",
+  "name": "Juberg-Hayward syndrome",
+  "hyTerms": [
+    "Exome test",
+    "Hand and arm X-rays",
+    "Kidney ultrasound",
+    "Blood count",
+    "Roberts syndrome",
+    "Fanconi anaemia",
+    "Oral-facial-digital syndrome",
+    "Cleft repair and feeding support",
+    "Hand surgery",
+    "Learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "orocraniodigital syndrome",
+    "cleft lip-palate with abnormal thumbs and microcephaly"
+  ],
+  "class": "non_infective",
+  "system": "Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Orocraniodigital Syndrome. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cleft lip or palate, small head, and small or missing thumbs",
+      "Webbed toes, wide-set eyes and sometimes a horseshoe kidney"
+    ],
+    "pathophysiology": "Thought to be autosomal recessive.",
+    "additionalDifferentials": [
+      "Roberts syndrome",
+      "Fanconi anaemia",
+      "Oral-facial-digital syndrome"
+    ],
+    "additionalInvestigations": [
+      "Exome test",
+      "Hand and arm X-rays",
+      "Kidney ultrasound: Horseshoe kidney",
+      "Blood count"
+    ],
+    "redFlags": [
+      "Poor feeding with a cleft"
+    ],
+    "prognosis": "Few people are reported. The reference gives no life span.",
+    "pitfalls": [
+      "Not ruling out Fanconi anaemia"
+    ],
+    "management": [
+      "Cleft repair and feeding support",
+      "Hand surgery: If needed",
+      "Learning support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Orocraniodigital Syndrome. NORD, 2008. https://rarediseases.org/mondo-disease/juberg-hayward-syndrome"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Orocraniodigital Syndrome. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/mondo-disease/juberg-hayward-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "juberg_hayward_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Kidney ultrasound",
+          "cells": [
+            {
+              "text": "Horseshoe kidney"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "juberg_hayward_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand surgery",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

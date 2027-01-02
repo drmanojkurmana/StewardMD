@@ -1,0 +1,156 @@
+{
+  "id": "mirage_syndrome",
+  "name": "MIRAGE syndrome",
+  "hyTerms": [
+    "Cortisol, ACTH, sodium, potassium and glucose",
+    "Blood count and bone marrow",
+    "SAMD9 test",
+    "Chromosomes",
+    "IMAGe syndrome",
+    "GATA2 deficiency",
+    "Ataxia-pancytopenia syndrome",
+    "Triple A syndrome",
+    "Steroid replacement and sick-day plan",
+    "Infection treatment and prevention",
+    "Transfusion",
+    "Nutrition support",
+    "Stem cell transplant",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "SAMD9-related disorder",
+    "myelodysplasia, infection, restriction of growth, adrenal hypoplasia, genital phenotypes and enteropathy"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology / Haematology",
+  "specialty": "Paediatric Endocrinology / Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MIRAGE Syndrome. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small preterm baby with adrenal failure, low blood counts, severe infections and diarrhoea",
+      "XY babies may have undervirilised or female genitals",
+      "Later risk of myelodysplasia with loss of chromosome 7"
+    ],
+    "pathophysiology": "New SAMD9 change that slows growth of cells too much. Blood cells may escape by dropping chromosome 7.",
+    "additionalDifferentials": [
+      "IMAGe syndrome",
+      "GATA2 deficiency",
+      "Ataxia-pancytopenia syndrome",
+      "Triple A syndrome"
+    ],
+    "additionalInvestigations": [
+      "Cortisol, ACTH, sodium, potassium and glucose: Adrenal failure",
+      "Blood count and bone marrow: Low counts, monosomy 7",
+      "SAMD9 test: Skin or hair DNA if blood is negative",
+      "Chromosomes"
+    ],
+    "redFlags": [
+      "Shock, low glucose or low sodium: adrenal crisis",
+      "Fever with low white cells"
+    ],
+    "prognosis": "Serious. Infection is a major danger in early life.",
+    "pitfalls": [
+      "Trusting a negative blood gene test",
+      "Transplant for monosomy 7 without knowing it can sometimes vanish"
+    ],
+    "management": [
+      "Steroid replacement and sick-day plan: Adrenal failure",
+      "Infection treatment and prevention",
+      "Transfusion",
+      "Nutrition support",
+      "Stem cell transplant: Selected",
+      "Genetic counselling"
+    ],
+    "references": [
+      "MIRAGE Syndrome. NORD, 2025. https://rarediseases.org/rare-diseases/mirage-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MIRAGE Syndrome. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/mirage-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mirage_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Cortisol, ACTH, sodium, potassium and glucose",
+          "cells": [
+            {
+              "text": "Adrenal failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count and bone marrow",
+          "cells": [
+            {
+              "text": "Low counts, monosomy 7"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SAMD9 test",
+          "cells": [
+            {
+              "text": "Skin or hair DNA if blood is negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mirage_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Steroid replacement and sick-day plan",
+          "cells": [
+            {
+              "text": "Adrenal failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stem cell transplant",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

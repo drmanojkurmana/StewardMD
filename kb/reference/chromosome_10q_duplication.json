@@ -1,0 +1,137 @@
+{
+  "id": "chromosome_10q_duplication",
+  "name": "Distal 10q duplication syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "Kidney ultrasound",
+    "10p deletion syndrome",
+    "Other chromosome disorders",
+    "Chest infection prevention",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "distal trisomy 10q",
+    "partial trisomy 10q",
+    "dup(10q) syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 10, Distal Trisomy 10q. NORD, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow growth, low tone and learning disability with hand and foot defects",
+      "Heart, kidney or breathing defects; undescended testes in half of boys"
+    ],
+    "pathophysiology": "An extra copy of the end of the long arm of chromosome 10. A parent carries a balanced rearrangement in over 90%.",
+    "additionalDifferentials": [
+      "10p deletion syndrome",
+      "Other chromosome disorders"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects",
+      "Kidney ultrasound"
+    ],
+    "redFlags": [
+      "Breathing difficulty or blue spells"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "No parent test: most are inherited from a carrier"
+    ],
+    "management": [
+      "Chest infection prevention",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 10, Distal Trisomy 10q. NORD, 2017. https://rarediseases.org/rare-diseases/chromosome-10-distal-trisomy-10q/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 10, Distal Trisomy 10q. NORD, 2017",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-10-distal-trisomy-10q/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_10q_duplication-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_10q_duplication-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

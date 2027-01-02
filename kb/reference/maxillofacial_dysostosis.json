@@ -1,0 +1,124 @@
+{
+  "id": "maxillofacial_dysostosis",
+  "name": "Maxillofacial dysostosis",
+  "hyTerms": [
+    "Hearing test",
+    "Face X-rays or CT",
+    "Gene panel for facial syndromes",
+    "Treacher Collins syndrome",
+    "Nager syndrome",
+    "Acrodysostosis",
+    "Speech therapy",
+    "Orthodontic care or jaw surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "autosomal dominant maxillofacial dysostosis"
+  ],
+  "class": "non_infective",
+  "system": "Craniofacial / Genetics",
+  "specialty": "Plastic Surgery / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Maxillofacial Dysostosis. NORD, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small upper jaw, eyes that slant down, small ear differences and unclear speech",
+      "Hearing and thinking are normal"
+    ],
+    "pathophysiology": "Mostly autosomal dominant. The gene is not known.",
+    "additionalDifferentials": [
+      "Treacher Collins syndrome",
+      "Nager syndrome",
+      "Acrodysostosis"
+    ],
+    "additionalInvestigations": [
+      "Hearing test: Normal; loss points elsewhere",
+      "Face X-rays or CT",
+      "Gene panel for facial syndromes: Rules out others"
+    ],
+    "redFlags": [
+      "Breathing pauses in sleep"
+    ],
+    "prognosis": "Good. The face often looks near normal in adult life.",
+    "pitfalls": [
+      "Calling it Treacher Collins syndrome when hearing is normal"
+    ],
+    "management": [
+      "Speech therapy",
+      "Orthodontic care or jaw surgery: If needed",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Maxillofacial Dysostosis. NORD, 2012. https://rarediseases.org/rare-diseases/maxillofacial-dysostosis/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Maxillofacial Dysostosis. NORD, 2012",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/maxillofacial-dysostosis/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "maxillofacial_dysostosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Normal; loss points elsewhere"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gene panel for facial syndromes",
+          "cells": [
+            {
+              "text": "Rules out others"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "maxillofacial_dysostosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Orthodontic care or jaw surgery",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

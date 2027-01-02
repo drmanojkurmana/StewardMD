@@ -1,0 +1,155 @@
+{
+  "id": "chromosome_10p_deletion",
+  "name": "10p deletion syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Calcium and parathyroid hormone",
+    "T cells and immunoglobulins",
+    "Hearing test",
+    "Echocardiogram",
+    "DiGeorge syndrome (22q11.2)",
+    "HDR syndrome",
+    "CHARGE syndrome",
+    "Calcium and vitamin D",
+    "Infection care",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "monosomy 10p",
+    "DiGeorge syndrome 2",
+    "del(10p)"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 10, Monosomy 10p. NORD, 2011",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Looks like DiGeorge syndrome with a normal 22q11 test: low calcium, weak immunity and heart defect",
+      "Hearing loss and kidney defects when GATA3 is lost",
+      "Severe learning disability and slow growth"
+    ],
+    "pathophysiology": "Part of one arm is missing. Usually a new event; sometimes a parent carries a balanced rearrangement.",
+    "additionalDifferentials": [
+      "DiGeorge syndrome (22q11.2)",
+      "HDR syndrome",
+      "CHARGE syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Calcium and parathyroid hormone: Low",
+      "T cells and immunoglobulins",
+      "Hearing test",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Jitteriness or seizure from low calcium",
+      "Severe infection"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Stopping at a normal 22q11 test",
+      "Live vaccines before immune tests"
+    ],
+    "management": [
+      "Calcium and vitamin D: Low calcium",
+      "Infection care",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 10, Monosomy 10p. NORD, 2011. https://rarediseases.org/rare-diseases/chromosome-10-monosomy-10p/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 10, Monosomy 10p. NORD, 2011",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-10-monosomy-10p/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_10p_deletion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and parathyroid hormone",
+          "cells": [
+            {
+              "text": "Low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_10p_deletion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Calcium and vitamin D",
+          "cells": [
+            {
+              "text": "Low calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

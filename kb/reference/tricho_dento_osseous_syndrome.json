@@ -1,0 +1,135 @@
+{
+  "id": "tricho_dento_osseous_syndrome",
+  "name": "Tricho-dento-osseous syndrome",
+  "hyTerms": [
+    "Dental X-rays",
+    "Skull and long bone X-rays",
+    "DLX3 test",
+    "Amelogenesis imperfecta",
+    "Oculodentodigital dysplasia",
+    "Osteopetrosis",
+    "Early dental care: bonding and crowns",
+    "Implants later",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "TDO syndrome",
+    "DLX3-related tricho-dento-osseous syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Dental / Genetics",
+  "specialty": "Dentistry / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tricho Dento Osseous Syndrome. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tight curly hair at birth that does not fit the family",
+      "Thin pitted enamel, painful teeth and molars with large pulp",
+      "Dense skull and long bones, brittle nails"
+    ],
+    "pathophysiology": "Dominant DLX3 change.",
+    "additionalDifferentials": [
+      "Amelogenesis imperfecta",
+      "Oculodentodigital dysplasia",
+      "Osteopetrosis"
+    ],
+    "additionalInvestigations": [
+      "Dental X-rays: Large pulp chambers, thin enamel",
+      "Skull and long bone X-rays: Dense bone",
+      "DLX3 test: Confirms"
+    ],
+    "redFlags": [
+      "Dental abscess"
+    ],
+    "prognosis": "Life span is normal. Teeth may be lost in the 20s or 30s.",
+    "pitfalls": [
+      "Calling it plain tooth decay or osteopetrosis"
+    ],
+    "management": [
+      "Early dental care: bonding and crowns",
+      "Implants later: Lost teeth",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Tricho Dento Osseous Syndrome. NORD, 2024. https://rarediseases.org/rare-diseases/tricho-dento-osseous-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tricho Dento Osseous Syndrome. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/tricho-dento-osseous-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tricho_dento_osseous_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dental X-rays",
+          "cells": [
+            {
+              "text": "Large pulp chambers, thin enamel"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skull and long bone X-rays",
+          "cells": [
+            {
+              "text": "Dense bone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DLX3 test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tricho_dento_osseous_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Implants later",
+          "cells": [
+            {
+              "text": "Lost teeth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

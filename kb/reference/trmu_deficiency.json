@@ -1,0 +1,133 @@
+{
+  "id": "trmu_deficiency",
+  "name": "TRMU deficiency",
+  "hyTerms": [
+    "Lactate, glucose, ammonia, clotting and liver enzymes",
+    "Rapid liver failure or exome panel with TRMU",
+    "MRI brain and echocardiogram",
+    "DGUOK or MPV17 deficiency",
+    "Tyrosinaemia type 1",
+    "Galactosaemia",
+    "Neonatal haemochromatosis",
+    "Liver centre and intensive care",
+    "L-cysteine or acetylcysteine",
+    "Glucose and ammonia control",
+    "Liver transplant",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "transient infantile liver failure",
+    "LFIT",
+    "TRMU-related acute infantile liver failure"
+  ],
+  "class": "non_infective",
+  "system": "Metabolic / Hepatology",
+  "specialty": "Metabolic Medicine / Hepatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "TRMU Deficiency. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Liver failure at 2 to 4 months with high lactate, low glucose and high ammonia",
+      "If the baby survives the attack, the liver can recover",
+      "Some develop Leigh-like brain disease or a weak heart"
+    ],
+    "pathophysiology": "Autosomal recessive TRMU change. Mitochondria cannot make proteins well while cysteine is low in early life.",
+    "additionalDifferentials": [
+      "DGUOK or MPV17 deficiency",
+      "Tyrosinaemia type 1",
+      "Galactosaemia",
+      "Neonatal haemochromatosis"
+    ],
+    "additionalInvestigations": [
+      "Lactate, glucose, ammonia, clotting and liver enzymes",
+      "Rapid liver failure or exome panel with TRMU: Confirms",
+      "MRI brain and echocardiogram"
+    ],
+    "redFlags": [
+      "Drowsiness, bleeding, low glucose or jaundice"
+    ],
+    "prognosis": "Good recovery is possible if the first illness is survived.",
+    "pitfalls": [
+      "Saying mitochondrial liver failure is hopeless before the gene result"
+    ],
+    "management": [
+      "Liver centre and intensive care",
+      "L-cysteine or acetylcysteine: Specialist choice",
+      "Glucose and ammonia control",
+      "Liver transplant: If no recovery",
+      "Genetic counselling"
+    ],
+    "references": [
+      "TRMU Deficiency. NORD, 2024. https://rarediseases.org/rare-diseases/trmu-deficiency/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "TRMU Deficiency. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/trmu-deficiency/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "trmu_deficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Rapid liver failure or exome panel with TRMU",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "trmu_deficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "L-cysteine or acetylcysteine",
+          "cells": [
+            {
+              "text": "Specialist choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver transplant",
+          "cells": [
+            {
+              "text": "If no recovery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

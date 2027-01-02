@@ -1,0 +1,150 @@
+{
+  "id": "chromosome_15q_distal_duplication",
+  "name": "Distal 15q duplication syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "EEG",
+    "Spine X-ray",
+    "Dup15q syndrome (15q11 to q13)",
+    "Sotos syndrome",
+    "Other chromosome disorders",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "distal trisomy 15q",
+    "15q26 duplication",
+    "dup(15q26) syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 15, Distal Trisomy 15q. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Learning disability, facial differences, curved spine and finger defects",
+      "Seizures in about a third; heart defects in some",
+      "Growth may be slow, or fast if an extra IGF1R copy is included"
+    ],
+    "pathophysiology": "An extra copy of part of one arm. Often a parent carries a balanced rearrangement.",
+    "additionalDifferentials": [
+      "Dup15q syndrome (15q11 to q13)",
+      "Sotos syndrome",
+      "Other chromosome disorders"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects",
+      "EEG: If attacks occur",
+      "Spine X-ray"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Poor feeding"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Mixing it up with dup15q syndrome near the centre of the chromosome"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 15, Distal Trisomy 15q. NORD, 2009. https://rarediseases.org/rare-diseases/chromosome-15-distal-trisomy-15q/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 15, Distal Trisomy 15q. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-15-distal-trisomy-15q/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_15q_distal_duplication-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_15q_distal_duplication-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

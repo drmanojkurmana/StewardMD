@@ -1,0 +1,133 @@
+{
+  "id": "tetrasomy_9p",
+  "name": "Tetrasomy 9p syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Head scan",
+    "Echocardiogram",
+    "Trisomy 9p",
+    "Pallister-Killian syndrome",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "isochromosome 9p",
+    "i(9p) syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tetrasomy 9p. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small baby with skull, hand, spine and heart defects",
+      "Some have fluid on the brain",
+      "About 30% carry it in only some cells and may be milder"
+    ],
+    "pathophysiology": "Two extra copies of the short arm of chromosome 9, usually as a small extra chromosome. A chance event.",
+    "additionalDifferentials": [
+      "Trisomy 9p",
+      "Pallister-Killian syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Head scan: Hydrocephalus",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Fast-growing head"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "A prenatal sample can miss the mosaic form"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Tetrasomy 9p. NORD, 2024. https://rarediseases.org/rare-diseases/chromosome-9-tetrasomy-9p/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tetrasomy 9p. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-9-tetrasomy-9p/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tetrasomy_9p-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Head scan",
+          "cells": [
+            {
+              "text": "Hydrocephalus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tetrasomy_9p-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "ring_chromosome_6",
+  "name": "Ring chromosome 6 syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Brain scan",
+    "Echocardiogram",
+    "Other chromosome disorders",
+    "Microcephaly of other cause",
+    "Shunt",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "r(6) syndrome",
+    "ring 6 syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 6 Ring. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow growth, small head, low tone and droopy or crossed eyes",
+      "Some have fluid on the brain, seizures or heart defects; some have normal thinking"
+    ],
+    "pathophysiology": "Both ends of the chromosome break off and the rest joins into a ring. Usually a chance event.",
+    "additionalDifferentials": [
+      "Other chromosome disorders",
+      "Microcephaly of other cause"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Brain scan: Hydrocephalus",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Fast-growing head, vomiting or drowsiness: hydrocephalus"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Leaving out head growth checks"
+    ],
+    "management": [
+      "Shunt: Hydrocephalus",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 6 Ring. NORD, 2009. https://rarediseases.org/rare-diseases/chromosome-6-ring/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 6 Ring. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-6-ring/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ring_chromosome_6-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain scan",
+          "cells": [
+            {
+              "text": "Hydrocephalus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ring_chromosome_6-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Shunt",
+          "cells": [
+            {
+              "text": "Hydrocephalus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

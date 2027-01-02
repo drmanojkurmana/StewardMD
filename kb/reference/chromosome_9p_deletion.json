@@ -1,0 +1,149 @@
+{
+  "id": "chromosome_9p_deletion",
+  "name": "9p deletion syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "Ring chromosome 9",
+    "Isolated metopic craniosynostosis",
+    "Down syndrome",
+    "Seizure medicine",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "monosomy 9p",
+    "9p minus syndrome",
+    "Alfi syndrome",
+    "del(9p)"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 9, Partial Monosomy 9p. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Keel-shaped forehead, flat midface and mild to moderate learning disability",
+      "Friendly, sociable nature",
+      "Heart defects in a third to two thirds; hernia and genital differences are common"
+    ],
+    "pathophysiology": "Part of one arm is missing. Usually a new event; sometimes a parent carries a balanced rearrangement.",
+    "additionalDifferentials": [
+      "Ring chromosome 9",
+      "Isolated metopic craniosynostosis",
+      "Down syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Poor feeding or blue spells",
+      "Seizures"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Treating the skull as an isolated problem"
+    ],
+    "management": [
+      "Seizure medicine: If needed",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 9, Partial Monosomy 9p. NORD, 2009. https://rarediseases.org/rare-diseases/chromosome-9-partial-monosomy-9p/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 9, Partial Monosomy 9p. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-9-partial-monosomy-9p/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_9p_deletion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_9p_deletion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

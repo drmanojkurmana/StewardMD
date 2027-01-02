@@ -1,0 +1,136 @@
+{
+  "id": "mosaic_trisomy_14",
+  "name": "Mosaic trisomy 14",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Skin chromosome test",
+    "UPD14 test",
+    "Echocardiogram",
+    "Mosaic trisomy 8 or 9",
+    "Temple syndrome",
+    "Hypomelanosis of Ito",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "trisomy 14 mosaicism"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 14, Trisomy Mosaic. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow growth, prominent forehead and delay",
+      "Heart defects, above all tetralogy of Fallot",
+      "Patches or streaks of darker skin"
+    ],
+    "pathophysiology": "Some cells carry an extra chromosome 14. Both copies can then come from one parent, which has its own effects.",
+    "additionalDifferentials": [
+      "Mosaic trisomy 8 or 9",
+      "Temple syndrome",
+      "Hypomelanosis of Ito"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Skin chromosome test: Blood can be normal",
+      "UPD14 test",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Blue spells"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "A normal blood test does not rule it out: test skin"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 14, Trisomy Mosaic. NORD, 2008. https://rarediseases.org/rare-diseases/chromosome-14-trisomy-mosaic/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 14, Trisomy Mosaic. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-14-trisomy-mosaic/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mosaic_trisomy_14-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin chromosome test",
+          "cells": [
+            {
+              "text": "Blood can be normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mosaic_trisomy_14-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

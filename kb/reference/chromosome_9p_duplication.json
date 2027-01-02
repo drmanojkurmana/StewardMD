@@ -1,0 +1,137 @@
+{
+  "id": "chromosome_9p_duplication",
+  "name": "Trisomy 9p syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "Tetrasomy 9p",
+    "Coffin-Siris syndrome",
+    "Down syndrome",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "9p duplication",
+    "Rethore syndrome",
+    "partial trisomy 9p",
+    "dup(9p) syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Trisomy 9p (Multiple Variants). NORD, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short broad head, low-set ears, and hand and foot differences",
+      "Low tone, feeding trouble and mild to severe learning disability",
+      "Hole in the heart in some"
+    ],
+    "pathophysiology": "An extra copy of part of one arm. Often a parent carries a balanced rearrangement. This is so in about half.",
+    "additionalDifferentials": [
+      "Tetrasomy 9p",
+      "Coffin-Siris syndrome",
+      "Down syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Poor feeding or fast breathing"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "No parent test before the next pregnancy"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Trisomy 9p (Multiple Variants). NORD, 2023. https://rarediseases.org/rare-diseases/chromosome-9-trisomy-9p-multiple-variants/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Trisomy 9p (Multiple Variants). NORD, 2023",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-9-trisomy-9p-multiple-variants/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_9p_duplication-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_9p_duplication-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

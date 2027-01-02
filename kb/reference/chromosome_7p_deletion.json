@@ -1,0 +1,136 @@
+{
+  "id": "chromosome_7p_deletion",
+  "name": "7p deletion syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Skull X-ray or CT",
+    "Echocardiogram",
+    "Saethre-Chotzen syndrome",
+    "Greig cephalopolysyndactyly syndrome",
+    "Early skull surgery",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "monosomy 7p",
+    "partial monosomy 7p",
+    "del(7p)"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 7, Partial Monosomy 7p. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Early fusion of skull seams gives an odd head shape",
+      "Slow growth, and heart defects in up to half",
+      "Learning ranges from normal to disabled"
+    ],
+    "pathophysiology": "Part of one arm is missing. Usually a new event; sometimes a parent carries a balanced rearrangement. Loss of TWIST1 explains the skull.",
+    "additionalDifferentials": [
+      "Saethre-Chotzen syndrome",
+      "Greig cephalopolysyndactyly syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Skull X-ray or CT",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Vomiting, drowsiness or swollen optic discs"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Repairing the skull with no heart scan"
+    ],
+    "management": [
+      "Early skull surgery: If the brain is squeezed",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 7, Partial Monosomy 7p. NORD, 2009. https://rarediseases.org/rare-diseases/chromosome-7-partial-monosomy-7p/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 7, Partial Monosomy 7p. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-7-partial-monosomy-7p/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_7p_deletion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_7p_deletion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early skull surgery",
+          "cells": [
+            {
+              "text": "If the brain is squeezed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

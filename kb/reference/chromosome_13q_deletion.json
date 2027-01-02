@@ -1,0 +1,159 @@
+{
+  "id": "chromosome_13q_deletion",
+  "name": "13q deletion syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Eye examination by a specialist, from birth",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "Ring chromosome 13",
+    "C syndrome",
+    "Isolated retinoblastoma",
+    "Retinoblastoma treatment",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "monosomy 13q",
+    "13q minus syndrome",
+    "partial monosomy 13q",
+    "del(13q)"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 13, Partial Monosomy 13q. NORD, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small baby with small head, abnormal or absent thumbs and heart defects",
+      "White pupil or squint: loss of the RB1 gene brings retinoblastoma"
+    ],
+    "pathophysiology": "Part of one arm is missing. Usually a new event; sometimes a parent carries a balanced rearrangement.",
+    "additionalDifferentials": [
+      "Ring chromosome 13",
+      "C syndrome",
+      "Isolated retinoblastoma"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Eye examination by a specialist, from birth: Retinoblastoma",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "White pupil or new squint: same-week eye review"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "No early eye checks when RB1 is lost",
+      "No microarray in retinoblastoma with delay"
+    ],
+    "management": [
+      "Retinoblastoma treatment: By one eye or both",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 13, Partial Monosomy 13q. NORD, 2016. https://rarediseases.org/rare-diseases/chromosome-13-partial-monosomy-13q/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 13, Partial Monosomy 13q. NORD, 2016",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-13-partial-monosomy-13q/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_13q_deletion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination by a specialist, from birth",
+          "cells": [
+            {
+              "text": "Retinoblastoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_13q_deletion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Retinoblastoma treatment",
+          "cells": [
+            {
+              "text": "By one eye or both"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "ring_chromosome_22",
+  "name": "Ring chromosome 22 syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Karyotype",
+    "Yearly head MRI, hearing, eye and skin checks",
+    "Phelan-McDermid syndrome",
+    "Cat-eye syndrome",
+    "NF2-related schwannomatosis",
+    "Behaviour therapy",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "r(22) syndrome",
+    "ring 22 syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 22 Ring. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Floppy baby, severe speech delay and autism-like behaviour with few physical signs",
+      "High risk of NF2 tumours of the hearing nerve and brain lining in teens and adults"
+    ],
+    "pathophysiology": "Both ends of the chromosome break off and the rest joins into a ring. Usually a chance event. Most lose SHANK3, as in Phelan-McDermid syndrome. Later loss of the ring itself removes the NF2 gene.",
+    "additionalDifferentials": [
+      "Phelan-McDermid syndrome",
+      "Cat-eye syndrome",
+      "NF2-related schwannomatosis"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Karyotype: Only test that shows the ring",
+      "Yearly head MRI, hearing, eye and skin checks: From about age 10 to 12"
+    ],
+    "redFlags": [
+      "New hearing loss, unsteadiness or headache"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Calling it Phelan-McDermid syndrome from a microarray and missing the ring, so no tumour checks",
+      "Trusting a normal NF2 gene test"
+    ],
+    "management": [
+      "Behaviour therapy",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 22 Ring. NORD, 2024. https://rarediseases.org/rare-diseases/chromosome-22-ring/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 22 Ring. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-22-ring/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ring_chromosome_22-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Karyotype",
+          "cells": [
+            {
+              "text": "Only test that shows the ring"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Yearly head MRI, hearing, eye and skin checks",
+          "cells": [
+            {
+              "text": "From about age 10 to 12"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ring_chromosome_22-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

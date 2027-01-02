@@ -1,0 +1,155 @@
+{
+  "id": "diffuse_pulmonary_lymphangiomatosis",
+  "name": "Diffuse pulmonary lymphangiomatosis",
+  "hyTerms": [
+    "CT and MRI of the chest",
+    "Pleural fluid triglycerides",
+    "Lung function tests",
+    "Lung biopsy",
+    "Lymph scan or MR lymphangiography",
+    "Lymphangioleiomyomatosis",
+    "Gorham-Stout disease",
+    "Interstitial lung disease",
+    "Pulmonary lymphangiectasia",
+    "Specialist vascular anomaly team",
+    "Sirolimus",
+    "Drain fluid and low-fat diet with MCT",
+    "Surgery, radiotherapy or lung transplant"
+  ],
+  "aliases": [
+    "diffuse lymphangiomatosis of the lung",
+    "DPL"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory",
+  "specialty": "Respiratory Medicine / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diffuse Pulmonary Lymphangiomatosis. NORD, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child or young adult with cough, wheeze, breathlessness or coughing of blood",
+      "Milky fluid round the lung or heart",
+      "Often taken for asthma or pneumonia"
+    ],
+    "pathophysiology": "Too many lymph channels grow in the lung and chest. The cause is not known.",
+    "additionalDifferentials": [
+      "Lymphangioleiomyomatosis",
+      "Gorham-Stout disease",
+      "Interstitial lung disease",
+      "Pulmonary lymphangiectasia"
+    ],
+    "additionalInvestigations": [
+      "CT and MRI of the chest",
+      "Pleural fluid triglycerides: Chyle",
+      "Lung function tests",
+      "Lung biopsy: If safe",
+      "Lymph scan or MR lymphangiography"
+    ],
+    "redFlags": [
+      "Large pleural or pericardial effusion",
+      "Coughing blood"
+    ],
+    "prognosis": "Often worse in children than in adults.",
+    "pitfalls": [
+      "Repeated antibiotics without a CT"
+    ],
+    "management": [
+      "Specialist vascular anomaly team",
+      "Sirolimus: Used in reports; specialist only",
+      "Drain fluid and low-fat diet with MCT: Chyle",
+      "Surgery, radiotherapy or lung transplant: Selected"
+    ],
+    "references": [
+      "Diffuse Pulmonary Lymphangiomatosis. NORD, 2023. https://rarediseases.org/rare-diseases/diffuse-pulmonary-lymphangiomatosis/"
+    ],
+    "crossLinks": [
+      "gorham_stout_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diffuse Pulmonary Lymphangiomatosis. NORD, 2023",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/diffuse-pulmonary-lymphangiomatosis/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diffuse_pulmonary_lymphangiomatosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Pleural fluid triglycerides",
+          "cells": [
+            {
+              "text": "Chyle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lung biopsy",
+          "cells": [
+            {
+              "text": "If safe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diffuse_pulmonary_lymphangiomatosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sirolimus",
+          "cells": [
+            {
+              "text": "Used in reports; specialist only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain fluid and low-fat diet with MCT",
+          "cells": [
+            {
+              "text": "Chyle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery, radiotherapy or lung transplant",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

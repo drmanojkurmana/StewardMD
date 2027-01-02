@@ -1,0 +1,116 @@
+{
+  "id": "mapk8ip3_disorder",
+  "name": "MAPK8IP3-related neurodevelopmental disorder",
+  "hyTerms": [
+    "Exome test",
+    "MRI brain",
+    "EEG",
+    "Puberty and growth check",
+    "KIF1A disorder",
+    "Cerebral palsy",
+    "Hereditary spastic paraplegia",
+    "Speech, occupational and physical therapy",
+    "Feeding, spine and vision care",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "JIP3-related disorder",
+    "NEDBA"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MAPK8IP3-Related Neurodevelopmental Disorder. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Delay in every child, with stiff or floppy muscles, poor balance and little speech",
+      "Early puberty, short stature, curved spine and poor vision from the brain in some"
+    ],
+    "pathophysiology": "New MAPK8IP3 change. Nerve cells cannot move cargo along their fibres.",
+    "additionalDifferentials": [
+      "KIF1A disorder",
+      "Cerebral palsy",
+      "Hereditary spastic paraplegia"
+    ],
+    "additionalInvestigations": [
+      "Exome test: Confirms",
+      "MRI brain: Changes in some",
+      "EEG: If attacks occur",
+      "Puberty and growth check"
+    ],
+    "redFlags": [
+      "Seizures"
+    ],
+    "prognosis": "Lifelong support. The reference gives no life span.",
+    "pitfalls": [
+      "Calling it cerebral palsy when birth was normal"
+    ],
+    "management": [
+      "Speech, occupational and physical therapy",
+      "Feeding, spine and vision care",
+      "Genetic counselling"
+    ],
+    "references": [
+      "MAPK8IP3-Related Neurodevelopmental Disorder. NORD, 2025. https://rarediseases.org/rare-diseases/mapk8ip3-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MAPK8IP3-Related Neurodevelopmental Disorder. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/mapk8ip3-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mapk8ip3_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Changes in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "bachmann_bupp_syndrome",
+  "name": "Bachmann-Bupp syndrome",
+  "hyTerms": [
+    "ODC1 or exome test",
+    "EEG",
+    "MRI brain",
+    "Ectodermal dysplasia",
+    "Snijders Blok-Campeau syndrome",
+    "Woodhouse-Sakati syndrome",
+    "PTEN hamartoma syndrome",
+    "Genetics centre referral",
+    "Skin, feeding and bowel care",
+    "Therapies and school support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "ODC1-related disorder",
+    "BABS"
+  ],
+  "class": "non_infective",
+  "system": "Genetics / Dermatology",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bachmann-Bupp Syndrome. NORD, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Baby loses hair in clumps in the first weeks of life",
+      "Large head, low tone and delay; first words at 3 to 6 years",
+      "Skin lumps or cysts, feeding trouble and constipation"
+    ],
+    "pathophysiology": "New ODC1 change keeps the enzyme too active, so polyamines are out of balance.",
+    "additionalDifferentials": [
+      "Ectodermal dysplasia",
+      "Snijders Blok-Campeau syndrome",
+      "Woodhouse-Sakati syndrome",
+      "PTEN hamartoma syndrome"
+    ],
+    "additionalInvestigations": [
+      "ODC1 or exome test: Confirms",
+      "EEG: If attacks occur",
+      "MRI brain: Not specific"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Poor weight gain"
+    ],
+    "prognosis": "Little is known. Most people found so far are young.",
+    "pitfalls": [
+      "Calling it alopecia areata",
+      "Not sending to a centre: a drug aimed at the cause (eflornithine) is under study"
+    ],
+    "management": [
+      "Genetics centre referral: Trial of treatment",
+      "Skin, feeding and bowel care",
+      "Therapies and school support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Bachmann-Bupp Syndrome. NORD, 2023. https://rarediseases.org/rare-diseases/bachmann-bupp-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bachmann-Bupp Syndrome. NORD, 2023",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/bachmann-bupp-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bachmann_bupp_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ODC1 or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Not specific"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bachmann_bupp_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Genetics centre referral",
+          "cells": [
+            {
+              "text": "Trial of treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "chromosome_4q_deletion",
+  "name": "4q deletion syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Echocardiogram",
+    "Wolf-Hirschhorn syndrome",
+    "Jacobsen syndrome",
+    "Greig cephalopolysyndactyly syndrome",
+    "Reflux, seizure and growth care",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "monosomy 4q",
+    "4q minus syndrome",
+    "del(4q)"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 4q Deletion. NORD, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Curved, pointed little finger with a pointed nail is a helpful clue",
+      "Short broad hands, low-set ears, slow growth and heart defects",
+      "Mental health problems in some"
+    ],
+    "pathophysiology": "Part of one arm is missing. Usually a new event; sometimes a parent carries a balanced rearrangement.",
+    "additionalDifferentials": [
+      "Wolf-Hirschhorn syndrome",
+      "Jacobsen syndrome",
+      "Greig cephalopolysyndactyly syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Poor feeding or blue spells",
+      "Seizures"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Missing a small deletion: a karyotype alone is not enough"
+    ],
+    "management": [
+      "Reflux, seizure and growth care: If needed",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 4q Deletion. NORD, 2019. https://rarediseases.org/rare-diseases/chromosome-4-monosomy-4q/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 4q Deletion. NORD, 2019",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-4-monosomy-4q/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_4q_deletion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_4q_deletion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reflux, seizure and growth care",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

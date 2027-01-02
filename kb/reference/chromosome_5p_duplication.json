@@ -1,0 +1,145 @@
+{
+  "id": "chromosome_5p_duplication",
+  "name": "Trisomy 5p syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Chromosome test of both parents",
+    "Echocardiogram",
+    "Sotos syndrome",
+    "Other chromosome disorders",
+    "Feeding tube and seizure medicine",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "5p duplication",
+    "partial trisomy 5p",
+    "dup(5p) syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chromosome 5, Trisomy 5p. NORD, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Large head, long slender fingers, low tone and seizures",
+      "Feeding trouble and many chest infections"
+    ],
+    "pathophysiology": "An extra copy of all or part of the short arm of chromosome 5. Mostly new; sometimes from a parent's rearrangement.",
+    "additionalDifferentials": [
+      "Sotos syndrome",
+      "Other chromosome disorders"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Chromosome test of both parents: Balanced rearrangement",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Breathing difficulty or repeated chest infection",
+      "Seizures"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "Mixing it up with cri du chat, which is loss of 5p"
+    ],
+    "management": [
+      "Feeding tube and seizure medicine: If needed",
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Chromosome 5, Trisomy 5p. NORD, 2016. https://rarediseases.org/rare-diseases/chromosome-5-trisomy-5p/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chromosome 5, Trisomy 5p. NORD, 2016",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/chromosome-5-trisomy-5p/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_5p_duplication-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome test of both parents",
+          "cells": [
+            {
+              "text": "Balanced rearrangement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_5p_duplication-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Feeding tube and seizure medicine",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

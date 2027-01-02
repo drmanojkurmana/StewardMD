@@ -1,0 +1,122 @@
+{
+  "id": "ring_chromosome_4",
+  "name": "Ring chromosome 4 syndrome",
+  "hyTerms": [
+    "Chromosome analysis or microarray",
+    "Echocardiogram",
+    "Wolf-Hirschhorn syndrome",
+    "4q deletion syndrome",
+    "Surgery for heart, skull or limb defects",
+    "Early learning, speech and physical therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "r(4) syndrome",
+    "ring 4 syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ring Chromosome 4. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Low birth weight, slow growth and small head",
+      "Broad or beaked nose, heart defects and late speech",
+      "Some people only grow slowly"
+    ],
+    "pathophysiology": "Both ends of the chromosome break off and the rest joins into a ring. Usually a chance event.",
+    "additionalDifferentials": [
+      "Wolf-Hirschhorn syndrome",
+      "4q deletion syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome analysis or microarray: Needed to tell it from other chromosome disorders",
+      "Echocardiogram: Heart defects"
+    ],
+    "redFlags": [
+      "Blue spells or poor feeding"
+    ],
+    "prognosis": "The reference gives no life span. It varies with the piece of chromosome affected.",
+    "pitfalls": [
+      "A microarray shows lost pieces but not the ring: ask for a karyotype"
+    ],
+    "management": [
+      "Surgery for heart, skull or limb defects: As needed",
+      "Early learning, speech and physical therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Ring Chromosome 4. NORD, 2025. https://rarediseases.org/rare-diseases/ring-chromosome-4/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ring Chromosome 4. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/ring-chromosome-4/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ring_chromosome_4-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome analysis or microarray",
+          "cells": [
+            {
+              "text": "Needed to tell it from other chromosome disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ring_chromosome_4-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery for heart, skull or limb defects",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

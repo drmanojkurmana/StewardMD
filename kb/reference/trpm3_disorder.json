@@ -1,0 +1,141 @@
+{
+  "id": "trpm3_disorder",
+  "name": "TRPM3-related neurodevelopmental disorder",
+  "hyTerms": [
+    "Exome or gene panel",
+    "EEG",
+    "MRI brain",
+    "Hip and spine check",
+    "Eye and hearing tests",
+    "Other single-gene learning disability",
+    "Congenital ataxia",
+    "22q11.2 deletion",
+    "Seizure medicine; specialists may try primidone",
+    "Skin and bath water safety",
+    "Therapies and school support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "TRPM3 channelopathy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "TRPM3-Related Neurodevelopmental Disorder. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Floppy baby with feeding trouble, later delay and autism-like behaviour",
+      "Child feels heat and pain less",
+      "Squint, jerky eyes, seizures, and unsteadiness with a shrinking cerebellum in some"
+    ],
+    "pathophysiology": "New overactive TRPM3 channel change, dominant.",
+    "additionalDifferentials": [
+      "Other single-gene learning disability",
+      "Congenital ataxia",
+      "22q11.2 deletion"
+    ],
+    "additionalInvestigations": [
+      "Exome or gene panel: Confirms",
+      "EEG: Seizures",
+      "MRI brain: Cerebellum",
+      "Hip and spine check",
+      "Eye and hearing tests"
+    ],
+    "redFlags": [
+      "Burns or injury not noticed",
+      "Seizures"
+    ],
+    "prognosis": "Life span is usually not shortened.",
+    "pitfalls": [
+      "Missing silent burns or fractures"
+    ],
+    "management": [
+      "Seizure medicine; specialists may try primidone: Early reports are promising",
+      "Skin and bath water safety",
+      "Therapies and school support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "TRPM3-Related Neurodevelopmental Disorder. NORD, 2024. https://rarediseases.org/rare-diseases/trpm3-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "TRPM3-Related Neurodevelopmental Disorder. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/trpm3-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "trpm3_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome or gene panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Cerebellum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "trpm3_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine; specialists may try primidone",
+          "cells": [
+            {
+              "text": "Early reports are promising"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
