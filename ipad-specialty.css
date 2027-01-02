@@ -19,10 +19,13 @@
 
   /* Hub, tools, question-bank topics, labour scenarios: rows laid out two across, hairlines kept per row pair. */
   html.smd-tablet .sp-root .sp-col > .sp-rows,
+  html.smd-tablet .sp-root #otAll > section > .sp-rows,
   html.smd-tablet .sp-root .sp-col > section > .sp-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   html.smd-tablet .sp-root .sp-col > .sp-rows > li > .sp-row,
+  html.smd-tablet .sp-root #otAll > section > .sp-rows > li > .sp-row,
   html.smd-tablet .sp-root .sp-col > section > .sp-rows > li > .sp-row { height: 100%; border-top: 1px solid var(--sp-s2); border-radius: 0; }
   html.smd-tablet .sp-root .sp-col > .sp-rows > li:nth-child(-n+2) > .sp-row,
+  html.smd-tablet .sp-root #otAll > section > .sp-rows > li:nth-child(-n+2) > .sp-row,
   html.smd-tablet .sp-root .sp-col > section > .sp-rows > li:nth-child(-n+2) > .sp-row { border-top: 0; }
   html.smd-tablet .sp-root .sp-col > .sp-rows > li:only-child { grid-column: 1 / -1; }
 

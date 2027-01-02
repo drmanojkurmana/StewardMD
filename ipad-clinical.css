@@ -121,6 +121,9 @@
   html.smd-tablet #gsOverlay .gs-tabs { max-width: 420px; margin-left: auto; margin-right: auto; }
   html.smd-tablet #icdOverlay .icd-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
   html.smd-tablet #icdOverlay .icd-results > :is(.icd-hint, .icd-empty, .icd-err) { grid-column: 1 / -1; }
+  /* The rows sit in one grouped card: the codes go two across inside it until one is opened beside the list. */
+  html.smd-tablet #icdOverlay:not(.icd-split) .icd-results > .r2-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.smd-tablet #icdOverlay:not(.icd-split) .icd-results > .r2-list > :nth-child(2)::before { display: none; }
   html.smd-tablet #icdOverlay .icd-body:has(.icd-dhead), html.smd-tablet #gsOverlay .gs-body:has(.gs-dhead) {
     padding-left: max(24px, calc((100vw - 760px) / 2)); padding-right: max(24px, calc((100vw - 760px) / 2)); }
   html.smd-tablet #icdOverlay .icd-pane, html.smd-tablet #gsOverlay .gs-pane { display: none; }
@@ -150,7 +153,9 @@
 }
 @media (min-width: 1000px) {
   html.smd-tablet #eceOverlay .ece-scroll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-content: start;
-    grid-template-rows: auto auto 1fr;   /* the long lab panel stretches the risk row, not the gap above it */
+    /* The long lab panel stretches the risk row, not the gap above it. max-content, because a panel that clips its corners
+       counts as 0 px high for an auto row: with all labs open the small print below ran across the panel. */
+    grid-template-rows: max-content max-content minmax(max-content, 1fr); grid-auto-rows: max-content;
     padding-left: max(28px, calc((100% - 1240px) / 2)); padding-right: max(28px, calc((100% - 1240px) / 2)); }
   html.smd-tablet #eceOverlay .ece-scroll > * { max-width: none; margin-left: 0; margin-right: 0; min-width: 0; grid-column: 1 / -1; }
   html.smd-tablet #eceOverlay .ece-scroll > .ece-patient { grid-column: 1; grid-row: 2; }

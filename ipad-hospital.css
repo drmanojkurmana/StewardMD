@@ -37,6 +37,8 @@
 /* The ward round and department lists ran one patient per line across the whole iPad: two a line. The rail beside an open
    chart keeps one. */
 @media (min-width: 700px) {
+  /* ICU Alerts, Care team and Settings: a readable column, not cards 1,330 px wide. */
+  html.smd-tablet #icuRoot.icu-v2 :is(.icu-v2-slist, .icu-v2-tlist) { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
   html.smd-tablet #smdWard .w-wardrow:has(> .w-bed + .w-bed) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
   html.smd-tablet #smdWard .w-wardrow:has(> .w-bed + .w-bed) > :not(.w-bed) { grid-column: 1 / -1; }
   html.smd-tablet #smdWard .w-wardrow:has(> .w-bed + .w-bed) > .w-bed { border-top: 1px solid var(--outline-variant); }
