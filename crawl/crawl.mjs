@@ -144,7 +144,7 @@ const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-')
 async function boot(ctxErr, act) {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, screen: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, colorScheme: DARK ? 'dark' : 'light', serviceWorkers: 'block' });
   if (act === 'welcome') await ctx.addInitScript(`try{ if(!localStorage.getItem('__uic')) localStorage.setItem('__uic','w'); }catch(e){}`);
-  await ctx.addInitScript(INIT);
+  await ctx.addInitScript(INIT); if (process.env.PROBE) await ctx.addInitScript(`(function f(){var d=document.documentElement;if(!d){setTimeout(f,0);return}d.style.setProperty('--sai-top','${ST}px');d.style.setProperty('--sai-bottom','${SB}px')})()`);
   if (act === 'prephome') await ctx.addInitScript(`(function(){ var F='/test/fixtures/prep/'; window.SMD_PREP_BANK_VER='v1'; window.SMD_PREP_PYQ_VER='v2'; window.SMD_PREP_BASE=F; window.SMD_PREP_BANK_API=F+'api/'; window.SMD_PREP_FLAG_API=F+'hidden.json'; window.SMD_PREP_ONBOARD=false; try{ localStorage.setItem('smd_prep','1'); localStorage.setItem('smd_prep_arena','0'); localStorage.setItem('smd_prep_ob2','0'); }catch(e){} })();`);
   await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/') && !/firebasejs|identitytoolkit|firestore|securetoken|firebaseapp/.test(u.href)) return r.continue(); return r.abort(); });
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
