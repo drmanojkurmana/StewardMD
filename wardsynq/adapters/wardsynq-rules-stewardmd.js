@@ -518,12 +518,12 @@ function withWardDuplicateClasses(rules, drugClasses) {
  *  - Aspirin never fills the NSAID slot of the anticoagulant + antiplatelet + NSAID triad: heparin or
  *    enoxaparin + aspirin + clopidogrel is standard ACS treatment, and was a hard stop. The pairwise
  *    anticoagulant + antiplatelet alert (major) still fires for it.
- *  - With a real NSAID the triad is still a hard stop on the wards. The app lowered it from
- *    contraindicated to major on 2027-01-02, which without this line made it a reason-only alert here. */
+ *  - With a real NSAID the triad fires as a major alert that needs a recorded reason: the shared data
+ *    lowered it from contraindicated on 2027-01-02, on purpose. */
 const WARDSYNQ_RULE_POLICY = {
   "pair-colchicine-cyp3a4strong": { disposition: "overridable" },
   "pair-colchicine-pgp": { disposition: "overridable" },
-  "combo-bleeding-triad": { disposition: "block", except: { nsaid: ["aspirin"] } },
+  "combo-bleeding-triad": { except: { nsaid: ["aspirin"] } },
 };
 
 function mapInteractionRule(rule) {
