@@ -175,3 +175,8 @@
    from it, and the row touched the card above. Any width. */
 .oph-overlay :is(.ln-imglib, .ln-revise) .oph-strip { width: auto; min-width: 0; flex: 0 0 auto; }
 .oph-overlay :is(.ln-imglib, .ln-revise) { margin-top: 12px; }
+/* Split view: the lesson picture takes its own height. It was fitted into a 148 px strip with a black bar on each side. */
+@media (max-width: 699.98px) {
+  html.smd-tablet .sp-root .ln-start-img, html.smd-tablet .oph-overlay .ln-start-img { height: auto; min-height: 148px; }
+  html.smd-tablet .sp-root .ln-start-img img, html.smd-tablet .oph-overlay .ln-start-img img { height: auto; max-height: 420px; }
+}

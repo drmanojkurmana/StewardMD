@@ -179,11 +179,13 @@
 
 /* ---- Sideways pass (2027-01-02): Ask MaiK's sheets, header and dictation menu, and the search chips ----
    best-smdui.css gives #maikSheet two ids, so these carry three. */
-@media (min-width: 700px) {
+@media (min-width: 540px) {
   /* One header row: menu and logo on the left, export, new and Close on the right (the phone needs two rows). */
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-hd-row { grid-template-columns: 48px auto minmax(0, 1fr) auto; }
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-nav-actions { grid-column: 3; grid-row: 1; }
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished #maikClose { grid-column: 4; }
+}
+@media (min-width: 700px) {
   /* Add a photo and About Research: a form sheet over the question field, not a 1,150 px slab. */
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-attach-sheet { left: 0; right: 0; width: min(600px, calc(100% - 48px)); margin-inline: auto; padding: 8px 16px 16px; }
   /* Dictation mode opens above the microphone that opened it. */
