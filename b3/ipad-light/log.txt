@@ -1,0 +1,61 @@
+BASE {"calculators":"#mcOverlay","syndromes":"page","drugs":"#dbOverlay","interactions":"#miOverlay","adultref":"#adultRef","dosecalc":"#doseCalc","antibiogram":"#abgOverlay","electrolytes":"#eceOverlay","icu":"page","insulin":"#insulinRoot","ward":"#ghisPanel","queue":"#smdQueue","speckit":"#smdKit","docs":"#smdDocs","icdsearch":"#icdOverlay","search":"#usPanel","govschemes":"#gsOverlay","guidelines":"#homeV2","atlas":"#smdAtlas","ophthalmos":"#smdOphthalmos","tokos":"#smdTokos","anatomotion":"page","endolab":"#smdEndolab","psyche":"#smdPsyche","osteon":"#smdOsteon","prep":"#smdPrep","acctools":"#smdAcc","neuron":"#smdNeuron","otos":"#smdOtos","narke":"#smdNarke","kardiox":"#xaGate","oncohome":"#smdOncoHome","oncotree":"#smdOncoTree","staging":"#smdOncoStaging","prescription":"#rxSheet","neo":"#neoHub","research":"#researchMD","clinix":"#clinixRoot","surgx":"#surgxRoot","pglog":"#pglogRoot","cme":"#cmeRoot","askai":"#maikSheet","codeblue":"#cblRoot","thorex":"#xaGate","sknx":"#xaGate","startcase":"page","settings":"#sbrSettings","reasoning":"#hvScrim","cases":"#myCasesPanel","kxinbox":"#smdShare","review":"#smdReview","dictate":"#maikSheet","followcare":"#smdFollowCare","maitri":"#smdFollowCare"}
+drugs (#dbOverlay) opened over neo (#neoHub): front is #neoHub
+calculators (#mcOverlay) opened over neo (#neoHub): front is #phvRoot
+electrolytes (#eceOverlay) opened over neo (#neoHub): front is #phvRoot
+tokos (#smdTokos) opened over neo (#neoHub): front is #phvRoot
+reasoning (#hvScrim) opened over neo (#neoHub): front is #neoHub
+reasoning (#hvScrim) opened over insulin (#insulinRoot): front is #insulinRoot
+reasoning (#hvScrim) opened over pglog (#pglogRoot): front is #pglogRoot
+ERR syndromes>askai Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR syndromes>sknx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR syndromes>kxinbox Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR syndromes>review Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>calculators Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>drugs Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>interactions Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>electrolytes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>ward Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>queue Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+dosecalc (#doseCalc) opened over settings (#sbrSettings): front is #sbrSettings
+antibiogram (#abgOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>docs Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+insulin (#insulinRoot) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>icdsearch Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>atlas Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+speckit (#smdKit) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>ophthalmos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+search (#usPanel) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>endolab Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+govschemes (#gsOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>prep Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+tokos (#smdTokos) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>acctools Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>neuron Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+psyche (#smdPsyche) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>narke Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>kardiox Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+osteon (#smdOsteon) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>oncotree Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+otos (#smdOtos) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>prescription Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>neo Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+oncohome (#smdOncoHome) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>research Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+staging (#smdOncoStaging) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>surgx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>pglog Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>codeblue Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+clinix (#clinixRoot) opened over settings (#sbrSettings): front is #sbrSettings
+askai (#maikSheet) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>thorex Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+cme (#cmeRoot) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>reasoning TimeoutError: page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to "
+ERR settings>dictate Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>review Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>maitri Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+cases (#myCasesPanel) opened over settings (#sbrSettings): front is #sbrSettings
+kxinbox (#smdShare) opened over settings (#sbrSettings): front is #sbrSettings
+followcare (#smdFollowCare) opened over settings (#sbrSettings): front is #sbrSettings
+bad 25
