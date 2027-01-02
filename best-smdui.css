@@ -4830,7 +4830,7 @@ body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.crit b{ color:#c628
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.review b{ color:#9a6a00; }
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.stable b{ color:#0b7a55; }
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount span{ color:#5b6b63 !important; font-size:11px; font-weight:700; }
-body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.on b{ color:#fff; }
+body #icuRoot.icu-v2 .icu-v2-strip .icu-v2-scount.on.on.on b{ color:#fff !important; }   /* a chosen Stable count was grey on green, unreadable */
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.on span{ color:rgba(255,255,255,.88) !important; }
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-sec-lbl{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#5b6b63; margin:18px 2px 10px; }
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn{ scroll-snap-type:x mandatory; padding-bottom:8px; }

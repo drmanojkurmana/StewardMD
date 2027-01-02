@@ -1291,6 +1291,7 @@
       '.icu-vc-tap:active .icu-vc-edit,.icu-vc-tap:hover .icu-vc-edit{opacity:.9}' +
       '.icu-vc .vl{font:600 11.5px var(--font);letter-spacing:.005em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.icu-vc .vv{font:600 19px/1.1 var(--mono);margin-top:4px;letter-spacing:-.01em}.icu-vc .vu{font:500 11px var(--font);color:var(--muted);margin-left:3px}.icu-vc .vu-tight{margin-left:0}' +
+      '.icu-btn .icu-btn-sub{display:block;margin-top:2px;font:600 12px/1.35 var(--font);opacity:.85}' +
       '#icuRoot .icu-vc .vv.vw{font:600 14px/1.25 var(--font);overflow-wrap:anywhere}' +   // a drug name is a word, not a reading: it ran over the next tile
       '.icu-vc.crit .vv{color:var(--danger)}' +
       '.icu-vc.warn .vv{color:var(--warn)}' +
@@ -9801,8 +9802,8 @@
     modalEl.innerHTML = '<div class="icu-sheet"><h3>Add / import data</h3>' +
       '<p style="margin:0 0 12px;color:var(--muted);font:600 13px var(--font)">Enter, speak, or snap this patient’s details, vitals, labs, ABG or ventilator settings, including a photo of a case sheet or EMR screen to autofill name, age, sex, history and more. Nothing is applied until you review it.</p>' +
       '<div class="icu-grid2">' +
-        '<button class="icu-btn" data-icu-act="voice"' + A + '>' + ico("mic", "🎤") + ' Speak <span style="opacity:.8;font-weight:700">· MaiK Scribe</span></button>' +
-        '<button class="icu-btn ghost" data-icu-act="snapshot"' + A + '>' + ico("camera", "📷") + ' Snap a photo <span style="opacity:.8;font-weight:700">· patient details, vitals, labs, ABG, vent</span></button>' +
+        '<button class="icu-btn" data-icu-act="voice"' + A + '>' + ico("mic", "🎤") + ' <span>Speak<small class="icu-btn-sub">MaiK Scribe</small></span></button>' +
+        '<button class="icu-btn ghost" data-icu-act="snapshot"' + A + '>' + ico("camera", "📷") + ' <span>Snap a photo<small class="icu-btn-sub">Patient details, vitals, labs, ABG, vent</small></span></button>' +
         '<button class="icu-btn ghost" data-icu-act="impmethod:file"' + A + '>' + ico("upload", "📄") + ' Upload PDF / image</button>' +
         '<button class="icu-btn ghost" data-icu-act="wardfetch"' + A + '>' + ico("hospital", "🏥") + ' Import from ward</button>' +
       '</div>' +
