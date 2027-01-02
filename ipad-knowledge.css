@@ -135,7 +135,7 @@
   html.smd-tablet body #maikSheet.maik-polished .maik-empty .maik-card-ch { position: absolute; top: 18px; right: 14px; }
   /* Transcript and composer share one 840 px column (maik-polish.css used 960 px, which made the question field
      940 px wide in landscape); the writing field stays centred under the conversation. */
-  html.smd-tablet body #maikSheet.maik-polished :is(.maik-body, .maik-cmp) { padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 840px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 840px) / 2)); }
+  html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished :is(.maik-body, .maik-cmp) { padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 840px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 840px) / 2)); }
   html.smd-tablet body #maikSheet.maik-polished .maik-cmp-in { max-width: 840px; margin-inline: auto; }
   /* Model picker: a centred form sheet, not a full-width bottom slab. */
   html.smd-tablet #maikModelPicker { align-items: center !important; justify-content: center; padding: 24px; }
@@ -175,4 +175,21 @@
   /* First-run resource prompt (first-resources.js): a centred form sheet instead of a 520 px slab on the bottom edge. */
   html.smd-tablet #frsSheet { align-items: center; padding: 24px; }
   html.smd-tablet #frsSheet .frs-in { max-width: 560px; border-radius: 22px; padding: 26px 24px 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, .28); animation: none; }
+}
+
+/* ---- Sideways pass (2027-01-02): Ask MaiK's sheets, header and dictation menu, and the search chips ----
+   best-smdui.css gives #maikSheet two ids, so these carry three. */
+@media (min-width: 700px) {
+  /* One header row: menu and logo on the left, export, new and Close on the right (the phone needs two rows). */
+  html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-hd-row { grid-template-columns: 48px auto minmax(0, 1fr) auto; }
+  html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-nav-actions { grid-column: 3; grid-row: 1; }
+  html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished #maikClose { grid-column: 4; }
+  /* Add a photo and About Research: a form sheet over the question field, not a 1,150 px slab. */
+  html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-attach-sheet { left: 0; right: 0; width: min(600px, calc(100% - 48px)); margin-inline: auto; padding: 8px 16px 16px; }
+  /* Dictation mode opens above the microphone that opened it. */
+  html.smd-tablet body #maikSheet .maik-cmp .maik-eng { left: auto; right: max(28px, calc((100vw - 840px) / 2)); width: 280px; }
+  /* Search: the category strip is as wide as its categories. The 800 px padding inside the strip left a gap before
+     "All" and pushed Syndromes, ICD codes and Settings off the end. */
+  html.smd-tablet.us-on body .us-panel .us-chips { padding: 2px; margin-left: max(24px, env(safe-area-inset-left, 0px), calc(50% - 480px)); margin-right: max(24px, env(safe-area-inset-right, 0px), calc(50% - 480px)); }
+  html.smd-tablet.us-on body .us-panel .us-chip { flex: 1 0 auto; }
 }

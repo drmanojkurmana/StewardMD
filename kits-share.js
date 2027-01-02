@@ -434,7 +434,7 @@
       : kv("Ward or unit", p.unit) + kv("Patients", String((p.rows || []).length));
     return back() + '<h2 class="dl-h">' + (c.kind === "referral" ? "Send the referral in StewardMD" : "Send the handover in StewardMD") + "</h2>" +
       '<p class="kit-muted">Goes only to the doctor whose StewardMD ID or email you enter, if their registration is verified. Encrypted, and deleted after ' + (c.kind === "referral" ? "31 days" : "3 days") + ".</p>" +
-      '<section class="kit-card">' + what + "</section>" + (c.contact
+      (what ? '<section class="kit-card">' + what + "</section>" : "") + (c.contact
         ? '<div class="sh-to"><span class="sh-av" aria-hidden="true">' + esc(initials(c.contact.name)) + '</span><div class="sh-pt"><span class="kit-fl">To</span><b>' + esc(c.contact.name || "Colleague") + '</b></div><button type="button" class="kit-link" data-sh-act="tochange">Change</button></div>'
         : field("sh_to", "Colleague's StewardMD ID or email", c.to || "", "text", "SMD-XXXXXX or name@hospital.in") + chipsHtml("topick", null)) +
       (c.kind === "referral" ? '<label class="kit-check"><input type="checkbox" id="sh_consent"' + (c.consent ? " checked" : "") + '><span>The patient agreed to this referral being sent to this doctor.</span></label>' : "") +

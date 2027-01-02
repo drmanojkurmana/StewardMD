@@ -206,6 +206,8 @@ html.pgl-lock, html.pgl-lock body { overflow: hidden; }
   background: var(--pgl-surface); color: var(--pgl-ink); font-size: 13.5px; font-weight: 600;
   cursor: pointer; -webkit-tap-highlight-color: transparent; min-height: 38px;
 }
+#pglogRoot .pgl-chip > .material-symbols-rounded { margin-right: 6px; font-size: 18px; vertical-align: -4px; }
+#pglogRoot .pgl-qsearch input#pglQuickQ { border: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
 #pglogRoot .pgl-chip[aria-pressed="true"] {
   background: var(--pgl-ink-hue); border-color: var(--pgl-ink-hue); color: #fff;
 }

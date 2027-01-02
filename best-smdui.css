@@ -2331,6 +2331,16 @@ html body #smdPrep#smdPrep.pn-root .pn-sheet h2{ font-size:22px; line-height:28p
 html body #smdPrep#smdPrep.pn-root .pn-sheet-act{
   gap:var(--smd-space-8,8px); padding-top:var(--smd-space-4,4px);
 }
+/* Sticky sheet actions (prep-plan.css) hang over the sheet's own padding, so they follow the 16px above. From 700px
+   the sheet is a centred panel with no home-indicator inset; with one, text showed under the Close button. */
+html body #smdPrep#smdPrep.pn-root .pl-sheet > .pn-sheet-act{
+  bottom:calc(-16px - env(safe-area-inset-bottom,0px)); margin:0 -16px calc(-16px - env(safe-area-inset-bottom,0px));
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));
+}
+@media (min-width:700px){
+  html body #smdPrep#smdPrep.pn-root .pn-sheet{ padding-bottom:var(--smd-space-16,16px); }
+  html body #smdPrep#smdPrep.pn-root .pl-sheet > .pn-sheet-act{ bottom:-16px; margin-bottom:-16px; padding-bottom:16px; }
+}
 
 /* ---- Floating tab capsule (.pnv, prep-nav.css) — COUPLED MATH.
         Incumbent: padding 5px, --pnv-h:64px, pill top/bottom/left 5px

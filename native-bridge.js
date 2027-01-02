@@ -917,7 +917,12 @@
     // set in MainActivity/AppDelegate); the antibiogram grid unlocks rotation so it can be
     // read in landscape, then re-locks on close. Uses the native AppOrientation plugin when
     // present, with a best-effort Web Screen Orientation fallback for plain browsers. ----
+    // An iPad is used both ways up and every screen has a sideways layout, so it is never locked.
+    _ipad: function () {
+      try { return document.documentElement.classList.contains("smd-tablet") && !/Android/i.test(navigator.userAgent || ""); } catch (e) { return false; }
+    },
     lockPortrait: function () {
+      if (this._ipad()) { this.unlockRotation(); return; }
       var P = plugins();
       try { if (P && P.AppOrientation && P.AppOrientation.lockPortrait) { P.AppOrientation.lockPortrait(); return; } } catch (e) {}
       try { if (screen.orientation && screen.orientation.lock) { var r = screen.orientation.lock("portrait"); if (r && r.catch) r.catch(function () {}); } } catch (e) {}
@@ -929,7 +934,7 @@
     }
   };
 
-  // Portrait by default across the app (belt-and-suspenders for web; native platforms also
+  // Portrait by default across the app, iPad excepted (belt-and-suspenders for web; native platforms also
   // default to portrait at the Activity/AppDelegate level).
   try { window.SMD_NATIVE.lockPortrait(); } catch (e) {}
 

@@ -29,6 +29,17 @@
 .pn-root .gl-emb svg { width: 100%; height: 100%; }
 .pn-root .gl-cv { width: 18px; height: 18px; color: #9aa1ad; }
 
+/* Dark mode: the same card on the app's dark ground (it stayed a white slab on a black screen). */
+body.dark .pn-root .gl-card { background: var(--pn-card); color: var(--pn-text); border-color: var(--pn-edge); }
+body.dark .pn-root .gl-card .gl-tr { stroke: var(--pn-s2); }
+body.dark .pn-root .gl-card .gl-ar { stroke: var(--pn-pri); }
+body.dark .pn-root .gl-card :is(.gl-n, .gl-lg) { color: var(--pn-text); }
+body.dark .pn-root .gl-card :is(.gl-mid small, .gl-meta, .gl-lg small, .gl-cv) { color: var(--pn-mut); }
+body.dark .pn-root .gl-card .gl-k { color: var(--pn-pri-ink); }
+body.dark .pn-root .gl-card .gl-go { background: var(--pn-pri); color: var(--pn-on-pri); }
+body.dark .pn-root .gl-card .gl-lg { border-top-color: var(--pn-line); }
+body.dark .pn-root .gl-card .gl-lg.z-up small { color: #6fd6a4; } body.dark .pn-root .gl-card .gl-lg.z-down small { color: #f0a08f; }
+
 /* goal sheet */
 .pn-root .gl-sheet h2 { margin: 6px 0 4px; }
 .pn-root .gl-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }

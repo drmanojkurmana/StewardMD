@@ -39,7 +39,7 @@
   /* My hospital: an import form, a 640 px form inside cards that ran 1,333 px with the right half empty. */
   html.smd-tablet #abgOverlay .v2:has([data-v2="template"]) { max-width: 880px; margin-left: auto; margin-right: auto; }
   html.smd-tablet #abgOverlay .abg-modal-sheet { justify-content: center; align-items: center; padding: 24px; }
-  html.smd-tablet #abgOverlay .abg-modal-sheet :is(.abg-picker-card, .abg-dossier-card, .abg-cell-action-card) {
+  html.smd-tablet #abgOverlay#abgOverlay#abgOverlay .abg-modal-sheet :is(.abg-picker-card, .abg-dossier-card, .abg-cell-action-card) {
     width: min(720px, 100%); margin: 0 auto; max-height: min(86vh, 900px); border-radius: 20px;
     box-shadow: 0 24px 60px rgba(15, 23, 42, .28), 0 2px 8px rgba(15, 23, 42, .12);
     transform: translateY(24px); padding-bottom: 20px; }
@@ -187,4 +187,43 @@
     margin-left: calc(-16px - (100vw - min(100vw, 1180px)) / 2); margin-right: calc(-16px - (100vw - min(100vw, 1180px)) / 2);
     padding-left: calc(16px + (100vw - min(100vw, 1180px)) / 2 + env(safe-area-inset-left, 0px));
     padding-right: calc(16px + (100vw - min(100vw, 1180px)) / 2 + env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- BugCompass Start war prescription (bug-compass-rx.js) ----------
+   A phone screen stretched to 1,180 px: one drug per full-width row, 1,140 px Male / Female controls and a 1,040 px Add to
+   patient bar. iPad: one 1,040 px column shared by the header, the cards and the bottom bar, the drugs two across, and the
+   patient form in two columns. */
+@media (min-width: 700px) {
+  html.smd-tablet .bc-rx-dlg :is(.bc-rx-head, .bc-rx-body, .bc-rx-foot) {
+    padding-left: max(20px, env(safe-area-inset-left, 0px), calc((100vw - 1040px) / 2));
+    padding-right: max(20px, env(safe-area-inset-right, 0px), calc((100vw - 1040px) / 2)); }
+  html.smd-tablet .bc-rx-dlg .bc-rx-acts { grid-template-columns: minmax(240px, 360px) 48px 48px; justify-content: end; }
+  html.smd-tablet .bc-rx-dlg .bc-rx-verify { text-align: right; }
+}
+@media (min-width: 1000px) {
+  html.smd-tablet .bc-rx-dlg .bc-rx-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; align-items: start; }
+  html.smd-tablet .bc-rx-dlg .bc-rx-body > :not(.bc-rx-card) { grid-column: 1 / -1; }
+  html.smd-tablet .bc-rx-dlg .bc-rx-body:not(:has(> .bc-rx-card ~ .bc-rx-card)) > .bc-rx-card { grid-column: 1 / -1; }
+  html.smd-tablet .bc-rx-dlg .bc-rx-editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; align-items: start; }
+  html.smd-tablet .bc-rx-dlg .bc-rx-editor > :not(.bc-rx-fld) { grid-column: 1 / -1; }
+}
+
+/* ---- Sideways pass (2027-01-02) ---- */
+@media (min-width: 700px) {
+  /* Antibiogram: the drug card's one action is a button, not a 1,090 px bar running under the clear button. */
+  html.smd-tablet #abgOverlay#abgOverlay#abgOverlay .abg-know-more-hero { width: fit-content; min-width: 280px; max-width: 440px; margin-left: 0; margin-right: 0; }
+  /* Drug Interactions: a form sheet has four round corners. */
+  html.smd-tablet body #miOverlay#miOverlay#miOverlay .ml-sheet { border-radius: 20px; }
+  /* Dose calculator, Select patient: the one card is the page, not a 440 px left column. */
+  html.smd-tablet #doseCalc .dc-body > section.dc-card:first-child:last-child { grid-column: 1 / -1; position: static; width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+  /* A condition opened from Search (and any calculator popup) is a centred card. */
+  html.smd-tablet body #spCalcPopup { align-items: center !important; padding: 24px; box-sizing: border-box; }
+  html.smd-tablet body #spCalcPopup > .sp-calc-inner { border-radius: 20px !important; max-height: min(86dvh, 860px) !important; }
+  /* Scheme Search: the content column has the same ground as the screen around it. */
+  html.smd-tablet body #gsOverlay:not(#_) .gs-body { background: transparent; box-shadow: none; }
+}
+@media (min-width: 1000px) {
+  /* Calculators, before one is opened: two columns across the screen instead of one 720 px list. */
+  html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) :is(.mc-top.mc-top2, .mc-pin, .mc-list) { padding-left: max(24px, calc((100vw - 1100px) / 2)) !important; padding-right: max(24px, calc((100vw - 1100px) / 2)) !important; }
+  html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) .mc-grid.mc-group { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }

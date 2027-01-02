@@ -4923,7 +4923,7 @@
     }).join("");
     var sub = (hosp ? esc(hosp) + ' · ' : "") + '<button class="icu-tip" data-icu-act="unithospchg" style="color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0">Change hospital</button>';
     return '<div class="icu-scroll icu-v2-scroll icu-v2-screen">' + shead("close", "Switch unit", sub) +
-      '<div style="padding:14px 16px">' + sections + '</div></div>';
+      '<div class="icu-unit-cats" style="padding:14px 16px">' + sections + '</div></div>';
   }
   /* WhatsApp-style swipe-to-remove: drag a board card left to reveal a red action. The swipe itself
    * NEVER deletes — the action opens a chooser (Discharge · Clear patient · Cancel). Removing a

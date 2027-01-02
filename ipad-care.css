@@ -8,7 +8,7 @@
    A phone bottom sheet glued to the bottom of a 1366 px screen. iPad: a centred form sheet. */
 @media (min-width: 700px) {
   html.smd-tablet .smd-beta-ov { align-items: center; padding: 24px; }
-  html.smd-tablet .smd-beta-sh { max-width: 540px; border-radius: 18px; padding: 24px 24px 20px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.35); }
+  html.smd-tablet body .smd-beta-sh.smd-beta-sh { max-width: 540px; border-radius: 18px; padding: 24px 24px 20px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.35); }
   html.smd-tablet .smd-beta-b { min-height: 48px; }
 }
 
@@ -75,7 +75,7 @@
   html.smd-tablet #surgxRoot .sgx-wrap:has(> .sgx-sec + .sgx-sec) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
   html.smd-tablet #surgxRoot .sgx-hero { padding-left: max(24px, calc((100% - 1180px) / 2 + 14px)); padding-right: max(24px, calc((100% - 1180px) / 2 + 14px)); }
   /* Notes split: list column on the left, the open note on the right; each scrolls on its own. */
-  html.smd-tablet #surgxRoot .sgx-scroll:has(> .sgx-split) { padding-bottom: 0; overflow: hidden; }
+  html.smd-tablet #surgxRoot#surgxRoot#surgxRoot .sgx-scroll:has(> .sgx-split) { padding-bottom: 0; overflow: hidden; }
   html.smd-tablet #surgxRoot .sgx-split { display: grid; grid-template-columns: minmax(320px, 360px) minmax(0, 1fr); height: 100%; }
   html.smd-tablet #surgxRoot .sgx-split-list { overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 32px; border-right: 1px solid var(--sgx-line); background: var(--sgx-surface-2, #f4f6f8); }
   html.smd-tablet #surgxRoot .sgx-split-list .sgx-seclabel { margin-top: 8px; }
@@ -116,7 +116,7 @@
   html.smd-tablet .fc-sheet.fcui2 :is(.fc-bd, .fc-split-main) > .fc-btn:not(.fc-q-settings) { max-width: 440px; }
 }
 @media (min-width: 1000px) {
-  html.smd-tablet .fc-sheet.fcui2 .fc-bd.fc-split { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; padding: 0; }
+  html.smd-tablet body .fc-sheet.fcui2.fcui2.fcui2 .fc-bd.fc-split { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; padding: 0; }
   html.smd-tablet .fc-sheet.fcui2 .fc-split-list, html.smd-tablet .fc-sheet.fcui2 .fc-split-main { overflow-y: auto; overscroll-behavior: contain; min-width: 0; }
   html.smd-tablet .fc-sheet.fcui2 .fc-split-list { padding: 4px 16px 28px; border-right: 1px solid var(--rds-line); background: var(--rds-surface); }
   html.smd-tablet .fc-sheet.fcui2 .fc-split-list .fc-row { width: 100%; }
@@ -205,4 +205,26 @@
    of stretching across the card. Scoped to the portal's own body > .wrap so nothing in index.html matches. */
 @media (min-width: 700px) {
   html.smd-tablet body > .wrap:has(> header.top) #main .cta { display: block; width: auto; min-width: 280px; max-width: 360px; margin-left: auto; margin-right: auto; }
+}
+
+/* ---- Sideways pass (2027-01-02) ---- */
+@media (min-width: 700px) {
+  /* Morning rounds digest: a centred form sheet, not one glued to the bottom edge. */
+  html.smd-tablet body #dgSheet.dg-sheet { inset: 0; margin: auto; width: min(600px, calc(100vw - 48px)); height: fit-content; max-height: min(88dvh, 860px); border: 1px solid var(--dg-line); border-radius: 20px; padding-bottom: 12px; transform: translateY(24px); }
+  html.smd-tablet body #dgSheet.dg-sheet.on { transform: none; }
+  html.smd-tablet body #dgSheet .dg-grab { visibility: hidden; }
+  /* Bedside tools: the tool list is two across. */
+  html.smd-tablet #smdAcc .acc-body:has(> .acc-list) { max-width: 1080px; }
+  html.smd-tablet #smdAcc .acc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html.smd-tablet #smdAcc .acc-list > * { margin: 0; }
+}
+@media (min-width: 1000px) {
+  /* Oncology lists (diseases, protocols, CTCAE, immune toxicity, staging): rows two across instead of 1,130 px bars. */
+  html.smd-tablet .oh-overlay div:has(> .oh-row ~ .oh-row ~ .oh-row),
+  html.smd-tablet .oh-overlay div:has(> .oh-star-row ~ .oh-star-row ~ .oh-star-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; align-items: stretch; }
+  html.smd-tablet .oh-overlay div:has(> .oh-row ~ .oh-row ~ .oh-row) > :not(.oh-row),
+  html.smd-tablet .oh-overlay div:has(> .oh-star-row ~ .oh-star-row ~ .oh-star-row) > :not(.oh-star-row) { grid-column: 1 / -1; }
+  html.smd-tablet .oh-overlay div:has(> .oh-row ~ .oh-row ~ .oh-row) > .oh-row,
+  html.smd-tablet .oh-overlay div:has(> .oh-star-row ~ .oh-star-row ~ .oh-star-row) > .oh-star-row { margin: 0; min-width: 0; }
+  html.smd-tablet .oh-overlay #stgResults#stgResults .oh-row { margin: 0 !important; border-width: 1px !important; border-radius: 14px !important; }
 }

@@ -681,7 +681,10 @@
       ".rxv-ok{color:#0f7a4a}.rxv-no{color:#9b1c1c}" +
       ".rxv-d{padding:10px 0;border-bottom:1px solid var(--hline,#eef2f1)}.rxv-d:last-child{border-bottom:0}" +
       ".rxv-d b{font:800 14px var(--hfont)}.rxv-d span{display:block;font:600 12px var(--hfont);color:var(--hmut,#64748b)}" +
-      ".rxv-note{font:600 11.5px var(--hfont);color:var(--hmut,#64748b);margin-top:12px;line-height:1.5}";
+      ".rxv-note{font:600 11.5px var(--hfont);color:var(--hmut,#64748b);margin-top:12px;line-height:1.5}" +
+      // Dark mode: the sheet hangs on <body>, outside the scope that sets the --h* colours, so it stayed white.
+      ":is(body.dark,body.v3-dark) .rxv-ov{--hpanel:#161b22;--hink:#e6edf3;--hmut:#9aa7b4;--hline:#30363d;--hbg:#0d1117}" +
+      ":is(body.dark,body.v3-dark) .rxv-ok{color:#5bd08f}:is(body.dark,body.v3-dark) .rxv-no{color:#ff9b95}";
     document.head.appendChild(s);
   }
   var RXV_TONE = {
