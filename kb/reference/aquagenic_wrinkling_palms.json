@@ -1,0 +1,137 @@
+{
+  "id": "aquagenic_wrinkling_palms",
+  "name": "Aquagenic wrinkling of the palms",
+  "hyTerms": [
+    "Hand-in-bucket test",
+    "Sweat test or CFTR gene test",
+    "Medicine review",
+    "Aquagenic urticaria",
+    "Hyperhidrosis",
+    "Hereditary papulotranslucent acrokeratoderma",
+    "Aluminium chloride on the palms",
+    "Botulinum toxin",
+    "Stop the trigger medicine"
+  ],
+  "aliases": [
+    "aquagenic keratoderma",
+    "aquagenic palmoplantar keratoderma"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Aquagenic wrinkling of the palms. DermNet, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White swollen wrinkles and bumps on the palms within minutes of wetting",
+      "Fades within about an hour of drying",
+      "Common in cystic fibrosis and its carriers"
+    ],
+    "pathophysiology": "Salt and water handling in palm skin or sweat glands is abnormal.",
+    "additionalDifferentials": [
+      "Aquagenic urticaria",
+      "Hyperhidrosis",
+      "Hereditary papulotranslucent acrokeratoderma"
+    ],
+    "additionalInvestigations": [
+      "Hand-in-bucket test: Shows the change within minutes",
+      "Sweat test or CFTR gene test: Offer, above all with chest, sinus or gut symptoms",
+      "Medicine review: NSAIDs"
+    ],
+    "redFlags": [
+      "Chronic cough, poor weight or sinus polyps: cystic fibrosis"
+    ],
+    "prognosis": "Harmless, but can trouble work.",
+    "pitfalls": [
+      "Missing cystic fibrosis"
+    ],
+    "management": [
+      "Aluminium chloride on the palms: First choice",
+      "Botulinum toxin: Alternative",
+      "Stop the trigger medicine: If safe"
+    ],
+    "references": [
+      "Aquagenic wrinkling of the palms. DermNet, 2023. https://dermnetnz.org/topics/aquagenic-wrinkling-of-the-palms"
+    ],
+    "crossLinks": [
+      "cystic_fibrosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Aquagenic wrinkling of the palms. DermNet, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/aquagenic-wrinkling-of-the-palms"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "aquagenic_wrinkling_palms-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand-in-bucket test",
+          "cells": [
+            {
+              "text": "Shows the change within minutes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "NSAIDs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "aquagenic_wrinkling_palms-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Aluminium chloride on the palms",
+          "cells": [
+            {
+              "text": "First choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Botulinum toxin",
+          "cells": [
+            {
+              "text": "Alternative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

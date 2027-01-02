@@ -1,0 +1,141 @@
+{
+  "id": "intraocular_foreign_body",
+  "name": "Intraocular foreign body",
+  "hyTerms": [
+    "Sight, pupil and gentle look with no pressure",
+    "Thin-slice CT of the orbits",
+    "No MRI",
+    "Corneal foreign body",
+    "Corneal abrasion",
+    "Closed globe injury",
+    "Rigid shield, nothing touching the eye",
+    "Antiemetic, pain relief, nil by mouth",
+    "Systemic antibiotics and tetanus cover",
+    "Urgent surgery to remove it",
+    "Watch the other eye"
+  ],
+  "aliases": [
+    "IOFB",
+    "penetrating eye injury with retained foreign body"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology / Trauma",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Globe Injury. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Hammering metal on metal, grinding or a blast, then a sore or blurred eye",
+      "May look almost normal"
+    ],
+    "pathophysiology": "A fast chip goes through the eye wall. Iron and copper poison the retina, and organic matter brings infection.",
+    "additionalDifferentials": [
+      "Corneal foreign body",
+      "Corneal abrasion",
+      "Closed globe injury"
+    ],
+    "additionalInvestigations": [
+      "Sight, pupil and gentle look with no pressure: Odd pupil or streaming dye",
+      "Thin-slice CT of the orbits: Finds it",
+      "No MRI: Metal may move"
+    ],
+    "redFlags": [
+      "Rising pain, pus level or falling sight: infection inside the eye"
+    ],
+    "prognosis": "Depends on size, site and speed of care.",
+    "pitfalls": [
+      "Calling it a scratch with no scan",
+      "Ointment, patch or pressure on the eye"
+    ],
+    "management": [
+      "Rigid shield, nothing touching the eye",
+      "Antiemetic, pain relief, nil by mouth",
+      "Systemic antibiotics and tetanus cover",
+      "Urgent surgery to remove it",
+      "Watch the other eye: Sympathetic ophthalmia"
+    ],
+    "references": [
+      "Globe Injury. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/injuries-poisoning/eye-trauma/globe-injury"
+    ],
+    "crossLinks": [
+      "ocular_siderosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Globe Injury. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/eye-trauma/globe-injury"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "intraocular_foreign_body-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Sight, pupil and gentle look with no pressure",
+          "cells": [
+            {
+              "text": "Odd pupil or streaming dye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thin-slice CT of the orbits",
+          "cells": [
+            {
+              "text": "Finds it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No MRI",
+          "cells": [
+            {
+              "text": "Metal may move"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "intraocular_foreign_body-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch the other eye",
+          "cells": [
+            {
+              "text": "Sympathetic ophthalmia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

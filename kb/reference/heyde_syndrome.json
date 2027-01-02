@@ -1,0 +1,157 @@
+{
+  "id": "heyde_syndrome",
+  "name": "Heyde syndrome",
+  "hyTerms": [
+    "Echocardiogram",
+    "Endoscopy, colonoscopy and capsule",
+    "Von Willebrand activity to antigen ratio",
+    "Iron studies and blood count",
+    "Colon cancer",
+    "Peptic ulcer",
+    "Inherited von Willebrand disease",
+    "Aortic valve replacement, open or by catheter",
+    "Iron and transfusion",
+    "Argon plasma treatment of vessels",
+    "Octreotide"
+  ],
+  "aliases": [
+    "aortic stenosis with gastrointestinal angiodysplasia"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology / Gastrointestinal",
+  "specialty": "Cardiology / Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Heyde Syndrome Unveiled. International Journal of Molecular Sciences, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Older person with iron lack or black stools and a harsh heart murmur",
+      "Gut scopes are clean or show small red vessels"
+    ],
+    "pathophysiology": "Blood forced through a narrow valve breaks von Willebrand factor, and fragile gut vessels bleed.",
+    "additionalDifferentials": [
+      "Colon cancer",
+      "Peptic ulcer",
+      "Inherited von Willebrand disease"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: Severe aortic stenosis",
+      "Endoscopy, colonoscopy and capsule: Angiodysplasia",
+      "Von Willebrand activity to antigen ratio: Low, under 0.7",
+      "Iron studies and blood count"
+    ],
+    "redFlags": [
+      "Heavy bleeding, fainting or chest pain"
+    ],
+    "prognosis": "Bleeding stops in most once the valve is replaced.",
+    "pitfalls": [
+      "Repeating scopes without listening to the heart"
+    ],
+    "management": [
+      "Aortic valve replacement, open or by catheter: Most effective",
+      "Iron and transfusion",
+      "Argon plasma treatment of vessels: Bleeds often return",
+      "Octreotide: Selected"
+    ],
+    "references": [
+      "Heyde Syndrome Unveiled. International Journal of Molecular Sciences, 2024. https://www.mdpi.com/1422-0067/25/20/11041"
+    ],
+    "crossLinks": [
+      "aortic_stenosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Heyde Syndrome Unveiled. International Journal of Molecular Sciences, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1422-0067/25/20/11041"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "heyde_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Severe aortic stenosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy, colonoscopy and capsule",
+          "cells": [
+            {
+              "text": "Angiodysplasia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Von Willebrand activity to antigen ratio",
+          "cells": [
+            {
+              "text": "Low, under 0.7"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "heyde_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Aortic valve replacement, open or by catheter",
+          "cells": [
+            {
+              "text": "Most effective"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Argon plasma treatment of vessels",
+          "cells": [
+            {
+              "text": "Bleeds often return"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Octreotide",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "rectus_sheath_haematoma",
+  "name": "Rectus sheath haematoma",
+  "hyTerms": [
+    "CT with contrast",
+    "Ultrasound",
+    "Haemoglobin and clotting, repeated",
+    "Appendicitis or diverticulitis",
+    "Spigelian hernia",
+    "Ovarian torsion",
+    "Aortic aneurysm",
+    "Rest, compression and pain relief",
+    "Stop or reverse the anticoagulant",
+    "Transfusion",
+    "Embolisation",
+    "Surgery"
+  ],
+  "aliases": [
+    "rectus sheath hematoma",
+    "abdominal wall haematoma"
+  ],
+  "class": "non_infective",
+  "system": "Surgery",
+  "specialty": "General Surgery / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Spontaneous Abdominal Wall Hematoma Following Violent Cough. Reports, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden belly pain with a tender lump after a bout of coughing, on an anticoagulant",
+      "Lump stays and hurts more when the belly is tensed",
+      "Bruising comes late"
+    ],
+    "pathophysiology": "An epigastric artery or the muscle tears and bleeds inside its sheath.",
+    "additionalDifferentials": [
+      "Appendicitis or diverticulitis",
+      "Spigelian hernia",
+      "Ovarian torsion",
+      "Aortic aneurysm"
+    ],
+    "additionalInvestigations": [
+      "CT with contrast: Confirms; shows active bleeding",
+      "Ultrasound: First look at the bedside",
+      "Haemoglobin and clotting, repeated"
+    ],
+    "redFlags": [
+      "Shock or falling haemoglobin"
+    ],
+    "prognosis": "Most settle. Deaths are about 4%, and higher on anticoagulants.",
+    "pitfalls": [
+      "Opening the belly for a wall bleed"
+    ],
+    "management": [
+      "Rest, compression and pain relief",
+      "Stop or reverse the anticoagulant: After weighing the reason for it",
+      "Transfusion: If needed",
+      "Embolisation: Bleeding goes on",
+      "Surgery: Last choice"
+    ],
+    "references": [
+      "Spontaneous Abdominal Wall Hematoma Following Violent Cough. Reports, 2025. https://www.mdpi.com/2571-841X/8/2/49"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Spontaneous Abdominal Wall Hematoma Following Violent Cough. Reports, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2571-841X/8/2/49"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "rectus_sheath_haematoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT with contrast",
+          "cells": [
+            {
+              "text": "Confirms; shows active bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "First look at the bedside"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rectus_sheath_haematoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop or reverse the anticoagulant",
+          "cells": [
+            {
+              "text": "After weighing the reason for it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Transfusion",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Embolisation",
+          "cells": [
+            {
+              "text": "Bleeding goes on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Last choice"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

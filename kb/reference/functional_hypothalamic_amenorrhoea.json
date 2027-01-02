@@ -1,0 +1,146 @@
+{
+  "id": "functional_hypothalamic_amenorrhoea",
+  "name": "Functional hypothalamic amenorrhoea",
+  "hyTerms": [
+    "Pregnancy test",
+    "FSH, LH and oestradiol",
+    "TSH, prolactin and androgens",
+    "Bone density",
+    "MRI of the pituitary",
+    "Pregnancy",
+    "Polycystic ovary syndrome",
+    "Prolactinoma",
+    "Premature ovarian insufficiency",
+    "Coeliac disease",
+    "Eat more, train less",
+    "CBT and eating disorder care",
+    "Transdermal oestrogen with cyclic progesterone",
+    "Ovulation induction"
+  ],
+  "aliases": [
+    "functional hypothalamic amenorrhea",
+    "FHA",
+    "hypothalamic amenorrhoea"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology / Gynaecology",
+  "specialty": "Endocrinology / Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Amenorrhea. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Periods stop with weight loss, hard exercise or stress",
+      "Signs of an eating disorder, stress fracture or slow pulse"
+    ],
+    "pathophysiology": "Too little energy makes the brain cut its signal to the ovaries, so oestrogen falls.",
+    "additionalDifferentials": [
+      "Pregnancy",
+      "Polycystic ovary syndrome",
+      "Prolactinoma",
+      "Premature ovarian insufficiency",
+      "Coeliac disease"
+    ],
+    "additionalInvestigations": [
+      "Pregnancy test",
+      "FSH, LH and oestradiol: Low or low-normal",
+      "TSH, prolactin and androgens: Rule out other causes",
+      "Bone density: Over six months",
+      "MRI of the pituitary: Headache, visual loss or severe lack"
+    ],
+    "redFlags": [
+      "Very low weight, pulse under 40 or fainting",
+      "Suicidal thoughts"
+    ],
+    "prognosis": "Periods return when energy balance does, often over months.",
+    "pitfalls": [
+      "The pill to 'bring periods back', which hides the problem and does not protect bone well"
+    ],
+    "management": [
+      "Eat more, train less: With a dietitian",
+      "CBT and eating disorder care",
+      "Transdermal oestrogen with cyclic progesterone: Bone protection if it lasts",
+      "Ovulation induction: Wants pregnancy, once weight is safe"
+    ],
+    "references": [
+      "Amenorrhea. Merck Manual Professional, 2026. https://merckmanuals.com/professional/gynecology-and-obstetrics/menstrual-abnormalities/amenorrhea"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Amenorrhea. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://merckmanuals.com/professional/gynecology-and-obstetrics/menstrual-abnormalities/amenorrhea"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "functional_hypothalamic_amenorrhoea-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "FSH, LH and oestradiol",
+          "cells": [
+            {
+              "text": "Low or low-normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TSH, prolactin and androgens",
+          "cells": [
+            {
+              "text": "Rule out other causes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "functional_hypothalamic_amenorrhoea-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Eat more, train less",
+          "cells": [
+            {
+              "text": "With a dietitian"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ovulation induction",
+          "cells": [
+            {
+              "text": "Wants pregnancy, once weight is safe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

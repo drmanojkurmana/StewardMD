@@ -1,0 +1,99 @@
+{
+  "id": "chondrodermatitis_nodularis",
+  "name": "Chondrodermatitis nodularis",
+  "hyTerms": [
+    "Examination",
+    "Excision biopsy",
+    "Squamous cell carcinoma",
+    "Basal cell carcinoma",
+    "Actinic keratosis",
+    "Gouty tophus",
+    "Take pressure off: pillow with a hole, change side",
+    "Glyceryl trinitrate ointment",
+    "Steroid injection",
+    "Trim the cartilage"
+  ],
+  "aliases": [
+    "chondrodermatitis nodularis helicis",
+    "CNH",
+    "Winkler disease"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / ENT",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chondrodermatitis nodularis helicis. DermNet",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small, very tender crusted bump on the rim of the ear",
+      "Hurts when sleeping on that side; also from headsets"
+    ],
+    "pathophysiology": "Pressure and poor blood flow damage skin and the cartilage below.",
+    "additionalDifferentials": [
+      "Squamous cell carcinoma",
+      "Basal cell carcinoma",
+      "Actinic keratosis",
+      "Gouty tophus"
+    ],
+    "additionalInvestigations": [
+      "Examination",
+      "Excision biopsy: If cancer is possible"
+    ],
+    "redFlags": [
+      "Growing, painless or bleeding lump"
+    ],
+    "prognosis": "Settles in months once pressure stops, but can return.",
+    "pitfalls": [
+      "Cutting it out before trying a pillow with a hole"
+    ],
+    "management": [
+      "Take pressure off: pillow with a hole, change side",
+      "Glyceryl trinitrate ointment",
+      "Steroid injection",
+      "Trim the cartilage: Fails simple care; 10% to 30% return"
+    ],
+    "references": [
+      "Chondrodermatitis nodularis helicis. DermNet. https://dermnetnz.org/topics/chondrodermatitis-nodularis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chondrodermatitis nodularis helicis. DermNet",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/chondrodermatitis-nodularis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chondrodermatitis_nodularis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Excision biopsy",
+          "cells": [
+            {
+              "text": "If cancer is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

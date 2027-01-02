@@ -1,0 +1,114 @@
+{
+  "id": "diabetic_amyotrophy",
+  "name": "Diabetic amyotrophy",
+  "hyTerms": [
+    "Nerve conduction and EMG",
+    "MRI of the spine or plexus",
+    "HbA1c",
+    "Lumbar puncture",
+    "Lumbar disc disease",
+    "Retroperitoneal haematoma",
+    "Cancer of the plexus",
+    "CIDP",
+    "Strong nerve pain relief",
+    "Physiotherapy and knee support",
+    "Steady sugar control",
+    "IV steroid or immunoglobulin"
+  ],
+  "aliases": [
+    "diabetic lumbosacral radiculoplexus neuropathy",
+    "Bruns-Garland syndrome",
+    "proximal diabetic neuropathy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diabetes-Related Amyotrophy. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe thigh or hip pain on one side, then weak, wasted thigh within weeks",
+      "Over 50 with mild type 2 diabetes, often after weight loss or fast sugar control",
+      "Knee jerk lost"
+    ],
+    "pathophysiology": "Immune attack on small vessels starves the nerve roots and plexus.",
+    "additionalDifferentials": [
+      "Lumbar disc disease",
+      "Retroperitoneal haematoma",
+      "Cancer of the plexus",
+      "CIDP"
+    ],
+    "additionalInvestigations": [
+      "Nerve conduction and EMG: Roots, plexus and nerves involved",
+      "MRI of the spine or plexus: Rules out compression or cancer",
+      "HbA1c",
+      "Lumbar puncture: High protein"
+    ],
+    "redFlags": [
+      "Bladder or bowel trouble: cauda equina",
+      "Anticoagulant and sudden pain: psoas bleed"
+    ],
+    "prognosis": "Improves over months to years. Some weakness often stays.",
+    "pitfalls": [
+      "Spinal surgery for the wrong diagnosis"
+    ],
+    "management": [
+      "Strong nerve pain relief",
+      "Physiotherapy and knee support",
+      "Steady sugar control",
+      "IV steroid or immunoglobulin: Trial in severe early disease; weak evidence"
+    ],
+    "references": [
+      "Diabetes-Related Amyotrophy. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/diabetic-amyotrophy"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diabetes-Related Amyotrophy. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/diabetic-amyotrophy"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diabetic_amyotrophy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nerve conduction and EMG",
+          "cells": [
+            {
+              "text": "Roots, plexus and nerves involved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the spine or plexus",
+          "cells": [
+            {
+              "text": "Rules out compression or cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

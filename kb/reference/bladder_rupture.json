@@ -1,0 +1,128 @@
+{
+  "id": "bladder_rupture",
+  "name": "Bladder rupture",
+  "hyTerms": [
+    "CT or X-ray cystogram with the bladder well filled",
+    "CT of belly and pelvis",
+    "Creatinine",
+    "Urethral injury",
+    "Kidney injury",
+    "Bowel perforation",
+    "Catheter drainage",
+    "Surgical repair",
+    "Antibiotics",
+    "Cystogram before the catheter comes out"
+  ],
+  "aliases": [
+    "bladder trauma",
+    "bladder injury"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Trauma",
+  "specialty": "Urology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bladder Trauma. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Visible blood in urine, lower belly pain and cannot pass urine after a pelvic fracture",
+      "Full bladder and seat belt: bursts into the belly",
+      "Drinker with a belly full of fluid and high creatinine"
+    ],
+    "pathophysiology": "Bone ends tear it below the peritoneum, or a blow bursts the dome.",
+    "additionalDifferentials": [
+      "Urethral injury",
+      "Kidney injury",
+      "Bowel perforation"
+    ],
+    "additionalInvestigations": [
+      "CT or X-ray cystogram with the bladder well filled: Shows where it leaks",
+      "CT of belly and pelvis",
+      "Creatinine: Rises as urine is absorbed"
+    ],
+    "redFlags": [
+      "Hard belly or sepsis"
+    ],
+    "prognosis": "Good with early repair.",
+    "pitfalls": [
+      "Plain CT with an empty bladder, which misses it"
+    ],
+    "management": [
+      "Catheter drainage: Bruise or leak outside the peritoneum",
+      "Surgical repair: Leak into the belly, bladder neck, rectal or vaginal tear, or penetrating",
+      "Antibiotics: As local rules",
+      "Cystogram before the catheter comes out"
+    ],
+    "references": [
+      "Bladder Trauma. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/injuries-poisoning/genitourinary-tract-trauma/bladder-trauma"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bladder Trauma. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/genitourinary-tract-trauma/bladder-trauma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bladder_rupture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or X-ray cystogram with the bladder well filled",
+          "cells": [
+            {
+              "text": "Shows where it leaks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bladder_rupture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Catheter drainage",
+          "cells": [
+            {
+              "text": "Bruise or leak outside the peritoneum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical repair",
+          "cells": [
+            {
+              "text": "Leak into the belly, bladder neck, rectal or vaginal tear, or penetrating"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

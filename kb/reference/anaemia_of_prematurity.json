@@ -1,0 +1,129 @@
+{
+  "id": "anaemia_of_prematurity",
+  "name": "Anaemia of prematurity",
+  "hyTerms": [
+    "Full blood count and reticulocytes",
+    "Ferritin",
+    "Blood group and Coombs test",
+    "Blood loss",
+    "Haemolytic disease",
+    "Infection",
+    "Iron deficiency later",
+    "Delayed cord clamping and small samples",
+    "Iron",
+    "Transfusion",
+    "Erythropoietin"
+  ],
+  "aliases": [
+    "anemia of prematurity"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Haematology",
+  "specialty": "Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Perinatal Anemia. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Preterm baby, mostly under 32 weeks, pale at 4 to 12 weeks of age",
+      "Poor weight gain, fast heart, more pauses in breathing, or no signs"
+    ],
+    "pathophysiology": "Little erythropoietin, short-lived red cells, fast growth and many blood tests.",
+    "additionalDifferentials": [
+      "Blood loss",
+      "Haemolytic disease",
+      "Infection",
+      "Iron deficiency later"
+    ],
+    "additionalInvestigations": [
+      "Full blood count and reticulocytes: Normal cells, low reticulocytes",
+      "Ferritin: Iron stores",
+      "Blood group and Coombs test: Haemolysis"
+    ],
+    "redFlags": [
+      "Shock or sudden pallor: bleeding"
+    ],
+    "prognosis": "Goes by three to six months.",
+    "pitfalls": [
+      "Transfusing for a number alone",
+      "Extra blood samples"
+    ],
+    "management": [
+      "Delayed cord clamping and small samples: Prevention",
+      "Iron: From the early weeks",
+      "Transfusion: Symptoms or poor oxygen delivery",
+      "Erythropoietin: Not routine"
+    ],
+    "references": [
+      "Perinatal Anemia. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/pediatrics/perinatal-hematologic-disorders/perinatal-anemia"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Perinatal Anemia. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/pediatrics/perinatal-hematologic-disorders/perinatal-anemia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anaemia_of_prematurity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count and reticulocytes",
+          "cells": [
+            {
+              "text": "Normal cells, low reticulocytes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anaemia_of_prematurity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Transfusion",
+          "cells": [
+            {
+              "text": "Symptoms or poor oxygen delivery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Erythropoietin",
+          "cells": [
+            {
+              "text": "Not routine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

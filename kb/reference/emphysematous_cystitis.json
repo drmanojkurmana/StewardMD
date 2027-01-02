@@ -1,0 +1,126 @@
+{
+  "id": "emphysematous_cystitis",
+  "name": "Emphysematous cystitis",
+  "hyTerms": [
+    "CT without contrast",
+    "Urine and blood cultures",
+    "Glucose and kidney function",
+    "Fistula from bowel",
+    "Recent catheter or cystoscopy air",
+    "Emphysematous pyelonephritis",
+    "IV antibiotics, then by culture",
+    "Urinary catheter",
+    "Control glucose",
+    "Surgery"
+  ],
+  "aliases": [
+    "gas-forming bladder infection"
+  ],
+  "class": "infective",
+  "system": "Urology / Infectious Diseases",
+  "specialty": "Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The mystery of abdominal snow-grip sensation. Frontiers in Medicine, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Older diabetic with belly pain and blood or bubbles in urine",
+      "Can look mild while gas fills the bladder wall"
+    ],
+    "pathophysiology": "E. coli or Klebsiella ferments sugar and makes gas in the bladder wall.",
+    "additionalDifferentials": [
+      "Fistula from bowel",
+      "Recent catheter or cystoscopy air",
+      "Emphysematous pyelonephritis"
+    ],
+    "additionalInvestigations": [
+      "CT without contrast: Gas in the wall; best test",
+      "Urine and blood cultures",
+      "Glucose and kidney function"
+    ],
+    "redFlags": [
+      "Shock, hard belly or no urine: rupture or gangrene"
+    ],
+    "prognosis": "About 7% die. Most recover with early treatment.",
+    "pitfalls": [
+      "Taking gas on an X-ray for bowel"
+    ],
+    "management": [
+      "IV antibiotics, then by culture",
+      "Urinary catheter: Rest and drain the bladder",
+      "Control glucose",
+      "Surgery: Dead or torn bladder"
+    ],
+    "references": [
+      "The mystery of abdominal snow-grip sensation. Frontiers in Medicine, 2024. https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2024.1408646/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The mystery of abdominal snow-grip sensation. Frontiers in Medicine, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2024.1408646/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "emphysematous_cystitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT without contrast",
+          "cells": [
+            {
+              "text": "Gas in the wall; best test"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "emphysematous_cystitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urinary catheter",
+          "cells": [
+            {
+              "text": "Rest and drain the bladder"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Dead or torn bladder"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

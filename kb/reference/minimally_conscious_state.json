@@ -1,0 +1,139 @@
+{
+  "id": "minimally_conscious_state",
+  "name": "Minimally conscious state",
+  "hyTerms": [
+    "Coma Recovery Scale-Revised, repeated",
+    "MRI or CT",
+    "EEG",
+    "Pain and medicine review",
+    "Vegetative state",
+    "Locked-in syndrome",
+    "Delirium",
+    "Treat pain and cut sedatives",
+    "Amantadine",
+    "Zolpidem trial",
+    "Specialist rehabilitation with simple yes or no signals",
+    "Family support"
+  ],
+  "aliases": [
+    "minimally responsive state"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Rehabilitation",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Vegetative State and Minimally Conscious State. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small but repeatable signs of awareness: tracks with the eyes, follows a command or reaches",
+      "Comes and goes, so it is often missed"
+    ],
+    "pathophysiology": "Some brain networks still link. Trauma and lack of oxygen are the main causes.",
+    "additionalDifferentials": [
+      "Vegetative state",
+      "Locked-in syndrome",
+      "Delirium"
+    ],
+    "additionalInvestigations": [
+      "Coma Recovery Scale-Revised, repeated: Visual tracking is often the first sign",
+      "MRI or CT",
+      "EEG: Seizures",
+      "Pain and medicine review: Sedatives hide awareness"
+    ],
+    "redFlags": [
+      "New fall in response"
+    ],
+    "prognosis": "Better than the vegetative state, above all after trauma.",
+    "pitfalls": [
+      "Assuming no pain is felt"
+    ],
+    "management": [
+      "Treat pain and cut sedatives",
+      "Amantadine: Best evidence",
+      "Zolpidem trial: Helps a few",
+      "Specialist rehabilitation with simple yes or no signals",
+      "Family support"
+    ],
+    "references": [
+      "Vegetative State and Minimally Conscious State. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/vegetative-state-and-minimally-conscious-state"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Vegetative State and Minimally Conscious State. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/vegetative-state-and-minimally-conscious-state"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "minimally_conscious_state-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Coma Recovery Scale-Revised, repeated",
+          "cells": [
+            {
+              "text": "Visual tracking is often the first sign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Seizures"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "minimally_conscious_state-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Amantadine",
+          "cells": [
+            {
+              "text": "Best evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Zolpidem trial",
+          "cells": [
+            {
+              "text": "Helps a few"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

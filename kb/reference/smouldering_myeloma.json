@@ -1,0 +1,148 @@
+{
+  "id": "smouldering_myeloma",
+  "name": "Smouldering myeloma",
+  "hyTerms": [
+    "Serum and urine protein electrophoresis, free light chains",
+    "Calcium, kidney function and blood count",
+    "Whole-body MRI or low-dose CT",
+    "Bone marrow biopsy",
+    "MGUS",
+    "Multiple myeloma",
+    "Waldenström macroglobulinaemia",
+    "AL amyloidosis",
+    "Regular blood tests and review",
+    "Early treatment or trial",
+    "Tell the person which symptoms to report"
+  ],
+  "aliases": [
+    "smoldering multiple myeloma",
+    "asymptomatic myeloma",
+    "SMM"
+  ],
+  "class": "neoplastic",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Smoldering Multiple Myeloma. Cleveland Clinic, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "No symptoms; found from a raised protein on a blood test",
+      "More protein or plasma cells than MGUS, but no organ damage"
+    ],
+    "pathophysiology": "An early stage between MGUS and myeloma.",
+    "additionalDifferentials": [
+      "MGUS",
+      "Multiple myeloma",
+      "Waldenström macroglobulinaemia",
+      "AL amyloidosis"
+    ],
+    "additionalInvestigations": [
+      "Serum and urine protein electrophoresis, free light chains: M-protein over 3 g/dL (30 g/L) or 10% to 59% marrow plasma cells",
+      "Calcium, kidney function and blood count: Normal",
+      "Whole-body MRI or low-dose CT: No bone damage",
+      "Bone marrow biopsy"
+    ],
+    "redFlags": [
+      "Bone pain, anaemia, kidney failure or high calcium: now myeloma"
+    ],
+    "prognosis": "About 10% a year progress for five years, then less.",
+    "pitfalls": [
+      "X-rays alone to rule out bone disease"
+    ],
+    "management": [
+      "Regular blood tests and review: Every few months at first",
+      "Early treatment or trial: Higher risk",
+      "Tell the person which symptoms to report"
+    ],
+    "references": [
+      "Smoldering Multiple Myeloma. Cleveland Clinic, 2022. https://my.clevelandclinic.org/health/diseases/23911-smoldering-multiple-myeloma"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Smoldering Multiple Myeloma. Cleveland Clinic, 2022",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/23911-smoldering-multiple-myeloma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "smouldering_myeloma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serum and urine protein electrophoresis, free light chains",
+          "cells": [
+            {
+              "text": "M-protein over 3 g/dL (30 g/L) or 10% to 59% marrow plasma cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium, kidney function and blood count",
+          "cells": [
+            {
+              "text": "Normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Whole-body MRI or low-dose CT",
+          "cells": [
+            {
+              "text": "No bone damage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "smouldering_myeloma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Regular blood tests and review",
+          "cells": [
+            {
+              "text": "Every few months at first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early treatment or trial",
+          "cells": [
+            {
+              "text": "Higher risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "gestational_thrombocytopenia",
+  "name": "Gestational thrombocytopenia",
+  "hyTerms": [
+    "Blood film",
+    "Blood pressure, urine protein and liver tests",
+    "Count every few weeks",
+    "Immune thrombocytopenia",
+    "Pre-eclampsia or HELLP syndrome",
+    "TTP",
+    "Antiphospholipid syndrome",
+    "No treatment",
+    "Tell the anaesthetist before a spinal or epidural",
+    "Recheck after birth"
+  ],
+  "aliases": [
+    "incidental thrombocytopenia of pregnancy"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Haematology",
+  "specialty": "Obstetrics / Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Thrombocytopenia: Other Causes. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mild low platelets found late in a healthy pregnancy",
+      "No bleeding, no past low count, normal blood pressure"
+    ],
+    "pathophysiology": "Dilution and faster use of platelets. It is not an immune disease.",
+    "additionalDifferentials": [
+      "Immune thrombocytopenia",
+      "Pre-eclampsia or HELLP syndrome",
+      "TTP",
+      "Antiphospholipid syndrome"
+    ],
+    "additionalInvestigations": [
+      "Blood film: Rule out clumping",
+      "Blood pressure, urine protein and liver tests: Pre-eclampsia or HELLP",
+      "Count every few weeks: Seldom below 70"
+    ],
+    "redFlags": [
+      "Count under 70, early in pregnancy, or with headache or high blood pressure"
+    ],
+    "prognosis": "Goes after birth. The baby is not affected.",
+    "pitfalls": [
+      "Steroids for a mild drop"
+    ],
+    "management": [
+      "No treatment",
+      "Tell the anaesthetist before a spinal or epidural",
+      "Recheck after birth: Should be normal within weeks"
+    ],
+    "references": [
+      "Thrombocytopenia: Other Causes. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/hematology/thrombocytopenia-and-platelet-dysfunction/thrombocytopenia-other-causes"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Thrombocytopenia: Other Causes. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/hematology/thrombocytopenia-and-platelet-dysfunction/thrombocytopenia-other-causes"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gestational_thrombocytopenia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood pressure, urine protein and liver tests",
+          "cells": [
+            {
+              "text": "Pre-eclampsia or HELLP"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Count every few weeks",
+          "cells": [
+            {
+              "text": "Seldom below 70"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gestational_thrombocytopenia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Recheck after birth",
+          "cells": [
+            {
+              "text": "Should be normal within weeks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

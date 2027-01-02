@@ -1,0 +1,131 @@
+{
+  "id": "vitt",
+  "name": "Vaccine-induced immune thrombotic thrombocytopenia",
+  "hyTerms": [
+    "Full blood count",
+    "D-dimer and fibrinogen",
+    "PF4 antibody ELISA",
+    "CT or MR venography",
+    "Heparin-induced thrombocytopenia",
+    "Immune thrombocytopenia",
+    "TTP",
+    "Antiphospholipid syndrome",
+    "Non-heparin anticoagulant",
+    "IV immunoglobulin at once",
+    "Plasma exchange",
+    "No further adenovirus vector vaccine"
+  ],
+  "aliases": [
+    "VITT",
+    "thrombosis with thrombocytopenia syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "VITT Pathophysiology: An Update. Vaccines, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe headache, belly pain, breathlessness or leg swelling 5 to 30 days after an adenovirus COVID-19 vaccine",
+      "Low platelets with clots, often in brain or gut veins"
+    ],
+    "pathophysiology": "Antibodies to platelet factor 4 switch on platelets, as in heparin-induced thrombocytopenia but with no heparin.",
+    "additionalDifferentials": [
+      "Heparin-induced thrombocytopenia",
+      "Immune thrombocytopenia",
+      "TTP",
+      "Antiphospholipid syndrome"
+    ],
+    "additionalInvestigations": [
+      "Full blood count: Low platelets",
+      "D-dimer and fibrinogen: Very high D-dimer",
+      "PF4 antibody ELISA: Key test; rapid heparin tests can miss it",
+      "CT or MR venography: Site of pain"
+    ],
+    "redFlags": [
+      "Seizure, weakness or falling consciousness"
+    ],
+    "prognosis": "Early series had high death rates. Early treatment helps.",
+    "pitfalls": [
+      "Giving heparin or platelets by reflex"
+    ],
+    "management": [
+      "Non-heparin anticoagulant",
+      "IV immunoglobulin at once",
+      "Plasma exchange: Severe or not responding",
+      "No further adenovirus vector vaccine: Use another type"
+    ],
+    "references": [
+      "VITT Pathophysiology: An Update. Vaccines, 2025. https://www.mdpi.com/2076-393x/13/6/650"
+    ],
+    "crossLinks": [
+      "heparin_induced_thrombocytopenia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "VITT Pathophysiology: An Update. Vaccines, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2076-393x/13/6/650"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vitt-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Low platelets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "D-dimer and fibrinogen",
+          "cells": [
+            {
+              "text": "Very high D-dimer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PF4 antibody ELISA",
+          "cells": [
+            {
+              "text": "Key test; rapid heparin tests can miss it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MR venography",
+          "cells": [
+            {
+              "text": "Site of pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

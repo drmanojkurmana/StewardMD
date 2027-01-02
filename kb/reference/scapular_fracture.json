@@ -1,0 +1,128 @@
+{
+  "id": "scapular_fracture",
+  "name": "Scapular fracture",
+  "hyTerms": [
+    "Chest and shoulder X-rays",
+    "CT",
+    "Nerve and pulse check of the arm",
+    "Rib fracture",
+    "Shoulder dislocation",
+    "Clavicle fracture",
+    "Trauma assessment first",
+    "Sling and early movement",
+    "Plate and screws",
+    "Physiotherapy"
+  ],
+  "aliases": [
+    "shoulder blade fracture",
+    "broken scapula"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Trauma & Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Scapula (Shoulder Blade) Fractures. OrthoInfo, AAOS",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe pain behind the shoulder after a crash or high fall; arm held still",
+      "Look for broken ribs, bruised lung, and head or spine injury"
+    ],
+    "pathophysiology": "It takes great force to break it, so other injuries matter more.",
+    "additionalDifferentials": [
+      "Rib fracture",
+      "Shoulder dislocation",
+      "Clavicle fracture"
+    ],
+    "additionalInvestigations": [
+      "Chest and shoulder X-rays",
+      "CT: Joint, neck of scapula and chest",
+      "Nerve and pulse check of the arm: Plexus injury"
+    ],
+    "redFlags": [
+      "Breathlessness: pneumothorax or lung bruise",
+      "Weak or cold arm"
+    ],
+    "prognosis": "Most heal in three to four months. Full movement takes up to a year.",
+    "pitfalls": [
+      "Treating the shoulder and missing the chest"
+    ],
+    "management": [
+      "Trauma assessment first",
+      "Sling and early movement: Most",
+      "Plate and screws: Joint displaced or neck badly angled",
+      "Physiotherapy"
+    ],
+    "references": [
+      "Scapula (Shoulder Blade) Fractures. OrthoInfo, AAOS. https://www.orthoinfo.org/bodypart/shoulder/scapula-shoulder-blade-fractures"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Scapula (Shoulder Blade) Fractures. OrthoInfo, AAOS",
+      "kind": "web",
+      "url": "https://www.orthoinfo.org/bodypart/shoulder/scapula-shoulder-blade-fractures"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "scapular_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Joint, neck of scapula and chest"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "scapular_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sling and early movement",
+          "cells": [
+            {
+              "text": "Most"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plate and screws",
+          "cells": [
+            {
+              "text": "Joint displaced or neck badly angled"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

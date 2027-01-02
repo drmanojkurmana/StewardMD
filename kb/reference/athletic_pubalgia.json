@@ -1,0 +1,151 @@
+{
+  "id": "athletic_pubalgia",
+  "name": "Sports hernia",
+  "hyTerms": [
+    "Examination: resisted sit-up and squeeze",
+    "MRI",
+    "Ultrasound",
+    "Adductor strain",
+    "Osteitis pubis",
+    "Hip labral tear",
+    "Inguinal hernia",
+    "Rest from the trigger and core physiotherapy",
+    "Anti-inflammatory medicine",
+    "Steroid injection",
+    "Surgical repair"
+  ],
+  "aliases": [
+    "athletic pubalgia",
+    "sportsman's groin",
+    "core muscle injury",
+    "inguinal disruption"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Sports Medicine / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sports Hernia. Cleveland Clinic, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting groin pain in a player who kicks, twists or sprints",
+      "Worse on sit-ups, coughing and sprinting; eases with rest",
+      "No hernia lump"
+    ],
+    "pathophysiology": "Strain or tear where belly and thigh muscles meet the pubic bone.",
+    "additionalDifferentials": [
+      "Adductor strain",
+      "Osteitis pubis",
+      "Hip labral tear",
+      "Inguinal hernia"
+    ],
+    "additionalInvestigations": [
+      "Examination: resisted sit-up and squeeze",
+      "MRI: Muscle tear or bone swelling; rules out the hip",
+      "Ultrasound: True hernia"
+    ],
+    "redFlags": [
+      "Night pain, fever or weight loss",
+      "Testicular pain or lump"
+    ],
+    "prognosis": "Physiotherapy often helps in six to eight weeks. About 90% do well after surgery.",
+    "pitfalls": [
+      "Missing the hip as the cause"
+    ],
+    "management": [
+      "Rest from the trigger and core physiotherapy: First six to eight weeks",
+      "Anti-inflammatory medicine",
+      "Steroid injection: Selected",
+      "Surgical repair: Pain lasts for months"
+    ],
+    "references": [
+      "Sports Hernia. Cleveland Clinic, 2021. https://my.clevelandclinic.org/health/diseases/21873-sports-hernia"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sports Hernia. Cleveland Clinic, 2021",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/21873-sports-hernia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "athletic_pubalgia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Muscle tear or bone swelling; rules out the hip"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "True hernia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "athletic_pubalgia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest from the trigger and core physiotherapy",
+          "cells": [
+            {
+              "text": "First six to eight weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid injection",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical repair",
+          "cells": [
+            {
+              "text": "Pain lasts for months"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

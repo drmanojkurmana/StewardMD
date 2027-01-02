@@ -1,0 +1,149 @@
+{
+  "id": "renal_vein_thrombosis",
+  "name": "Renal vein thrombosis",
+  "hyTerms": [
+    "CT angiography or MR venography",
+    "Doppler ultrasound",
+    "Urine protein and albumin",
+    "LDH",
+    "Look for kidney cancer",
+    "Kidney stone",
+    "Pyelonephritis",
+    "Renal infarction",
+    "Anticoagulation",
+    "Catheter clot removal",
+    "Treat nephrotic syndrome or cancer"
+  ],
+  "aliases": [
+    "renal vein clot",
+    "RVT"
+  ],
+  "class": "non_infective",
+  "system": "Nephrology",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Renal Vein Thrombosis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Nephrotic patient with loin pain, blood in urine or falling kidney function",
+      "Often silent when slow; may show as a lung clot",
+      "Kidney cancer can grow into the vein"
+    ],
+    "pathophysiology": "Thick blood, above all in membranous nephropathy, or tumour blocks the vein.",
+    "additionalDifferentials": [
+      "Kidney stone",
+      "Pyelonephritis",
+      "Renal infarction"
+    ],
+    "additionalInvestigations": [
+      "CT angiography or MR venography: Shows the clot",
+      "Doppler ultrasound: Less reliable",
+      "Urine protein and albumin: Nephrotic syndrome",
+      "LDH: High in acute cases",
+      "Look for kidney cancer: Two-thirds of cases involve cancer"
+    ],
+    "redFlags": [
+      "Chest pain or breathlessness: lung clot",
+      "Both sides, or a single kidney, with no urine"
+    ],
+    "prognosis": "Good if treated. Deaths come mostly from lung clots.",
+    "pitfalls": [
+      "Calling loin pain with blood a stone in a nephrotic patient"
+    ],
+    "management": [
+      "Anticoagulation",
+      "Catheter clot removal: Acute kidney injury",
+      "Treat nephrotic syndrome or cancer"
+    ],
+    "references": [
+      "Renal Vein Thrombosis. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/genitourinary-disorders/renovascular-disorders/renal-vein-thrombosis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Renal Vein Thrombosis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/genitourinary-disorders/renovascular-disorders/renal-vein-thrombosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "renal_vein_thrombosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT angiography or MR venography",
+          "cells": [
+            {
+              "text": "Shows the clot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Doppler ultrasound",
+          "cells": [
+            {
+              "text": "Less reliable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LDH",
+          "cells": [
+            {
+              "text": "High in acute cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for kidney cancer",
+          "cells": [
+            {
+              "text": "Two-thirds of cases involve cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "renal_vein_thrombosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Catheter clot removal",
+          "cells": [
+            {
+              "text": "Acute kidney injury"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

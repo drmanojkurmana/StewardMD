@@ -1,0 +1,163 @@
+{
+  "id": "large_for_gestational_age",
+  "name": "Large for gestational age infant",
+  "hyTerms": [
+    "Glucose within the first hours, repeated",
+    "Examine arms, collarbones and face",
+    "Blood count and bilirubin",
+    "Calcium",
+    "Beckwith-Wiedemann syndrome",
+    "Sotos or Weaver syndrome",
+    "Wrong dates",
+    "Early feeding",
+    "Glucose into a vein",
+    "Plan birth and be ready for shoulder dystocia",
+    "Control the mother's glucose"
+  ],
+  "aliases": [
+    "LGA infant",
+    "fetal macrosomia",
+    "macrosomia",
+    "large baby"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Obstetrics",
+  "specialty": "Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Large-for-Gestational-Age (LGA) Infant. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Birth weight above the 90th centile; macrosomia is over 4 kg",
+      "Mother's diabetes or obesity is the usual cause",
+      "Big red baby who feeds badly and is jittery"
+    ],
+    "pathophysiology": "Extra glucose crosses the placenta, and the baby makes extra insulin.",
+    "additionalDifferentials": [
+      "Beckwith-Wiedemann syndrome",
+      "Sotos or Weaver syndrome",
+      "Wrong dates"
+    ],
+    "additionalInvestigations": [
+      "Glucose within the first hours, repeated: Low glucose",
+      "Examine arms, collarbones and face: Birth injury",
+      "Blood count and bilirubin: Thick blood, jaundice",
+      "Calcium: Jittery"
+    ],
+    "redFlags": [
+      "Arm that does not move",
+      "Blue or fast breathing"
+    ],
+    "prognosis": "Good. Later obesity and diabetes are more likely.",
+    "pitfalls": [
+      "Missing low glucose in a baby who looks healthy",
+      "Missing overgrowth syndromes"
+    ],
+    "management": [
+      "Early feeding",
+      "Glucose into a vein: Low glucose not corrected by feeds",
+      "Plan birth and be ready for shoulder dystocia",
+      "Control the mother's glucose: Prevention"
+    ],
+    "references": [
+      "Large-for-Gestational-Age (LGA) Infant. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/pediatrics/perinatal-problems/large-for-gestational-age-lga-infant"
+    ],
+    "crossLinks": [
+      "gestational_diabetes_mellitus_and_thyroid_dysfunction"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Large-for-Gestational-Age (LGA) Infant. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/pediatrics/perinatal-problems/large-for-gestational-age-lga-infant"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "large_for_gestational_age-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Glucose within the first hours, repeated",
+          "cells": [
+            {
+              "text": "Low glucose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examine arms, collarbones and face",
+          "cells": [
+            {
+              "text": "Birth injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count and bilirubin",
+          "cells": [
+            {
+              "text": "Thick blood, jaundice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium",
+          "cells": [
+            {
+              "text": "Jittery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "large_for_gestational_age-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glucose into a vein",
+          "cells": [
+            {
+              "text": "Low glucose not corrected by feeds"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Control the mother's glucose",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

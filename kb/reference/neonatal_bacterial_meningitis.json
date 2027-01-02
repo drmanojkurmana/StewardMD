@@ -1,0 +1,102 @@
+{
+  "id": "neonatal_bacterial_meningitis",
+  "name": "Neonatal bacterial meningitis",
+  "hyTerms": [
+    "Lumbar puncture",
+    "Blood culture",
+    "Head ultrasound or MRI",
+    "Sepsis without meningitis",
+    "Herpes simplex encephalitis",
+    "Brain bleed",
+    "Metabolic disease",
+    "Aciclovir",
+    "No steroids",
+    "Two to three weeks of treatment",
+    "Hearing and development follow-up"
+  ],
+  "aliases": [
+    "neonatal meningitis",
+    "newborn meningitis"
+  ],
+  "class": "infective",
+  "system": "Paediatrics / Infectious Diseases",
+  "specialty": "Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Neonatal Bacterial Meningitis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn who is sleepy, irritable, feeds badly, has pauses in breathing or seizures",
+      "Only about one in five has a bulging soft spot or stiff neck"
+    ],
+    "pathophysiology": "Group B streptococcus, E. coli and Listeria reach the brain lining from the blood.",
+    "additionalDifferentials": [
+      "Sepsis without meningitis",
+      "Herpes simplex encephalitis",
+      "Brain bleed",
+      "Metabolic disease"
+    ],
+    "additionalInvestigations": [
+      "Lumbar puncture: Cells, glucose, protein, Gram stain, culture and HSV PCR; normal cells do not rule it out",
+      "Blood culture",
+      "Head ultrasound or MRI: Ventriculitis, abscess or hydrocephalus"
+    ],
+    "redFlags": [
+      "Seizures or fast-growing head"
+    ],
+    "prognosis": "5% to 20% die with treatment. A fifth to half of survivors have lasting problems.",
+    "pitfalls": [
+      "Waiting for a stiff neck",
+      "Delaying antibiotics for the lumbar puncture"
+    ],
+    "management": [
+      "Ampicillin with gentamicin, and cefotaxime if Gram-negative is likely",
+      "Aciclovir: Until herpes is ruled out",
+      "No steroids",
+      "Two to three weeks of treatment: By organism",
+      "Hearing and development follow-up"
+    ],
+    "references": [
+      "Neonatal Bacterial Meningitis. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/neonatal-bacterial-meningitis"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Neonatal Bacterial Meningitis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/neonatal-bacterial-meningitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neonatal_bacterial_meningitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Lumbar puncture",
+          "cells": [
+            {
+              "text": "Cells, glucose, protein, Gram stain, culture and HSV PCR; normal cells do not rule it out"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

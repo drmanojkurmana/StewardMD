@@ -1,0 +1,140 @@
+{
+  "id": "gastric_polyps",
+  "name": "Gastric polyps",
+  "hyTerms": [
+    "Biopsy or removal for histology",
+    "H. pylori test",
+    "Biopsies of the lining",
+    "Colonoscopy",
+    "Early gastric cancer",
+    "Neuroendocrine tumour",
+    "GIST",
+    "Fundic gland: review the need for a PPI",
+    "Hyperplastic: clear H. pylori; remove if large or bleeding",
+    "Adenoma: remove by endoscope",
+    "Genetic referral"
+  ],
+  "aliases": [
+    "stomach polyps",
+    "fundic gland polyp",
+    "hyperplastic gastric polyp",
+    "gastric adenoma"
+  ],
+  "class": "non_infective",
+  "system": "Gastrointestinal",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gastric Epithelial Polyps: Current Diagnosis, Management, and Endoscopic Frontiers. Cancers, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Nearly always found by chance at endoscopy",
+      "Fundic gland: many small, on long PPI use. Hyperplastic: H. pylori or gastritis. Adenoma: can become cancer"
+    ],
+    "pathophysiology": "Different tissue types carry very different cancer risk.",
+    "additionalDifferentials": [
+      "Early gastric cancer",
+      "Neuroendocrine tumour",
+      "GIST"
+    ],
+    "additionalInvestigations": [
+      "Biopsy or removal for histology: Cannot rely on looks alone",
+      "H. pylori test",
+      "Biopsies of the lining: Atrophy or metaplasia",
+      "Colonoscopy: Many fundic polyps when young, or adenoma: polyposis"
+    ],
+    "redFlags": [
+      "Bleeding, weight loss or blocked outlet"
+    ],
+    "prognosis": "Fundic gland polyps are harmless in most. Adenomas need follow-up.",
+    "pitfalls": [
+      "Ignoring an adenoma, or chasing tiny fundic polyps each year"
+    ],
+    "management": [
+      "Fundic gland: review the need for a PPI",
+      "Hyperplastic: clear H. pylori; remove if large or bleeding",
+      "Adenoma: remove by endoscope: Recheck at 6 to 12 months, then yearly",
+      "Genetic referral: Polyposis syndrome"
+    ],
+    "references": [
+      "Gastric Epithelial Polyps: Current Diagnosis, Management, and Endoscopic Frontiers. Cancers, 2024. https://www.mdpi.com/2072-6694/16/22/3771"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gastric Epithelial Polyps: Current Diagnosis, Management, and Endoscopic Frontiers. Cancers, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/16/22/3771"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gastric_polyps-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Biopsy or removal for histology",
+          "cells": [
+            {
+              "text": "Cannot rely on looks alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsies of the lining",
+          "cells": [
+            {
+              "text": "Atrophy or metaplasia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gastric_polyps-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Adenoma: remove by endoscope",
+          "cells": [
+            {
+              "text": "Recheck at 6 to 12 months, then yearly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic referral",
+          "cells": [
+            {
+              "text": "Polyposis syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

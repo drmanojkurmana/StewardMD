@@ -1,0 +1,142 @@
+{
+  "id": "caesarean_scar_pregnancy",
+  "name": "Caesarean scar pregnancy",
+  "hyTerms": [
+    "Transvaginal ultrasound with Doppler",
+    "MRI",
+    "hCG, blood count and group",
+    "Miscarriage passing through",
+    "Cervical ectopic pregnancy",
+    "Low normal pregnancy",
+    "Refer to an expert centre quickly",
+    "Methotrexate",
+    "Uterine artery embolisation",
+    "Emergency surgery",
+    "Early scan next time"
+  ],
+  "aliases": [
+    "cesarean scar pregnancy",
+    "cesarean scar ectopic pregnancy",
+    "CSP"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Caesarean Scar Pregnancy: A Case Report and a Literature Review. Medicina, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Early pregnancy with past caesarean: painless bleeding, pain, or no symptoms",
+      "Scan shows the sac low at the front with an empty cavity"
+    ],
+    "pathophysiology": "The sac burrows into the scar. The thin wall can tear, and the placenta can grow into the bladder.",
+    "additionalDifferentials": [
+      "Miscarriage passing through",
+      "Cervical ectopic pregnancy",
+      "Low normal pregnancy"
+    ],
+    "additionalInvestigations": [
+      "Transvaginal ultrasound with Doppler: Empty cavity, sac in the scar, thin muscle next to the bladder",
+      "MRI: Unclear",
+      "hCG, blood count and group"
+    ],
+    "redFlags": [
+      "Heavy bleeding, shock or severe pain: rupture"
+    ],
+    "prognosis": "Early treatment often saves the womb. It can happen again.",
+    "pitfalls": [
+      "Blind curettage for a 'miscarriage', which can cause severe bleeding"
+    ],
+    "management": [
+      "Refer to an expert centre quickly",
+      "Methotrexate: Selected",
+      "Suction under ultrasound, hysteroscopic or laparoscopic removal",
+      "Uterine artery embolisation: Lowers bleeding",
+      "Emergency surgery: Rupture",
+      "Early scan next time"
+    ],
+    "references": [
+      "Caesarean Scar Pregnancy: A Case Report and a Literature Review. Medicina, 2022. https://www.mdpi.com/1648-9144/58/6/740"
+    ],
+    "crossLinks": [
+      "ectopic_pregnancy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Caesarean Scar Pregnancy: A Case Report and a Literature Review. Medicina, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1648-9144/58/6/740"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "caesarean_scar_pregnancy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Transvaginal ultrasound with Doppler",
+          "cells": [
+            {
+              "text": "Empty cavity, sac in the scar, thin muscle next to the bladder"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "caesarean_scar_pregnancy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Methotrexate",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Uterine artery embolisation",
+          "cells": [
+            {
+              "text": "Lowers bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emergency surgery",
+          "cells": [
+            {
+              "text": "Rupture"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

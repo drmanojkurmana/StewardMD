@@ -1,0 +1,133 @@
+{
+  "id": "nail_psoriasis",
+  "name": "Nail psoriasis",
+  "hyTerms": [
+    "Look at scalp, skin folds and joints",
+    "Nail clippings for fungus",
+    "Nail biopsy",
+    "Onychomycosis",
+    "Nail lichen planus",
+    "Trauma",
+    "Alopecia areata nails",
+    "Keep nails short and avoid injury",
+    "Treat fungus first",
+    "Strong topical steroid with or without vitamin D analogue",
+    "Steroid injection near the nail",
+    "Systemic medicine or biologic"
+  ],
+  "aliases": [
+    "psoriatic nail disease"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Nail psoriasis. DermNet, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pits, salmon 'oil drop' patches, lifting and crumbling under the nail",
+      "May be the only sign of psoriasis",
+      "Warns of psoriatic arthritis"
+    ],
+    "pathophysiology": "Inflammation of the nail root gives pits. Inflammation of the bed gives lifting and thick scale.",
+    "additionalDifferentials": [
+      "Onychomycosis",
+      "Nail lichen planus",
+      "Trauma",
+      "Alopecia areata nails"
+    ],
+    "additionalInvestigations": [
+      "Look at scalp, skin folds and joints",
+      "Nail clippings for fungus: Both can occur together",
+      "Nail biopsy: Rarely needed"
+    ],
+    "redFlags": [
+      "Swollen finger, morning stiffness or heel pain: psoriatic arthritis"
+    ],
+    "prognosis": "Slow to respond. Relapse is common.",
+    "pitfalls": [
+      "Months of antifungal tablets with no test for fungus"
+    ],
+    "management": [
+      "Keep nails short and avoid injury",
+      "Treat fungus first: If found",
+      "Strong topical steroid with or without vitamin D analogue",
+      "Steroid injection near the nail: Few nails",
+      "Systemic medicine or biologic: Many nails or arthritis"
+    ],
+    "references": [
+      "Nail psoriasis. DermNet, 2021. https://dermnetnz.org/topics/nail-psoriasis"
+    ],
+    "crossLinks": [
+      "psoriasis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Nail psoriasis. DermNet, 2021",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/nail-psoriasis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nail_psoriasis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nail clippings for fungus",
+          "cells": [
+            {
+              "text": "Both can occur together"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nail biopsy",
+          "cells": [
+            {
+              "text": "Rarely needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nail_psoriasis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat fungus first",
+          "cells": [
+            {
+              "text": "If found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

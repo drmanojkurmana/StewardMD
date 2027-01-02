@@ -1,0 +1,116 @@
+{
+  "id": "seabathers_eruption",
+  "name": "Seabather's eruption",
+  "hyTerms": [
+    "History and pattern",
+    "Swimmer's itch",
+    "Seaweed dermatitis",
+    "Folliculitis",
+    "Insect bites",
+    "Take off the suit, then rinse in sea water",
+    "Vinegar",
+    "Steroid cream and antihistamine",
+    "Wash the swimsuit in hot water and detergent",
+    "Oral steroid"
+  ],
+  "aliases": [
+    "sea lice rash",
+    "marine dermatitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / Travel Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sea bather's eruption. DermNet",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy red bumps under the swimsuit hours after a swim in warm sea",
+      "Skin that was bare is spared, unlike swimmer's itch"
+    ],
+    "pathophysiology": "Tiny jellyfish or anemone larvae get trapped in cloth and sting.",
+    "additionalDifferentials": [
+      "Swimmer's itch",
+      "Seaweed dermatitis",
+      "Folliculitis",
+      "Insect bites"
+    ],
+    "additionalInvestigations": [
+      "History and pattern"
+    ],
+    "redFlags": [
+      "Wheeze or swelling of the face"
+    ],
+    "prognosis": "Clears in one to two weeks. Later attacks can be worse.",
+    "pitfalls": [
+      "Showering with the suit on, which fires more stings"
+    ],
+    "management": [
+      "Take off the suit, then rinse in sea water",
+      "Vinegar: May calm unfired stings",
+      "Steroid cream and antihistamine",
+      "Wash the swimsuit in hot water and detergent: Old stings can fire again",
+      "Oral steroid: Severe"
+    ],
+    "references": [
+      "Sea bather's eruption. DermNet. https://dermnetnz.org/topics/sea-bathers-eruption"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sea bather's eruption. DermNet",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/sea-bathers-eruption"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "seabathers_eruption-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Vinegar",
+          "cells": [
+            {
+              "text": "May calm unfired stings"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wash the swimsuit in hot water and detergent",
+          "cells": [
+            {
+              "text": "Old stings can fire again"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral steroid",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

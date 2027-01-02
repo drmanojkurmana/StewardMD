@@ -1,0 +1,137 @@
+{
+  "id": "crusted_scabies",
+  "name": "Crusted scabies",
+  "hyTerms": [
+    "Skin scraping under a microscope",
+    "HIV and HTLV-1 tests",
+    "Full blood count and blood culture",
+    "Psoriasis",
+    "Hyperkeratotic eczema",
+    "Keratoderma",
+    "Darier disease",
+    "Single room, gloves and gown",
+    "Oral ivermectin in repeated doses with permethrin cream",
+    "Keratolytic cream and trimmed nails",
+    "Treat all contacts on the same day",
+    "Hot-wash bedding and clothes",
+    "Antibiotics"
+  ],
+  "aliases": [
+    "Norwegian scabies",
+    "hyperkeratotic scabies"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious Diseases",
+  "specialty": "Dermatology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Crusted scabies. DermNet, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Thick sandy crusts on hands, feet, elbows and under nails",
+      "Often little itch, so it is called eczema or psoriasis",
+      "Care home outbreak; weak immunity, dementia, HTLV-1 or steroid use"
+    ],
+    "pathophysiology": "Thousands to millions of mites, as the body cannot fight back or the person cannot scratch.",
+    "additionalDifferentials": [
+      "Psoriasis",
+      "Hyperkeratotic eczema",
+      "Keratoderma",
+      "Darier disease"
+    ],
+    "additionalInvestigations": [
+      "Skin scraping under a microscope: Many mites and eggs",
+      "HIV and HTLV-1 tests: Look for a cause",
+      "Full blood count and blood culture: Fever"
+    ],
+    "redFlags": [
+      "Fever or spreading redness: sepsis"
+    ],
+    "prognosis": "Serious in frail people, as skin cracks let bacteria in.",
+    "pitfalls": [
+      "Steroid cream for 'eczema'",
+      "Treating the person and not the contacts"
+    ],
+    "management": [
+      "Single room, gloves and gown",
+      "Oral ivermectin in repeated doses with permethrin cream",
+      "Keratolytic cream and trimmed nails: Lets treatment in",
+      "Treat all contacts on the same day",
+      "Hot-wash bedding and clothes",
+      "Antibiotics: Secondary infection"
+    ],
+    "references": [
+      "Crusted scabies. DermNet, 2025. https://dermnetnz.org/topics/crusted-scabies"
+    ],
+    "crossLinks": [
+      "scabies"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Crusted scabies. DermNet, 2025",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/crusted-scabies"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "crusted_scabies-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin scraping under a microscope",
+          "cells": [
+            {
+              "text": "Many mites and eggs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV and HTLV-1 tests",
+          "cells": [
+            {
+              "text": "Look for a cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "crusted_scabies-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Keratolytic cream and trimmed nails",
+          "cells": [
+            {
+              "text": "Lets treatment in"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "septic_abortion",
+  "name": "Septic abortion",
+  "hyTerms": [
+    "Ultrasound",
+    "Cultures of tissue and cervix",
+    "MRI or CT",
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Appendicitis",
+    "Broad-spectrum IV antibiotics at once",
+    "Fluids and sepsis care",
+    "Empty the womb as soon as stable",
+    "Surgery",
+    "Tetanus cover and anti-D",
+    "Contraception and kind follow-up"
+  ],
+  "aliases": [
+    "septic miscarriage",
+    "infected abortion"
+  ],
+  "class": "infective",
+  "system": "Obstetrics & Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Septic Abortion. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever, chills, foul discharge and lower belly pain after a miscarriage or abortion",
+      "Often after an unsafe procedure, within one or two days"
+    ],
+    "pathophysiology": "Gut and vaginal bacteria infect retained tissue and reach the blood.",
+    "additionalDifferentials": [
+      "Pelvic inflammatory disease",
+      "Endometritis",
+      "Appendicitis"
+    ],
+    "additionalInvestigations": [
+      "Blood cultures, full blood count, lactate, kidney and liver tests",
+      "Ultrasound: Retained tissue; can miss a hole in the womb",
+      "Cultures of tissue and cervix",
+      "MRI or CT: Suspected perforation"
+    ],
+    "redFlags": [
+      "Shock, hard belly or brown urine: clostridial sepsis or perforation"
+    ],
+    "prognosis": "Kills without fast care. Most recover with antibiotics and emptying of the womb.",
+    "pitfalls": [
+      "Delay from judgement or fear of the law: treat first",
+      "Waiting days before emptying the womb"
+    ],
+    "management": [
+      "Broad-spectrum IV antibiotics at once",
+      "Fluids and sepsis care",
+      "Empty the womb as soon as stable",
+      "Surgery: Perforation, abscess or gas gangrene",
+      "Tetanus cover and anti-D: As needed",
+      "Contraception and kind follow-up"
+    ],
+    "references": [
+      "Septic Abortion. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/gynecology-and-obstetrics/early-pregnancy-disorders/septic-abortion"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Septic Abortion. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/early-pregnancy-disorders/septic-abortion"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "septic_abortion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Retained tissue; can miss a hole in the womb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT",
+          "cells": [
+            {
+              "text": "Suspected perforation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "septic_abortion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Perforation, abscess or gas gangrene"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "tonsil_stones",
+  "name": "Tonsil stones",
+  "hyTerms": [
+    "Examination of the throat",
+    "X-ray or CT",
+    "Tonsillitis",
+    "Peritonsillar abscess",
+    "Tonsil cancer",
+    "Foreign body",
+    "Salt water gargle, good mouth care and fluids",
+    "Gentle removal with cotton bud or water jet",
+    "Tonsil surgery"
+  ],
+  "aliases": [
+    "tonsilloliths",
+    "tonsillar calculi"
+  ],
+  "class": "non_infective",
+  "system": "ENT",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tonsil Stones. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White or yellow lumps in the tonsil pits with bad breath and a bad taste",
+      "Something stuck in the throat, or pain going to the ear"
+    ],
+    "pathophysiology": "Food, dead cells and bacteria harden in deep pits.",
+    "additionalDifferentials": [
+      "Tonsillitis",
+      "Peritonsillar abscess",
+      "Tonsil cancer",
+      "Foreign body"
+    ],
+    "additionalInvestigations": [
+      "Examination of the throat",
+      "X-ray or CT: Deep stones, often found by chance"
+    ],
+    "redFlags": [
+      "One large tonsil, ulcer, weight loss or neck lump"
+    ],
+    "prognosis": "Harmless. They often fall out and come back.",
+    "pitfalls": [
+      "Digging with sharp tools",
+      "Missing cancer in a one-sided tonsil"
+    ],
+    "management": [
+      "Salt water gargle, good mouth care and fluids",
+      "Gentle removal with cotton bud or water jet",
+      "Tonsil surgery: Frequent and troublesome"
+    ],
+    "references": [
+      "Tonsil Stones. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/21505-tonsil-stones"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tonsil Stones. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/21505-tonsil-stones"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tonsil_stones-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray or CT",
+          "cells": [
+            {
+              "text": "Deep stones, often found by chance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tonsil_stones-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Tonsil surgery",
+          "cells": [
+            {
+              "text": "Frequent and troublesome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

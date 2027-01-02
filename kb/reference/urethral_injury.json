@@ -1,0 +1,158 @@
+{
+  "id": "urethral_injury",
+  "name": "Urethral injury",
+  "hyTerms": [
+    "Retrograde urethrogram before any catheter",
+    "Cystoscopy and vaginal examination",
+    "CT of the pelvis",
+    "Bladder rupture",
+    "Kidney injury",
+    "Penile fracture",
+    "Urethral catheter by an expert",
+    "Suprapubic catheter",
+    "Early repair",
+    "Delayed repair after 8 to 12 weeks"
+  ],
+  "aliases": [
+    "urethral trauma",
+    "urethral rupture",
+    "straddle injury"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Trauma",
+  "specialty": "Urology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Urethral Trauma. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blood at the tip of the penis and cannot pass urine",
+      "After pelvic fracture, or a fall astride a bar",
+      "Bruise shaped like a butterfly in the perineum"
+    ],
+    "pathophysiology": "Pelvic breaks shear the back part. A straddle fall crushes the front part.",
+    "additionalDifferentials": [
+      "Bladder rupture",
+      "Kidney injury",
+      "Penile fracture"
+    ],
+    "additionalInvestigations": [
+      "Retrograde urethrogram before any catheter: Shows the leak",
+      "Cystoscopy and vaginal examination: Women",
+      "CT of the pelvis: Other injuries; not enough alone"
+    ],
+    "redFlags": [
+      "Blood at the opening: do not pass a catheter blindly"
+    ],
+    "prognosis": "Stricture, leaking and erection trouble can follow.",
+    "pitfalls": [
+      "Blind catheter turning a part tear into a full one"
+    ],
+    "management": [
+      "Urethral catheter by an expert: Bruise only",
+      "Suprapubic catheter: Tear",
+      "Early repair: Penetrating, penile fracture or woman",
+      "Delayed repair after 8 to 12 weeks: Complete tear"
+    ],
+    "references": [
+      "Urethral Trauma. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/injuries-poisoning/genitourinary-tract-trauma/urethral-trauma"
+    ],
+    "crossLinks": [
+      "urethral_stricture"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Urethral Trauma. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/genitourinary-tract-trauma/urethral-trauma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "urethral_injury-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Retrograde urethrogram before any catheter",
+          "cells": [
+            {
+              "text": "Shows the leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystoscopy and vaginal examination",
+          "cells": [
+            {
+              "text": "Women"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "urethral_injury-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urethral catheter by an expert",
+          "cells": [
+            {
+              "text": "Bruise only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suprapubic catheter",
+          "cells": [
+            {
+              "text": "Tear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early repair",
+          "cells": [
+            {
+              "text": "Penetrating, penile fracture or woman"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Delayed repair after 8 to 12 weeks",
+          "cells": [
+            {
+              "text": "Complete tear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "cmv_retinitis",
+  "name": "Cytomegalovirus retinitis",
+  "hyTerms": [
+    "Dilated eye examination",
+    "CD4 count and HIV test",
+    "PCR of eye fluid",
+    "Blood CMV load",
+    "Acute retinal necrosis",
+    "Toxoplasma retinitis",
+    "HIV retinopathy",
+    "Syphilis",
+    "Oral valganciclovir or IV ganciclovir",
+    "Ganciclovir or foscarnet injected into the eye",
+    "Antiretroviral therapy",
+    "Maintenance until immunity recovers"
+  ],
+  "aliases": [
+    "CMV retinitis"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology / Infectious Diseases",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Cytomegalovirus (CMV) Infection. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Floaters, blurred sight or a missing patch in advanced HIV (very low CD4) or after transplant",
+      "Little pain or redness",
+      "White patches with bleeding along vessels"
+    ],
+    "pathophysiology": "Dormant CMV wakes and kills the retina.",
+    "additionalDifferentials": [
+      "Acute retinal necrosis",
+      "Toxoplasma retinitis",
+      "HIV retinopathy",
+      "Syphilis"
+    ],
+    "additionalInvestigations": [
+      "Dilated eye examination: Diagnosis is by sight",
+      "CD4 count and HIV test: Usually very low",
+      "PCR of eye fluid: Unclear cases",
+      "Blood CMV load: Often high"
+    ],
+    "redFlags": [
+      "Flashes, curtain or sudden loss: retinal detachment"
+    ],
+    "prognosis": "Blinding if untreated. Lost retina does not recover.",
+    "pitfalls": [
+      "Starting HIV treatment without an eye check: immune recovery can inflame the eye"
+    ],
+    "management": [
+      "Oral valganciclovir or IV ganciclovir",
+      "Ganciclovir or foscarnet injected into the eye: Centre of sight at risk",
+      "Antiretroviral therapy: Timed with the eye team",
+      "Maintenance until immunity recovers"
+    ],
+    "references": [
+      "Cytomegalovirus (CMV) Infection. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/infectious-diseases/herpesviruses/cytomegalovirus-cmv-infection"
+    ],
+    "crossLinks": [
+      "congenital_cmv"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Cytomegalovirus (CMV) Infection. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/infectious-diseases/herpesviruses/cytomegalovirus-cmv-infection"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cmv_retinitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dilated eye examination",
+          "cells": [
+            {
+              "text": "Diagnosis is by sight"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood CMV load",
+          "cells": [
+            {
+              "text": "Often high"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cmv_retinitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Ganciclovir or foscarnet injected into the eye",
+          "cells": [
+            {
+              "text": "Centre of sight at risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

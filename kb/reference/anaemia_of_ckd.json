@@ -1,0 +1,144 @@
+{
+  "id": "anaemia_of_ckd",
+  "name": "Anaemia of chronic kidney disease",
+  "hyTerms": [
+    "Full blood count and reticulocytes",
+    "Ferritin and transferrin saturation",
+    "B12 and folate",
+    "Look for bleeding",
+    "Iron deficiency from bleeding",
+    "Myeloma",
+    "Hypothyroidism",
+    "Anaemia of chronic inflammation",
+    "Iron, by mouth or vein",
+    "Erythropoiesis-stimulating agent",
+    "HIF inhibitor tablet",
+    "Transfusion"
+  ],
+  "aliases": [
+    "renal anaemia",
+    "anemia of chronic kidney disease",
+    "anemia in CKD"
+  ],
+  "class": "non_infective",
+  "system": "Nephrology / Haematology",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Anemia in Chronic Kidney Disease. NIDDK, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow tiredness, breathlessness and pallor in moderate to severe kidney disease",
+      "Normal-sized red cells with few young ones"
+    ],
+    "pathophysiology": "The kidney makes less erythropoietin. Iron is locked away or lost, and red cells die sooner.",
+    "additionalDifferentials": [
+      "Iron deficiency from bleeding",
+      "Myeloma",
+      "Hypothyroidism",
+      "Anaemia of chronic inflammation"
+    ],
+    "additionalInvestigations": [
+      "Full blood count and reticulocytes: Low response",
+      "Ferritin and transferrin saturation: Iron lack is common and treatable",
+      "B12 and folate",
+      "Look for bleeding: Anaemia worse than the kidney disease explains"
+    ],
+    "redFlags": [
+      "Chest pain or breathlessness at rest",
+      "Black stools"
+    ],
+    "prognosis": "Improves with iron and erythropoietin.",
+    "pitfalls": [
+      "Starting erythropoietin before iron is replaced",
+      "Aiming for a normal haemoglobin, which raises stroke risk",
+      "Missing myeloma"
+    ],
+    "management": [
+      "Iron, by mouth or vein: First",
+      "Erythropoiesis-stimulating agent: Target below normal; check blood pressure",
+      "HIF inhibitor tablet: Alternative under a specialist",
+      "Transfusion: Severe; avoid if transplant is planned"
+    ],
+    "references": [
+      "Anemia in Chronic Kidney Disease. NIDDK, 2020. https://www.niddk.nih.gov/health-information/kidney-disease/anemia"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Anemia in Chronic Kidney Disease. NIDDK, 2020",
+      "kind": "web",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/anemia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anaemia_of_ckd-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ferritin and transferrin saturation",
+          "cells": [
+            {
+              "text": "Iron lack is common and treatable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anaemia_of_ckd-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Iron, by mouth or vein",
+          "cells": [
+            {
+              "text": "First"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Erythropoiesis-stimulating agent",
+          "cells": [
+            {
+              "text": "Target below normal; check blood pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Transfusion",
+          "cells": [
+            {
+              "text": "Severe; avoid if transplant is planned"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

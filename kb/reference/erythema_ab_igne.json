@@ -1,0 +1,125 @@
+{
+  "id": "erythema_ab_igne",
+  "name": "Erythema ab igne",
+  "hyTerms": [
+    "Ask about heat",
+    "Skin biopsy",
+    "Livedo reticularis",
+    "Livedoid vasculopathy",
+    "Poikiloderma",
+    "Stop the heat",
+    "Tretinoin or laser",
+    "Find and treat the pain"
+  ],
+  "aliases": [
+    "toasted skin syndrome",
+    "fire stains",
+    "hot water bottle rash"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Erythema ab igne. DermNet",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lacy red then brown net on skin near something hot",
+      "Back or belly: heat pad or hot water bottle for pain. Shins: fire or heater. Thighs: laptop"
+    ],
+    "pathophysiology": "Long exposure to heat too mild to burn harms small vessels and skin.",
+    "additionalDifferentials": [
+      "Livedo reticularis",
+      "Livedoid vasculopathy",
+      "Poikiloderma"
+    ],
+    "additionalInvestigations": [
+      "Ask about heat",
+      "Skin biopsy: Sore that does not heal or a growing lump"
+    ],
+    "redFlags": [
+      "Ulcer or lump in the patch: squamous cell cancer"
+    ],
+    "prognosis": "Mild patches fade over months.",
+    "pitfalls": [
+      "Starting a vasculitis work-up before asking about heat",
+      "Not asking why the person needs heat: hidden cancer pain or cold from low thyroid"
+    ],
+    "management": [
+      "Stop the heat: Mild cases clear over months",
+      "Tretinoin or laser: Lasting colour",
+      "Find and treat the pain"
+    ],
+    "references": [
+      "Erythema ab igne. DermNet. https://dermnetnz.org/topics/erythema-ab-igne"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Erythema ab igne. DermNet",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/erythema-ab-igne"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "erythema_ab_igne-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Sore that does not heal or a growing lump"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "erythema_ab_igne-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop the heat",
+          "cells": [
+            {
+              "text": "Mild cases clear over months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tretinoin or laser",
+          "cells": [
+            {
+              "text": "Lasting colour"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

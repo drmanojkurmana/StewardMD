@@ -1,0 +1,131 @@
+{
+  "id": "post_term_infant",
+  "name": "Post-term infant",
+  "hyTerms": [
+    "Glucose, early and repeated",
+    "Check dates and growth",
+    "Blood count",
+    "Growth restriction at term",
+    "Ichthyosis",
+    "Skilled team at birth",
+    "Early feeds and glucose checks",
+    "Breathing support",
+    "Cooling",
+    "Offer induction by 41 to 42 weeks"
+  ],
+  "aliases": [
+    "postmaturity syndrome",
+    "postterm infant",
+    "dysmaturity"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics",
+  "specialty": "Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Postterm Infants. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Born at 42 weeks or later: thin, alert, long nails and dry peeling skin",
+      "Green staining from meconium"
+    ],
+    "pathophysiology": "An ageing placenta gives too little food and oxygen.",
+    "additionalDifferentials": [
+      "Growth restriction at term",
+      "Ichthyosis"
+    ],
+    "additionalInvestigations": [
+      "Glucose, early and repeated: Low glucose",
+      "Check dates and growth",
+      "Blood count: Thick blood"
+    ],
+    "redFlags": [
+      "Fast breathing: meconium aspiration",
+      "Jittery or limp: low glucose or asphyxia"
+    ],
+    "prognosis": "Good if birth goes well.",
+    "pitfalls": [
+      "No glucose check in a baby who looks mature"
+    ],
+    "management": [
+      "Skilled team at birth",
+      "Early feeds and glucose checks",
+      "Breathing support: Meconium aspiration or lung hypertension",
+      "Cooling: Eligible asphyxia",
+      "Offer induction by 41 to 42 weeks: Prevention"
+    ],
+    "references": [
+      "Postterm Infants. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/pediatrics/perinatal-problems/postterm-infants"
+    ],
+    "crossLinks": [
+      "meconium_aspiration_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Postterm Infants. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/pediatrics/perinatal-problems/postterm-infants"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "post_term_infant-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Glucose, early and repeated",
+          "cells": [
+            {
+              "text": "Low glucose"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "post_term_infant-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Breathing support",
+          "cells": [
+            {
+              "text": "Meconium aspiration or lung hypertension"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cooling",
+          "cells": [
+            {
+              "text": "Eligible asphyxia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

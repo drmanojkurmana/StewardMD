@@ -1,0 +1,123 @@
+{
+  "id": "pulmonary_contusion",
+  "name": "Pulmonary contusion",
+  "hyTerms": [
+    "Chest X-ray",
+    "CT of the chest",
+    "Oxygen level, repeated",
+    "Blood gas",
+    "Pneumothorax",
+    "Haemothorax",
+    "Aspiration",
+    "Fat embolism",
+    "Oxygen",
+    "Strong pain relief, including nerve block",
+    "Deep breathing and physiotherapy",
+    "Non-invasive or full ventilation"
+  ],
+  "aliases": [
+    "lung contusion",
+    "bruised lung"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory / Trauma",
+  "specialty": "Emergency Medicine / Critical Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pulmonary Contusion. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Breathlessness and low oxygen that worsen over a day after a chest blow",
+      "Children may have it with no broken ribs"
+    ],
+    "pathophysiology": "Force bruises the lung. Blood and water fill the air sacs.",
+    "additionalDifferentials": [
+      "Pneumothorax",
+      "Haemothorax",
+      "Aspiration",
+      "Fat embolism"
+    ],
+    "additionalInvestigations": [
+      "Chest X-ray: May look normal for 24 to 48 hours",
+      "CT of the chest: Very sensitive",
+      "Oxygen level, repeated",
+      "Blood gas: Breathless or low oxygen"
+    ],
+    "redFlags": [
+      "Rising oxygen need or fast breathing"
+    ],
+    "prognosis": "Most clear in a week. Pneumonia and ARDS can follow.",
+    "pitfalls": [
+      "Sending home on a normal first X-ray",
+      "Too much fluid"
+    ],
+    "management": [
+      "Oxygen",
+      "Strong pain relief, including nerve block",
+      "Deep breathing and physiotherapy",
+      "Non-invasive or full ventilation: Failing"
+    ],
+    "references": [
+      "Pulmonary Contusion. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/pulmonary-contusion"
+    ],
+    "crossLinks": [
+      "flail_chest"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pulmonary Contusion. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/pulmonary-contusion"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pulmonary_contusion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest X-ray",
+          "cells": [
+            {
+              "text": "May look normal for 24 to 48 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the chest",
+          "cells": [
+            {
+              "text": "Very sensitive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood gas",
+          "cells": [
+            {
+              "text": "Breathless or low oxygen"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "upper_limb_dvt",
+  "name": "Upper limb deep vein thrombosis",
+  "hyTerms": [
+    "Compression ultrasound",
+    "CT or MR venography",
+    "D-dimer with a clinical score",
+    "Look for cancer",
+    "Lymphoedema",
+    "Cellulitis",
+    "Superior vena cava obstruction",
+    "Ruptured biceps",
+    "Anticoagulation for at least three months",
+    "Keep the line if needed and working",
+    "Thrombolysis",
+    "Rib decompression surgery"
+  ],
+  "aliases": [
+    "upper extremity deep vein thrombosis",
+    "arm DVT",
+    "UEDVT",
+    "catheter-related arm thrombosis"
+  ],
+  "class": "non_infective",
+  "system": "Vascular / Haematology",
+  "specialty": "Haematology / Vascular Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnostic and Therapeutic Management of Upper Extremity Deep Vein Thrombosis. Journal of Clinical Medicine, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Swollen, heavy, blue arm with visible shoulder veins",
+      "Central line, pacemaker or cancer in most",
+      "Young athlete: effort thrombosis"
+    ],
+    "pathophysiology": "A line, cancer or a tight space under the collarbone blocks the vein.",
+    "additionalDifferentials": [
+      "Lymphoedema",
+      "Cellulitis",
+      "Superior vena cava obstruction",
+      "Ruptured biceps"
+    ],
+    "additionalInvestigations": [
+      "Compression ultrasound: First test",
+      "CT or MR venography: Ultrasound unclear; central veins",
+      "D-dimer with a clinical score: Low risk only",
+      "Look for cancer: No clear cause"
+    ],
+    "redFlags": [
+      "Breathlessness or chest pain: lung clot",
+      "Swollen face and neck"
+    ],
+    "prognosis": "Lung clots and lasting swelling are less common than after leg clots.",
+    "pitfalls": [
+      "Pulling a working line that is still needed"
+    ],
+    "management": [
+      "Anticoagulation for at least three months",
+      "Keep the line if needed and working: Remove if infected or not needed",
+      "Thrombolysis: Young, severe, within days",
+      "Rib decompression surgery: Selected effort thrombosis"
+    ],
+    "references": [
+      "Diagnostic and Therapeutic Management of Upper Extremity Deep Vein Thrombosis. Journal of Clinical Medicine, 2020. https://www.mdpi.com/2077-0383/9/7/2069"
+    ],
+    "crossLinks": [
+      "paget_schroetter_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnostic and Therapeutic Management of Upper Extremity Deep Vein Thrombosis. Journal of Clinical Medicine, 2020",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/9/7/2069"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "upper_limb_dvt-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Compression ultrasound",
+          "cells": [
+            {
+              "text": "First test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MR venography",
+          "cells": [
+            {
+              "text": "Ultrasound unclear; central veins"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "D-dimer with a clinical score",
+          "cells": [
+            {
+              "text": "Low risk only"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "upper_limb_dvt-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Thrombolysis",
+          "cells": [
+            {
+              "text": "Young, severe, within days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rib decompression surgery",
+          "cells": [
+            {
+              "text": "Selected effort thrombosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "fungal_sinusitis",
+  "name": "Fungal sinusitis",
+  "hyTerms": [
+    "Urgent nasal endoscopy with biopsy",
+    "CT of sinuses",
+    "MRI",
+    "Glucose and neutrophil count",
+    "Bacterial sinusitis",
+    "Granulomatosis with polyangiitis",
+    "Nasal lymphoma",
+    "Orbital cellulitis",
+    "Invasive: surgery to clear dead tissue at once",
+    "IV liposomal amphotericin",
+    "Correct glucose and lower immune suppression",
+    "Allergic: surgery then steroid and saline rinses",
+    "Fungal ball: remove by endoscope"
+  ],
+  "aliases": [
+    "fungal sinus infection",
+    "allergic fungal rhinosinusitis",
+    "sinus fungal ball",
+    "invasive fungal sinusitis"
+  ],
+  "class": "infective",
+  "system": "ENT / Infectious Diseases",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fungal Sinusitis. Cleveland Clinic, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Invasive: fever, facial pain or numbness, black crust and eye signs in diabetes, neutropenia or after transplant",
+      "Allergic: polyps with thick brown mucus",
+      "Fungal ball: one sinus, long dull symptoms"
+    ],
+    "pathophysiology": "Mould breathed in may sit in mucus, set off allergy, or grow into vessels and bone.",
+    "additionalDifferentials": [
+      "Bacterial sinusitis",
+      "Granulomatosis with polyangiitis",
+      "Nasal lymphoma",
+      "Orbital cellulitis"
+    ],
+    "additionalInvestigations": [
+      "Urgent nasal endoscopy with biopsy: Proves invasion and names the fungus",
+      "CT of sinuses: Bone loss, dense material",
+      "MRI: Eye or brain spread",
+      "Glucose and neutrophil count: Risk"
+    ],
+    "redFlags": [
+      "Numb cheek, double vision, falling sight or black tissue: emergency"
+    ],
+    "prognosis": "Acute invasive type kills about half. Other types do well but may return.",
+    "pitfalls": [
+      "Waiting for culture before surgery in the invasive type",
+      "Antifungals for a simple fungal ball"
+    ],
+    "management": [
+      "Invasive: surgery to clear dead tissue at once",
+      "IV liposomal amphotericin: Invasive, cover Mucorales until known",
+      "Correct glucose and lower immune suppression",
+      "Allergic: surgery then steroid and saline rinses",
+      "Fungal ball: remove by endoscope"
+    ],
+    "references": [
+      "Fungal Sinusitis. Cleveland Clinic, 2024. https://my.clevelandclinic.org/health/diseases/17012-fungal-sinusitis-fungal-sinus-infection"
+    ],
+    "crossLinks": [
+      "mucormycosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fungal Sinusitis. Cleveland Clinic, 2024",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/17012-fungal-sinusitis-fungal-sinus-infection"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fungal_sinusitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent nasal endoscopy with biopsy",
+          "cells": [
+            {
+              "text": "Proves invasion and names the fungus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of sinuses",
+          "cells": [
+            {
+              "text": "Bone loss, dense material"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

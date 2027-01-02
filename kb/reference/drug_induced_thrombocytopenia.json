@@ -1,0 +1,112 @@
+{
+  "id": "drug_induced_thrombocytopenia",
+  "name": "Drug-induced immune thrombocytopenia",
+  "hyTerms": [
+    "Full medicine history",
+    "Blood film",
+    "Count after stopping",
+    "Immune thrombocytopenia",
+    "Heparin-induced thrombocytopenia",
+    "TTP",
+    "Sepsis",
+    "Marrow failure from chemotherapy",
+    "Stop the drug",
+    "Platelet transfusion",
+    "IV immunoglobulin or steroid",
+    "Record the allergy"
+  ],
+  "aliases": [
+    "DITP",
+    "drug-induced thrombocytopenia",
+    "quinine purpura"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Thrombocytopenia: Other Causes. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden very low platelets, bruises and mouth blood blisters a week or so after a new medicine, or within hours on re-use",
+      "Common causes: quinine, co-trimoxazole, vancomycin, rifampicin, carbamazepine"
+    ],
+    "pathophysiology": "The drug helps an antibody stick to platelets. Heparin acts differently and causes clots.",
+    "additionalDifferentials": [
+      "Immune thrombocytopenia",
+      "Heparin-induced thrombocytopenia",
+      "TTP",
+      "Sepsis",
+      "Marrow failure from chemotherapy"
+    ],
+    "additionalInvestigations": [
+      "Full medicine history: Include tonic water and herbal products",
+      "Blood film: Clumps or fragments point elsewhere",
+      "Count after stopping: Starts to rise in 1 to 2 days, normal within 7"
+    ],
+    "redFlags": [
+      "Headache, bleeding or count under 10"
+    ],
+    "prognosis": "Recovers within a week of stopping. Never take the drug again.",
+    "pitfalls": [
+      "Calling it immune thrombocytopenia and keeping the drug"
+    ],
+    "management": [
+      "Stop the drug",
+      "Platelet transfusion: Serious bleeding",
+      "IV immunoglobulin or steroid: Severe or doubt with ITP",
+      "Record the allergy"
+    ],
+    "references": [
+      "Thrombocytopenia: Other Causes. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/hematology/thrombocytopenia-and-platelet-dysfunction/thrombocytopenia-other-causes"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Thrombocytopenia: Other Causes. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/hematology/thrombocytopenia-and-platelet-dysfunction/thrombocytopenia-other-causes"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "drug_induced_thrombocytopenia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full medicine history",
+          "cells": [
+            {
+              "text": "Include tonic water and herbal products"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Count after stopping",
+          "cells": [
+            {
+              "text": "Starts to rise in 1 to 2 days, normal within 7"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

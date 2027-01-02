@@ -1,0 +1,156 @@
+{
+  "id": "congenital_toxoplasmosis",
+  "name": "Congenital toxoplasmosis",
+  "hyTerms": [
+    "Mother and baby IgG, IgM and IgA",
+    "PCR of amniotic fluid, blood, CSF or placenta",
+    "Eye examination",
+    "Head ultrasound or CT",
+    "CSF",
+    "Congenital CMV",
+    "Congenital Zika",
+    "Congenital syphilis",
+    "Congenital rubella",
+    "Spiramycin",
+    "Shunt",
+    "Steroid",
+    "Eye checks for life",
+    "Prevention: cook meat, wash salad, avoid cat litter"
+  ],
+  "aliases": [
+    "fetal toxoplasmosis"
+  ],
+  "class": "infective",
+  "system": "Paediatrics / Infectious Diseases",
+  "specialty": "Neonatology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Congenital Toxoplasmosis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Most look well at birth; eye disease may appear years later",
+      "Classic three: retina scars, hydrocephalus and scattered brain calcium",
+      "Jaundice, large liver, rash or small size"
+    ],
+    "pathophysiology": "The mother's first infection in pregnancy crosses the placenta. Late infection spreads more; early infection harms more.",
+    "additionalDifferentials": [
+      "Congenital CMV",
+      "Congenital Zika",
+      "Congenital syphilis",
+      "Congenital rubella"
+    ],
+    "additionalInvestigations": [
+      "Mother and baby IgG, IgM and IgA",
+      "PCR of amniotic fluid, blood, CSF or placenta",
+      "Eye examination: Retinal scars",
+      "Head ultrasound or CT: Calcium and wide ventricles",
+      "CSF"
+    ],
+    "redFlags": [
+      "Fast-growing head, seizures or poor eye contact"
+    ],
+    "prognosis": "Early long treatment helps, but eye relapses go on for life.",
+    "pitfalls": [
+      "Stopping follow-up in a child who looks well"
+    ],
+    "management": [
+      "Pyrimethamine, sulfadiazine and folinic acid for about a year: Watch the neutrophils",
+      "Spiramycin: Early infection in the mother",
+      "Shunt: Hydrocephalus",
+      "Steroid: Case by case",
+      "Eye checks for life",
+      "Prevention: cook meat, wash salad, avoid cat litter"
+    ],
+    "references": [
+      "Congenital Toxoplasmosis. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/congenital-toxoplasmosis"
+    ],
+    "crossLinks": [
+      "toxoplasmosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Congenital Toxoplasmosis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/congenital-toxoplasmosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "congenital_toxoplasmosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Retinal scars"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Head ultrasound or CT",
+          "cells": [
+            {
+              "text": "Calcium and wide ventricles"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "congenital_toxoplasmosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pyrimethamine, sulfadiazine and folinic acid for about a year",
+          "cells": [
+            {
+              "text": "Watch the neutrophils"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spiramycin",
+          "cells": [
+            {
+              "text": "Early infection in the mother"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid",
+          "cells": [
+            {
+              "text": "Case by case"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

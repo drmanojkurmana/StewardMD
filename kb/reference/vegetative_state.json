@@ -1,0 +1,152 @@
+{
+  "id": "vegetative_state",
+  "name": "Vegetative state",
+  "hyTerms": [
+    "Coma Recovery Scale-Revised, up to five times",
+    "MRI or CT",
+    "EEG",
+    "Functional MRI or PET",
+    "Minimally conscious state",
+    "Locked-in syndrome",
+    "Coma",
+    "Akinetic mutism",
+    "Skin, chest, clot and nutrition care",
+    "Physiotherapy and positioning",
+    "Amantadine",
+    "Family talks, ethics team and advance wishes"
+  ],
+  "aliases": [
+    "unresponsive wakefulness syndrome",
+    "persistent vegetative state"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Rehabilitation",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Vegetative State and Minimally Conscious State. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Eyes open and sleep-wake cycles, but no sign of awareness",
+      "Reflex movements, yawning and grimace can mislead families"
+    ],
+    "pathophysiology": "The brainstem works but the cortex or its links do not. Trauma and lack of oxygen are the main causes.",
+    "additionalDifferentials": [
+      "Minimally conscious state",
+      "Locked-in syndrome",
+      "Coma",
+      "Akinetic mutism"
+    ],
+    "additionalInvestigations": [
+      "Coma Recovery Scale-Revised, up to five times: Single checks miss awareness",
+      "MRI or CT: Treatable cause such as hydrocephalus",
+      "EEG: Seizures",
+      "Functional MRI or PET: Hidden awareness, special centres"
+    ],
+    "redFlags": [
+      "New fall in response: hydrocephalus, infection or seizures"
+    ],
+    "prognosis": "After trauma some recover late. About a third die in the first year.",
+    "pitfalls": [
+      "Saying 'no hope' early",
+      "Missing a minimally conscious person"
+    ],
+    "management": [
+      "Skin, chest, clot and nutrition care",
+      "Physiotherapy and positioning",
+      "Amantadine: Best evidence",
+      "Family talks, ethics team and advance wishes"
+    ],
+    "references": [
+      "Vegetative State and Minimally Conscious State. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/vegetative-state-and-minimally-conscious-state"
+    ],
+    "crossLinks": [
+      "locked_in_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Vegetative State and Minimally Conscious State. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/vegetative-state-and-minimally-conscious-state"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vegetative_state-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Coma Recovery Scale-Revised, up to five times",
+          "cells": [
+            {
+              "text": "Single checks miss awareness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT",
+          "cells": [
+            {
+              "text": "Treatable cause such as hydrocephalus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Functional MRI or PET",
+          "cells": [
+            {
+              "text": "Hidden awareness, special centres"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vegetative_state-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Amantadine",
+          "cells": [
+            {
+              "text": "Best evidence"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

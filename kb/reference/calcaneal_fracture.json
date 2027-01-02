@@ -1,0 +1,126 @@
+{
+  "id": "calcaneal_fracture",
+  "name": "Calcaneal fracture",
+  "hyTerms": [
+    "X-rays of heel and ankle",
+    "CT",
+    "X-ray or CT of the spine",
+    "Ankle fracture",
+    "Achilles tendon rupture",
+    "Plantar fasciitis",
+    "Heel pad bruise",
+    "Raise, ice and splint",
+    "No weight on it, early ankle movement",
+    "Surgery once swelling falls",
+    "Emergency surgery",
+    "Stop smoking"
+  ],
+  "aliases": [
+    "heel bone fracture",
+    "broken heel",
+    "lover's fracture"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Trauma & Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Calcaneus Fracture. Cleveland Clinic, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cannot stand after a fall from height; wide, bruised, swollen heel",
+      "Check the spine, hips and other heel"
+    ],
+    "pathophysiology": "The ankle bone drives down and splits the heel bone.",
+    "additionalDifferentials": [
+      "Ankle fracture",
+      "Achilles tendon rupture",
+      "Plantar fasciitis",
+      "Heel pad bruise"
+    ],
+    "additionalInvestigations": [
+      "X-rays of heel and ankle",
+      "CT: Joint involved; plan surgery",
+      "X-ray or CT of the spine: Fall from height"
+    ],
+    "redFlags": [
+      "Severe pain on moving toes: foot compartment syndrome",
+      "Skin white and stretched over bone",
+      "Open wound"
+    ],
+    "prognosis": "Stress breaks heal in months. Severe breaks often leave stiffness and arthritis.",
+    "pitfalls": [
+      "Missing a spine fracture",
+      "Operating through swollen skin, above all in a smoker"
+    ],
+    "management": [
+      "Raise, ice and splint",
+      "No weight on it, early ankle movement: Not displaced",
+      "Surgery once swelling falls: Displaced joint",
+      "Emergency surgery: Open or skin at risk",
+      "Stop smoking"
+    ],
+    "references": [
+      "Calcaneus Fracture. Cleveland Clinic, 2025. https://my.clevelandclinic.org/health/diseases/calcaneus-fracture"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Calcaneus Fracture. Cleveland Clinic, 2025",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/calcaneus-fracture"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "calcaneal_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Joint involved; plan surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "calcaneal_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emergency surgery",
+          "cells": [
+            {
+              "text": "Open or skin at risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

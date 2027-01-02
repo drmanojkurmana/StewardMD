@@ -1,0 +1,153 @@
+{
+  "id": "secondary_erythrocytosis",
+  "name": "Secondary erythrocytosis",
+  "hyTerms": [
+    "Repeat the count when well hydrated",
+    "Oxygen level and carboxyhaemoglobin",
+    "Erythropoietin",
+    "JAK2 test",
+    "Kidney and liver ultrasound",
+    "P50",
+    "Polycythaemia vera",
+    "Dehydration",
+    "Carbon monoxide exposure",
+    "Treat the cause: stop smoking, oxygen, CPAP, remove tumour",
+    "Review testosterone or SGLT-2 inhibitor",
+    "Venesection"
+  ],
+  "aliases": [
+    "secondary polycythaemia",
+    "secondary polycythemia"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Secondary Erythrocytosis. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "High haemoglobin with normal white cells and platelets",
+      "Smoker, lung disease, sleep apnoea, high altitude, testosterone or SGLT-2 inhibitor",
+      "Headache, red face, or no symptoms"
+    ],
+    "pathophysiology": "Low oxygen or extra erythropoietin drives the marrow. A few families have haemoglobin that holds oxygen too tightly.",
+    "additionalDifferentials": [
+      "Polycythaemia vera",
+      "Dehydration",
+      "Carbon monoxide exposure"
+    ],
+    "additionalInvestigations": [
+      "Repeat the count when well hydrated: False rise from dehydration",
+      "Oxygen level and carboxyhaemoglobin: Lung cause or smoking",
+      "Erythropoietin: Low or normal does not rule it out",
+      "JAK2 test: Rules out polycythaemia vera",
+      "Kidney and liver ultrasound: Tumour or cysts",
+      "P50: High-affinity haemoglobin; electrophoresis can miss it"
+    ],
+    "redFlags": [
+      "Chest pain, stroke signs or confusion"
+    ],
+    "prognosis": "That of the cause.",
+    "pitfalls": [
+      "Regular bleeding when low oxygen is the cause",
+      "Missing sleep apnoea"
+    ],
+    "management": [
+      "Treat the cause: stop smoking, oxygen, CPAP, remove tumour",
+      "Review testosterone or SGLT-2 inhibitor",
+      "Venesection: Rarely, for symptoms"
+    ],
+    "references": [
+      "Secondary Erythrocytosis. Merck Manual Professional, 2025. https://www.merckmanuals.com/en-ca/professional/hematology-and-oncology/myeloproliferative-disorders/secondary-erythrocytosis"
+    ],
+    "crossLinks": [
+      "polycythaemia_vera"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Secondary Erythrocytosis. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/en-ca/professional/hematology-and-oncology/myeloproliferative-disorders/secondary-erythrocytosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "secondary_erythrocytosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Oxygen level and carboxyhaemoglobin",
+          "cells": [
+            {
+              "text": "Lung cause or smoking"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Erythropoietin",
+          "cells": [
+            {
+              "text": "Low or normal does not rule it out"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney and liver ultrasound",
+          "cells": [
+            {
+              "text": "Tumour or cysts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "P50",
+          "cells": [
+            {
+              "text": "High-affinity haemoglobin; electrophoresis can miss it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "secondary_erythrocytosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Venesection",
+          "cells": [
+            {
+              "text": "Rarely, for symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

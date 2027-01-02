@@ -1,0 +1,120 @@
+{
+  "id": "testicular_rupture",
+  "name": "Testicular rupture",
+  "hyTerms": [
+    "Scrotal ultrasound with Doppler at once",
+    "Urine test",
+    "Testicular torsion",
+    "Epididymitis",
+    "Scrotal haematoma",
+    "Testicular tumour found after a knock",
+    "Urgent exploration and repair",
+    "Rest, ice, support and pain relief",
+    "Antibiotics and tetanus cover"
+  ],
+  "aliases": [
+    "testicular trauma",
+    "ruptured testis"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Trauma",
+  "specialty": "Urology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Genital Trauma. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blow to the scrotum with severe pain, swelling, bruising and vomiting",
+      "Firm swelling that does not light up"
+    ],
+    "pathophysiology": "The tough coat of the testis tears and its contents leak.",
+    "additionalDifferentials": [
+      "Testicular torsion",
+      "Epididymitis",
+      "Scrotal haematoma",
+      "Testicular tumour found after a knock"
+    ],
+    "additionalInvestigations": [
+      "Scrotal ultrasound with Doppler at once: Broken outline, blood round the testis",
+      "Urine test: Urethral injury"
+    ],
+    "redFlags": [
+      "Pain that does not settle within an hour or two",
+      "Wound through the scrotum"
+    ],
+    "prognosis": "Early repair saves most testes.",
+    "pitfalls": [
+      "Waiting for swelling to fall",
+      "Missing torsion after minor injury"
+    ],
+    "management": [
+      "Urgent exploration and repair: Suspected rupture or penetrating wound",
+      "Rest, ice, support and pain relief: Intact on ultrasound",
+      "Antibiotics and tetanus cover: Wound"
+    ],
+    "references": [
+      "Genital Trauma. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/injuries-poisoning/genitourinary-tract-trauma/genital-trauma"
+    ],
+    "crossLinks": [
+      "testicular_torsion"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Genital Trauma. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/genitourinary-tract-trauma/genital-trauma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "testicular_rupture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Scrotal ultrasound with Doppler at once",
+          "cells": [
+            {
+              "text": "Broken outline, blood round the testis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "testicular_rupture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent exploration and repair",
+          "cells": [
+            {
+              "text": "Suspected rupture or penetrating wound"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
