@@ -1,0 +1,25 @@
+menu open behind sb-drawer open
+open {"vh":852,"card":[906,1704],"cls":"on","sh":850,"ch":613,"st":0,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[1645,1693],"saveHit":false,"mid":"DIV.#sbMenu","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on smd-dens-compact ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+drag title moved 0 []
+drag label moved 237 []
+drag input moved 237 []
+drag name moved 237 []
+drag pick moved 237 []
+drag seg moved 237 []
+drag edge moved 237 []
+end {"vh":852,"card":[54,852],"cls":"on","sh":850,"ch":613,"st":237,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[793,841],"saveHit":true,"mid":"BUTTON.pfs-pick unset#pfs_city","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on smd-dens-compact ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+kb {"vh":852,"card":[0,528],"cls":"on kb","sh":850,"ch":433,"st":0,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[469,517],"saveHit":true,"mid":"BUTTON.pfs-pick unset#pfs_state","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on smd-dens-compact ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+kb drag moved 142
+kb end {"vh":852,"card":[0,528],"cls":"on kb","sh":850,"ch":433,"st":417,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[469,517],"saveHit":true,"mid":"DIV.pfs-hint#","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on smd-dens-compact ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+gender at start Male:false,Female:false
+save empty: errors role,name,phone,hospital,degree,speciality
+pick state rows 36 chose Andhra Pradesh
+pick city rows 80 chose Visakhapatnam
+pick hospital rows 80 chose Andhra Medical College / King George Hospital
+pick degree rows 9 chose MD
+pick speciality rows 56 chose Internal Medicine
+before save {"vh":852,"card":[54,852],"cls":"on","sh":892,"ch":613,"st":266,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[793,841],"saveHit":true,"mid":"BUTTON.pfs-pick#pfs_hospital","font":"-apple-system, \"Segoe UI\", Roboto, syste","bodyCls":"mkchat rds-on smd-dens-compact ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok"}
+saved {"saved":{"role":"doctor","name":"Dr Demo Rao","phone":"9000000000","state":"Andhra Pradesh","city":"Visakhapatnam","hospital":"Andhra Medical College / King George Hospital","degree":"MD","speciality":"Internal Medicine","profileComplete":true,"updatedAt":1798865901047,"gender":"female"},"toasts":["6 things left to fill in.","Profile saved"],"open":false}
+later closes true
+verify number phv-body 184>101 moved 0
+errs ["exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function"]
