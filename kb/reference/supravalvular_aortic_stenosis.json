@@ -1,0 +1,244 @@
+{
+  "id": "supravalvular_aortic_stenosis",
+  "name": "Supravalvular aortic stenosis",
+  "hyTerms": [
+    "Echocardiogram with Doppler",
+    "CT or MRI of the heart and arteries",
+    "ECG",
+    "Genetic test",
+    "Blood pressure in all four limbs",
+    "Valvular aortic stenosis",
+    "Subaortic stenosis",
+    "Narrowing further along the aorta",
+    "Regular echocardiograms for life",
+    "Surgical patch to widen the aorta",
+    "Balloon treatment",
+    "Limit hard exercise",
+    "Fluids and an experienced team for any anaesthetic"
+  ],
+  "aliases": [
+    "supravalvar aortic stenosis",
+    "SVAS"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Paediatrics",
+  "specialty": "Paediatric Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Collins RT et al. Clinical care for cardiovascular disease in patients with Williams-Beuren syndrome. Journal of the American Heart Association, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Narrowing of the aorta just above the valve, usually part of Williams syndrome",
+      "Present in over half of people with Williams syndrome",
+      "The openings of the coronary arteries can be narrowed too, so angina and sudden death can occur",
+      "Sedation and anaesthesia carry a high risk and need a specialist team",
+      "Arm blood pressure can read falsely high, so measure all four limbs"
+    ],
+    "pathophysiology": "Too little elastin makes smooth muscle overgrow and thicken the artery wall inwards, most at the junction above the valve.",
+    "additionalDifferentials": [
+      "Valvular aortic stenosis: Narrowing at the valve",
+      "Subaortic stenosis: Narrowing below the valve",
+      "Narrowing further along the aorta: Can coexist"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram with Doppler: Shape and pressure difference",
+      "CT or MRI of the heart and arteries: Moderate or severe narrowing, to see coronary and lung arteries",
+      "ECG: Signs of poor blood supply",
+      "Genetic test: Williams syndrome or an elastin gene change",
+      "Blood pressure in all four limbs: Before diagnosing hypertension"
+    ],
+    "redFlags": [
+      "Symptoms or ECG change",
+      "Any planned sedation or anaesthetic",
+      "Thick left ventricle"
+    ],
+    "prognosis": "Narrowing stays stable in about two thirds and worsens in a quarter. About a quarter need another operation within 20 years.",
+    "pitfalls": [
+      "Routine sedation for a scan without cardiac planning",
+      "Treating arm hypertension without leg pressures"
+    ],
+    "management": [
+      "Regular echocardiograms for life: More often in infancy",
+      "Surgical patch to widen the aorta: Severe narrowing, symptoms or poor heart blood supply",
+      "Balloon treatment: Not recommended",
+      "Limit hard exercise: Severe narrowing",
+      "Fluids and an experienced team for any anaesthetic: Lowers risk"
+    ],
+    "references": [
+      "Collins RT et al. Clinical care for cardiovascular disease in patients with Williams-Beuren syndrome. Journal of the American Heart Association, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11681458/"
+    ],
+    "crossLinks": [
+      "williams_syndrome",
+      "aortic_stenosis",
+      "subaortic_stenosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Collins RT et al. Clinical care for cardiovascular disease in patients with Williams-Beuren syndrome. Journal of the American Heart Association, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11681458/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "supravalvular_aortic_stenosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram with Doppler",
+          "cells": [
+            {
+              "text": "Shape and pressure difference"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MRI of the heart and arteries",
+          "cells": [
+            {
+              "text": "Moderate or severe narrowing, to see coronary and lung arteries"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Signs of poor blood supply"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic test",
+          "cells": [
+            {
+              "text": "Williams syndrome or an elastin gene change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure in all four limbs",
+          "cells": [
+            {
+              "text": "Before diagnosing hypertension"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "supravalvular_aortic_stenosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Valvular aortic stenosis",
+          "cells": [
+            {
+              "text": "Narrowing at the valve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Subaortic stenosis",
+          "cells": [
+            {
+              "text": "Narrowing below the valve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Narrowing further along the aorta",
+          "cells": [
+            {
+              "text": "Can coexist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "supravalvular_aortic_stenosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Regular echocardiograms for life",
+          "cells": [
+            {
+              "text": "More often in infancy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical patch to widen the aorta",
+          "cells": [
+            {
+              "text": "Severe narrowing, symptoms or poor heart blood supply"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Balloon treatment",
+          "cells": [
+            {
+              "text": "Not recommended"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Limit hard exercise",
+          "cells": [
+            {
+              "text": "Severe narrowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids and an experienced team for any anaesthetic",
+          "cells": [
+            {
+              "text": "Lowers risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

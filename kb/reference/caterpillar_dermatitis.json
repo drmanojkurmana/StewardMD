@@ -1,0 +1,175 @@
+{
+  "id": "caterpillar_dermatitis",
+  "name": "Caterpillar and moth skin reactions",
+  "hyTerms": [
+    "History of contact or season",
+    "Laboratory tests",
+    "Insect bites",
+    "Allergic contact dermatitis",
+    "Urticaria",
+    "Lift the caterpillar off with forceps",
+    "Ice, pain relief or local anaesthetic cream",
+    "Steroid cream or antihistamine",
+    "Hospital care",
+    "Antivenom"
+  ],
+  "aliases": [
+    "lepidopterism",
+    "erucism",
+    "caterpillar sting",
+    "caterpillar dermatitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Toxicology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hartley. Skin problems due to caterpillars and moths. DermNet, 2010",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden stinging, redness, weals or blisters after touching a hairy caterpillar",
+      "Hairs blown by the wind can cause a rash without contact",
+      "Most reactions are mild and clear by themselves",
+      "Hairs in the eye cause a red, gritty eye and can leave lumps (ophthalmia nodosa)",
+      "Lonomia caterpillars of South America can cause fatal bleeding"
+    ],
+    "pathophysiology": "Defensive hairs or spines irritate the skin or pass toxin into it. Some people also react by allergy.",
+    "additionalDifferentials": [
+      "Insect bites",
+      "Allergic contact dermatitis",
+      "Urticaria"
+    ],
+    "additionalInvestigations": [
+      "History of contact or season: Uncovered skin, warm months",
+      "Laboratory tests: Usually do not help"
+    ],
+    "redFlags": [
+      "Eye pain or redness",
+      "Swelling of mouth or tongue, mostly in children who mouth a caterpillar",
+      "Collapse or wheeze: anaphylaxis",
+      "Bleeding"
+    ],
+    "prognosis": "Most settle quickly. Eczema-like rash can last weeks, and some species cause lasting joint disease.",
+    "pitfalls": [
+      "Missing hairs left on skin and clothes",
+      "Picking the caterpillar off with bare fingers"
+    ],
+    "management": [
+      "Lift the caterpillar off with forceps: Then strip hairs with sticky tape and wash",
+      "Ice, pain relief or local anaesthetic cream: Stings",
+      "Steroid cream or antihistamine: Itchy rash; does not always work",
+      "Hospital care: Eye or mouth exposure",
+      "Antivenom: Lonomia"
+    ],
+    "references": [
+      "Hartley. Skin problems due to caterpillars and moths. DermNet, 2010. https://dermnetnz.org/topics/skin-problems-due-to-caterpillars-and-moths"
+    ],
+    "crossLinks": [
+      "anaphylaxis",
+      "contact_dermatitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hartley. Skin problems due to caterpillars and moths. DermNet, 2010",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/skin-problems-due-to-caterpillars-and-moths"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "caterpillar_dermatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History of contact or season",
+          "cells": [
+            {
+              "text": "Uncovered skin, warm months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laboratory tests",
+          "cells": [
+            {
+              "text": "Usually do not help"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "caterpillar_dermatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lift the caterpillar off with forceps",
+          "cells": [
+            {
+              "text": "Then strip hairs with sticky tape and wash"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ice, pain relief or local anaesthetic cream",
+          "cells": [
+            {
+              "text": "Stings"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid cream or antihistamine",
+          "cells": [
+            {
+              "text": "Itchy rash; does not always work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Eye or mouth exposure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antivenom",
+          "cells": [
+            {
+              "text": "Lonomia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

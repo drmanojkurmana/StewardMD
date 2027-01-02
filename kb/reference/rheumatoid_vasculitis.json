@@ -1,0 +1,242 @@
+{
+  "id": "rheumatoid_vasculitis",
+  "name": "Rheumatoid vasculitis",
+  "hyTerms": [
+    "Rheumatoid factor and anti-CCP",
+    "C3",
+    "ESR and CRP",
+    "Biopsy of skin, nerve or muscle",
+    "Nerve conduction studies",
+    "ANCA, hepatitis B and C and tuberculosis tests",
+    "Eye and heart review",
+    "Infection, including infected ulcer",
+    "ANCA-associated vasculitis",
+    "Venous or arterial ulcer",
+    "Pyoderma gangrenosum",
+    "Cancer",
+    "Corticosteroid",
+    "Methotrexate, azathioprine or mycophenolate"
+  ],
+  "aliases": [
+    "RV vasculitis",
+    "vasculitis in rheumatoid arthritis"
+  ],
+  "class": "non_infective",
+  "system": "Rheumatology",
+  "specialty": "Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ahmad A et al. Rheumatoid vasculitis in modern era: a case report and comprehensive literature review. Cureus, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inflammation of small and medium arteries in long-standing, erosive, seropositive rheumatoid arthritis",
+      "Now rare: about 4 new cases per million a year",
+      "Skin is affected in about 90 percent and nerves in about 40 percent",
+      "Deep leg ulcers, nailfold infarcts or sudden foot drop in rheumatoid arthritis should raise suspicion, even if joints are quiet",
+      "Five-year mortality is 26 to 60 percent, mostly from infection"
+    ],
+    "pathophysiology": "Immune complexes settle in vessel walls, use up complement and damage the lining. Smoking, nodules, very high rheumatoid factor and certain HLA types increase the risk.",
+    "additionalDifferentials": [
+      "Infection, including infected ulcer",
+      "ANCA-associated vasculitis",
+      "Venous or arterial ulcer",
+      "Pyoderma gangrenosum",
+      "Cancer"
+    ],
+    "additionalInvestigations": [
+      "Rheumatoid factor and anti-CCP: Very high",
+      "C3: Often low",
+      "ESR and CRP: Raised",
+      "Biopsy of skin, nerve or muscle: Shows vessel wall inflammation; a negative result does not exclude it",
+      "Nerve conduction studies: Mononeuritis multiplex",
+      "ANCA, hepatitis B and C and tuberculosis tests: Exclude mimics and prepare for treatment",
+      "Eye and heart review: If there are symptoms"
+    ],
+    "redFlags": [
+      "Foot or wrist drop",
+      "Painful red eye with visual loss",
+      "Gangrene of fingers or toes",
+      "Chest pain"
+    ],
+    "prognosis": "About 12 to 14 percent die within a year. Medium vessel and widespread disease do worse.",
+    "pitfalls": [
+      "Blaming ulcers on venous disease",
+      "Excluding it after one negative biopsy",
+      "Raising immunosuppression without excluding infection"
+    ],
+    "management": [
+      "Corticosteroid: Dose by severity, tapered over months",
+      "Methotrexate, azathioprine or mycophenolate: For disease limited to the skin",
+      "Rituximab or cyclophosphamide: For nerve, eye or organ involvement",
+      "Stop a TNF inhibitor: If vasculitis began during its use",
+      "Stop smoking: For every patient",
+      "Watch for infection: The commonest cause of death"
+    ],
+    "references": [
+      "Ahmad A et al. Rheumatoid vasculitis in modern era: a case report and comprehensive literature review. Cureus, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11260207/"
+    ],
+    "crossLinks": [
+      "rheumatoid_arthritis_long_case",
+      "polyarteritis_nodosa",
+      "cryoglobulinaemic_vasculitis",
+      "PYODERMA_GANGRENOSUM"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ahmad A et al. Rheumatoid vasculitis in modern era: a case report and comprehensive literature review. Cureus, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11260207/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "rheumatoid_vasculitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Rheumatoid factor and anti-CCP",
+          "cells": [
+            {
+              "text": "Very high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "C3",
+          "cells": [
+            {
+              "text": "Often low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ESR and CRP",
+          "cells": [
+            {
+              "text": "Raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy of skin, nerve or muscle",
+          "cells": [
+            {
+              "text": "Shows vessel wall inflammation; a negative result does not exclude it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve conduction studies",
+          "cells": [
+            {
+              "text": "Mononeuritis multiplex"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ANCA, hepatitis B and C and tuberculosis tests",
+          "cells": [
+            {
+              "text": "Exclude mimics and prepare for treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye and heart review",
+          "cells": [
+            {
+              "text": "If there are symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rheumatoid_vasculitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Corticosteroid",
+          "cells": [
+            {
+              "text": "Dose by severity, tapered over months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methotrexate, azathioprine or mycophenolate",
+          "cells": [
+            {
+              "text": "For disease limited to the skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rituximab or cyclophosphamide",
+          "cells": [
+            {
+              "text": "For nerve, eye or organ involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop a TNF inhibitor",
+          "cells": [
+            {
+              "text": "If vasculitis began during its use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop smoking",
+          "cells": [
+            {
+              "text": "For every patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for infection",
+          "cells": [
+            {
+              "text": "The commonest cause of death"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

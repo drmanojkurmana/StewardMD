@@ -1,0 +1,250 @@
+{
+  "id": "gambling_disorder",
+  "name": "Gambling disorder",
+  "hyTerms": [
+    "Direct questions in any clinic",
+    "Problem Gambling Severity Index",
+    "Suicide risk assessment",
+    "Screen for depression, alcohol, nicotine and ADHD",
+    "Medicine review",
+    "Mania",
+    "Social gambling",
+    "Dopamine agonist effect",
+    "Antisocial personality disorder",
+    "Cognitive behavioural therapy",
+    "Motivational interviewing",
+    "Naltrexone",
+    "Help with debt and family harm",
+    "Support groups"
+  ],
+  "aliases": [
+    "pathological gambling",
+    "compulsive gambling",
+    "gambling addiction",
+    "problem gambling"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry / Addiction Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bowden-Jones H et al. Gambling disorder in the United Kingdom: key research priorities. Lancet Psychiatry, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated gambling that the person cannot control in spite of serious harm",
+      "Needs at least four of nine DSM-5 criteria",
+      "Suicide risk is clearly raised, so ask about it every time",
+      "Three-quarters of people in treatment have another mental health or substance problem",
+      "It is seen in some people taking dopamine drugs for Parkinson disease"
+    ],
+    "pathophysiology": "Reward circuits react strongly to gambling, and control from the frontal lobes is weaker. Family history, impulsivity and early start raise the risk.",
+    "additionalDifferentials": [
+      "Mania",
+      "Social gambling: No serious harm",
+      "Dopamine agonist effect: Starts after the drug",
+      "Antisocial personality disorder"
+    ],
+    "additionalInvestigations": [
+      "Direct questions in any clinic: People seldom raise it themselves",
+      "Problem Gambling Severity Index: Common screening scale",
+      "Suicide risk assessment: At every review",
+      "Screen for depression, alcohol, nicotine and ADHD: Commonly coexist",
+      "Medicine review: Dopamine agonists"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Large debts, violence at home or crime to fund gambling",
+      "New onset after starting a dopamine agonist"
+    ],
+    "prognosis": "Often comes and goes. Many young people stop or improve over time, and treatment helps.",
+    "pitfalls": [
+      "Not asking",
+      "Treating depression and missing the gambling"
+    ],
+    "management": [
+      "Cognitive behavioural therapy: Best supported treatment",
+      "Motivational interviewing: Helps engagement",
+      "Naltrexone: Reduced urges in several trials; specialist use",
+      "Help with debt and family harm: Harms go well beyond money",
+      "Support groups: Such as Gamblers Anonymous",
+      "Treat coexisting illness: Depression, alcohol and ADHD"
+    ],
+    "references": [
+      "Bowden-Jones H et al. Gambling disorder in the United Kingdom: key research priorities. Lancet Psychiatry, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC7612512"
+    ],
+    "crossLinks": [
+      "bipolar_disorder",
+      "alcohol_use_disorder",
+      "parkinsons_disease",
+      "adhd"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bowden-Jones H et al. Gambling disorder in the United Kingdom: key research priorities. Lancet Psychiatry, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612512"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gambling_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Direct questions in any clinic",
+          "cells": [
+            {
+              "text": "People seldom raise it themselves"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Problem Gambling Severity Index",
+          "cells": [
+            {
+              "text": "Common screening scale"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suicide risk assessment",
+          "cells": [
+            {
+              "text": "At every review"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, alcohol, nicotine and ADHD",
+          "cells": [
+            {
+              "text": "Commonly coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Dopamine agonists"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gambling_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Social gambling",
+          "cells": [
+            {
+              "text": "No serious harm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dopamine agonist effect",
+          "cells": [
+            {
+              "text": "Starts after the drug"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gambling_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Best supported treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Motivational interviewing",
+          "cells": [
+            {
+              "text": "Helps engagement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Naltrexone",
+          "cells": [
+            {
+              "text": "Reduced urges in several trials; specialist use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Help with debt and family harm",
+          "cells": [
+            {
+              "text": "Harms go well beyond money"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support groups",
+          "cells": [
+            {
+              "text": "Such as Gamblers Anonymous"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting illness",
+          "cells": [
+            {
+              "text": "Depression, alcohol and ADHD"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

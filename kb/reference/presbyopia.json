@@ -1,0 +1,210 @@
+{
+  "id": "presbyopia",
+  "name": "Presbyopia",
+  "hyTerms": [
+    "Near and distance acuity with refraction",
+    "Corneal topography",
+    "Trial of monovision",
+    "Uncorrected hyperopia",
+    "Early cataract",
+    "Glasses",
+    "Contact lenses",
+    "Pupil-constricting drops",
+    "Laser refractive surgery",
+    "Corneal inlays"
+  ],
+  "aliases": [
+    "age-related near vision loss",
+    "age-related long sight",
+    "reading glasses problem"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Optometry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Current Trends in Presbyopia Correction: A Comprehensive Review. Journal of Clinical Medicine, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Gradual loss of near focus with age, usually noticed at 40 to 45 years",
+      "It affects about a quarter of the world's people, and hundreds of millions lack glasses for it",
+      "Long-sighted people notice it earlier; short-sighted people later",
+      "Reading glasses are the simplest treatment, and no method fully restores focusing power"
+    ],
+    "pathophysiology": "The ability to change focus falls steadily from childhood to about age 60. The leading explanation is stiffening of the lens; changes in lens size, the ciliary muscle and nearby tissue may also contribute.",
+    "additionalDifferentials": [
+      "Uncorrected hyperopia: Causes earlier near blur",
+      "Early cataract: Lens clouding; treated by cataract surgery when it limits sight"
+    ],
+    "additionalInvestigations": [
+      "Near and distance acuity with refraction: Reduced near vision that corrects with a plus lens",
+      "Corneal topography: Before laser surgery, to exclude corneal ectasia",
+      "Trial of monovision: Shows whether the person tolerates different focus in each eye"
+    ],
+    "redFlags": [
+      "Sudden loss of vision",
+      "Flashes, floaters or a shadow, especially while using pupil-constricting drops",
+      "Distorted or one-sided near vision"
+    ],
+    "prognosis": "Near focus worsens until about 60 and then is stable. Most people function well with the right glasses.",
+    "pitfalls": [
+      "Forgetting that bifocal and progressive lenses can contribute to falls",
+      "Starting pilocarpine drops without warning about retinal detachment"
+    ],
+    "management": [
+      "Glasses: Single-vision readers, bifocals or progressive lenses",
+      "Contact lenses: Multifocal lenses, or monovision with some loss of depth perception",
+      "Pupil-constricting drops: Pilocarpine or aceclidine give temporary gain; headache and redness are common",
+      "Laser refractive surgery: Selected patients; some lose distance sharpness or contrast",
+      "Corneal inlays: Haze and removal are recognised problems; one product was withdrawn"
+    ],
+    "references": [
+      "Current Trends in Presbyopia Correction: A Comprehensive Review. Journal of Clinical Medicine, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12786713/"
+    ],
+    "crossLinks": [
+      "cataract",
+      "myopic_maculopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Current Trends in Presbyopia Correction: A Comprehensive Review. Journal of Clinical Medicine, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786713/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "presbyopia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Near and distance acuity with refraction",
+          "cells": [
+            {
+              "text": "Reduced near vision that corrects with a plus lens"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal topography",
+          "cells": [
+            {
+              "text": "Before laser surgery, to exclude corneal ectasia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial of monovision",
+          "cells": [
+            {
+              "text": "Shows whether the person tolerates different focus in each eye"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "presbyopia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Uncorrected hyperopia",
+          "cells": [
+            {
+              "text": "Causes earlier near blur"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early cataract",
+          "cells": [
+            {
+              "text": "Lens clouding; treated by cataract surgery when it limits sight"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "presbyopia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glasses",
+          "cells": [
+            {
+              "text": "Single-vision readers, bifocals or progressive lenses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contact lenses",
+          "cells": [
+            {
+              "text": "Multifocal lenses, or monovision with some loss of depth perception"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pupil-constricting drops",
+          "cells": [
+            {
+              "text": "Pilocarpine or aceclidine give temporary gain; headache and redness are common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laser refractive surgery",
+          "cells": [
+            {
+              "text": "Selected patients; some lose distance sharpness or contrast"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal inlays",
+          "cells": [
+            {
+              "text": "Haze and removal are recognised problems; one product was withdrawn"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

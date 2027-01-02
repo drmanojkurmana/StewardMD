@@ -1,0 +1,238 @@
+{
+  "id": "mammary_paget_disease",
+  "name": "Paget disease of the nipple (mammary Paget disease)",
+  "hyTerms": [
+    "Full-thickness or wedge biopsy of the nipple",
+    "Hormone receptors and HER2",
+    "Mammography, ultrasound or MRI",
+    "Immunohistochemistry",
+    "Nipple eczema",
+    "Psoriasis",
+    "Tinea",
+    "Erosive adenomatosis of the nipple",
+    "Melanoma",
+    "Refer to the breast team",
+    "Surgery",
+    "Sentinel node biopsy",
+    "Radiotherapy",
+    "Systemic treatment"
+  ],
+  "aliases": [
+    "Paget disease of the breast",
+    "Paget's disease of the nipple",
+    "mammary Paget disease"
+  ],
+  "class": "non_infective",
+  "system": "Breast / Dermatology",
+  "specialty": "Breast Surgery / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mammary Paget disease. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A one-sided eczema-like change of the nipple that does not settle is Paget disease until a biopsy says otherwise",
+      "It makes up 1 to 3 percent of breast cancers and nearly always signals an underlying ductal cancer",
+      "It starts on the nipple and slowly spreads to the areola; both sides are rarely affected",
+      "Men can be affected and do worse",
+      "Diagnosis is delayed by about 12 months on average in women"
+    ],
+    "pathophysiology": "Malignant glandular cells lie in the skin of the nipple. Most evidence supports spread along the milk ducts from an underlying in situ or invasive cancer; a second theory is that the cells arise in the nipple skin itself.",
+    "additionalDifferentials": [
+      "Nipple eczema: Can look the same; biopsy if one-sided and persistent",
+      "Psoriasis",
+      "Tinea",
+      "Erosive adenomatosis of the nipple: Benign; needs biopsy",
+      "Melanoma: If the lesion is pigmented"
+    ],
+    "additionalInvestigations": [
+      "Full-thickness or wedge biopsy of the nipple: Large pale Paget cells within the epidermis",
+      "Hormone receptors and HER2: Guide drug treatment",
+      "Mammography, ultrasound or MRI: Find and measure the underlying cancer",
+      "Immunohistochemistry: Separates pigmented Paget disease from melanoma"
+    ],
+    "redFlags": [
+      "Bleeding, ulceration or retraction of the nipple",
+      "Breast lump or enlarged armpit nodes",
+      "Nipple rash lasting more than a few weeks in an adult"
+    ],
+    "prognosis": "Depends on the underlying cancer and node status. Outlook is reported as poorer than for commoner breast cancers, with 20 to 30 percent five-year survival in men.",
+    "pitfalls": [
+      "Prolonged topical steroid for a one-sided nipple rash without biopsy",
+      "Being reassured when no lump can be felt"
+    ],
+    "management": [
+      "Refer to the breast team: Same pathway as suspected breast cancer",
+      "Surgery: Mastectomy, or breast-conserving removal of nipple, areola and underlying tissue with clear margins",
+      "Sentinel node biopsy: Checks node involvement; axillary dissection may follow",
+      "Radiotherapy: For large or incompletely removed cancer or positive nodes",
+      "Systemic treatment: Tamoxifen if oestrogen receptor positive, trastuzumab if HER2 positive, chemotherapy for advanced disease"
+    ],
+    "references": [
+      "Mammary Paget disease. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/mammary-paget-disease"
+    ],
+    "crossLinks": [
+      "breast_cancer",
+      "extramammary_paget_disease",
+      "inflammatory_breast_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mammary Paget disease. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/mammary-paget-disease"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mammary_paget_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full-thickness or wedge biopsy of the nipple",
+          "cells": [
+            {
+              "text": "Large pale Paget cells within the epidermis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hormone receptors and HER2",
+          "cells": [
+            {
+              "text": "Guide drug treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mammography, ultrasound or MRI",
+          "cells": [
+            {
+              "text": "Find and measure the underlying cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunohistochemistry",
+          "cells": [
+            {
+              "text": "Separates pigmented Paget disease from melanoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mammary_paget_disease-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Nipple eczema",
+          "cells": [
+            {
+              "text": "Can look the same; biopsy if one-sided and persistent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Erosive adenomatosis of the nipple",
+          "cells": [
+            {
+              "text": "Benign; needs biopsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Melanoma",
+          "cells": [
+            {
+              "text": "If the lesion is pigmented"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mammary_paget_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Refer to the breast team",
+          "cells": [
+            {
+              "text": "Same pathway as suspected breast cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Mastectomy, or breast-conserving removal of nipple, areola and underlying tissue with clear margins"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sentinel node biopsy",
+          "cells": [
+            {
+              "text": "Checks node involvement; axillary dissection may follow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "For large or incompletely removed cancer or positive nodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Systemic treatment",
+          "cells": [
+            {
+              "text": "Tamoxifen if oestrogen receptor positive, trastuzumab if HER2 positive, chemotherapy for advanced disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

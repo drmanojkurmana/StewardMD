@@ -1,0 +1,231 @@
+{
+  "id": "datura_poisoning",
+  "name": "Datura (thorn apple) poisoning",
+  "hyTerms": [
+    "Clinical picture and plant identification",
+    "ECG",
+    "Glucose and electrolytes",
+    "Bladder scan",
+    "Temperature",
+    "Acute psychosis",
+    "Encephalitis or meningitis",
+    "Organophosphate poisoning",
+    "Other anticholinergic drugs",
+    "Alcohol withdrawal",
+    "Supportive care in a calm place",
+    "Activated charcoal",
+    "Urinary catheter",
+    "Physostigmine"
+  ],
+  "aliases": [
+    "thorn apple poisoning",
+    "jimson weed poisoning",
+    "dhatura poisoning",
+    "Datura stramonium poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Senthil S, Ravichandran U. Datura poisoning in a family: a tale of mistaken identity. Current Health Sciences Journal, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden confusion, hallucinations, dry mouth, wide pupils and fast pulse after eating a plant or a doubtful meal",
+      "Leaves can be mistaken for edible greens, and cooking does not destroy the poison",
+      "Starts 1 to 4 hours after eating",
+      "Several family members ill together is a strong clue",
+      "A full bladder and quiet bowel complete the picture"
+    ],
+    "pathophysiology": "Atropine, hyoscyamine and scopolamine block acetylcholine in the brain, eyes, glands, heart, gut and bladder.",
+    "additionalDifferentials": [
+      "Acute psychosis: Think of datura when it starts suddenly",
+      "Encephalitis or meningitis",
+      "Organophosphate poisoning",
+      "Other anticholinergic drugs",
+      "Alcohol withdrawal"
+    ],
+    "additionalInvestigations": [
+      "Clinical picture and plant identification: Make the diagnosis",
+      "ECG: Fast rhythm",
+      "Glucose and electrolytes: Exclude other causes of confusion",
+      "Bladder scan: Retention",
+      "Temperature: Can be high"
+    ],
+    "redFlags": [
+      "High temperature",
+      "Severe agitation or reduced consciousness",
+      "Swollen silent abdomen"
+    ],
+    "prognosis": "Most recover fully in a few days with supportive care, but deaths have been reported.",
+    "pitfalls": [
+      "Calling it a psychiatric illness",
+      "Treating one person and not asking about others who shared the meal"
+    ],
+    "management": [
+      "Supportive care in a calm place: Fluids, cooling and close watch",
+      "Activated charcoal: Used after recent swallowing",
+      "Urinary catheter: For retention",
+      "Physostigmine: Antidote, not always available; take expert advice",
+      "Prevention: Teach families to recognise the plant"
+    ],
+    "references": [
+      "Senthil S, Ravichandran U. Datura poisoning in a family: a tale of mistaken identity. Current Health Sciences Journal, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7716765"
+    ],
+    "crossLinks": [
+      "organophosphate_poisoning",
+      "delirium_tremens",
+      "tricyclic_antidepressant_overdose"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Senthil S, Ravichandran U. Datura poisoning in a family: a tale of mistaken identity. Current Health Sciences Journal, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7716765"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "datura_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical picture and plant identification",
+          "cells": [
+            {
+              "text": "Make the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Fast rhythm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose and electrolytes",
+          "cells": [
+            {
+              "text": "Exclude other causes of confusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bladder scan",
+          "cells": [
+            {
+              "text": "Retention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Temperature",
+          "cells": [
+            {
+              "text": "Can be high"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "datura_poisoning-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute psychosis",
+          "cells": [
+            {
+              "text": "Think of datura when it starts suddenly"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "datura_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive care in a calm place",
+          "cells": [
+            {
+              "text": "Fluids, cooling and close watch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Activated charcoal",
+          "cells": [
+            {
+              "text": "Used after recent swallowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urinary catheter",
+          "cells": [
+            {
+              "text": "For retention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physostigmine",
+          "cells": [
+            {
+              "text": "Antidote, not always available; take expert advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Teach families to recognise the plant"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

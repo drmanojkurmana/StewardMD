@@ -1,0 +1,175 @@
+{
+  "id": "papular_urticaria",
+  "name": "Papular urticaria (persistent insect bite reaction)",
+  "hyTerms": [
+    "Clinical examination",
+    "Skin biopsy",
+    "Scabies",
+    "Atopic dermatitis",
+    "Other forms of prurigo",
+    "Remove the cause",
+    "Prevent bites",
+    "Topical corticosteroid",
+    "Oral antihistamine",
+    "Antiseptic cream"
+  ],
+  "aliases": [
+    "insect bite allergy",
+    "persistent insect bite reaction",
+    "prurigo simplex",
+    "strophulus",
+    "lichen urticatus"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Papular urticaria. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Crops of very itchy red bumps, mostly in young children, caused by a reaction to insect or mite bites",
+      "Each spot has a central punctum; the child is otherwise well",
+      "Fleas and mites from cats and dogs are the usual cause, and the bite itself is rarely noticed",
+      "A new bite can make old spots flare again",
+      "Children become desensitised over months to years"
+    ],
+    "pathophysiology": "The eruption is thought to be an immune reaction to the bites of insects and mites. Children are affected most because tolerance has not yet developed. Adults can react when they move to a new environment.",
+    "additionalDifferentials": [
+      "Scabies",
+      "Atopic dermatitis",
+      "Other forms of prurigo"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Grouped itchy papules 0.2 to 2 cm across with a central punctum, mostly on legs, forearms and face",
+      "Skin biopsy: Seldom needed; shows mild dermal oedema and eosinophils between collagen bundles"
+    ],
+    "redFlags": [
+      "Spreading redness or pus suggesting cellulitis or impetigo",
+      "Fever or an unwell child"
+    ],
+    "prognosis": "Self-limiting, though new crops can appear for months to years. It often clears on holiday or after moving house and can return unexpectedly.",
+    "pitfalls": [
+      "Ruling out bites because the family has no pets or saw no insects",
+      "Treating the skin without treating pets and the home"
+    ],
+    "management": [
+      "Remove the cause: Treat infested pets and spray or vacuum their bedding; arrange pest control if needed",
+      "Prevent bites: Covering clothes and insect repellent outdoors",
+      "Topical corticosteroid: Apply as soon as a new spot appears",
+      "Oral antihistamine: Reduces itch",
+      "Antiseptic cream: Lowers the risk of secondary infection"
+    ],
+    "references": [
+      "Papular urticaria. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/papular-urticaria"
+    ],
+    "crossLinks": [
+      "scabies",
+      "atopic_dermatitis",
+      "impetigo"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Papular urticaria. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/papular-urticaria"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "papular_urticaria-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Grouped itchy papules 0.2 to 2 cm across with a central punctum, mostly on legs, forearms and face"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Seldom needed; shows mild dermal oedema and eosinophils between collagen bundles"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "papular_urticaria-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove the cause",
+          "cells": [
+            {
+              "text": "Treat infested pets and spray or vacuum their bedding; arrange pest control if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevent bites",
+          "cells": [
+            {
+              "text": "Covering clothes and insect repellent outdoors"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical corticosteroid",
+          "cells": [
+            {
+              "text": "Apply as soon as a new spot appears"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral antihistamine",
+          "cells": [
+            {
+              "text": "Reduces itch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiseptic cream",
+          "cells": [
+            {
+              "text": "Lowers the risk of secondary infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "cystic_fibrosis_related_diabetes",
+  "name": "Cystic fibrosis-related diabetes",
+  "hyTerms": [
+    "Oral glucose tolerance test",
+    "Fasting glucose",
+    "HbA1c",
+    "Glucose during acute illness or tube feeding",
+    "Islet antibodies",
+    "Eye, kidney and nerve checks",
+    "Type 1 diabetes",
+    "Type 2 diabetes",
+    "Steroid-induced hyperglycaemia",
+    "Gestational diabetes",
+    "Insulin",
+    "High-calorie, high-fat, high-salt diet",
+    "Glucose monitoring",
+    "Oral diabetes drugs"
+  ],
+  "aliases": [
+    "CFRD",
+    "cystic fibrosis related diabetes",
+    "CF diabetes"
+  ],
+  "class": "non_infective",
+  "system": "Endocrine / Respiratory",
+  "specialty": "Endocrinology / Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "ISPAD Clinical Practice Consensus Guidelines 2022: management of cystic fibrosis-related diabetes in children and adolescents. Pediatric Diabetes, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Diabetes from loss of insulin in cystic fibrosis, affecting about 20 percent at age 20 and nearly 40 percent at age 40",
+      "Often silent; weight loss, poor growth or unexplained fall in lung function may be the only signs",
+      "Screen every year with a 2-hour oral glucose tolerance test from age 10",
+      "A normal HbA1c does not exclude it",
+      "Insulin is the treatment, and calories must not be restricted"
+    ],
+    "pathophysiology": "Scarring of the pancreas destroys islets, so early insulin release is lost. Insulin resistance is mild but rises during infection and steroid treatment. It is not autoimmune.",
+    "additionalDifferentials": [
+      "Type 1 diabetes: Islet antibodies; ketoacidosis points to it",
+      "Type 2 diabetes",
+      "Steroid-induced hyperglycaemia",
+      "Gestational diabetes: Screen in every pregnancy with cystic fibrosis"
+    ],
+    "additionalInvestigations": [
+      "Oral glucose tolerance test: 2-hour glucose of 11.1 mmol/L (200 mg/dL) or more when well",
+      "Fasting glucose: 7.0 mmol/L (126 mg/dL) or more is diagnostic, but a normal value is not reassuring",
+      "HbA1c: 6.5 percent or more supports it; used for follow-up every 3 months",
+      "Glucose during acute illness or tube feeding: Diagnose if high for more than 48 hours",
+      "Islet antibodies: If under 10, in ketoacidosis or with other autoimmune disease",
+      "Eye, kidney and nerve checks: Yearly from 5 years after diagnosis"
+    ],
+    "redFlags": [
+      "Ketoacidosis, which is unusual and should prompt antibody tests",
+      "Unexplained fall in lung function or weight",
+      "Hypoglycaemia"
+    ],
+    "prognosis": "Small-vessel complications occur, but lung disease remains the main cause of death. Early detection and insulin protect weight and lung function.",
+    "pitfalls": [
+      "Using HbA1c or fasting glucose alone to screen",
+      "Advising a low-calorie diet",
+      "Restricting fat or salt"
+    ],
+    "management": [
+      "Insulin: Mealtime rapid-acting insulin; add basal insulin if fasting glucose rises",
+      "High-calorie, high-fat, high-salt diet: Avoid sugary drinks",
+      "Glucose monitoring: Continuous monitor if available",
+      "Oral diabetes drugs: Not recommended routinely",
+      "Teach hypoglycaemia care: Including glucagon",
+      "Joint cystic fibrosis and diabetes care: Blood pressure at every visit"
+    ],
+    "references": [
+      "ISPAD Clinical Practice Consensus Guidelines 2022: management of cystic fibrosis-related diabetes in children and adolescents. Pediatric Diabetes, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10108242/"
+    ],
+    "crossLinks": [
+      "cystic_fibrosis",
+      "diabetes_mellitus",
+      "pancreatic_exocrine_insufficiency"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "ISPAD Clinical Practice Consensus Guidelines 2022: management of cystic fibrosis-related diabetes in children and adolescents. Pediatric Diabetes, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10108242/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cystic_fibrosis_related_diabetes-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral glucose tolerance test",
+          "cells": [
+            {
+              "text": "2-hour glucose of 11.1 mmol/L (200 mg/dL) or more when well"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fasting glucose",
+          "cells": [
+            {
+              "text": "7.0 mmol/L (126 mg/dL) or more is diagnostic, but a normal value is not reassuring"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HbA1c",
+          "cells": [
+            {
+              "text": "6.5 percent or more supports it; used for follow-up every 3 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose during acute illness or tube feeding",
+          "cells": [
+            {
+              "text": "Diagnose if high for more than 48 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Islet antibodies",
+          "cells": [
+            {
+              "text": "If under 10, in ketoacidosis or with other autoimmune disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye, kidney and nerve checks",
+          "cells": [
+            {
+              "text": "Yearly from 5 years after diagnosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cystic_fibrosis_related_diabetes-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Type 1 diabetes",
+          "cells": [
+            {
+              "text": "Islet antibodies; ketoacidosis points to it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gestational diabetes",
+          "cells": [
+            {
+              "text": "Screen in every pregnancy with cystic fibrosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cystic_fibrosis_related_diabetes-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Insulin",
+          "cells": [
+            {
+              "text": "Mealtime rapid-acting insulin; add basal insulin if fasting glucose rises"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-calorie, high-fat, high-salt diet",
+          "cells": [
+            {
+              "text": "Avoid sugary drinks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose monitoring",
+          "cells": [
+            {
+              "text": "Continuous monitor if available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral diabetes drugs",
+          "cells": [
+            {
+              "text": "Not recommended routinely"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Teach hypoglycaemia care",
+          "cells": [
+            {
+              "text": "Including glucagon"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Joint cystic fibrosis and diabetes care",
+          "cells": [
+            {
+              "text": "Blood pressure at every visit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

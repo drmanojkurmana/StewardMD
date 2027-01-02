@@ -1,0 +1,213 @@
+{
+  "id": "oesophageal_candidiasis",
+  "name": "Oesophageal candidiasis",
+  "hyTerms": [
+    "Endoscopy",
+    "Biopsy or brushing",
+    "HIV test and glucose",
+    "Trial of fluconazole",
+    "Culture",
+    "Herpes simplex oesophagitis",
+    "Cytomegalovirus oesophagitis",
+    "Eosinophilic oesophagitis",
+    "Pill oesophagitis",
+    "Reflux oesophagitis",
+    "Oral fluconazole",
+    "Intravenous fluconazole or an echinocandin",
+    "Itraconazole, voriconazole or posaconazole",
+    "Correct the cause"
+  ],
+  "aliases": [
+    "esophageal candidiasis",
+    "candida oesophagitis",
+    "candida esophagitis",
+    "esophageal thrush"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "Gastroenterology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mohamed AA et al. Diagnosis and treatment of esophageal candidiasis: current updates. Canadian Journal of Gastroenterology and Hepatology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The commonest infective cause of oesophagitis",
+      "Pain on swallowing with oral thrush in an immunocompromised person is the typical picture",
+      "HIV, steroids (including inhaled), chemotherapy, diabetes, antibiotics, acid suppression and poor oesophageal emptying raise the risk",
+      "Endoscopy shows white plaques that do not wash off; biopsy confirms tissue invasion",
+      "Look for an immune problem, including HIV, when no other cause is clear"
+    ],
+    "pathophysiology": "Candida albicans lives harmlessly in the oesophagus of about 20 percent of people. Reduced immunity, loss of competing bacteria, low acid or stasis lets it multiply and invade the lining.",
+    "additionalDifferentials": [
+      "Herpes simplex oesophagitis",
+      "Cytomegalovirus oesophagitis",
+      "Eosinophilic oesophagitis",
+      "Pill oesophagitis",
+      "Reflux oesophagitis"
+    ],
+    "additionalInvestigations": [
+      "Endoscopy: Sticky white plaques, with or without ulcers",
+      "Biopsy or brushing: Yeast with pseudohyphae in tissue",
+      "HIV test and glucose: Looks for a cause",
+      "Trial of fluconazole: Accepted first step in a high-risk patient with typical symptoms",
+      "Culture: Does not prove infection on its own"
+    ],
+    "redFlags": [
+      "Unable to swallow fluids",
+      "Bleeding or severe chest pain: think of perforation or necrotising disease",
+      "No response to fluconazole"
+    ],
+    "prognosis": "Good with antifungal treatment. It can recur if the cause persists. A rare necrotising form in severe immunosuppression has high mortality.",
+    "pitfalls": [
+      "Treating as reflux",
+      "Not looking for the cause",
+      "Taking a positive culture alone as proof of infection"
+    ],
+    "management": [
+      "Oral fluconazole: First choice, for 14 to 21 days",
+      "Intravenous fluconazole or an echinocandin: If unable to swallow or disease is resistant",
+      "Itraconazole, voriconazole or posaconazole: Alternatives for resistant disease",
+      "Correct the cause: Control diabetes and HIV; review steroid, antibiotic and proton pump inhibitor use",
+      "Pregnancy: Avoid azoles in the first trimester; amphotericin B is the alternative"
+    ],
+    "references": [
+      "Mohamed AA et al. Diagnosis and treatment of esophageal candidiasis: current updates. Canadian Journal of Gastroenterology and Hepatology, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6854261/"
+    ],
+    "crossLinks": [
+      "oral_candidiasis",
+      "hiv_aids",
+      "EOSINOPHILIC_ESOPHAGITIS",
+      "ACHALASIA"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mohamed AA et al. Diagnosis and treatment of esophageal candidiasis: current updates. Canadian Journal of Gastroenterology and Hepatology, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6854261/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oesophageal_candidiasis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopy",
+          "cells": [
+            {
+              "text": "Sticky white plaques, with or without ulcers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or brushing",
+          "cells": [
+            {
+              "text": "Yeast with pseudohyphae in tissue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV test and glucose",
+          "cells": [
+            {
+              "text": "Looks for a cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial of fluconazole",
+          "cells": [
+            {
+              "text": "Accepted first step in a high-risk patient with typical symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture",
+          "cells": [
+            {
+              "text": "Does not prove infection on its own"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oesophageal_candidiasis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral fluconazole",
+          "cells": [
+            {
+              "text": "First choice, for 14 to 21 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intravenous fluconazole or an echinocandin",
+          "cells": [
+            {
+              "text": "If unable to swallow or disease is resistant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Itraconazole, voriconazole or posaconazole",
+          "cells": [
+            {
+              "text": "Alternatives for resistant disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct the cause",
+          "cells": [
+            {
+              "text": "Control diabetes and HIV; review steroid, antibiotic and proton pump inhibitor use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy",
+          "cells": [
+            {
+              "text": "Avoid azoles in the first trimester; amphotericin B is the alternative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

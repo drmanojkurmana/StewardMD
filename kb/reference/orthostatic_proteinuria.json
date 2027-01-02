@@ -1,0 +1,198 @@
+{
+  "id": "orthostatic_proteinuria",
+  "name": "Orthostatic (postural) proteinuria",
+  "hyTerms": [
+    "First-morning urine protein to creatinine ratio",
+    "Later sample, after 4 to 6 hours upright",
+    "Urine microscopy",
+    "Blood pressure and kidney function",
+    "Passing proteinuria",
+    "Glomerular disease",
+    "Reassure the family",
+    "Repeat the first-morning test in a year",
+    "Kidney specialist"
+  ],
+  "aliases": [
+    "postural proteinuria",
+    "orthostatic albuminuria",
+    "protein in urine on standing"
+  ],
+  "class": "non_infective",
+  "system": "Renal / Paediatrics",
+  "specialty": "Paediatrics / Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Leung AKC, Wong AHC, Barg SSN. Proteinuria in children: evaluation and differential diagnosis. American Family Physician, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Protein in the urine when upright, and none in the first urine of the morning",
+      "The commonest cause of protein in the urine of children, above all teenage boys",
+      "Harmless: blood pressure, kidney function and urine microscopy are normal",
+      "The test is simple: compare a first-morning sample with one taken later in the day",
+      "Blood in the urine or high blood pressure means something else"
+    ],
+    "pathophysiology": "Cause unclear. Pressure on the left renal vein when standing has been suggested.",
+    "additionalDifferentials": [
+      "Passing proteinuria: Fever, exercise, fit, stress or dehydration; goes when they do",
+      "Glomerular disease: Protein in the morning sample too, or blood in the urine"
+    ],
+    "additionalInvestigations": [
+      "First-morning urine protein to creatinine ratio: 0.2 or less after a full night lying down",
+      "Later sample, after 4 to 6 hours upright: Above 0.2",
+      "Urine microscopy: Normal",
+      "Blood pressure and kidney function: Normal"
+    ],
+    "redFlags": [
+      "Blood or casts in the urine",
+      "High blood pressure",
+      "Poor kidney function or low complement",
+      "Protein in the first-morning sample"
+    ],
+    "prognosis": "Very good. It is a harmless condition.",
+    "pitfalls": [
+      "Kidney biopsy before a first-morning sample",
+      "Sample not taken straight after getting up"
+    ],
+    "management": [
+      "Reassure the family: Normal first-morning sample and examination",
+      "Repeat the first-morning test in a year: Follow-up",
+      "Kidney specialist: Any red flag"
+    ],
+    "references": [
+      "Leung AKC, Wong AHC, Barg SSN. Proteinuria in children: evaluation and differential diagnosis. American Family Physician, 2017. https://www.aafp.org/pubs/afp/issues/2017/0215/p248.html"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Leung AKC, Wong AHC, Barg SSN. Proteinuria in children: evaluation and differential diagnosis. American Family Physician, 2017",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2017/0215/p248.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "orthostatic_proteinuria-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "First-morning urine protein to creatinine ratio",
+          "cells": [
+            {
+              "text": "0.2 or less after a full night lying down"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Later sample, after 4 to 6 hours upright",
+          "cells": [
+            {
+              "text": "Above 0.2"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine microscopy",
+          "cells": [
+            {
+              "text": "Normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure and kidney function",
+          "cells": [
+            {
+              "text": "Normal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "orthostatic_proteinuria-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Passing proteinuria",
+          "cells": [
+            {
+              "text": "Fever, exercise, fit, stress or dehydration; goes when they do"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glomerular disease",
+          "cells": [
+            {
+              "text": "Protein in the morning sample too, or blood in the urine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "orthostatic_proteinuria-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassure the family",
+          "cells": [
+            {
+              "text": "Normal first-morning sample and examination"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat the first-morning test in a year",
+          "cells": [
+            {
+              "text": "Follow-up"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney specialist",
+          "cells": [
+            {
+              "text": "Any red flag"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

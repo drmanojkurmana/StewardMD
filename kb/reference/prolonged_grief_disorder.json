@@ -1,0 +1,216 @@
+{
+  "id": "prolonged_grief_disorder",
+  "name": "Prolonged grief disorder",
+  "hyTerms": [
+    "Interview",
+    "Effect on daily life and cultural norms",
+    "Suicide risk assessment",
+    "Ask about past depression and poor sleep",
+    "Normal grief",
+    "Major depression",
+    "Post-traumatic stress disorder",
+    "Adjustment disorder",
+    "Grief-focused cognitive behavioural therapy",
+    "Peer or bereavement group",
+    "Therapy for insomnia",
+    "Antidepressant",
+    "Family and cultural support"
+  ],
+  "aliases": [
+    "complicated grief",
+    "persistent complex bereavement disorder"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "American Psychiatric Association. Prolonged grief disorder, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Intense, disabling grief nearly every day that lasts at least a year after a death (6 months in children)",
+      "Longing for the person or constant thoughts of them are typical",
+      "Affects about 4 to 15 percent of bereaved adults",
+      "More likely after sudden or violent death, or loss of a child or partner",
+      "Normal grief eases with time and needs support, not treatment"
+    ],
+    "pathophysiology": "The normal easing of grief does not happen. Previous depression, close dependence and little support raise the risk.",
+    "additionalDifferentials": [
+      "Normal grief: Eases over time",
+      "Major depression",
+      "Post-traumatic stress disorder",
+      "Adjustment disorder"
+    ],
+    "additionalInvestigations": [
+      "Interview: Time since death, longing, disbelief, numbness, avoidance, loneliness and loss of meaning",
+      "Effect on daily life and cultural norms: Needed for diagnosis",
+      "Suicide risk assessment: Linked with severity",
+      "Ask about past depression and poor sleep: Common alongside"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Withdrawal from everyone",
+      "Unable to manage at home or work"
+    ],
+    "prognosis": "Improves with specific therapy.",
+    "pitfalls": [
+      "Labelling grief as illness in the first months",
+      "Giving only an antidepressant"
+    ],
+    "management": [
+      "Grief-focused cognitive behavioural therapy: Best supported",
+      "Peer or bereavement group: Reduces isolation",
+      "Therapy for insomnia: If sleep is poor",
+      "Antidepressant: No medicine treats grief itself; consider only for depression alongside",
+      "Family and cultural support: Respect local customs of mourning"
+    ],
+    "references": [
+      "American Psychiatric Association. Prolonged grief disorder, 2025. https://psychiatry.org/Patients-Families/Prolonged-Grief-Disorder"
+    ],
+    "crossLinks": [
+      "major_depressive_disorder",
+      "ptsd"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "American Psychiatric Association. Prolonged grief disorder, 2025",
+      "kind": "web",
+      "url": "https://psychiatry.org/Patients-Families/Prolonged-Grief-Disorder"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "prolonged_grief_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Interview",
+          "cells": [
+            {
+              "text": "Time since death, longing, disbelief, numbness, avoidance, loneliness and loss of meaning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Effect on daily life and cultural norms",
+          "cells": [
+            {
+              "text": "Needed for diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suicide risk assessment",
+          "cells": [
+            {
+              "text": "Linked with severity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about past depression and poor sleep",
+          "cells": [
+            {
+              "text": "Common alongside"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prolonged_grief_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Normal grief",
+          "cells": [
+            {
+              "text": "Eases over time"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prolonged_grief_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Grief-focused cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Best supported"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peer or bereavement group",
+          "cells": [
+            {
+              "text": "Reduces isolation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Therapy for insomnia",
+          "cells": [
+            {
+              "text": "If sleep is poor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antidepressant",
+          "cells": [
+            {
+              "text": "No medicine treats grief itself; consider only for depression alongside"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family and cultural support",
+          "cells": [
+            {
+              "text": "Respect local customs of mourning"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

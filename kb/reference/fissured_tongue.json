@@ -1,0 +1,185 @@
+{
+  "id": "fissured_tongue",
+  "name": "Fissured tongue",
+  "hyTerms": [
+    "Clinical examination",
+    "Biopsy",
+    "Look for linked conditions",
+    "Geographic tongue",
+    "Oral candidiasis",
+    "Syphilitic glossitis",
+    "Reassurance",
+    "Brush the tongue gently",
+    "Treat linked conditions"
+  ],
+  "aliases": [
+    "scrotal tongue",
+    "lingua plicata",
+    "plicated tongue",
+    "furrowed tongue",
+    "cracked tongue"
+  ],
+  "class": "non_infective",
+  "system": "Oral",
+  "specialty": "Oral Medicine / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fissured tongue. DermNet (modified 10 June 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Harmless grooves on the upper surface of the tongue that become more marked with age",
+      "Often found together with geographic tongue and psoriasis",
+      "Usually painless unless food collects in the grooves",
+      "With facial swelling or facial palsy, think of Melkersson-Rosenthal syndrome"
+    ],
+    "pathophysiology": "The cause is unclear; it may be inherited. It is also seen in Down syndrome and orofacial granulomatosis.",
+    "additionalDifferentials": [
+      "Geographic tongue: Moving smooth red patches; often coexists",
+      "Oral candidiasis",
+      "Syphilitic glossitis"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Shallow or deep grooves that may reach the edges and divide the surface into lobules",
+      "Biopsy: Rarely needed",
+      "Look for linked conditions: Psoriasis, geographic tongue, lip or facial swelling"
+    ],
+    "redFlags": [
+      "Persistent lip or facial swelling",
+      "Facial palsy",
+      "Ulcer or hard area on the tongue"
+    ],
+    "prognosis": "Benign and lifelong.",
+    "pitfalls": [
+      "Ordering tests for an otherwise healthy fissured tongue",
+      "Missing Melkersson-Rosenthal syndrome"
+    ],
+    "management": [
+      "Reassurance: No treatment is needed",
+      "Brush the tongue gently: Removes debris that can irritate",
+      "Treat linked conditions: Such as psoriasis"
+    ],
+    "references": [
+      "Fissured tongue. DermNet (modified 10 June 2024). https://dermnetnz.org/topics/fissured-tongue"
+    ],
+    "crossLinks": [
+      "geographic_tongue",
+      "melkersson_rosenthal_syndrome",
+      "psoriasis",
+      "down_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fissured tongue. DermNet (modified 10 June 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/fissured-tongue"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fissured_tongue-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Shallow or deep grooves that may reach the edges and divide the surface into lobules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Rarely needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for linked conditions",
+          "cells": [
+            {
+              "text": "Psoriasis, geographic tongue, lip or facial swelling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fissured_tongue-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Geographic tongue",
+          "cells": [
+            {
+              "text": "Moving smooth red patches; often coexists"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fissured_tongue-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassurance",
+          "cells": [
+            {
+              "text": "No treatment is needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brush the tongue gently",
+          "cells": [
+            {
+              "text": "Removes debris that can irritate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat linked conditions",
+          "cells": [
+            {
+              "text": "Such as psoriasis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

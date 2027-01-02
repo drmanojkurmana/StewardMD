@@ -1,0 +1,214 @@
+{
+  "id": "ergotism",
+  "name": "Ergotism",
+  "hyTerms": [
+    "Medicine history",
+    "Peripheral pulses and ankle pressure",
+    "Duplex ultrasound",
+    "CT angiography",
+    "Atherosclerosis",
+    "Arterial embolism or thrombosis",
+    "Thromboangiitis obliterans",
+    "Takayasu or other vasculitis",
+    "Stop ergot and the interacting drug",
+    "Vasodilator",
+    "Aspirin or heparin",
+    "Urgent vascular review",
+    "Safer migraine plan"
+  ],
+  "aliases": [
+    "ergot poisoning",
+    "St Anthony's fire",
+    "ergotamine toxicity",
+    "ergot-induced vasospasm"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Toxicology",
+  "specialty": "Vascular Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Liegl CA, McGrath MA. Ergotism: case report and review of the literature. International Journal of Angiology, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe artery spasm caused by ergot drugs or contaminated grain",
+      "Cold, painful, pulseless limbs in a young person with migraine should prompt a drug history",
+      "HIV protease inhibitors and some macrolide and azole drugs block its breakdown and can cause limb loss",
+      "Legs are affected most often; heart, brain, gut and kidney arteries can be too",
+      "It usually reverses when the drug is stopped early"
+    ],
+    "pathophysiology": "Ergot alkaloids stimulate alpha receptors and tighten arteries. CYP3A4 inhibitors raise the blood level sharply. Long spasm damages the vessel lining and leads to clots.",
+    "additionalDifferentials": [
+      "Atherosclerosis",
+      "Arterial embolism or thrombosis",
+      "Thromboangiitis obliterans",
+      "Takayasu or other vasculitis"
+    ],
+    "additionalInvestigations": [
+      "Medicine history: Ergotamine, suppositories and any CYP3A4 inhibitor",
+      "Peripheral pulses and ankle pressure: Reduced, often on both sides",
+      "Duplex ultrasound: Smooth even narrowing without calcium; also follows recovery",
+      "CT angiography: Arterial spasm or blockage in several limbs"
+    ],
+    "redFlags": [
+      "Loss of feeling or movement in a limb",
+      "Gangrene",
+      "Chest pain, stroke symptoms or severe abdominal pain"
+    ],
+    "prognosis": "In a Thai series of 23 cases linked with HIV medicines, 18 recovered fully; others lost toes or legs, and one died.",
+    "pitfalls": [
+      "Prescribing ergotamine with ritonavir, erythromycin or itraconazole",
+      "Early angioplasty during active spasm, which can injure the artery"
+    ],
+    "management": [
+      "Stop ergot and the interacting drug: And any other vessel-tightening drug",
+      "Vasodilator: Calcium channel blocker, or intravenous nitroprusside or iloprost in severe cases",
+      "Aspirin or heparin: Reduces clotting",
+      "Urgent vascular review: Limb threat",
+      "Safer migraine plan: Avoid ergots"
+    ],
+    "references": [
+      "Liegl CA, McGrath MA. Ergotism: case report and review of the literature. International Journal of Angiology, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC5186301/",
+      "Avihingsanon A et al. Ergotism in Thailand caused by increased access to antiretroviral drugs. Topics in Antiviral Medicine, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC6148849",
+      "Limb ischaemia with ergotamine and itraconazole, case report. Thrombosis Journal. https://link.springer.com/article/10.1186/1477-9560-9-13"
+    ],
+    "crossLinks": [
+      "raynaud_phenomenon",
+      "thromboangiitis_obliterans",
+      "buerger_disease",
+      "migraine"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Liegl CA, McGrath MA. Ergotism: case report and review of the literature. International Journal of Angiology, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5186301/"
+    },
+    {
+      "id": "c2",
+      "label": "Avihingsanon A et al. Ergotism in Thailand caused by increased access to antiretroviral drugs. Topics in Antiviral Medicine, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6148849"
+    },
+    {
+      "id": "c3",
+      "label": "Limb ischaemia with ergotamine and itraconazole, case report. Thrombosis Journal",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/1477-9560-9-13"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ergotism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Medicine history",
+          "cells": [
+            {
+              "text": "Ergotamine, suppositories and any CYP3A4 inhibitor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peripheral pulses and ankle pressure",
+          "cells": [
+            {
+              "text": "Reduced, often on both sides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duplex ultrasound",
+          "cells": [
+            {
+              "text": "Smooth even narrowing without calcium; also follows recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT angiography",
+          "cells": [
+            {
+              "text": "Arterial spasm or blockage in several limbs"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "ergotism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop ergot and the interacting drug",
+          "cells": [
+            {
+              "text": "And any other vessel-tightening drug"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vasodilator",
+          "cells": [
+            {
+              "text": "Calcium channel blocker, or intravenous nitroprusside or iloprost in severe cases"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Aspirin or heparin",
+          "cells": [
+            {
+              "text": "Reduces clotting"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Urgent vascular review",
+          "cells": [
+            {
+              "text": "Limb threat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safer migraine plan",
+          "cells": [
+            {
+              "text": "Avoid ergots"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

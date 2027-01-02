@@ -1,0 +1,204 @@
+{
+  "id": "organochlorine_poisoning",
+  "name": "Organochlorine (endosulfan) poisoning",
+  "hyTerms": [
+    "Container or history",
+    "Blood gas, glucose, kidney and liver tests, creatine kinase",
+    "ECG",
+    "CT of the brain",
+    "Gas chromatography",
+    "Organophosphate poisoning",
+    "Epilepsy",
+    "Other poisons that cause fits",
+    "Airway and oxygen, with early ventilation",
+    "Benzodiazepine, then phenobarbital",
+    "Propofol, valproate or levetiracetam",
+    "Supportive care for liver, kidney and heart",
+    "Haemoperfusion"
+  ],
+  "aliases": [
+    "endosulfan poisoning",
+    "organochlorine pesticide poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gude D, Bansal DP. Revisiting endosulfan. Journal of Family Medicine and Primary Care, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated fits within an hour or so of swallowing a pesticide",
+      "Starts with sickness, anxiety, and oversensitive skin of the face and mouth",
+      "Over 80 percent have generalised seizures, which may not stop",
+      "There is no antidote",
+      "More than half died in one report"
+    ],
+    "pathophysiology": "Endosulfan blocks the GABA receptor, so the brain loses its natural brake. It has little effect outside the brain.",
+    "additionalDifferentials": [
+      "Organophosphate poisoning",
+      "Epilepsy",
+      "Other poisons that cause fits"
+    ],
+    "additionalInvestigations": [
+      "Container or history: Names the poison",
+      "Blood gas, glucose, kidney and liver tests, creatine kinase: Acidosis and organ damage",
+      "ECG: Abnormal rhythm",
+      "CT of the brain: May show swelling",
+      "Gas chromatography: Confirms it; few centres have it"
+    ],
+    "redFlags": [
+      "Fits that do not stop",
+      "Low blood pressure or severe acidosis",
+      "Coma or poor breathing"
+    ],
+    "prognosis": "Very serious. Fits, low blood pressure, acidosis and need for a ventilator predict death.",
+    "pitfalls": [
+      "Not finding out which pesticide was taken",
+      "Relying on phenytoin"
+    ],
+    "management": [
+      "Airway and oxygen, with early ventilation: First",
+      "Benzodiazepine, then phenobarbital: Main seizure treatment",
+      "Propofol, valproate or levetiracetam: If fits go on",
+      "Supportive care for liver, kidney and heart: Intensive care",
+      "Haemoperfusion: Has not helped"
+    ],
+    "references": [
+      "Gude D, Bansal DP. Revisiting endosulfan. Journal of Family Medicine and Primary Care, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3893949/"
+    ],
+    "crossLinks": [
+      "organophosphate_poisoning"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gude D, Bansal DP. Revisiting endosulfan. Journal of Family Medicine and Primary Care, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3893949/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "organochlorine_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Container or history",
+          "cells": [
+            {
+              "text": "Names the poison"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood gas, glucose, kidney and liver tests, creatine kinase",
+          "cells": [
+            {
+              "text": "Acidosis and organ damage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Abnormal rhythm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the brain",
+          "cells": [
+            {
+              "text": "May show swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gas chromatography",
+          "cells": [
+            {
+              "text": "Confirms it; few centres have it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "organochlorine_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Airway and oxygen, with early ventilation",
+          "cells": [
+            {
+              "text": "First"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Benzodiazepine, then phenobarbital",
+          "cells": [
+            {
+              "text": "Main seizure treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Propofol, valproate or levetiracetam",
+          "cells": [
+            {
+              "text": "If fits go on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supportive care for liver, kidney and heart",
+          "cells": [
+            {
+              "text": "Intensive care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoperfusion",
+          "cells": [
+            {
+              "text": "Has not helped"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

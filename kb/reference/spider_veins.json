@@ -1,0 +1,154 @@
+{
+  "id": "spider_veins",
+  "name": "Spider veins (idiopathic telangiectasias)",
+  "hyTerms": [
+    "Clinical examination",
+    "Hereditary haemorrhagic telangiectasia",
+    "Varicose veins",
+    "Reassurance",
+    "Injection treatment (sclerotherapy)",
+    "Laser"
+  ],
+  "aliases": [
+    "thread veins",
+    "spider veins",
+    "telangiectasia of the legs"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Vascular",
+  "specialty": "Dermatology / Vascular Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Douketis JD. Idiopathic telangiectasias. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fine widened veins in the skin, usually without symptoms",
+      "Harmless, though some people feel burning or ache",
+      "No tests are needed",
+      "Injection or laser treatment is for looks only",
+      "Many of them can be part of an inherited vessel disorder"
+    ],
+    "pathophysiology": "Tiny veins in the skin widen, mostly for no known reason.",
+    "additionalDifferentials": [
+      "Hereditary haemorrhagic telangiectasia: Vessel malformations in organs or brain as well",
+      "Varicose veins"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Enough"
+    ],
+    "redFlags": [
+      "Many telangiectasias: think of the inherited disorder"
+    ],
+    "prognosis": "Harmless. Small ones may persist or return after treatment.",
+    "pitfalls": [
+      "Costly treatment without explaining that they are harmless"
+    ],
+    "management": [
+      "Reassurance: Everyone",
+      "Injection treatment (sclerotherapy): Cosmetic; can leave brown marks that fade, and rarely an ulcer",
+      "Laser: Cosmetic; large areas need several sessions"
+    ],
+    "references": [
+      "Douketis JD. Idiopathic telangiectasias. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/cardiovascular-disorders/peripheral-venous-disorders/idiopathic-telangiectasias"
+    ],
+    "crossLinks": [
+      "hereditary_hemorrhagic_telangiectasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Douketis JD. Idiopathic telangiectasias. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/peripheral-venous-disorders/idiopathic-telangiectasias"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "spider_veins-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Enough"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spider_veins-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hereditary haemorrhagic telangiectasia",
+          "cells": [
+            {
+              "text": "Vessel malformations in organs or brain as well"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spider_veins-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassurance",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Injection treatment (sclerotherapy)",
+          "cells": [
+            {
+              "text": "Cosmetic; can leave brown marks that fade, and rarely an ulcer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laser",
+          "cells": [
+            {
+              "text": "Cosmetic; large areas need several sessions"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "dental_trauma_avulsed_tooth",
+  "name": "Knocked-out or broken tooth (dental trauma)",
+  "hyTerms": [
+    "Look at the tooth and socket",
+    "Press on the nearby teeth",
+    "Chest radiograph",
+    "Tetanus status",
+    "Chipped enamel",
+    "Exposed dentine",
+    "Exposed pulp",
+    "Root or socket bone fracture",
+    "Put the tooth back at once",
+    "Milk, saline or a damp paper towel",
+    "Dental splint",
+    "Filling or crown",
+    "Root canal treatment",
+    "Antibiotics"
+  ],
+  "aliases": [
+    "avulsed tooth",
+    "knocked out tooth",
+    "tooth avulsion",
+    "fractured tooth",
+    "broken tooth"
+  ],
+  "class": "non_infective",
+  "system": "Dental / Trauma",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Safar J. Fractured and avulsed teeth. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A knocked-out adult tooth can be saved if it is put back within 30 to 60 minutes",
+      "Hold it by the crown, rinse for up to 10 seconds if dirty, put it back and go to a dentist",
+      "If it cannot be put back, carry it in milk or saline",
+      "Never put back a milk tooth",
+      "A missing tooth may be in the airway: take a chest radiograph if it cannot be found"
+    ],
+    "pathophysiology": "Fibres on the root let the tooth join the bone again. Scrubbing removes them, and delay makes the root dissolve.",
+    "additionalDifferentials": [
+      "Chipped enamel: Rough edge, no pain",
+      "Exposed dentine: Sensitive to cold air and water",
+      "Exposed pulp: Bleeding from the tooth",
+      "Root or socket bone fracture: Loose tooth or group of teeth"
+    ],
+    "additionalInvestigations": [
+      "Look at the tooth and socket: Bleeding from the tooth means the pulp is open",
+      "Press on the nearby teeth: Loose teeth suggest a root or jaw bone fracture",
+      "Chest radiograph: Tooth not accounted for",
+      "Tetanus status: Tooth touched dirt"
+    ],
+    "redFlags": [
+      "Adult tooth out of its socket",
+      "Bleeding from the centre of the tooth",
+      "Tooth not found: it may be in the airway"
+    ],
+    "prognosis": "Falls sharply after one hour out of the mouth. Most replanted teeth need root canal treatment.",
+    "pitfalls": [
+      "Scrubbing the root or waiting beyond an hour",
+      "Replanting a milk tooth, which can harm the adult tooth"
+    ],
+    "management": [
+      "Put the tooth back at once: Adult tooth",
+      "Milk, saline or a damp paper towel: On the way to the dentist if it cannot be put back",
+      "Dental splint: Loose or replanted tooth",
+      "Filling or crown: Broken enamel and dentine",
+      "Root canal treatment: Open pulp, and most replanted teeth",
+      "Antibiotics: Not routine in healthy people"
+    ],
+    "references": [
+      "Safar J. Fractured and avulsed teeth. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/dental-disorders/dental-emergencies/fractured-and-avulsed-teeth"
+    ],
+    "crossLinks": [
+      "dental_caries"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Safar J. Fractured and avulsed teeth. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dental-disorders/dental-emergencies/fractured-and-avulsed-teeth"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dental_trauma_avulsed_tooth-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the tooth and socket",
+          "cells": [
+            {
+              "text": "Bleeding from the tooth means the pulp is open"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Press on the nearby teeth",
+          "cells": [
+            {
+              "text": "Loose teeth suggest a root or jaw bone fracture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Tooth not accounted for"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tetanus status",
+          "cells": [
+            {
+              "text": "Tooth touched dirt"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dental_trauma_avulsed_tooth-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Chipped enamel",
+          "cells": [
+            {
+              "text": "Rough edge, no pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exposed dentine",
+          "cells": [
+            {
+              "text": "Sensitive to cold air and water"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exposed pulp",
+          "cells": [
+            {
+              "text": "Bleeding from the tooth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Root or socket bone fracture",
+          "cells": [
+            {
+              "text": "Loose tooth or group of teeth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dental_trauma_avulsed_tooth-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Put the tooth back at once",
+          "cells": [
+            {
+              "text": "Adult tooth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Milk, saline or a damp paper towel",
+          "cells": [
+            {
+              "text": "On the way to the dentist if it cannot be put back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental splint",
+          "cells": [
+            {
+              "text": "Loose or replanted tooth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Filling or crown",
+          "cells": [
+            {
+              "text": "Broken enamel and dentine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Root canal treatment",
+          "cells": [
+            {
+              "text": "Open pulp, and most replanted teeth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics",
+          "cells": [
+            {
+              "text": "Not routine in healthy people"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

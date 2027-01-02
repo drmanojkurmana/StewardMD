@@ -1,0 +1,197 @@
+{
+  "id": "pelvic_girdle_pain_pregnancy",
+  "name": "Pelvic girdle pain in pregnancy",
+  "hyTerms": [
+    "Thigh thrust test and active straight leg raise",
+    "Press over the pubic joint",
+    "Examine the back and nerves",
+    "MRI",
+    "Lumbar back pain or sciatica",
+    "Urine infection",
+    "Pregnancy complication",
+    "Deep vein thrombosis",
+    "Explain, rest when sore and avoid triggers",
+    "Supervised stabilising exercise",
+    "Pelvic belt, water exercise or acupuncture",
+    "Paracetamol",
+    "Specialist review"
+  ],
+  "aliases": [
+    "symphysis pubis dysfunction",
+    "SPD in pregnancy",
+    "pregnancy pelvic pain",
+    "sacroiliac pain in pregnancy"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Orthopaedics",
+  "specialty": "Obstetrics & Gynaecology / Physiotherapy",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kanakaris NK, Roberts CS, Giannoudis PV. Pregnancy-related pelvic girdle pain: an update. BMC Medicine, 2011",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pain over the pubic bone or the back of the pelvis in pregnancy, worse on changing position or on long sitting or standing",
+      "Affects about 1 in 5 pregnant women",
+      "Worst between 24 and 36 weeks",
+      "Walking is slower and the gait changes",
+      "Tailored exercise with a physiotherapist helps most"
+    ],
+    "pathophysiology": "The cause is not clear. Hormones, posture and load may all play a part. Heavy work and past back or pelvic pain raise the risk.",
+    "additionalDifferentials": [
+      "Lumbar back pain or sciatica",
+      "Urine infection",
+      "Pregnancy complication",
+      "Deep vein thrombosis"
+    ],
+    "additionalInvestigations": [
+      "Thigh thrust test and active straight leg raise: Bring on the pain; use several tests together",
+      "Press over the pubic joint: Tender",
+      "Examine the back and nerves: Exclude sciatica",
+      "MRI: Only if another cause is suspected"
+    ],
+    "redFlags": [
+      "Nerve signs: think of the spine",
+      "Signs of infection, clot or a pregnancy complication",
+      "Suspected rupture of the pubic joint"
+    ],
+    "prognosis": "Most recover within months of birth. Only 1 to 2 percent have pain at a year, but it often returns in the next pregnancy.",
+    "pitfalls": [
+      "Calling it normal and giving no help",
+      "Anti-inflammatory tablets in pregnancy"
+    ],
+    "management": [
+      "Explain, rest when sore and avoid triggers: First step",
+      "Supervised stabilising exercise: Main treatment",
+      "Pelvic belt, water exercise or acupuncture: May help",
+      "Paracetamol: Often not enough alone",
+      "Specialist review: Severe or lasting pain"
+    ],
+    "references": [
+      "Kanakaris NK, Roberts CS, Giannoudis PV. Pregnancy-related pelvic girdle pain: an update. BMC Medicine, 2011. https://pmc.ncbi.nlm.nih.gov/articles/PMC3050758"
+    ],
+    "crossLinks": [
+      "sciatica"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kanakaris NK, Roberts CS, Giannoudis PV. Pregnancy-related pelvic girdle pain: an update. BMC Medicine, 2011",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3050758"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pelvic_girdle_pain_pregnancy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Thigh thrust test and active straight leg raise",
+          "cells": [
+            {
+              "text": "Bring on the pain; use several tests together"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Press over the pubic joint",
+          "cells": [
+            {
+              "text": "Tender"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examine the back and nerves",
+          "cells": [
+            {
+              "text": "Exclude sciatica"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Only if another cause is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pelvic_girdle_pain_pregnancy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain, rest when sore and avoid triggers",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supervised stabilising exercise",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pelvic belt, water exercise or acupuncture",
+          "cells": [
+            {
+              "text": "May help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Paracetamol",
+          "cells": [
+            {
+              "text": "Often not enough alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist review",
+          "cells": [
+            {
+              "text": "Severe or lasting pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

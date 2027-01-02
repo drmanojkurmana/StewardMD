@@ -1,0 +1,210 @@
+{
+  "id": "giant_papillary_conjunctivitis",
+  "name": "Giant papillary conjunctivitis",
+  "hyTerms": [
+    "Turn out the upper lid",
+    "Check the lens",
+    "Look for a stitch or exposed implant",
+    "Vernal keratoconjunctivitis",
+    "Atopic keratoconjunctivitis",
+    "Infective conjunctivitis",
+    "Stop or cut down lens wear",
+    "Daily disposable lenses, better fit and cleaning",
+    "Mast cell stabiliser or antihistamine drops",
+    "Short steroid drops",
+    "Remove the stitch or treat the implant"
+  ],
+  "aliases": [
+    "GPC",
+    "contact lens papillary conjunctivitis",
+    "CLAPC"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tariq F. Allergic conjunctivitis: review of current types, treatments, and trends. Life, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy, mucus-producing eye with large bumps under the upper lid, mostly in contact lens wearers",
+      "The first clue is that lenses become uncomfortable",
+      "An artificial eye or exposed stitch can do the same",
+      "Turn the upper lid over, or it will be missed",
+      "It is not a true allergy or an infection"
+    ],
+    "pathophysiology": "Rubbing of a lens, stitch or artificial eye against the lid, with protein deposits on its surface, sets off inflammation with mast cells and T cells.",
+    "additionalDifferentials": [
+      "Vernal keratoconjunctivitis: Also has giant bumps, with pale dots at the edge of the cornea",
+      "Atopic keratoconjunctivitis",
+      "Infective conjunctivitis"
+    ],
+    "additionalInvestigations": [
+      "Turn out the upper lid: Bumps over 1 mm on the inner surface",
+      "Check the lens: Deposits, fit and wearing habits",
+      "Look for a stitch or exposed implant: After eye surgery"
+    ],
+    "redFlags": [
+      "Blurred vision",
+      "Exposed implant or stitch after eye surgery"
+    ],
+    "prognosis": "Symptoms and signs usually improve when lens habits change and drops are used.",
+    "pitfalls": [
+      "Treating it as an infection",
+      "Telling the person to keep wearing the same lenses"
+    ],
+    "management": [
+      "Stop or cut down lens wear: Until it settles",
+      "Daily disposable lenses, better fit and cleaning: Prevents return",
+      "Mast cell stabiliser or antihistamine drops: Relieve symptoms",
+      "Short steroid drops: Severe cases",
+      "Remove the stitch or treat the implant: If that is the cause"
+    ],
+    "references": [
+      "Tariq F. Allergic conjunctivitis: review of current types, treatments, and trends. Life, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11204416/",
+      "College of Optometrists. Contact lens-associated papillary conjunctivitis: clinical management guideline, 2025. https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/cl-associatedpapillaryconjunctivitis_clapc_giantpa"
+    ],
+    "crossLinks": [
+      "vernal_keratoconjunctivitis",
+      "acanthamoeba_keratitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tariq F. Allergic conjunctivitis: review of current types, treatments, and trends. Life, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11204416/"
+    },
+    {
+      "id": "c2",
+      "label": "College of Optometrists. Contact lens-associated papillary conjunctivitis: clinical management guideline, 2025",
+      "kind": "web",
+      "url": "https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/cl-associatedpapillaryconjunctivitis_clapc_giantpa"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "giant_papillary_conjunctivitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Turn out the upper lid",
+          "cells": [
+            {
+              "text": "Bumps over 1 mm on the inner surface"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check the lens",
+          "cells": [
+            {
+              "text": "Deposits, fit and wearing habits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for a stitch or exposed implant",
+          "cells": [
+            {
+              "text": "After eye surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "giant_papillary_conjunctivitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Vernal keratoconjunctivitis",
+          "cells": [
+            {
+              "text": "Also has giant bumps, with pale dots at the edge of the cornea"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "giant_papillary_conjunctivitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop or cut down lens wear",
+          "cells": [
+            {
+              "text": "Until it settles"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Daily disposable lenses, better fit and cleaning",
+          "cells": [
+            {
+              "text": "Prevents return"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mast cell stabiliser or antihistamine drops",
+          "cells": [
+            {
+              "text": "Relieve symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short steroid drops",
+          "cells": [
+            {
+              "text": "Severe cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove the stitch or treat the implant",
+          "cells": [
+            {
+              "text": "If that is the cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

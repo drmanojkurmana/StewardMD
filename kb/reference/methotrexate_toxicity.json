@@ -1,0 +1,203 @@
+{
+  "id": "methotrexate_toxicity",
+  "name": "Methotrexate toxicity",
+  "hyTerms": [
+    "Full blood count",
+    "Kidney and liver function",
+    "Methotrexate level",
+    "Chest examination and imaging",
+    "Infection or sepsis",
+    "Other causes of low blood counts",
+    "Disease flare",
+    "Stop methotrexate and admit",
+    "Folinic acid",
+    "Fluids and alkaline urine",
+    "Glucarpidase",
+    "Treat infection and low blood counts",
+    "Regular blood tests and clear written instructions"
+  ],
+  "aliases": [
+    "methotrexate overdose",
+    "methotrexate poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Haematology",
+  "specialty": "General Medicine / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hamed KM, et al. Overview of methotrexate toxicity: a comprehensive literature review. Cureus, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mouth ulcers, diarrhoea, rash and low blood counts in someone taking methotrexate",
+      "Poor kidney function is the main reason it builds up",
+      "Bone marrow failure is the most dangerous effect",
+      "Prescribing and dosing mistakes are a recognised cause, so check how it is being taken",
+      "Folinic acid is the antidote"
+    ],
+    "pathophysiology": "Methotrexate blocks folate use in dividing cells. It can also form crystals in the kidney, which slows its own removal.",
+    "additionalDifferentials": [
+      "Infection or sepsis",
+      "Other causes of low blood counts",
+      "Disease flare"
+    ],
+    "additionalInvestigations": [
+      "Full blood count: Low white cells, platelets or all cells",
+      "Kidney and liver function: Baseline and repeated",
+      "Methotrexate level: Daily after an acute overdose or high-dose treatment until low",
+      "Chest examination and imaging: Cough or breathlessness: drug lung disease"
+    ],
+    "redFlags": [
+      "Fever with low white cells",
+      "Bleeding or bruising",
+      "Falling kidney function",
+      "New dry cough or breathlessness"
+    ],
+    "prognosis": "Depends on how low the blood counts fall and on kidney function. Death can follow marrow failure.",
+    "pitfalls": [
+      "Anti-inflammatory drugs, sulphonamides or penicillins added without checking",
+      "Unclear dosing instructions, above all in older people"
+    ],
+    "management": [
+      "Stop methotrexate and admit: Suspected severe toxicity",
+      "Folinic acid: Antidote, guided by drug levels",
+      "Fluids and alkaline urine: Protect the kidney and clear the drug",
+      "Glucarpidase: High level with failing kidneys, where available",
+      "Treat infection and low blood counts: Support",
+      "Regular blood tests and clear written instructions: Prevention"
+    ],
+    "references": [
+      "Hamed KM, et al. Overview of methotrexate toxicity: a comprehensive literature review. Cureus, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9595261"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hamed KM, et al. Overview of methotrexate toxicity: a comprehensive literature review. Cureus, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9595261"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "methotrexate_toxicity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Low white cells, platelets or all cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney and liver function",
+          "cells": [
+            {
+              "text": "Baseline and repeated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methotrexate level",
+          "cells": [
+            {
+              "text": "Daily after an acute overdose or high-dose treatment until low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest examination and imaging",
+          "cells": [
+            {
+              "text": "Cough or breathlessness: drug lung disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "methotrexate_toxicity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop methotrexate and admit",
+          "cells": [
+            {
+              "text": "Suspected severe toxicity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Folinic acid",
+          "cells": [
+            {
+              "text": "Antidote, guided by drug levels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids and alkaline urine",
+          "cells": [
+            {
+              "text": "Protect the kidney and clear the drug"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucarpidase",
+          "cells": [
+            {
+              "text": "High level with failing kidneys, where available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat infection and low blood counts",
+          "cells": [
+            {
+              "text": "Support"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular blood tests and clear written instructions",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

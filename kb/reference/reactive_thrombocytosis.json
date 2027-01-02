@@ -1,0 +1,196 @@
+{
+  "id": "reactive_thrombocytosis",
+  "name": "Reactive (secondary) thrombocytosis",
+  "hyTerms": [
+    "Repeat count and film",
+    "Iron studies",
+    "Look for infection, inflammation or cancer",
+    "Tests for myeloproliferative gene changes and BCR-ABL1",
+    "Essential thrombocythaemia",
+    "Polycythaemia vera",
+    "Chronic myeloid leukaemia",
+    "Primary myelofibrosis",
+    "Treat the cause",
+    "Recheck",
+    "Haematology referral"
+  ],
+  "aliases": [
+    "secondary thrombocytosis",
+    "secondary thrombocythemia",
+    "raised platelets"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Liesveld J. Reactive thrombocytosis. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Platelets above 450 x 10^9/L because of another illness",
+      "The usual count stays below 1,000 x 10^9/L",
+      "Infection, inflammation, iron deficiency, bleeding, cancer and removal of the spleen are the main causes",
+      "Platelets work normally, and clotting risk is not raised unless artery disease is present",
+      "Treating the cause usually brings the count back to normal"
+    ],
+    "pathophysiology": "The marrow makes more platelets in response to another illness. It can also follow bleeding, red cell breakdown or loss of the spleen.",
+    "additionalDifferentials": [
+      "Essential thrombocythaemia: Lasting, no cause, often above 1,000",
+      "Polycythaemia vera",
+      "Chronic myeloid leukaemia",
+      "Primary myelofibrosis"
+    ],
+    "additionalInvestigations": [
+      "Repeat count and film: Confirms it; may show iron deficiency or haemolysis",
+      "Iron studies: If iron deficiency is possible",
+      "Look for infection, inflammation or cancer: From the history and examination",
+      "Tests for myeloproliferative gene changes and BCR-ABL1: If no cause is found"
+    ],
+    "redFlags": [
+      "Count above 1,000 x 10^9/L",
+      "Clot or bleeding",
+      "No cause found"
+    ],
+    "prognosis": "Returns to normal when the cause is treated.",
+    "pitfalls": [
+      "Treating the number instead of the cause",
+      "Ignoring a raised count that persists"
+    ],
+    "management": [
+      "Treat the cause: Usually all that is needed",
+      "Recheck: After recovery or iron replacement",
+      "Haematology referral: Persistent, unexplained or very high count"
+    ],
+    "references": [
+      "Liesveld J. Reactive thrombocytosis. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/hematology-and-oncology/myeloproliferative-disorders/reactive-thrombocytosis-secondary-thrombocythemia"
+    ],
+    "crossLinks": [
+      "essential_thrombocythemia",
+      "iron_deficiency_anemia",
+      "chronic_myeloid_leukemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Liesveld J. Reactive thrombocytosis. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/hematology-and-oncology/myeloproliferative-disorders/reactive-thrombocytosis-secondary-thrombocythemia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "reactive_thrombocytosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Repeat count and film",
+          "cells": [
+            {
+              "text": "Confirms it; may show iron deficiency or haemolysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Iron studies",
+          "cells": [
+            {
+              "text": "If iron deficiency is possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for infection, inflammation or cancer",
+          "cells": [
+            {
+              "text": "From the history and examination"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for myeloproliferative gene changes and BCR-ABL1",
+          "cells": [
+            {
+              "text": "If no cause is found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "reactive_thrombocytosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Essential thrombocythaemia",
+          "cells": [
+            {
+              "text": "Lasting, no cause, often above 1,000"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "reactive_thrombocytosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Usually all that is needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Recheck",
+          "cells": [
+            {
+              "text": "After recovery or iron replacement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haematology referral",
+          "cells": [
+            {
+              "text": "Persistent, unexplained or very high count"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

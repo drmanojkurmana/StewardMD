@@ -1,0 +1,176 @@
+{
+  "id": "psittacosis",
+  "name": "Psittacosis (parrot fever)",
+  "hyTerms": [
+    "Chest radiograph",
+    "PCR, culture or antibody tests",
+    "Mycoplasma pneumonia",
+    "Legionella pneumonia",
+    "Influenza or COVID-19",
+    "Q fever",
+    "Doxycycline",
+    "Macrolide",
+    "Hospital care",
+    "Check the birds with a vet",
+    "Wet cleaning of cages"
+  ],
+  "aliases": [
+    "parrot fever",
+    "ornithosis",
+    "Chlamydia psittaci infection",
+    "bird pneumonia"
+  ],
+  "class": "infective",
+  "system": "Respiratory / Infection",
+  "specialty": "Infection / Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical overview of psittacosis, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden fever, headache, muscle pain and dry cough in someone exposed to birds",
+      "Breathing in dust from dried droppings is the usual route, and short contact is enough",
+      "Symptoms start 5 to 14 days after exposure",
+      "Pulse may be slow for the fever",
+      "Ask about pet birds, poultry work and pet shops in any pneumonia"
+    ],
+    "pathophysiology": "Chlamydia psittaci lives inside cells. Birds carry it, and spread from person to person is very rare.",
+    "additionalDifferentials": [
+      "Mycoplasma pneumonia",
+      "Legionella pneumonia",
+      "Influenza or COVID-19",
+      "Q fever"
+    ],
+    "additionalInvestigations": [
+      "Chest radiograph: Patch in one lobe or spread through both lungs",
+      "PCR, culture or antibody tests: Ask the laboratory which sample to send"
+    ],
+    "redFlags": [
+      "Breathing failure or sepsis",
+      "Confusion: brain infection",
+      "Pregnancy: severe illness has been reported",
+      "Heart or liver involvement"
+    ],
+    "prognosis": "Under 1 percent die when treated properly.",
+    "pitfalls": [
+      "Not asking about birds",
+      "Ordinary culture, which does not grow it"
+    ],
+    "management": [
+      "Doxycycline: First choice",
+      "Macrolide: Pregnancy or children; treatment failures occur",
+      "Hospital care: Severe pneumonia",
+      "Check the birds with a vet: Stops more cases",
+      "Wet cleaning of cages: Prevention"
+    ],
+    "references": [
+      "CDC. Clinical overview of psittacosis, 2026. https://www.cdc.gov/psittacosis/hcp/clinical-overview/index.html"
+    ],
+    "crossLinks": [
+      "mycoplasma_infection"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical overview of psittacosis, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/psittacosis/hcp/clinical-overview/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "psittacosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Patch in one lobe or spread through both lungs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR, culture or antibody tests",
+          "cells": [
+            {
+              "text": "Ask the laboratory which sample to send"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "psittacosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Doxycycline",
+          "cells": [
+            {
+              "text": "First choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Macrolide",
+          "cells": [
+            {
+              "text": "Pregnancy or children; treatment failures occur"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Severe pneumonia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check the birds with a vet",
+          "cells": [
+            {
+              "text": "Stops more cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wet cleaning of cages",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

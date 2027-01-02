@@ -1,0 +1,224 @@
+{
+  "id": "corneal_foreign_body",
+  "name": "Corneal foreign body",
+  "hyTerms": [
+    "Slit lamp with fluorescein",
+    "Turn out the upper lid",
+    "CT of the orbit",
+    "Corneal abrasion",
+    "Piece inside the eye",
+    "Rust ring",
+    "Antibiotic ointment",
+    "Pain relief",
+    "Suspected piece inside the eye",
+    "Review in 1 to 2 days"
+  ],
+  "aliases": [
+    "metal in the eye",
+    "grinding injury of the eye",
+    "foreign body in eye",
+    "rust ring"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bilyk JR. Corneal abrasions and corneal foreign bodies. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Gritty, watering red eye after something flew into it, often from grinding or hammering",
+      "Turn out the upper lid: vertical scratches on the cornea suggest something is still under it",
+      "High-speed injury can drive a piece inside the eye and look like a simple scratch",
+      "Iron leaves a rust ring within hours",
+      "Anaesthetic drops at home are debated: some guidance allows them for 24 hours only"
+    ],
+    "pathophysiology": "A particle sticks to or scratches the surface of the cornea. Plant material and contact lenses carry infection.",
+    "additionalDifferentials": [
+      "Corneal abrasion: Scratch with nothing left in it",
+      "Piece inside the eye: High-speed injury; can look like a simple scratch"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp with fluorescein: Shows the particle, scratches and any leak",
+      "Turn out the upper lid: Hidden particle",
+      "CT of the orbit: High-speed injury or any sign that the eye is pierced"
+    ],
+    "redFlags": [
+      "Hammering, drilling or explosion",
+      "Odd-shaped pupil or visible wound",
+      "Fluorescein streaming from the cornea: leak",
+      "Plant or soil material: infection risk"
+    ],
+    "prognosis": "The surface usually heals in 1 to 3 days.",
+    "pitfalls": [
+      "Missing a piece inside the eye",
+      "Patching the eye or giving steroid drops"
+    ],
+    "management": [
+      "Wash out, then lift off with a damp cotton bud or fine needle under magnification: Trained staff",
+      "Rust ring: Removed by an eye specialist",
+      "Antibiotic ointment: Until healed; cover Pseudomonas in contact lens wearers",
+      "Pain relief: Anaesthetic drops for the first 24 hours at most, or tablets",
+      "Suspected piece inside the eye: Shield without pressure and send at once",
+      "Review in 1 to 2 days: No contact lenses until healed"
+    ],
+    "references": [
+      "Bilyk JR. Corneal abrasions and corneal foreign bodies. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/injuries-poisoning/eye-trauma/corneal-abrasions-and-corneal-foreign-bodies"
+    ],
+    "crossLinks": [
+      "corneal_abrasion",
+      "bacterial_keratitis",
+      "fungal_keratitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bilyk JR. Corneal abrasions and corneal foreign bodies. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/eye-trauma/corneal-abrasions-and-corneal-foreign-bodies"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "corneal_foreign_body-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp with fluorescein",
+          "cells": [
+            {
+              "text": "Shows the particle, scratches and any leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Turn out the upper lid",
+          "cells": [
+            {
+              "text": "Hidden particle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the orbit",
+          "cells": [
+            {
+              "text": "High-speed injury or any sign that the eye is pierced"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "corneal_foreign_body-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Corneal abrasion",
+          "cells": [
+            {
+              "text": "Scratch with nothing left in it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Piece inside the eye",
+          "cells": [
+            {
+              "text": "High-speed injury; can look like a simple scratch"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "corneal_foreign_body-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wash out, then lift off with a damp cotton bud or fine needle under magnification",
+          "cells": [
+            {
+              "text": "Trained staff"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rust ring",
+          "cells": [
+            {
+              "text": "Removed by an eye specialist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic ointment",
+          "cells": [
+            {
+              "text": "Until healed; cover Pseudomonas in contact lens wearers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief",
+          "cells": [
+            {
+              "text": "Anaesthetic drops for the first 24 hours at most, or tablets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suspected piece inside the eye",
+          "cells": [
+            {
+              "text": "Shield without pressure and send at once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review in 1 to 2 days",
+          "cells": [
+            {
+              "text": "No contact lenses until healed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

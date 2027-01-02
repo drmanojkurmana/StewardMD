@@ -1,0 +1,177 @@
+{
+  "id": "ankyloglossia",
+  "name": "Ankyloglossia (tongue-tie)",
+  "hyTerms": [
+    "Examination of the mouth",
+    "Watching a full breastfeed",
+    "Weight and hydration",
+    "Look for other mouth problems",
+    "Poor positioning or latch",
+    "Cleft palate",
+    "Weak suck from low tone",
+    "Low milk supply",
+    "Breastfeeding support",
+    "Observation",
+    "Frenotomy",
+    "Review after the procedure"
+  ],
+  "aliases": [
+    "tongue-tie",
+    "tongue tie",
+    "short lingual frenulum"
+  ],
+  "class": "non_infective",
+  "system": "Oral / Neonatology",
+  "specialty": "Paediatrics / ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Rowan-Legg A, Canadian Paediatric Society. Ankyloglossia and breastfeeding. Paediatrics & Child Health, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A short or tight band under the tongue that limits movement, found in about 4 to 11 percent of newborns",
+      "Most affected babies feed normally and need nothing",
+      "Consider treatment only when a clearly tight band goes with major breastfeeding problems after skilled feeding support",
+      "Some trials show less nipple pain after division, but no consistent gain in feeding scores or weight",
+      "The band often becomes less prominent as the child grows"
+    ],
+    "pathophysiology": "The lingual frenulum fails to thin out as the mouth develops. Restricted tongue movement can injure the nipple and reduce milk removal.",
+    "additionalDifferentials": [
+      "Poor positioning or latch",
+      "Cleft palate",
+      "Weak suck from low tone",
+      "Low milk supply"
+    ],
+    "additionalInvestigations": [
+      "Examination of the mouth: Lift the tongue and check movement and attachment",
+      "Watching a full breastfeed: Latch, pain and milk transfer",
+      "Weight and hydration: Detects poor intake",
+      "Look for other mouth problems"
+    ],
+    "redFlags": [
+      "Poor weight gain or dehydration",
+      "Bleeding after a procedure"
+    ],
+    "prognosis": "Very good. Most need no treatment. A link with speech problems is not established.",
+    "pitfalls": [
+      "Blaming every feeding problem on the tongue",
+      "Cutting without feeding support",
+      "Using benzocaine gel, which did not help in a trial"
+    ],
+    "management": [
+      "Breastfeeding support: First for everyone",
+      "Observation: When feeding and growth are good",
+      "Frenotomy: For clear restriction with major feeding difficulty, by a trained clinician; quick with small risk of bleeding, infection or scarring",
+      "Review after the procedure: Feeding and weight"
+    ],
+    "references": [
+      "Rowan-Legg A, Canadian Paediatric Society. Ankyloglossia and breastfeeding. Paediatrics & Child Health, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4443830/"
+    ],
+    "crossLinks": [
+      "cleft_lip_palate",
+      "failure_to_thrive"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Rowan-Legg A, Canadian Paediatric Society. Ankyloglossia and breastfeeding. Paediatrics & Child Health, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4443830/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ankyloglossia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of the mouth",
+          "cells": [
+            {
+              "text": "Lift the tongue and check movement and attachment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watching a full breastfeed",
+          "cells": [
+            {
+              "text": "Latch, pain and milk transfer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Weight and hydration",
+          "cells": [
+            {
+              "text": "Detects poor intake"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ankyloglossia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Breastfeeding support",
+          "cells": [
+            {
+              "text": "First for everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "When feeding and growth are good"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Frenotomy",
+          "cells": [
+            {
+              "text": "For clear restriction with major feeding difficulty, by a trained clinician; quick with small risk of bleeding, infection or scarring"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review after the procedure",
+          "cells": [
+            {
+              "text": "Feeding and weight"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

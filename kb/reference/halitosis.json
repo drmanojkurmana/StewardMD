@@ -1,0 +1,230 @@
+{
+  "id": "halitosis",
+  "name": "Halitosis (bad breath)",
+  "hyTerms": [
+    "Mouth and tongue examination",
+    "Smelling the breath",
+    "Sulphide monitor",
+    "Nose and throat examination",
+    "Glucose, liver and kidney tests",
+    "Gum disease or tooth decay",
+    "Dry mouth",
+    "Sinusitis or tonsil disease",
+    "Diabetes, liver or kidney failure",
+    "Halitophobia",
+    "Tongue scraping, brushing and flossing daily",
+    "Dental treatment",
+    "Mouthwash",
+    "Stop smoking, limit alcohol and strong foods"
+  ],
+  "aliases": [
+    "bad breath",
+    "oral malodour",
+    "fetor oris"
+  ],
+  "class": "non_infective",
+  "system": "Oral",
+  "specialty": "Dentistry / General Practice",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Khounganian RM et al. Causes and management of halitosis: a narrative review. Cureus, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Unpleasant breath, which comes from the mouth in more than 85 percent of people",
+      "Coating on the back of the tongue and poor mouth hygiene are the main causes",
+      "Ear, nose and throat disease causes about 10 percent, and gut disease about 5 percent",
+      "Diabetes, liver disease and kidney disease can also cause it",
+      "Some people are convinced they have bad breath when testing finds none"
+    ],
+    "pathophysiology": "Bacteria on the tongue and around the gums break down food and cells, releasing smelly sulphur compounds. A dry mouth makes this worse.",
+    "additionalDifferentials": [
+      "Gum disease or tooth decay",
+      "Dry mouth",
+      "Sinusitis or tonsil disease",
+      "Diabetes, liver or kidney failure",
+      "Halitophobia: Fear of bad breath with normal tests"
+    ],
+    "additionalInvestigations": [
+      "Mouth and tongue examination: Coating, gum disease, decay and dry mouth",
+      "Smelling the breath: Standard test, graded 0 to 5",
+      "Sulphide monitor: If available",
+      "Nose and throat examination: If the mouth looks healthy",
+      "Glucose, liver and kidney tests: If general illness is suspected"
+    ],
+    "redFlags": [
+      "Signs of diabetes, liver disease or kidney disease",
+      "Severe distress about breath that others cannot smell"
+    ],
+    "prognosis": "Good when the mouth cause is treated and cleaning is kept up.",
+    "pitfalls": [
+      "Blaming the stomach before looking in the mouth",
+      "Using mouthwash only and not cleaning the tongue"
+    ],
+    "management": [
+      "Tongue scraping, brushing and flossing daily: Most effective step",
+      "Dental treatment: Gum disease and decay",
+      "Mouthwash: Chlorhexidine, cetylpyridinium or zinc as an add-on",
+      "Stop smoking, limit alcohol and strong foods: Also keep the mouth moist",
+      "Psychological support: For lasting fear with normal tests"
+    ],
+    "references": [
+      "Khounganian RM et al. Causes and management of halitosis: a narrative review. Cureus, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10506127/"
+    ],
+    "crossLinks": [
+      "periodontitis",
+      "gingivitis",
+      "dental_caries",
+      "xerostomia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Khounganian RM et al. Causes and management of halitosis: a narrative review. Cureus, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506127/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "halitosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Mouth and tongue examination",
+          "cells": [
+            {
+              "text": "Coating, gum disease, decay and dry mouth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Smelling the breath",
+          "cells": [
+            {
+              "text": "Standard test, graded 0 to 5"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sulphide monitor",
+          "cells": [
+            {
+              "text": "If available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nose and throat examination",
+          "cells": [
+            {
+              "text": "If the mouth looks healthy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose, liver and kidney tests",
+          "cells": [
+            {
+              "text": "If general illness is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "halitosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Halitophobia",
+          "cells": [
+            {
+              "text": "Fear of bad breath with normal tests"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "halitosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Tongue scraping, brushing and flossing daily",
+          "cells": [
+            {
+              "text": "Most effective step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental treatment",
+          "cells": [
+            {
+              "text": "Gum disease and decay"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mouthwash",
+          "cells": [
+            {
+              "text": "Chlorhexidine, cetylpyridinium or zinc as an add-on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop smoking, limit alcohol and strong foods",
+          "cells": [
+            {
+              "text": "Also keep the mouth moist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Psychological support",
+          "cells": [
+            {
+              "text": "For lasting fear with normal tests"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

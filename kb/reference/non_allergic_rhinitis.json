@@ -1,0 +1,274 @@
+{
+  "id": "non_allergic_rhinitis",
+  "name": "Non-allergic rhinitis (vasomotor and medication-related)",
+  "hyTerms": [
+    "Skin prick tests",
+    "Medicine history",
+    "Nasal examination or endoscopy",
+    "Nasal smear",
+    "Lung function",
+    "Allergic rhinitis",
+    "Chronic rhinosinusitis",
+    "Cerebrospinal fluid leak",
+    "Granulomatosis with polyangiitis or sarcoidosis",
+    "Nasal tumour or foreign body",
+    "Avoid irritants",
+    "Steroid nasal spray",
+    "Ipratropium nasal spray",
+    "Stop decongestant spray"
+  ],
+  "aliases": [
+    "vasomotor rhinitis",
+    "idiopathic rhinitis",
+    "rhinitis medicamentosa",
+    "rebound congestion",
+    "decongestant spray overuse",
+    "NARES",
+    "non-allergic rhinopathy",
+    "nonallergic rhinitis"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT / Allergy",
+  "referenceOnly": true,
+  "reference": {
+    "source": "BSACI guidelines for the management of allergic and non-allergic rhinitis. Clinical & Experimental Allergy, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blocked or runny nose with negative allergy tests",
+      "Vasomotor type is set off by irritants such as smoke and by temperature change, and is commoner in middle age",
+      "Overuse of decongestant spray causes severe rebound blockage (rhinitis medicamentosa)",
+      "NARES has eosinophils in the nose and about half later develop aspirin-sensitive disease with asthma and polyps",
+      "One-sided symptoms, blood or crusting need a specialist look"
+    ],
+    "pathophysiology": "The causes vary. In the vasomotor type, overactive nerves make the lining swell and run. Decongestant sprays lose effect with repeated use and the lining swells more when they wear off.",
+    "additionalDifferentials": [
+      "Allergic rhinitis: Itch, sneezing and positive skin tests",
+      "Chronic rhinosinusitis",
+      "Cerebrospinal fluid leak: Clear fluid from one side",
+      "Granulomatosis with polyangiitis or sarcoidosis: Crusting and blood",
+      "Nasal tumour or foreign body: One-sided"
+    ],
+    "additionalInvestigations": [
+      "Skin prick tests: Negative; separates it from allergy",
+      "Medicine history: Decongestant spray, ACE inhibitors, alpha-blockers, NSAIDs and cocaine",
+      "Nasal examination or endoscopy: Polyps, crusts, septal perforation or tumour",
+      "Nasal smear: Eosinophils may help predict response to steroid spray",
+      "Lung function: Consider in lasting rhinitis"
+    ],
+    "redFlags": [
+      "One-sided blockage or bloody discharge",
+      "Clear one-sided watery leak",
+      "Nasal collapse or septal perforation"
+    ],
+    "prognosis": "Long-lasting but not dangerous. The vasomotor type responds less well than allergic rhinitis.",
+    "pitfalls": [
+      "Repeated antihistamines without skin testing",
+      "Missing decongestant spray overuse"
+    ],
+    "management": [
+      "Avoid irritants: Smoke, irritants and sudden temperature change",
+      "Steroid nasal spray: Best for types with eosinophils",
+      "Ipratropium nasal spray: For a mainly watery nose",
+      "Stop decongestant spray: Limit any future use to less than 10 days",
+      "Saline rinses: Simple add-on",
+      "ENT referral: Red flags or failure of treatment"
+    ],
+    "references": [
+      "BSACI guidelines for the management of allergic and non-allergic rhinitis. Clinical & Experimental Allergy, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC7162111/"
+    ],
+    "crossLinks": [
+      "allergic_rhinitis",
+      "nasal_polyps",
+      "chronic_rhinosinusitis",
+      "atrophic_rhinitis",
+      "gustatory_rhinitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "BSACI guidelines for the management of allergic and non-allergic rhinitis. Clinical & Experimental Allergy, 2008",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7162111/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "non_allergic_rhinitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin prick tests",
+          "cells": [
+            {
+              "text": "Negative; separates it from allergy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine history",
+          "cells": [
+            {
+              "text": "Decongestant spray, ACE inhibitors, alpha-blockers, NSAIDs and cocaine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nasal examination or endoscopy",
+          "cells": [
+            {
+              "text": "Polyps, crusts, septal perforation or tumour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nasal smear",
+          "cells": [
+            {
+              "text": "Eosinophils may help predict response to steroid spray"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lung function",
+          "cells": [
+            {
+              "text": "Consider in lasting rhinitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "non_allergic_rhinitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Allergic rhinitis",
+          "cells": [
+            {
+              "text": "Itch, sneezing and positive skin tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cerebrospinal fluid leak",
+          "cells": [
+            {
+              "text": "Clear fluid from one side"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Granulomatosis with polyangiitis or sarcoidosis",
+          "cells": [
+            {
+              "text": "Crusting and blood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nasal tumour or foreign body",
+          "cells": [
+            {
+              "text": "One-sided"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "non_allergic_rhinitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Avoid irritants",
+          "cells": [
+            {
+              "text": "Smoke, irritants and sudden temperature change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid nasal spray",
+          "cells": [
+            {
+              "text": "Best for types with eosinophils"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ipratropium nasal spray",
+          "cells": [
+            {
+              "text": "For a mainly watery nose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop decongestant spray",
+          "cells": [
+            {
+              "text": "Limit any future use to less than 10 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Saline rinses",
+          "cells": [
+            {
+              "text": "Simple add-on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ENT referral",
+          "cells": [
+            {
+              "text": "Red flags or failure of treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

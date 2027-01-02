@@ -1,0 +1,254 @@
+{
+  "id": "mesenteric_lymphadenitis",
+  "name": "Mesenteric lymphadenitis",
+  "hyTerms": [
+    "Abdominal ultrasound",
+    "Full blood count",
+    "CRP",
+    "CT",
+    "Acute appendicitis",
+    "Infective ileitis or Crohn disease",
+    "Meckel diverticulitis",
+    "Intussusception",
+    "Ovarian cyst or torsion",
+    "IgA vasculitis",
+    "Pain relief and fluids",
+    "Observation and repeat examination",
+    "Surgical review",
+    "Look for a cause"
+  ],
+  "aliases": [
+    "mesenteric adenitis",
+    "acute mesenteric adenitis",
+    "mesenteric lymph node inflammation"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Paediatrics",
+  "specialty": "Paediatrics / Paediatric Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acute mesenteric lymphadenitis in children: findings related to differential diagnosis and hospitalization. Archives of Medical Science, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inflamed abdominal lymph nodes that cause right lower abdominal pain in children and mimic appendicitis",
+      "Symptoms, white cell count and CRP do not reliably separate the two",
+      "Ultrasound that shows a normal appendix with a cluster of enlarged nodes supports it",
+      "Enlarged nodes are common in healthy children, so they do not prove the cause of pain",
+      "Re-examination after a few hours helps when in doubt"
+    ],
+    "pathophysiology": "Nodes along the bowel mesentery enlarge as a reaction to infection or without a clear cause. Inflammatory disease and cancer can also enlarge them.",
+    "additionalDifferentials": [
+      "Acute appendicitis: Non-compressible appendix over 6 mm",
+      "Infective ileitis or Crohn disease: Thick bowel wall over 3 mm",
+      "Meckel diverticulitis",
+      "Intussusception: Target sign, mostly under age 2",
+      "Ovarian cyst or torsion: Pelvic ultrasound in girls",
+      "IgA vasculitis: Rash may come after the pain"
+    ],
+    "additionalInvestigations": [
+      "Abdominal ultrasound: Three or more enlarged nodes near the lower right bowel, with a compressible appendix of 6 mm or less",
+      "Full blood count: Lymphocytes tend to be higher and neutrophils lower than in appendicitis",
+      "CRP: Similar in both conditions in one study",
+      "CT: Only if ultrasound is unhelpful and concern remains"
+    ],
+    "redFlags": [
+      "Worsening pain or guarding on re-examination",
+      "Bile-stained vomiting",
+      "Weight loss, night sweats or very large nodes",
+      "Blood in the stool"
+    ],
+    "prognosis": "In one hospital group, 114 of 134 children were well enough to go home after a short period of observation.",
+    "pitfalls": [
+      "Accepting enlarged nodes as the answer when the appendix was not seen",
+      "Relying on an appendicitis score alone"
+    ],
+    "management": [
+      "Pain relief and fluids: Main treatment",
+      "Observation and repeat examination: Within about 4 to 8 hours if the diagnosis is uncertain",
+      "Surgical review: If appendicitis cannot be excluded",
+      "Look for a cause: If nodes are very large, pain persists or the child is losing weight"
+    ],
+    "references": [
+      "Acute mesenteric lymphadenitis in children: findings related to differential diagnosis and hospitalization. Archives of Medical Science, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC7069435/",
+      "Sonography of acute appendicitis and its mimics in children. Indian Journal of Radiology and Imaging, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4094970/"
+    ],
+    "crossLinks": [
+      "acute_appendicitis",
+      "intussusception"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acute mesenteric lymphadenitis in children: findings related to differential diagnosis and hospitalization. Archives of Medical Science, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7069435/"
+    },
+    {
+      "id": "c2",
+      "label": "Sonography of acute appendicitis and its mimics in children. Indian Journal of Radiology and Imaging, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4094970/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mesenteric_lymphadenitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Abdominal ultrasound",
+          "cells": [
+            {
+              "text": "Three or more enlarged nodes near the lower right bowel, with a compressible appendix of 6 mm or less"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Lymphocytes tend to be higher and neutrophils lower than in appendicitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CRP",
+          "cells": [
+            {
+              "text": "Similar in both conditions in one study"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Only if ultrasound is unhelpful and concern remains"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mesenteric_lymphadenitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute appendicitis",
+          "cells": [
+            {
+              "text": "Non-compressible appendix over 6 mm"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Infective ileitis or Crohn disease",
+          "cells": [
+            {
+              "text": "Thick bowel wall over 3 mm"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Intussusception",
+          "cells": [
+            {
+              "text": "Target sign, mostly under age 2"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Ovarian cyst or torsion",
+          "cells": [
+            {
+              "text": "Pelvic ultrasound in girls"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "IgA vasculitis",
+          "cells": [
+            {
+              "text": "Rash may come after the pain"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "mesenteric_lymphadenitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pain relief and fluids",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observation and repeat examination",
+          "cells": [
+            {
+              "text": "Within about 4 to 8 hours if the diagnosis is uncertain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical review",
+          "cells": [
+            {
+              "text": "If appendicitis cannot be excluded"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for a cause",
+          "cells": [
+            {
+              "text": "If nodes are very large, pain persists or the child is losing weight"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

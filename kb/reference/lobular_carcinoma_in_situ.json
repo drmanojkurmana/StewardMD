@@ -1,0 +1,236 @@
+{
+  "id": "lobular_carcinoma_in_situ",
+  "name": "Lobular carcinoma in situ of the breast",
+  "hyTerms": [
+    "Core biopsy",
+    "E-cadherin stain",
+    "Receptors",
+    "Mammography",
+    "Atypical lobular hyperplasia",
+    "Ductal carcinoma in situ",
+    "Invasive lobular carcinoma",
+    "Classic type",
+    "Risk-reducing medicine",
+    "Pleomorphic or florid type on biopsy",
+    "Positive margins after excision of these types",
+    "Radiotherapy"
+  ],
+  "aliases": [
+    "LCIS",
+    "lobular neoplasia",
+    "classic LCIS",
+    "pleomorphic LCIS",
+    "florid LCIS"
+  ],
+  "class": "non_infective",
+  "system": "Breast / Oncology",
+  "specialty": "Breast Surgery / Pathology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "American Registry of Pathology Expert Opinions: The Spectrum of Lobular Carcinoma in Situ. Annals of Diagnostic Pathology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Abnormal cells fill the breast lobules without invading; usually an unexpected biopsy finding",
+      "Classic type is a marker of raised risk in both breasts: about 7 to 10 times, or 1 to 2 percent a year",
+      "Pleomorphic and florid types behave more like direct forerunners of invasive cancer",
+      "Classic type on core biopsy usually needs no surgery if it matches the imaging",
+      "Pleomorphic or florid type on core biopsy should be excised, since about 39 percent are upgraded to a worse diagnosis"
+    ],
+    "pathophysiology": "Loss of E-cadherin lets cells lose their hold on each other and fill the lobules. The lesion often shares genetic changes with invasive lobular cancer found nearby, but most never progress.",
+    "additionalDifferentials": [
+      "Atypical lobular hyperplasia: Less than half of the lobule involved",
+      "Ductal carcinoma in situ: Cells hold together and line up around spaces",
+      "Invasive lobular carcinoma: Single cells outside the lobule; can be hidden by inflammation"
+    ],
+    "additionalInvestigations": [
+      "Core biopsy: More than half of the small ducts in a lobule filled and widened by loose cells",
+      "E-cadherin stain: Usually absent; useful only in difficult cases",
+      "Receptors: Classic type is ER and PR positive and HER2 negative",
+      "Mammography: Classic type often shows nothing; pleomorphic and florid types may show calcification"
+    ],
+    "redFlags": [
+      "New lump or skin change in a patient under surveillance",
+      "Biopsy that does not match the imaging"
+    ],
+    "prognosis": "The raised risk lasts at least 25 years. Later cancers are ductal or lobular and can occur in either breast.",
+    "pitfalls": [
+      "Treating classic LCIS as cancer, with re-excision for margins",
+      "Skipping excision for pleomorphic or florid type",
+      "Calling a solid lesion ductal in situ cancer without checking for lobular features"
+    ],
+    "management": [
+      "Classic type: Surveillance for life",
+      "Risk-reducing medicine: Tamoxifen, raloxifene or exemestane may be offered",
+      "Pleomorphic or florid type on biopsy: Surgical excision",
+      "Positive margins after excision of these types: Individual decision at a multidisciplinary meeting",
+      "Radiotherapy: No supporting evidence"
+    ],
+    "references": [
+      "American Registry of Pathology Expert Opinions: The Spectrum of Lobular Carcinoma in Situ. Annals of Diagnostic Pathology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7401835/"
+    ],
+    "crossLinks": [
+      "invasive_lobular_carcinoma",
+      "breast_cancer",
+      "inflammatory_breast_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "American Registry of Pathology Expert Opinions: The Spectrum of Lobular Carcinoma in Situ. Annals of Diagnostic Pathology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7401835/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lobular_carcinoma_in_situ-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Core biopsy",
+          "cells": [
+            {
+              "text": "More than half of the small ducts in a lobule filled and widened by loose cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "E-cadherin stain",
+          "cells": [
+            {
+              "text": "Usually absent; useful only in difficult cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Receptors",
+          "cells": [
+            {
+              "text": "Classic type is ER and PR positive and HER2 negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mammography",
+          "cells": [
+            {
+              "text": "Classic type often shows nothing; pleomorphic and florid types may show calcification"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lobular_carcinoma_in_situ-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Atypical lobular hyperplasia",
+          "cells": [
+            {
+              "text": "Less than half of the lobule involved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ductal carcinoma in situ",
+          "cells": [
+            {
+              "text": "Cells hold together and line up around spaces"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Invasive lobular carcinoma",
+          "cells": [
+            {
+              "text": "Single cells outside the lobule; can be hidden by inflammation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lobular_carcinoma_in_situ-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Classic type",
+          "cells": [
+            {
+              "text": "Surveillance for life"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Risk-reducing medicine",
+          "cells": [
+            {
+              "text": "Tamoxifen, raloxifene or exemestane may be offered"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pleomorphic or florid type on biopsy",
+          "cells": [
+            {
+              "text": "Surgical excision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Positive margins after excision of these types",
+          "cells": [
+            {
+              "text": "Individual decision at a multidisciplinary meeting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "No supporting evidence"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

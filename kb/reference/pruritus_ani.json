@@ -1,0 +1,250 @@
+{
+  "id": "pruritus_ani",
+  "name": "Pruritus ani (anal itching)",
+  "hyTerms": [
+    "Sticky tape test in the early morning",
+    "Skin scrapings",
+    "Biopsy or culture",
+    "Threadworms",
+    "Haemorrhoids",
+    "Scabies",
+    "Candida or bacterial infection",
+    "Psoriasis or eczema",
+    "Perianal cancer",
+    "Gentle cleaning with water, then pat dry",
+    "Loose cotton clothes and dry skin",
+    "Stop suspected foods and creams",
+    "Mild steroid cream",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "anal itching",
+    "itchy bottom",
+    "perianal itch"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Dermatology",
+  "specialty": "General Surgery / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ansari P. Pruritus ani. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itching round the anus, most often with no single cause",
+      "Both too little and too much cleaning make it worse",
+      "Look for piles, fistula, threadworms, candida, scabies and skin disease",
+      "Spicy food, caffeine, milk and citrus can set it off",
+      "Scratching keeps it going"
+    ],
+    "pathophysiology": "Stool, sweat or an irritant on sensitive skin starts the itch. Scratching then damages the skin and keeps it going.",
+    "additionalDifferentials": [
+      "Threadworms: Mostly children",
+      "Haemorrhoids: Blood on paper, or a lump",
+      "Scabies: Itch at night, with burrows elsewhere",
+      "Candida or bacterial infection",
+      "Psoriasis or eczema",
+      "Perianal cancer: Scaly or crusted patch"
+    ],
+    "additionalInvestigations": [
+      "Examination of the skin, with a finger examination and anoscopy if needed: Piles, fistula, tags, cracks or a growth",
+      "Sticky tape test in the early morning: Threadworms",
+      "Skin scrapings: Candida or scabies",
+      "Biopsy or culture: Any visible patch of uncertain cause"
+    ],
+    "redFlags": [
+      "Discharging fistula",
+      "Bloody diarrhoea",
+      "Large or prolapsing piles",
+      "Stool soiling the skin",
+      "Dull or thickened skin"
+    ],
+    "prognosis": "Depends on the cause. Scratching keeps the itch going, so breaking that cycle matters.",
+    "pitfalls": [
+      "Scrubbing with soap or wet wipes",
+      "Long use of steroid cream"
+    ],
+    "management": [
+      "Gentle cleaning with water, then pat dry: No soap, scent or wet wipes",
+      "Loose cotton clothes and dry skin: Plain cornflour can help",
+      "Stop suspected foods and creams: See whether the itch settles",
+      "Mild steroid cream: Short course only",
+      "Treat the cause: Worms, fungus, piles or fistula"
+    ],
+    "references": [
+      "Ansari P. Pruritus ani. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/gastrointestinal-disorders/anorectal-disorders/pruritus-ani-anal-itching"
+    ],
+    "crossLinks": [
+      "enterobiasis",
+      "haemorrhoids",
+      "perianal_fistula"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ansari P. Pruritus ani. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/anorectal-disorders/pruritus-ani-anal-itching"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pruritus_ani-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of the skin, with a finger examination and anoscopy if needed",
+          "cells": [
+            {
+              "text": "Piles, fistula, tags, cracks or a growth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sticky tape test in the early morning",
+          "cells": [
+            {
+              "text": "Threadworms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin scrapings",
+          "cells": [
+            {
+              "text": "Candida or scabies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or culture",
+          "cells": [
+            {
+              "text": "Any visible patch of uncertain cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pruritus_ani-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Threadworms",
+          "cells": [
+            {
+              "text": "Mostly children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemorrhoids",
+          "cells": [
+            {
+              "text": "Blood on paper, or a lump"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Scabies",
+          "cells": [
+            {
+              "text": "Itch at night, with burrows elsewhere"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Perianal cancer",
+          "cells": [
+            {
+              "text": "Scaly or crusted patch"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pruritus_ani-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gentle cleaning with water, then pat dry",
+          "cells": [
+            {
+              "text": "No soap, scent or wet wipes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Loose cotton clothes and dry skin",
+          "cells": [
+            {
+              "text": "Plain cornflour can help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop suspected foods and creams",
+          "cells": [
+            {
+              "text": "See whether the itch settles"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mild steroid cream",
+          "cells": [
+            {
+              "text": "Short course only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Worms, fungus, piles or fistula"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

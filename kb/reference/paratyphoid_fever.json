@@ -1,0 +1,221 @@
+{
+  "id": "paratyphoid_fever",
+  "name": "Paratyphoid fever",
+  "hyTerms": [
+    "Blood culture, more than one",
+    "Bone marrow culture",
+    "Widal and rapid tests",
+    "Malaria test",
+    "Sensitivity test",
+    "Typhoid",
+    "Malaria",
+    "Azithromycin or ceftriaxone",
+    "Watch for bleeding, perforation and relapse",
+    "Report the case",
+    "Safe water, clean food and hand washing"
+  ],
+  "aliases": [
+    "paratyphoid A",
+    "Salmonella Paratyphi infection",
+    "enteric fever paratyphi"
+  ],
+  "class": "infective",
+  "system": "Infection",
+  "specialty": "General Medicine / Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Francois Watkins LK, Shih DC, Dorough L. Typhoid and paratyphoid fever. CDC Yellow Book, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cannot be told from typhoid at the bedside",
+      "Caused by Salmonella Paratyphi A, B or C; B and C are rarely reported",
+      "Fever climbs day by day with headache, poor appetite, belly pain, and constipation or diarrhoea",
+      "There is no vaccine for it; the oral typhoid vaccine may give some protection against type B",
+      "Blood culture before antibiotics is the key test, but one sample finds only half"
+    ],
+    "pathophysiology": "Bacteria from human faeces enter by food or water and reach the blood. Liver and spleen often enlarge.",
+    "additionalDifferentials": [
+      "Typhoid: Same illness; culture tells them apart",
+      "Malaria: Blood film or rapid test"
+    ],
+    "additionalInvestigations": [
+      "Blood culture, more than one: Before antibiotics",
+      "Bone marrow culture: Finds about 80 percent, but invasive",
+      "Widal and rapid tests: Unreliable",
+      "Malaria test: Often confused with it",
+      "Sensitivity test: Guides treatment"
+    ],
+    "redFlags": [
+      "Blood in stool or sudden severe belly pain: bleeding or perforation",
+      "Confusion",
+      "Fever not settling on treatment"
+    ],
+    "prognosis": "Death is about half as common as in typhoid. Up to 1 in 10 relapse, and 1 to 4 percent carry the germ for a year or more.",
+    "pitfalls": [
+      "Treating a positive Widal test alone",
+      "Fluoroquinolones without a sensitivity result"
+    ],
+    "management": [
+      "Azithromycin or ceftriaxone: Choose by local resistance, then culture",
+      "Watch for bleeding, perforation and relapse: During and after treatment",
+      "Report the case: Public health",
+      "Safe water, clean food and hand washing: Prevention"
+    ],
+    "references": [
+      "Francois Watkins LK, Shih DC, Dorough L. Typhoid and paratyphoid fever. CDC Yellow Book, 2025. https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+    ],
+    "crossLinks": [
+      "ENTERIC_FEVER"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Francois Watkins LK, Shih DC, Dorough L. Typhoid and paratyphoid fever. CDC Yellow Book, 2025",
+      "kind": "web",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "paratyphoid_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood culture, more than one",
+          "cells": [
+            {
+              "text": "Before antibiotics"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow culture",
+          "cells": [
+            {
+              "text": "Finds about 80 percent, but invasive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Widal and rapid tests",
+          "cells": [
+            {
+              "text": "Unreliable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Malaria test",
+          "cells": [
+            {
+              "text": "Often confused with it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sensitivity test",
+          "cells": [
+            {
+              "text": "Guides treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paratyphoid_fever-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Typhoid",
+          "cells": [
+            {
+              "text": "Same illness; culture tells them apart"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Malaria",
+          "cells": [
+            {
+              "text": "Blood film or rapid test"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paratyphoid_fever-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Azithromycin or ceftriaxone",
+          "cells": [
+            {
+              "text": "Choose by local resistance, then culture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for bleeding, perforation and relapse",
+          "cells": [
+            {
+              "text": "During and after treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Report the case",
+          "cells": [
+            {
+              "text": "Public health"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safe water, clean food and hand washing",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

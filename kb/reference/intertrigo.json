@@ -1,0 +1,231 @@
+{
+  "id": "intertrigo",
+  "name": "Intertrigo",
+  "hyTerms": [
+    "Clinical examination",
+    "Skin scraping with potassium hydroxide",
+    "Wood lamp",
+    "Bacterial culture",
+    "Ringworm of the groin",
+    "Erythrasma",
+    "Psoriasis of the folds",
+    "Seborrhoeic dermatitis",
+    "Hidradenitis suppurativa",
+    "Keep dry and apart, with soft absorbent cloth",
+    "Zinc oxide or petroleum jelly",
+    "Antifungal cream",
+    "Oral fluconazole",
+    "Antibiotic cream or tablets"
+  ],
+  "aliases": [
+    "skin fold rash",
+    "rash under the breasts",
+    "sweat rash in skin folds",
+    "chafing"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kalra MG, Higgins KE, Kinney BS. Intertrigo and secondary skin infections. American Family Physician, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Red, sore, itchy skin where two surfaces rub: under breasts, groin, armpits, between buttocks or toes",
+      "Heat, sweat, overweight and diabetes are the main risks",
+      "Small spots round the edge mean candida",
+      "Coral-red glow under a Wood lamp means erythrasma; green means Pseudomonas",
+      "Keep it dry, or it will return"
+    ],
+    "pathophysiology": "Moisture and rubbing break the skin surface. Yeast and bacteria then move in.",
+    "additionalDifferentials": [
+      "Ringworm of the groin",
+      "Erythrasma: Coral-red under a Wood lamp",
+      "Psoriasis of the folds",
+      "Seborrhoeic dermatitis",
+      "Hidradenitis suppurativa"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Enough in most people",
+      "Skin scraping with potassium hydroxide: Candida or ringworm",
+      "Wood lamp: Erythrasma or Pseudomonas",
+      "Bacterial culture: Not settling"
+    ],
+    "redFlags": [
+      "Fever, or spreading redness",
+      "Ulcer or pus between the toes",
+      "Patch that does not heal: think of Bowen or Paget disease"
+    ],
+    "prognosis": "Clears with treatment but returns if the fold stays damp.",
+    "pitfalls": [
+      "Steroid cream alone, which can make it worse",
+      "Drying powder at the same time as antifungal cream: leave 2 to 3 hours between them"
+    ],
+    "management": [
+      "Keep dry and apart, with soft absorbent cloth: Everyone",
+      "Zinc oxide or petroleum jelly: Protects the skin",
+      "Antifungal cream: Candida",
+      "Oral fluconazole: Resistant candida",
+      "Antibiotic cream or tablets: Bacterial infection",
+      "Weight loss and diabetes control: Prevention"
+    ],
+    "references": [
+      "Kalra MG, Higgins KE, Kinney BS. Intertrigo and secondary skin infections. American Family Physician, 2014. https://www.aafp.org/pubs/afp/issues/2014/0401/p569.html"
+    ],
+    "crossLinks": [
+      "erythrasma",
+      "candidiasis",
+      "hidradenitis_suppurativa"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kalra MG, Higgins KE, Kinney BS. Intertrigo and secondary skin infections. American Family Physician, 2014",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2014/0401/p569.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "intertrigo-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Enough in most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin scraping with potassium hydroxide",
+          "cells": [
+            {
+              "text": "Candida or ringworm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wood lamp",
+          "cells": [
+            {
+              "text": "Erythrasma or Pseudomonas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bacterial culture",
+          "cells": [
+            {
+              "text": "Not settling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "intertrigo-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Erythrasma",
+          "cells": [
+            {
+              "text": "Coral-red under a Wood lamp"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "intertrigo-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Keep dry and apart, with soft absorbent cloth",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Zinc oxide or petroleum jelly",
+          "cells": [
+            {
+              "text": "Protects the skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antifungal cream",
+          "cells": [
+            {
+              "text": "Candida"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral fluconazole",
+          "cells": [
+            {
+              "text": "Resistant candida"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic cream or tablets",
+          "cells": [
+            {
+              "text": "Bacterial infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Weight loss and diabetes control",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

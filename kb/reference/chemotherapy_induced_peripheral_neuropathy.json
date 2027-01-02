@@ -1,0 +1,193 @@
+{
+  "id": "chemotherapy_induced_peripheral_neuropathy",
+  "name": "Chemotherapy-induced peripheral neuropathy",
+  "hyTerms": [
+    "Clinical assessment at every cycle",
+    "Grading scale",
+    "Nerve conduction studies",
+    "Check for other causes of neuropathy",
+    "Diabetic neuropathy",
+    "Vitamin B12 deficiency",
+    "Spinal cord or cauda equina compression",
+    "Paraneoplastic neuropathy",
+    "Nerve root or plexus infiltration by tumour",
+    "Report early and review the dose",
+    "Duloxetine",
+    "Gabapentin or pregabalin",
+    "Exercise and physical therapy"
+  ],
+  "aliases": [
+    "CIPN",
+    "chemo neuropathy",
+    "taxane neuropathy",
+    "oxaliplatin neuropathy",
+    "vincristine neuropathy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Oncology",
+  "specialty": "Oncology / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Desforges AD et al. Treatment and diagnosis of chemotherapy-induced peripheral neuropathy: an update. Biomedicine & Pharmacotherapy, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Numbness, tingling and burning in a glove and stocking pattern during or after cancer treatment",
+      "Main drugs: platinum agents, taxanes, vinca alkaloids, bortezomib and thalidomide",
+      "About two-thirds are affected in the month after treatment ends, and many still have symptoms months later",
+      "Total dose is the strongest risk factor; diabetes and existing neuropathy add to it",
+      "No medicine is proven to prevent it, and duloxetine is the only one guidelines support for pain"
+    ],
+    "pathophysiology": "Taxanes and vinca alkaloids disturb microtubules and nerve transport. Platinum drugs damage sensory nerve cell bodies, and oxaliplatin can also cause early symptoms by changing sodium channels.",
+    "additionalDifferentials": [
+      "Diabetic neuropathy",
+      "Vitamin B12 deficiency",
+      "Spinal cord or cauda equina compression",
+      "Paraneoplastic neuropathy",
+      "Nerve root or plexus infiltration by tumour"
+    ],
+    "additionalInvestigations": [
+      "Clinical assessment at every cycle: Ask the patient directly; clinicians often underestimate severity",
+      "Grading scale: NCI-CTCAE or patient questionnaire",
+      "Nerve conduction studies: May be normal when only small fibres are affected",
+      "Check for other causes of neuropathy: Diabetes and earlier neuropathy raise the risk"
+    ],
+    "redFlags": [
+      "Rapid weakness",
+      "New bladder or bowel change: think of cord compression",
+      "Symptoms that limit dressing, walking or work"
+    ],
+    "prognosis": "Often improves over months after treatment stops, but can persist and limit daily life. Reducing or stopping the drug may affect cancer control, so decisions are shared with the oncologist.",
+    "pitfalls": [
+      "Waiting for the patient to complain before asking",
+      "Using acetyl-L-carnitine, which should be avoided",
+      "Using a tricyclic antidepressant, which has not worked for this pain"
+    ],
+    "management": [
+      "Report early and review the dose: Delay, reduce or switch the drug with the oncology team",
+      "Duloxetine: Best evidence for painful neuropathy, mainly after platinum drugs",
+      "Gabapentin or pregabalin: May help some; more study is needed",
+      "Exercise and physical therapy: Reduced symptoms in studies"
+    ],
+    "references": [
+      "Desforges AD et al. Treatment and diagnosis of chemotherapy-induced peripheral neuropathy: an update. Biomedicine & Pharmacotherapy, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC11118018/"
+    ],
+    "crossLinks": [
+      "diabetic_neuropathy",
+      "gbs",
+      "vitamin_b12_deficiency",
+      "malignant_spinal_cord_compression"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Desforges AD et al. Treatment and diagnosis of chemotherapy-induced peripheral neuropathy: an update. Biomedicine & Pharmacotherapy, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11118018/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chemotherapy_induced_peripheral_neuropathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical assessment at every cycle",
+          "cells": [
+            {
+              "text": "Ask the patient directly; clinicians often underestimate severity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Grading scale",
+          "cells": [
+            {
+              "text": "NCI-CTCAE or patient questionnaire"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve conduction studies",
+          "cells": [
+            {
+              "text": "May be normal when only small fibres are affected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for other causes of neuropathy",
+          "cells": [
+            {
+              "text": "Diabetes and earlier neuropathy raise the risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chemotherapy_induced_peripheral_neuropathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Report early and review the dose",
+          "cells": [
+            {
+              "text": "Delay, reduce or switch the drug with the oncology team"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duloxetine",
+          "cells": [
+            {
+              "text": "Best evidence for painful neuropathy, mainly after platinum drugs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gabapentin or pregabalin",
+          "cells": [
+            {
+              "text": "May help some; more study is needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exercise and physical therapy",
+          "cells": [
+            {
+              "text": "Reduced symptoms in studies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

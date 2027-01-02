@@ -1,0 +1,205 @@
+{
+  "id": "copper_sulphate_poisoning",
+  "name": "Copper sulphate poisoning",
+  "hyTerms": [
+    "Blood count and reticulocytes, every day",
+    "Kidney and liver function, electrolytes",
+    "Methaemoglobin level",
+    "Clotting tests",
+    "Other corrosive poisoning",
+    "Other causes of haemolysis",
+    "Other causes of methaemoglobinaemia",
+    "Dilute with water or milk early",
+    "Fluids and close monitoring",
+    "Red cell transfusion",
+    "Methylene blue",
+    "Chelation with penicillamine or dimercaprol",
+    "Dialysis"
+  ],
+  "aliases": [
+    "copper sulfate poisoning",
+    "blue vitriol poisoning",
+    "blue crystal poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gamakaranage CSSK, et al. Copper sulphate poisoning. Journal of Occupational Medicine and Toxicology, 2011",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe vomiting and belly pain after swallowing blue crystals, mostly in the Indian subcontinent",
+      "Red cells burst within a day, with dark urine and jaundice",
+      "Kidney injury is common, in about half of cases in some series",
+      "Blue colour means methaemoglobinaemia",
+      "Even small amounts can be fatal"
+    ],
+    "pathophysiology": "Copper burns the gut, then oxidises haemoglobin and damages red cells, liver and kidney tubules.",
+    "additionalDifferentials": [
+      "Other corrosive poisoning",
+      "Other causes of haemolysis",
+      "Other causes of methaemoglobinaemia"
+    ],
+    "additionalInvestigations": [
+      "Blood count and reticulocytes, every day: Haemolysis",
+      "Kidney and liver function, electrolytes: Repeat daily",
+      "Methaemoglobin level: If blue",
+      "Clotting tests: If there is bleeding"
+    ],
+    "redFlags": [
+      "Vomiting blood or black stool",
+      "Dark or little urine",
+      "Blue colour or fits"
+    ],
+    "prognosis": "High death rate in severe cases. The kidney recovers slowly and sometimes not fully.",
+    "pitfalls": [
+      "Making the person vomit",
+      "Methylene blue in G6PD deficiency"
+    ],
+    "management": [
+      "Dilute with water or milk early: Do not cause vomiting",
+      "Fluids and close monitoring: Everyone",
+      "Red cell transfusion: Haemolysis",
+      "Methylene blue: Methaemoglobinaemia; not in G6PD deficiency",
+      "Chelation with penicillamine or dimercaprol: Often used; benefit not proven",
+      "Dialysis: For kidney failure; does not clear copper"
+    ],
+    "references": [
+      "Gamakaranage CSSK, et al. Copper sulphate poisoning. Journal of Occupational Medicine and Toxicology, 2011. https://pmc.ncbi.nlm.nih.gov/articles/PMC3269987/"
+    ],
+    "crossLinks": [
+      "acquired_methemoglobinemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gamakaranage CSSK, et al. Copper sulphate poisoning. Journal of Occupational Medicine and Toxicology, 2011",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3269987/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "copper_sulphate_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and reticulocytes, every day",
+          "cells": [
+            {
+              "text": "Haemolysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney and liver function, electrolytes",
+          "cells": [
+            {
+              "text": "Repeat daily"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methaemoglobin level",
+          "cells": [
+            {
+              "text": "If blue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clotting tests",
+          "cells": [
+            {
+              "text": "If there is bleeding"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "copper_sulphate_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Dilute with water or milk early",
+          "cells": [
+            {
+              "text": "Do not cause vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids and close monitoring",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Red cell transfusion",
+          "cells": [
+            {
+              "text": "Haemolysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methylene blue",
+          "cells": [
+            {
+              "text": "Methaemoglobinaemia; not in G6PD deficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chelation with penicillamine or dimercaprol",
+          "cells": [
+            {
+              "text": "Often used; benefit not proven"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dialysis",
+          "cells": [
+            {
+              "text": "For kidney failure; does not clear copper"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

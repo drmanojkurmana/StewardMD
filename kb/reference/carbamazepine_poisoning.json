@@ -1,0 +1,208 @@
+{
+  "id": "carbamazepine_poisoning",
+  "name": "Carbamazepine poisoning",
+  "hyTerms": [
+    "ECG",
+    "Carbamazepine level",
+    "Paracetamol level",
+    "Observation",
+    "Tricyclic antidepressant overdose",
+    "Phenytoin toxicity",
+    "Other sedative overdose",
+    "Airway, blood pressure and electrolytes",
+    "Benzodiazepine",
+    "Activated charcoal",
+    "Fluids",
+    "Admit",
+    "Mental health assessment"
+  ],
+  "aliases": [
+    "carbamazepine overdose",
+    "carbamazepine toxicity",
+    "tegretol overdose"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Neurology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Royal Children's Hospital Melbourne. Carbamazepine poisoning. Clinical practice guideline, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Drowsiness, unsteadiness, jerky eyes and dry mouth after an overdose",
+      "Severe cases have coma, fits and dangerous heart rhythms",
+      "Absorption is slow and uneven, so the person can worsen late, even after 48 hours",
+      "Children can be severely affected at lower blood levels than adults",
+      "Repeat the ECG until it is normal"
+    ],
+    "pathophysiology": "It blocks sodium channels in brain and heart and has an atropine-like effect. This slows the bowel and prolongs absorption.",
+    "additionalDifferentials": [
+      "Tricyclic antidepressant overdose",
+      "Phenytoin toxicity",
+      "Other sedative overdose"
+    ],
+    "additionalInvestigations": [
+      "ECG: Fast pulse, wide QRS or heart block; repeat at 6 hours",
+      "Carbamazepine level: Above 20 mg/L: coma possible; above 40: fits, poor breathing and abnormal rhythm",
+      "Paracetamol level: Every deliberate overdose",
+      "Observation: At least 8 hours, longer for slow-release tablets"
+    ],
+    "redFlags": [
+      "Falling consciousness",
+      "Wide QRS or low blood pressure",
+      "Fits",
+      "Slow-release tablets or a large amount"
+    ],
+    "prognosis": "Symptoms can be late or last more than 48 hours after a large overdose.",
+    "pitfalls": [
+      "Phenytoin for the fits, since it also blocks sodium channels",
+      "Charcoal before the airway is protected",
+      "Early discharge after slow-release tablets"
+    ],
+    "management": [
+      "Airway, blood pressure and electrolytes: First",
+      "Benzodiazepine: Fits",
+      "Activated charcoal: Large overdose, on toxicology advice; repeated doses if bowel sounds are present",
+      "Fluids: Low blood pressure",
+      "Admit: Any deliberate overdose, or symptoms after 8 hours",
+      "Mental health assessment: Deliberate overdose"
+    ],
+    "references": [
+      "Royal Children's Hospital Melbourne. Carbamazepine poisoning. Clinical practice guideline, 2020. https://www.rch.org.au/clinicalguide/guideline_index/carbamazepine_poisoning"
+    ],
+    "crossLinks": [
+      "tricyclic_antidepressant_overdose",
+      "phenytoin_toxicity"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Royal Children's Hospital Melbourne. Carbamazepine poisoning. Clinical practice guideline, 2020",
+      "kind": "web",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/carbamazepine_poisoning"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "carbamazepine_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Fast pulse, wide QRS or heart block; repeat at 6 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carbamazepine level",
+          "cells": [
+            {
+              "text": "Above 20 mg/L: coma possible; above 40: fits, poor breathing and abnormal rhythm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Paracetamol level",
+          "cells": [
+            {
+              "text": "Every deliberate overdose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "At least 8 hours, longer for slow-release tablets"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "carbamazepine_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Airway, blood pressure and electrolytes",
+          "cells": [
+            {
+              "text": "First"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Benzodiazepine",
+          "cells": [
+            {
+              "text": "Fits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Activated charcoal",
+          "cells": [
+            {
+              "text": "Large overdose, on toxicology advice; repeated doses if bowel sounds are present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids",
+          "cells": [
+            {
+              "text": "Low blood pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Admit",
+          "cells": [
+            {
+              "text": "Any deliberate overdose, or symptoms after 8 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mental health assessment",
+          "cells": [
+            {
+              "text": "Deliberate overdose"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

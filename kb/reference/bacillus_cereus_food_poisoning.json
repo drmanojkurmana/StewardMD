@@ -1,0 +1,167 @@
+{
+  "id": "bacillus_cereus_food_poisoning",
+  "name": "Bacillus cereus food poisoning",
+  "hyTerms": [
+    "History of food and timing",
+    "Food testing",
+    "Liver tests and creatine kinase",
+    "Staphylococcal food poisoning",
+    "Viral gastroenteritis",
+    "Travellers' diarrhoea",
+    "Fluids by mouth, with rehydration salts if losses are heavy",
+    "Hospital care",
+    "Stop the toxin forming in food"
+  ],
+  "aliases": [
+    "fried rice syndrome",
+    "reheated rice poisoning"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "General Medicine / Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dietrich R, et al. The food poisoning toxins of Bacillus cereus. Toxins, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Two forms: early vomiting, or later diarrhoea",
+      "Vomiting starts from about 30 minutes after eating, often rice or pasta, and lasts 6 to 24 hours",
+      "Diarrhoea and cramps start 8 to 16 hours after eating and last 12 to 24 hours",
+      "Reheating does not destroy the vomiting toxin",
+      "Very rarely the toxin causes liver failure"
+    ],
+    "pathophysiology": "In the vomiting form a heat-proof toxin (cereulide) is already in the food. In the diarrhoeal form live bacteria make toxins in the bowel.",
+    "additionalDifferentials": [
+      "Staphylococcal food poisoning",
+      "Viral gastroenteritis",
+      "Travellers' diarrhoea"
+    ],
+    "additionalInvestigations": [
+      "History of food and timing: Usually enough",
+      "Food testing: Outbreaks",
+      "Liver tests and creatine kinase: Severe illness"
+    ],
+    "redFlags": [
+      "Liver failure",
+      "Muscle breakdown",
+      "Signs of dehydration"
+    ],
+    "prognosis": "Nearly always settles within a day.",
+    "pitfalls": [
+      "Thinking that reheated food is safe",
+      "Missing the rare severe case"
+    ],
+    "management": [
+      "Fluids by mouth, with rehydration salts if losses are heavy: Main care",
+      "Hospital care: Liver failure or severe illness",
+      "Stop the toxin forming in food: Prevention, since heat does not remove it"
+    ],
+    "references": [
+      "Dietrich R, et al. The food poisoning toxins of Bacillus cereus. Toxins, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7911051",
+      "Connor BA, Leung DT. Travelers' diarrhea. CDC Yellow Book, 2026. https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html"
+    ],
+    "crossLinks": [
+      "staphylococcus_aureus_mrsa"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dietrich R, et al. The food poisoning toxins of Bacillus cereus. Toxins, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7911051"
+    },
+    {
+      "id": "c2",
+      "label": "Connor BA, Leung DT. Travelers' diarrhea. CDC Yellow Book, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bacillus_cereus_food_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History of food and timing",
+          "cells": [
+            {
+              "text": "Usually enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Food testing",
+          "cells": [
+            {
+              "text": "Outbreaks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests and creatine kinase",
+          "cells": [
+            {
+              "text": "Severe illness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bacillus_cereus_food_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids by mouth, with rehydration salts if losses are heavy",
+          "cells": [
+            {
+              "text": "Main care"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Liver failure or severe illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop the toxin forming in food",
+          "cells": [
+            {
+              "text": "Prevention, since heat does not remove it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

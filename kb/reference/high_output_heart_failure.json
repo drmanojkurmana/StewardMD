@@ -1,0 +1,248 @@
+{
+  "id": "high_output_heart_failure",
+  "name": "High-output heart failure",
+  "hyTerms": [
+    "Echocardiography",
+    "Right heart catheter",
+    "Duplex scan of a fistula",
+    "Brief fistula compression by specialists",
+    "Full blood count and thyroid function",
+    "Liver tests",
+    "Heart failure with preserved ejection fraction",
+    "Fluid overload from inadequate dialysis",
+    "Pulmonary hypertension of another cause",
+    "Treat the cause",
+    "Diuretic",
+    "Reduce fistula flow",
+    "Caution with ACE inhibitors and ARBs",
+    "Joint planning"
+  ],
+  "aliases": [
+    "high output cardiac failure",
+    "high output HF",
+    "HOHF"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hemodialysis Access-Related High-Output Heart Failure: From Mechanisms to Multidisciplinary Management. JACC: Case Reports, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Heart failure symptoms with a high, not low, cardiac output (above about 8 L/min) and low vascular resistance",
+      "Causes: severe obesity, dialysis fistula or other arteriovenous shunt, severe chronic anaemia, hyperthyroidism, sepsis, cirrhosis, chronic lung disease and pregnancy",
+      "Ejection fraction is normal, so it is easily mistaken for ordinary heart failure with preserved ejection fraction",
+      "In a dialysis patient, suspect it when fluid overload persists despite good dialysis and fistula flow is above 1 to 1.5 L/min",
+      "Treating the cause is the key step"
+    ],
+    "pathophysiology": "Low resistance in the circulation, from wide vessels or a shunt, leaves tissues relatively underfilled. The kidneys retain salt and water, venous return and output rise, and filling pressures climb. Over time the heart enlarges and pulmonary hypertension can develop.",
+    "additionalDifferentials": [
+      "Heart failure with preserved ejection fraction: Output normal or low",
+      "Fluid overload from inadequate dialysis",
+      "Pulmonary hypertension of another cause"
+    ],
+    "additionalInvestigations": [
+      "Echocardiography: Normal ejection fraction with high output; cardiac index of 3.54 L/min/m2 or more was 96 percent specific in one dialysis group",
+      "Right heart catheter: Definitive: high output, low systemic resistance and raised filling pressures",
+      "Duplex scan of a fistula: Measures flow; flow alone does not prove it is the cause",
+      "Brief fistula compression by specialists: A fall in output supports the diagnosis",
+      "Full blood count and thyroid function: Look for anaemia and hyperthyroidism",
+      "Liver tests: Look for cirrhosis"
+    ],
+    "redFlags": [
+      "Pulmonary oedema",
+      "Rapidly growing fistula with breathlessness",
+      "Low blood pressure with warm limbs and fever, suggesting sepsis"
+    ],
+    "prognosis": "Depends on the cause. In one dialysis-fistula group nearly 40 percent died within 3 years. Obesity-related disease had the lowest five-year mortality of the causes, at 19 percent. Heart size and function often improve after a fistula is closed.",
+    "pitfalls": [
+      "Missing it because ejection fraction is normal",
+      "Using vasodilators such as ACE inhibitors without care, as they lower resistance further",
+      "Closing a fistula without a plan for other dialysis access"
+    ],
+    "management": [
+      "Treat the cause: Correct anaemia, thyroid disease or sepsis; weight loss in obesity",
+      "Diuretic: For congestion",
+      "Reduce fistula flow: Banding, or closure when other access or a working transplant allows",
+      "Caution with ACE inhibitors and ARBs: May worsen low vascular resistance",
+      "Joint planning: Cardiology, nephrology and vascular surgery"
+    ],
+    "references": [
+      "Hemodialysis Access-Related High-Output Heart Failure: From Mechanisms to Multidisciplinary Management. JACC: Case Reports, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13080816/",
+      "Understanding Obesity-Related High Output Heart Failure and Its Implications. International Journal of Heart Failure, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC9536652/"
+    ],
+    "crossLinks": [
+      "heart_failure",
+      "pulmonary_hypertension",
+      "primary_hypertension",
+      "hyperthyroidism",
+      "obesity"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hemodialysis Access-Related High-Output Heart Failure: From Mechanisms to Multidisciplinary Management. JACC: Case Reports, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13080816/"
+    },
+    {
+      "id": "c2",
+      "label": "Understanding Obesity-Related High Output Heart Failure and Its Implications. International Journal of Heart Failure, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536652/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "high_output_heart_failure-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Normal ejection fraction with high output; cardiac index of 3.54 L/min/m2 or more was 96 percent specific in one dialysis group"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Right heart catheter",
+          "cells": [
+            {
+              "text": "Definitive: high output, low systemic resistance and raised filling pressures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duplex scan of a fistula",
+          "cells": [
+            {
+              "text": "Measures flow; flow alone does not prove it is the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brief fistula compression by specialists",
+          "cells": [
+            {
+              "text": "A fall in output supports the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count and thyroid function",
+          "cells": [
+            {
+              "text": "Look for anaemia and hyperthyroidism"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests",
+          "cells": [
+            {
+              "text": "Look for cirrhosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "high_output_heart_failure-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Heart failure with preserved ejection fraction",
+          "cells": [
+            {
+              "text": "Output normal or low"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "high_output_heart_failure-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Correct anaemia, thyroid disease or sepsis; weight loss in obesity"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Diuretic",
+          "cells": [
+            {
+              "text": "For congestion"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Reduce fistula flow",
+          "cells": [
+            {
+              "text": "Banding, or closure when other access or a working transplant allows"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Caution with ACE inhibitors and ARBs",
+          "cells": [
+            {
+              "text": "May worsen low vascular resistance"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Joint planning",
+          "cells": [
+            {
+              "text": "Cardiology, nephrology and vascular surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

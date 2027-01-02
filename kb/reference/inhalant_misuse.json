@@ -1,0 +1,239 @@
+{
+  "id": "inhalant_misuse",
+  "name": "Inhalant (volatile solvent) misuse",
+  "hyTerms": [
+    "History and examination",
+    "ECG and heart monitoring",
+    "Blood gas and potassium",
+    "Carboxyhaemoglobin or methaemoglobin",
+    "Liver and kidney tests",
+    "Alcohol or sedative intoxication",
+    "Methanol poisoning",
+    "Psychosis",
+    "Remove from the fumes",
+    "Beta-blocker",
+    "Benzodiazepine",
+    "Correct potassium and acidosis",
+    "Methylene blue",
+    "Long-term help"
+  ],
+  "aliases": [
+    "glue sniffing",
+    "solvent abuse",
+    "huffing",
+    "volatile substance abuse"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Psychiatry",
+  "specialty": "Emergency Medicine / Addiction Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chary M. Volatile solvents. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Breathing in glue, thinner, petrol, aerosol or correction fluid to get high, mostly by teenagers and workers who handle solvents",
+      "The effect is quick and lasts minutes to an hour",
+      "Sudden death can follow from an abnormal heart rhythm",
+      "Rash around the nose and mouth is a clue",
+      "Long-term toluene use damages the brain, nerves and kidneys"
+    ],
+    "pathophysiology": "Solvents pass quickly into the brain, first exciting and then depressing it. They make the heart prone to dangerous fast rhythms, which adrenaline worsens. Breathing in a closed space also cuts oxygen.",
+    "additionalDifferentials": [
+      "Alcohol or sedative intoxication",
+      "Methanol poisoning: Unexplained acidosis",
+      "Psychosis"
+    ],
+    "additionalInvestigations": [
+      "History and examination: Routine drug screens miss solvents",
+      "ECG and heart monitoring: Every intoxicated patient",
+      "Blood gas and potassium: Toluene causes low potassium and acidosis",
+      "Carboxyhaemoglobin or methaemoglobin: Methylene chloride or nitrite use",
+      "Liver and kidney tests: Regular use"
+    ],
+    "redFlags": [
+      "Collapse, palpitations or seizure after sniffing",
+      "Suspected methaemoglobinaemia after nitrite use",
+      "Unexplained acidosis"
+    ],
+    "prognosis": "Most teenagers stop as adults, but relapse is common in regular users, and brain and nerve damage may persist after stopping.",
+    "pitfalls": [
+      "Giving adrenaline-like drugs without need, as they can trigger fatal rhythms",
+      "Trusting a negative drug screen"
+    ],
+    "management": [
+      "Remove from the fumes: First step",
+      "Beta-blocker: For solvent-related ventricular rhythm, with expert help",
+      "Benzodiazepine: For agitation or seizures",
+      "Correct potassium and acidosis: Toluene",
+      "Methylene blue: Severe methaemoglobinaemia",
+      "Long-term help: Family, school and addiction support"
+    ],
+    "references": [
+      "Chary M. Volatile solvents. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/special-subjects/recreational-drugs-and-intoxicants/volatile-solvents"
+    ],
+    "crossLinks": [
+      "acquired_methemoglobinemia",
+      "renal_tubular_acidosis",
+      "cannabis_use_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chary M. Volatile solvents. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/special-subjects/recreational-drugs-and-intoxicants/volatile-solvents"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "inhalant_misuse-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and examination",
+          "cells": [
+            {
+              "text": "Routine drug screens miss solvents"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG and heart monitoring",
+          "cells": [
+            {
+              "text": "Every intoxicated patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood gas and potassium",
+          "cells": [
+            {
+              "text": "Toluene causes low potassium and acidosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carboxyhaemoglobin or methaemoglobin",
+          "cells": [
+            {
+              "text": "Methylene chloride or nitrite use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver and kidney tests",
+          "cells": [
+            {
+              "text": "Regular use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "inhalant_misuse-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Methanol poisoning",
+          "cells": [
+            {
+              "text": "Unexplained acidosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "inhalant_misuse-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove from the fumes",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Beta-blocker",
+          "cells": [
+            {
+              "text": "For solvent-related ventricular rhythm, with expert help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Benzodiazepine",
+          "cells": [
+            {
+              "text": "For agitation or seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct potassium and acidosis",
+          "cells": [
+            {
+              "text": "Toluene"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methylene blue",
+          "cells": [
+            {
+              "text": "Severe methaemoglobinaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term help",
+          "cells": [
+            {
+              "text": "Family, school and addiction support"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

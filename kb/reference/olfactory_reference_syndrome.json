@@ -1,0 +1,209 @@
+{
+  "id": "olfactory_reference_syndrome",
+  "name": "Olfactory reference syndrome",
+  "hyTerms": [
+    "Psychiatric assessment",
+    "Examination",
+    "Suicide risk",
+    "EEG or other tests",
+    "True body odour or bad breath",
+    "Temporal lobe epilepsy",
+    "Migraine aura",
+    "Body dysmorphic disorder",
+    "Obsessive-compulsive disorder",
+    "SSRI or clomipramine",
+    "Add an atypical antipsychotic",
+    "Both together"
+  ],
+  "aliases": [
+    "olfactory reference disorder",
+    "delusion of body odour",
+    "imagined body odour",
+    "jikoshu-kyofu"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Phillips KA, Stein DJ. Olfactory reference disorder. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Belief that one gives off a bad smell that others do not notice",
+      "Repeated sniffing, showering, changing clothes and use of perfume, mouthwash or gum",
+      "Takes people moving away or covering their nose as proof",
+      "Some stop going out at all",
+      "Ask about suicide, since the risk seems high"
+    ],
+    "pathophysiology": "Related to obsessive-compulsive disorder and body dysmorphic disorder. Insight is usually poor.",
+    "additionalDifferentials": [
+      "True body odour or bad breath: Others notice it",
+      "Temporal lobe epilepsy",
+      "Migraine aura",
+      "Body dysmorphic disorder",
+      "Obsessive-compulsive disorder"
+    ],
+    "additionalInvestigations": [
+      "Psychiatric assessment: Worry about smell, repeated actions, and distress or poor function",
+      "Examination: Others notice no smell, or only a slight one",
+      "Suicide risk: Every patient",
+      "EEG or other tests: Only if symptoms suggest temporal lobe seizures or migraine aura"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Housebound",
+      "Asking for surgery or dental extraction to remove a smell"
+    ],
+    "prognosis": "Studies are few, but experience supports the treatment used for body dysmorphic disorder.",
+    "pitfalls": [
+      "Surgical or dental procedures, which do not help",
+      "Missing the suicide risk"
+    ],
+    "management": [
+      "Cognitive behavioural therapy with exposure and response prevention: First-line",
+      "SSRI or clomipramine: First-line, alone or with therapy",
+      "Add an atypical antipsychotic: Not enough response",
+      "Both together: Severe cases"
+    ],
+    "references": [
+      "Phillips KA, Stein DJ. Olfactory reference disorder. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/psychiatric-disorders/obsessive-compulsive-and-related-disorders/olfactory-reference-disorder"
+    ],
+    "crossLinks": [
+      "obsessive_compulsive_disorder",
+      "body_dysmorphic_disorder",
+      "bromhidrosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Phillips KA, Stein DJ. Olfactory reference disorder. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/psychiatric-disorders/obsessive-compulsive-and-related-disorders/olfactory-reference-disorder"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "olfactory_reference_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Psychiatric assessment",
+          "cells": [
+            {
+              "text": "Worry about smell, repeated actions, and distress or poor function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Others notice no smell, or only a slight one"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suicide risk",
+          "cells": [
+            {
+              "text": "Every patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG or other tests",
+          "cells": [
+            {
+              "text": "Only if symptoms suggest temporal lobe seizures or migraine aura"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "olfactory_reference_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "True body odour or bad breath",
+          "cells": [
+            {
+              "text": "Others notice it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "olfactory_reference_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy with exposure and response prevention",
+          "cells": [
+            {
+              "text": "First-line"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI or clomipramine",
+          "cells": [
+            {
+              "text": "First-line, alone or with therapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Add an atypical antipsychotic",
+          "cells": [
+            {
+              "text": "Not enough response"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Both together",
+          "cells": [
+            {
+              "text": "Severe cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

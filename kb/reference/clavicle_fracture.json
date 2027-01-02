@@ -1,0 +1,171 @@
+{
+  "id": "clavicle_fracture",
+  "name": "Clavicle (collarbone) fracture",
+  "hyTerms": [
+    "Examination of the bone and skin",
+    "Front-view radiograph",
+    "CT",
+    "Acromioclavicular joint injury",
+    "Sternoclavicular joint injury",
+    "Shoulder dislocation",
+    "Sling for 4 to 6 weeks",
+    "Urgent orthopaedic review",
+    "Surgery",
+    "Early movement"
+  ],
+  "aliases": [
+    "collarbone fracture",
+    "fractured clavicle"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Trauma",
+  "specialty": "Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Campagne D. Clavicle fractures. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "One of the commonest fractures, above all in children, after a fall on the side of the shoulder",
+      "About 80 percent are in the middle third",
+      "A visible step or lump over the bone often makes the diagnosis",
+      "Most are treated in a sling",
+      "Inner-end fractures come from great force, so look for chest injury"
+    ],
+    "pathophysiology": "Force through the shoulder breaks the bone. Neck muscle pulls the inner piece up.",
+    "additionalDifferentials": [
+      "Acromioclavicular joint injury",
+      "Sternoclavicular joint injury",
+      "Shoulder dislocation"
+    ],
+    "additionalInvestigations": [
+      "Examination of the bone and skin: Often makes the diagnosis",
+      "Front-view radiograph: Add an upward-angled view if needed",
+      "CT: Some inner-end and joint fractures"
+    ],
+    "redFlags": [
+      "Skin stretched tight over the bone",
+      "Inner-end fracture: chest injury may come with it",
+      "Damage to the vessels under the bone (rare)"
+    ],
+    "prognosis": "Most need no operation or reduction. Joint fractures at the outer end can lead to arthritis.",
+    "pitfalls": [
+      "Figure-of-eight bandage, which is less comfortable and no better",
+      "Missing a torn ligament at the outer end"
+    ],
+    "management": [
+      "Sling for 4 to 6 weeks: Most fractures; even angled ones seldom need reduction",
+      "Urgent orthopaedic review: Tented skin, or inner-end fracture with displacement",
+      "Surgery: Outer-end fracture with torn ligaments, and some others",
+      "Early movement: Outer-end joint fractures, to lower the risk of arthritis"
+    ],
+    "references": [
+      "Campagne D. Clavicle fractures. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/injuries-poisoning/fractures/clavicle-fractures"
+    ],
+    "crossLinks": [
+      "acromioclavicular_joint_injury"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Campagne D. Clavicle fractures. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/fractures/clavicle-fractures"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "clavicle_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of the bone and skin",
+          "cells": [
+            {
+              "text": "Often makes the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Front-view radiograph",
+          "cells": [
+            {
+              "text": "Add an upward-angled view if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Some inner-end and joint fractures"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "clavicle_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sling for 4 to 6 weeks",
+          "cells": [
+            {
+              "text": "Most fractures; even angled ones seldom need reduction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent orthopaedic review",
+          "cells": [
+            {
+              "text": "Tented skin, or inner-end fracture with displacement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Outer-end fracture with torn ligaments, and some others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early movement",
+          "cells": [
+            {
+              "text": "Outer-end joint fractures, to lower the risk of arthritis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

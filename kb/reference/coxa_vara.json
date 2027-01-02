@@ -1,0 +1,173 @@
+{
+  "id": "coxa_vara",
+  "name": "Developmental coxa vara",
+  "hyTerms": [
+    "Radiograph of the pelvis",
+    "Hilgenreiner epiphyseal angle",
+    "CT",
+    "Perthes disease",
+    "Slipped capital femoral epiphysis",
+    "Injury or past infection",
+    "Skeletal dysplasia or osteogenesis imperfecta",
+    "Watch with repeat radiographs",
+    "Valgus osteotomy",
+    "Correct leg length and hip muscle tension",
+    "Follow-up after surgery"
+  ],
+  "aliases": [
+    "congenital coxa vara",
+    "infantile coxa vara"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Paediatrics",
+  "specialty": "Paediatric Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Watts E. Developmental coxa vara. Orthobullets, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A rare hip deformity in which the angle between the neck and shaft of the femur is too small",
+      "Shows as a painless limp or waddle from walking age to 6 years",
+      "One in three children has it in both hips",
+      "The leg is short and the hip does not open well",
+      "The growth plate becomes more upright with time, so the deformity can worsen"
+    ],
+    "pathophysiology": "Bone fails to form properly in the lower part of the femoral neck. The neck angle falls and the growth plate becomes more upright.",
+    "additionalDifferentials": [
+      "Perthes disease",
+      "Slipped capital femoral epiphysis",
+      "Injury or past infection",
+      "Skeletal dysplasia or osteogenesis imperfecta"
+    ],
+    "additionalInvestigations": [
+      "Radiograph of the pelvis: Neck-shaft angle under 120 degrees, and a small triangle of bone in the lower neck",
+      "Hilgenreiner epiphyseal angle: Normal is under 25 degrees; guides treatment",
+      "CT: Planning surgery"
+    ],
+    "redFlags": [
+      "Increasing limp or pain",
+      "Angle getting worse on repeat films"
+    ],
+    "prognosis": "Correction can be lost after surgery. The condition is linked with stress fracture and early arthritis of the hip.",
+    "pitfalls": [
+      "Dismissing a painless limp",
+      "Too little correction at surgery"
+    ],
+    "management": [
+      "Watch with repeat radiographs: Selected mild cases",
+      "Valgus osteotomy: Symptoms, large angle or worsening",
+      "Correct leg length and hip muscle tension: Part of the operation",
+      "Follow-up after surgery: Correction can be lost"
+    ],
+    "references": [
+      "Watts E. Developmental coxa vara. Orthobullets, 2021. https://www.orthobullets.com/pediatrics/4041/developmental-coxa-vara"
+    ],
+    "crossLinks": [
+      "perthes_disease",
+      "slipped_capital_femoral_epiphysis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Watts E. Developmental coxa vara. Orthobullets, 2021",
+      "kind": "web",
+      "url": "https://www.orthobullets.com/pediatrics/4041/developmental-coxa-vara"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "coxa_vara-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Radiograph of the pelvis",
+          "cells": [
+            {
+              "text": "Neck-shaft angle under 120 degrees, and a small triangle of bone in the lower neck"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hilgenreiner epiphyseal angle",
+          "cells": [
+            {
+              "text": "Normal is under 25 degrees; guides treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Planning surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "coxa_vara-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch with repeat radiographs",
+          "cells": [
+            {
+              "text": "Selected mild cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Valgus osteotomy",
+          "cells": [
+            {
+              "text": "Symptoms, large angle or worsening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct leg length and hip muscle tension",
+          "cells": [
+            {
+              "text": "Part of the operation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up after surgery",
+          "cells": [
+            {
+              "text": "Correction can be lost"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

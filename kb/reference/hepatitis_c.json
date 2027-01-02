@@ -1,0 +1,176 @@
+{
+  "id": "hepatitis_c",
+  "name": "Hepatitis C",
+  "hyTerms": [
+    "Hepatitis C antibody",
+    "Hepatitis C RNA",
+    "Non-invasive fibrosis test or biopsy",
+    "Chronic hepatitis B",
+    "Fatty liver disease",
+    "Alcohol-related liver disease",
+    "Autoimmune hepatitis",
+    "Direct-acting antiviral tablets",
+    "Check for cirrhosis first",
+    "Avoid alcohol and keep a healthy weight",
+    "Prevent spread"
+  ],
+  "aliases": [
+    "HCV infection",
+    "chronic hepatitis C",
+    "hep C"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "Hepatology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "WHO. Hepatitis C fact sheet, 28 July 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blood-borne virus that becomes chronic in about 70 percent of people and is now curable in over 95 percent",
+      "Most people have no symptoms until the liver is damaged",
+      "Spread mainly by unsafe injections, unscreened blood and shared needles",
+      "A positive antibody test means past or present infection; an RNA test shows who needs treatment",
+      "Cirrhosis develops in 15 to 30 percent within 20 years"
+    ],
+    "pathophysiology": "The virus infects liver cells and causes slow inflammation and scarring, which can lead to cirrhosis and liver cancer. About 30 percent clear it without treatment within 6 months.",
+    "additionalDifferentials": [
+      "Chronic hepatitis B",
+      "Fatty liver disease",
+      "Alcohol-related liver disease",
+      "Autoimmune hepatitis"
+    ],
+    "additionalInvestigations": [
+      "Hepatitis C antibody: First test; stays positive after cure",
+      "Hepatitis C RNA: Confirms current infection",
+      "Non-invasive fibrosis test or biopsy: Shows scarring and guides treatment"
+    ],
+    "redFlags": [
+      "Signs of cirrhosis or liver failure",
+      "Suspected liver cancer"
+    ],
+    "prognosis": "Cure is likely with a short oral course. Untreated disease can lead to cirrhosis, liver failure and liver cancer.",
+    "pitfalls": [
+      "Diagnosing current infection from the antibody test alone",
+      "Waiting for symptoms or abnormal liver tests before treating"
+    ],
+    "management": [
+      "Direct-acting antiviral tablets: For everyone with chronic infection from age 3; usually 12 to 24 weeks",
+      "Check for cirrhosis first: It changes the length of treatment",
+      "Avoid alcohol and keep a healthy weight: Protects the liver",
+      "Prevent spread: Safe injections, no shared needles, screened blood; there is no vaccine"
+    ],
+    "references": [
+      "WHO. Hepatitis C fact sheet, 28 July 2026. https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
+    ],
+    "crossLinks": [
+      "chronic_hepatitis",
+      "hepatitis_b",
+      "hepatitis_cirrhosis_and_liver_failure",
+      "hepatocellular_carcinoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "WHO. Hepatitis C fact sheet, 28 July 2026",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hepatitis_c-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hepatitis C antibody",
+          "cells": [
+            {
+              "text": "First test; stays positive after cure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hepatitis C RNA",
+          "cells": [
+            {
+              "text": "Confirms current infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Non-invasive fibrosis test or biopsy",
+          "cells": [
+            {
+              "text": "Shows scarring and guides treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_c-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Direct-acting antiviral tablets",
+          "cells": [
+            {
+              "text": "For everyone with chronic infection from age 3; usually 12 to 24 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for cirrhosis first",
+          "cells": [
+            {
+              "text": "It changes the length of treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid alcohol and keep a healthy weight",
+          "cells": [
+            {
+              "text": "Protects the liver"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevent spread",
+          "cells": [
+            {
+              "text": "Safe injections, no shared needles, screened blood; there is no vaccine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

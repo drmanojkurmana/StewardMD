@@ -1,0 +1,245 @@
+{
+  "id": "dercum_disease",
+  "name": "Dercum disease (adiposis dolorosa)",
+  "hyTerms": [
+    "Examination of painful areas",
+    "Blood tests",
+    "Fibromyalgia",
+    "Lipoedema",
+    "Multiple symmetric lipomatosis",
+    "Familial multiple lipomatosis",
+    "Panniculitis",
+    "Pain team with several disciplines",
+    "Simple pain relief or nerve pain medicine",
+    "Lidocaine",
+    "Liposuction",
+    "Removal of a very painful lipoma",
+    "Support for weight, sleep and mood"
+  ],
+  "aliases": [
+    "adiposis dolorosa",
+    "painful fat syndrome",
+    "painful lipomas"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Metabolic",
+  "specialty": "General Medicine / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hansson E, Svensson H, Brorson H. Review of Dercum's disease. Orphanet Journal of Rare Diseases, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Long-lasting pain in fatty tissue, with or without lipomas, in a person who is overweight",
+      "Mostly women aged 35 to 50",
+      "Pain lasts over 3 months",
+      "Tiredness, easy bruising, poor sleep and low mood are common",
+      "There is no test for it"
+    ],
+    "pathophysiology": "The cause is unknown. Nerve, fat tissue and inflammatory theories exist but none is proven. Most cases are not inherited.",
+    "additionalDifferentials": [
+      "Fibromyalgia: Widespread pain without lipomas",
+      "Lipoedema: Even fat of both legs, painful to press",
+      "Multiple symmetric lipomatosis: Painless, mostly men, linked with alcohol",
+      "Familial multiple lipomatosis: Painless lipomas in the family",
+      "Panniculitis: Inflamed tender nodules"
+    ],
+    "additionalInvestigations": [
+      "Examination of painful areas: Diffuse painful fat or tender lipomas",
+      "Blood tests: Normal; done to exclude thyroid, Cushing and inflammatory disease"
+    ],
+    "redFlags": [
+      "Severe low mood",
+      "Breathlessness or fast heartbeat",
+      "A lump that behaves differently from the others"
+    ],
+    "prognosis": "Long-lasting. Pain stayed about the same over five years in one follow-up.",
+    "pitfalls": [
+      "Dismissing the pain as due to weight alone",
+      "Promising a cure"
+    ],
+    "management": [
+      "Pain team with several disciplines: Best overall approach",
+      "Simple pain relief or nerve pain medicine: Mixed results",
+      "Lidocaine: Patch or infusion, helped some",
+      "Liposuction: Best supported operation; relief may fade",
+      "Removal of a very painful lipoma: Pain may return",
+      "Support for weight, sleep and mood: Alongside"
+    ],
+    "references": [
+      "Hansson E, Svensson H, Brorson H. Review of Dercum's disease. Orphanet Journal of Rare Diseases, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3444313/"
+    ],
+    "crossLinks": [
+      "fibromyalgia",
+      "lipoedema",
+      "lipoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hansson E, Svensson H, Brorson H. Review of Dercum's disease. Orphanet Journal of Rare Diseases, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3444313/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dercum_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of painful areas",
+          "cells": [
+            {
+              "text": "Diffuse painful fat or tender lipomas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "Normal; done to exclude thyroid, Cushing and inflammatory disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dercum_disease-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Fibromyalgia",
+          "cells": [
+            {
+              "text": "Widespread pain without lipomas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lipoedema",
+          "cells": [
+            {
+              "text": "Even fat of both legs, painful to press"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multiple symmetric lipomatosis",
+          "cells": [
+            {
+              "text": "Painless, mostly men, linked with alcohol"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Familial multiple lipomatosis",
+          "cells": [
+            {
+              "text": "Painless lipomas in the family"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Panniculitis",
+          "cells": [
+            {
+              "text": "Inflamed tender nodules"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dercum_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pain team with several disciplines",
+          "cells": [
+            {
+              "text": "Best overall approach"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Simple pain relief or nerve pain medicine",
+          "cells": [
+            {
+              "text": "Mixed results"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lidocaine",
+          "cells": [
+            {
+              "text": "Patch or infusion, helped some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liposuction",
+          "cells": [
+            {
+              "text": "Best supported operation; relief may fade"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal of a very painful lipoma",
+          "cells": [
+            {
+              "text": "Pain may return"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support for weight, sleep and mood",
+          "cells": [
+            {
+              "text": "Alongside"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

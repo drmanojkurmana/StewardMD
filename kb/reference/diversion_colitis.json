@@ -1,0 +1,202 @@
+{
+  "id": "diversion_colitis",
+  "name": "Diversion colitis",
+  "hyTerms": [
+    "Endoscopy of the unused bowel",
+    "Biopsy",
+    "Stool or swab test for Clostridioides difficile",
+    "Ulcerative colitis",
+    "Crohn disease",
+    "Clostridioides difficile",
+    "No treatment",
+    "Close the stoma and rejoin the bowel",
+    "Short-chain fatty acid enemas",
+    "Mesalazine or steroid enemas",
+    "Surgery to remove the segment"
+  ],
+  "aliases": [
+    "colitis after colostomy",
+    "defunctioned bowel colitis",
+    "disuse colitis"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tominaga K, et al. Diversion colitis and pouchitis: a mini-review. World Journal of Gastroenterology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inflammation of bowel that stool no longer passes through after a colostomy or ileostomy",
+      "Seen on endoscopy in most such patients, but only about 30 percent have symptoms",
+      "Mucus or blood from the back passage, a feeling of needing to go, and lower belly pain",
+      "Starts from 1 month to 3 years after surgery",
+      "Joining the bowel again cures it"
+    ],
+    "pathophysiology": "The cause is unclear. Lack of short-chain fatty acids such as butyrate, which the lining feeds on, and changed gut bacteria are likely reasons.",
+    "additionalDifferentials": [
+      "Ulcerative colitis: May also develop later in the unused bowel",
+      "Crohn disease",
+      "Clostridioides difficile"
+    ],
+    "additionalInvestigations": [
+      "Endoscopy of the unused bowel: Red, fragile lining with small bleeding spots, sometimes ulcers",
+      "Biopsy: Inflammation with many lymphoid follicles",
+      "Stool or swab test for Clostridioides difficile: Reported in one case"
+    ],
+    "redFlags": [
+      "Heavy bleeding",
+      "Fever or sepsis"
+    ],
+    "prognosis": "Most improve after the stoma is closed. Some have lasting inflammation.",
+    "pitfalls": [
+      "Calling it new inflammatory bowel disease without knowing the surgical history"
+    ],
+    "management": [
+      "No treatment: No symptoms",
+      "Close the stoma and rejoin the bowel: The only cure, if possible",
+      "Short-chain fatty acid enemas: Symptoms; evidence is mixed",
+      "Mesalazine or steroid enemas: Alternatives",
+      "Surgery to remove the segment: Severe bleeding or sepsis"
+    ],
+    "references": [
+      "Tominaga K, et al. Diversion colitis and pouchitis: a mini-review. World Journal of Gastroenterology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5922993"
+    ],
+    "crossLinks": [
+      "inflammatory_bowel_disease",
+      "C_DIFF"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tominaga K, et al. Diversion colitis and pouchitis: a mini-review. World Journal of Gastroenterology, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5922993"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diversion_colitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopy of the unused bowel",
+          "cells": [
+            {
+              "text": "Red, fragile lining with small bleeding spots, sometimes ulcers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Inflammation with many lymphoid follicles"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool or swab test for Clostridioides difficile",
+          "cells": [
+            {
+              "text": "Reported in one case"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diversion_colitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ulcerative colitis",
+          "cells": [
+            {
+              "text": "May also develop later in the unused bowel"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diversion_colitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "No symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Close the stoma and rejoin the bowel",
+          "cells": [
+            {
+              "text": "The only cure, if possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short-chain fatty acid enemas",
+          "cells": [
+            {
+              "text": "Symptoms; evidence is mixed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mesalazine or steroid enemas",
+          "cells": [
+            {
+              "text": "Alternatives"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery to remove the segment",
+          "cells": [
+            {
+              "text": "Severe bleeding or sepsis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

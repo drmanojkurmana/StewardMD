@@ -1,0 +1,189 @@
+{
+  "id": "burnout",
+  "name": "Burnout (work-related exhaustion)",
+  "hyTerms": [
+    "Interview about work, sleep and mood",
+    "Screen for depression, anxiety and adjustment disorder",
+    "Major depression",
+    "Anxiety or adjustment disorder",
+    "Cognitive behavioural therapy",
+    "Reduce workload and set clear goals and breaks",
+    "Mindfulness and sleep care",
+    "Treat depression or anxiety",
+    "Fair, flexible work practices"
+  ],
+  "aliases": [
+    "occupational burnout",
+    "burn-out",
+    "doctor burnout"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Occupational Health",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Khammissa RAG, et al. Burnout phenomenon: neurophysiological factors, clinical features, and aspects of management. Journal of International Medical Research, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Exhaustion, cynicism about work and a sense of doing badly, after long work stress",
+      "WHO lists it as a work-related phenomenon, not a disease",
+      "Comes on slowly, with poor sleep, irritability and poor concentration",
+      "Overlaps with depression, which must be looked for",
+      "Time off helps, but symptoms return unless the work changes"
+    ],
+    "pathophysiology": "Long, unresolved stress at work wears down energy and sleep. Personality and home pressures add to it.",
+    "additionalDifferentials": [
+      "Major depression: Overlaps, and burnout can lead to it",
+      "Anxiety or adjustment disorder"
+    ],
+    "additionalInvestigations": [
+      "Interview about work, sleep and mood: No agreed diagnostic test",
+      "Screen for depression, anxiety and adjustment disorder: They overlap and need treatment"
+    ],
+    "redFlags": [
+      "Unable to work",
+      "Signs of major depression"
+    ],
+    "prognosis": "The natural course is not well known. It can lead to depression and is linked with heart disease and diabetes.",
+    "pitfalls": [
+      "Missing depression",
+      "Treating the person and leaving the workplace unchanged"
+    ],
+    "management": [
+      "Cognitive behavioural therapy: Helps return to work",
+      "Reduce workload and set clear goals and breaks: With the employer",
+      "Mindfulness and sleep care: Support",
+      "Treat depression or anxiety: If present",
+      "Fair, flexible work practices: Prevention"
+    ],
+    "references": [
+      "Khammissa RAG, et al. Burnout phenomenon: neurophysiological factors, clinical features, and aspects of management. Journal of International Medical Research, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9478693"
+    ],
+    "crossLinks": [
+      "trauma_stressor_disorders"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Khammissa RAG, et al. Burnout phenomenon: neurophysiological factors, clinical features, and aspects of management. Journal of International Medical Research, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9478693"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "burnout-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Interview about work, sleep and mood",
+          "cells": [
+            {
+              "text": "No agreed diagnostic test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, anxiety and adjustment disorder",
+          "cells": [
+            {
+              "text": "They overlap and need treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "burnout-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Major depression",
+          "cells": [
+            {
+              "text": "Overlaps, and burnout can lead to it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "burnout-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Helps return to work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reduce workload and set clear goals and breaks",
+          "cells": [
+            {
+              "text": "With the employer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mindfulness and sleep care",
+          "cells": [
+            {
+              "text": "Support"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat depression or anxiety",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fair, flexible work practices",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

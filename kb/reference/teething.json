@@ -1,0 +1,186 @@
+{
+  "id": "teething",
+  "name": "Teething",
+  "hyTerms": [
+    "Look in the mouth",
+    "Temperature",
+    "Full examination if ill",
+    "Infection",
+    "Cold, firm teething ring or teething biscuit",
+    "Rub the gum with a clean finger",
+    "Paracetamol or ibuprofen for infants",
+    "Avoid benzocaine gels and teething necklaces"
+  ],
+  "aliases": [
+    "tooth eruption in infants",
+    "teething pain"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Dental",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Consolini DM. Teething. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Normal tooth eruption: the first tooth usually comes at 5 to 10 months, and all 20 by about two and a half years",
+      "Drooling, sore red gums, chewing and fussiness are typical",
+      "Teething does not cause fever of 38 C or more",
+      "An ill or feverish baby needs a check for infection",
+      "Numbing gels are not advised"
+    ],
+    "pathophysiology": "The tooth pushes through the gum and causes mild local soreness.",
+    "additionalDifferentials": [
+      "Infection: Fever or marked fussiness"
+    ],
+    "additionalInvestigations": [
+      "Look in the mouth: Swollen gum over a coming tooth",
+      "Temperature: Should be under 38 C",
+      "Full examination if ill: Look for infection"
+    ],
+    "redFlags": [
+      "Fever, poor feeding or drowsiness",
+      "Blue or grey colour after a numbing gel: methaemoglobinaemia"
+    ],
+    "prognosis": "Short-lived soreness that settles by itself.",
+    "pitfalls": [
+      "Blaming fever or illness on teething",
+      "Teething devices worn round the neck"
+    ],
+    "management": [
+      "Cold, firm teething ring or teething biscuit: To chew on",
+      "Rub the gum with a clean finger: Simple and safe",
+      "Paracetamol or ibuprofen for infants: By weight, for short-term pain",
+      "Avoid benzocaine gels and teething necklaces: Unsafe"
+    ],
+    "references": [
+      "Consolini DM. Teething. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/pediatrics/care-of-newborns-and-infants/teething"
+    ],
+    "crossLinks": [
+      "acquired_methemoglobinemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Consolini DM. Teething. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/pediatrics/care-of-newborns-and-infants/teething"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "teething-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look in the mouth",
+          "cells": [
+            {
+              "text": "Swollen gum over a coming tooth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Temperature",
+          "cells": [
+            {
+              "text": "Should be under 38 C"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full examination if ill",
+          "cells": [
+            {
+              "text": "Look for infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "teething-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Infection",
+          "cells": [
+            {
+              "text": "Fever or marked fussiness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "teething-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cold, firm teething ring or teething biscuit",
+          "cells": [
+            {
+              "text": "To chew on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rub the gum with a clean finger",
+          "cells": [
+            {
+              "text": "Simple and safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Paracetamol or ibuprofen for infants",
+          "cells": [
+            {
+              "text": "By weight, for short-term pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid benzocaine gels and teething necklaces",
+          "cells": [
+            {
+              "text": "Unsafe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

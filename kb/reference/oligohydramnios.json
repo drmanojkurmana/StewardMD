@@ -1,0 +1,258 @@
+{
+  "id": "oligohydramnios",
+  "name": "Oligohydramnios",
+  "hyTerms": [
+    "Ultrasound of fluid volume",
+    "Check for ruptured membranes",
+    "Detailed anomaly scan",
+    "Fetal monitoring",
+    "Blood pressure check",
+    "Ruptured membranes",
+    "Fetal growth restriction",
+    "Fetal renal agenesis or urethral valves",
+    "Post-term pregnancy",
+    "Treat the cause",
+    "Maternal hydration and repeat scan",
+    "Steroids for lung maturity",
+    "Delivery",
+    "Specialist fetal medicine review"
+  ],
+  "aliases": [
+    "low amniotic fluid",
+    "reduced liquor",
+    "low liquor volume"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Whittington JR et al. Historical assessment, practical management, and future recommendations for abnormal amniotic fluid volumes. Journal of Clinical Medicine, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Too little amniotic fluid: deepest pocket below 2 cm, or amniotic fluid index of 5 cm or less",
+      "The deepest single pocket is the preferred measure",
+      "First ask about leaking fluid and rule out ruptured membranes",
+      "Often goes with growth restriction and high blood pressure in pregnancy",
+      "Causes include absent fetal kidneys and urethral valves, so check the fetal anatomy"
+    ],
+    "pathophysiology": "From mid pregnancy amniotic fluid is mostly fetal urine. It falls with membrane rupture, poor placental flow, absent or diseased fetal kidneys, urinary blockage, pregnancy past term, and NSAIDs, ACE inhibitors or ARBs.",
+    "additionalDifferentials": [
+      "Ruptured membranes",
+      "Fetal growth restriction",
+      "Fetal renal agenesis or urethral valves: Abnormal kidneys or bladder on scan",
+      "Post-term pregnancy: Fluid falls about 8 percent a week"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound of fluid volume: Deepest vertical pocket or fluid index",
+      "Check for ruptured membranes: At diagnosis",
+      "Detailed anomaly scan: Kidneys, bladder and growth",
+      "Fetal monitoring: From diagnosis if delivery would be considered",
+      "Blood pressure check: Hypertensive disorders of pregnancy"
+    ],
+    "redFlags": [
+      "Reduced fetal movement",
+      "Abnormal fetal monitoring",
+      "Severe loss of fluid before 24 weeks"
+    ],
+    "prognosis": "Most term babies do well. Pooled studies link it to more caesarean births for fetal distress, neonatal unit admission and meconium aspiration, but findings conflict. Loss of fluid before 24 weeks from ruptured membranes or absent kidneys has a very poor outlook because the lungs do not develop.",
+    "pitfalls": [
+      "Relying on a borderline amniotic fluid index alone",
+      "Missing ruptured membranes",
+      "Continuing an ACE inhibitor or NSAID"
+    ],
+    "management": [
+      "Treat the cause: Stop NSAIDs, ACE inhibitors and ARBs; manage pre-eclampsia or ruptured membranes",
+      "Maternal hydration and repeat scan: One option in preterm cases; practice varies",
+      "Fetal monitoring: From diagnosis once delivery would be considered",
+      "Steroids for lung maturity: Considered before 34 weeks",
+      "Delivery: Guidelines from the United States advise 36 to 37 completed weeks for isolated cases, or at diagnosis if later",
+      "Specialist fetal medicine review: Early or severe cases; shunting may help selected urinary blockage"
+    ],
+    "references": [
+      "Whittington JR et al. Historical assessment, practical management, and future recommendations for abnormal amniotic fluid volumes. Journal of Clinical Medicine, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11355879/",
+      "Doiron T et al. Amniotic fluid volume in fetal health and disease. Global Library of Women's Medicine, 2023. https://www.glowm.com/article/heading/vol-18ultrasound-in-obstetricsamniotic-fluid-volume-in-fetal-health-and-disease/id/419193"
+    ],
+    "crossLinks": [
+      "intrauterine_growth_restriction",
+      "preeclampsia",
+      "preterm_prom_postterm_steroids_induction",
+      "renal_agenesis",
+      "posterior_urethral_valves"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Whittington JR et al. Historical assessment, practical management, and future recommendations for abnormal amniotic fluid volumes. Journal of Clinical Medicine, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355879/"
+    },
+    {
+      "id": "c2",
+      "label": "Doiron T et al. Amniotic fluid volume in fetal health and disease. Global Library of Women's Medicine, 2023",
+      "kind": "web",
+      "url": "https://www.glowm.com/article/heading/vol-18ultrasound-in-obstetricsamniotic-fluid-volume-in-fetal-health-and-disease/id/419193"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oligohydramnios-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound of fluid volume",
+          "cells": [
+            {
+              "text": "Deepest vertical pocket or fluid index"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for ruptured membranes",
+          "cells": [
+            {
+              "text": "At diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Detailed anomaly scan",
+          "cells": [
+            {
+              "text": "Kidneys, bladder and growth"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Fetal monitoring",
+          "cells": [
+            {
+              "text": "From diagnosis if delivery would be considered"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure check",
+          "cells": [
+            {
+              "text": "Hypertensive disorders of pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oligohydramnios-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Fetal renal agenesis or urethral valves",
+          "cells": [
+            {
+              "text": "Abnormal kidneys or bladder on scan"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Post-term pregnancy",
+          "cells": [
+            {
+              "text": "Fluid falls about 8 percent a week"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "oligohydramnios-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Stop NSAIDs, ACE inhibitors and ARBs; manage pre-eclampsia or ruptured membranes"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Maternal hydration and repeat scan",
+          "cells": [
+            {
+              "text": "One option in preterm cases; practice varies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal monitoring",
+          "cells": [
+            {
+              "text": "From diagnosis once delivery would be considered"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroids for lung maturity",
+          "cells": [
+            {
+              "text": "Considered before 34 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Delivery",
+          "cells": [
+            {
+              "text": "Guidelines from the United States advise 36 to 37 completed weeks for isolated cases, or at diagnosis if later"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist fetal medicine review",
+          "cells": [
+            {
+              "text": "Early or severe cases; shunting may help selected urinary blockage"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

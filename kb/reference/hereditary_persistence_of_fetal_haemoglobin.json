@@ -1,0 +1,205 @@
+{
+  "id": "hereditary_persistence_of_fetal_haemoglobin",
+  "name": "Hereditary persistence of fetal haemoglobin",
+  "hyTerms": [
+    "Haemoglobin analysis",
+    "Blood count",
+    "Gene test",
+    "Family study",
+    "Delta-beta thalassaemia",
+    "Sickle cell with beta thalassaemia",
+    "Explain that it is harmless",
+    "Genetic advice",
+    "Follow up with a haematologist"
+  ],
+  "aliases": [
+    "HPFH",
+    "high HbF in an adult",
+    "persistent fetal hemoglobin"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Steinberg MH. Fetal hemoglobin in sickle hemoglobinopathies: high HbF genotypes and phenotypes. Journal of Clinical Medicine, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "High fetal haemoglobin in a healthy adult",
+      "By itself it is a benign condition",
+      "It protects people who also have sickle cell disease, who then have mild or no symptoms",
+      "Found by chance on a haemoglobin test",
+      "Family and gene tests matter mainly when planning children"
+    ],
+    "pathophysiology": "A missing stretch of DNA or a small change near the gamma-globin gene keeps fetal haemoglobin switched on after birth.",
+    "additionalDifferentials": [
+      "Delta-beta thalassaemia: Lower haemoglobin, and HbF in only some red cells",
+      "Sickle cell with beta thalassaemia: High HbA2"
+    ],
+    "additionalInvestigations": [
+      "Haemoglobin analysis: HbF from under 10 to about 40 percent",
+      "Blood count: Normal, or slightly small red cells",
+      "Gene test: Separates it from delta-beta thalassaemia and guides family advice",
+      "Family study: Helps to work out the type"
+    ],
+    "redFlags": [
+      "Anaemia: look for thalassaemia",
+      "Partner who carries sickle or beta thalassaemia"
+    ],
+    "prognosis": "Benign by itself. With sickle haemoglobin most do well, though painful crises and bone damage have been reported.",
+    "pitfalls": [
+      "Calling it thalassaemia",
+      "No family advice before pregnancy"
+    ],
+    "management": [
+      "Explain that it is harmless: Everyone",
+      "Genetic advice: Planning children",
+      "Follow up with a haematologist: Together with sickle haemoglobin"
+    ],
+    "references": [
+      "Steinberg MH. Fetal hemoglobin in sickle hemoglobinopathies: high HbF genotypes and phenotypes. Journal of Clinical Medicine, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7700170",
+      "Venkatesan V, et al. Manipulation of developmental gamma-globin gene expression: an approach for healing hemoglobinopathies. Molecular and Cellular Biology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7849396"
+    ],
+    "crossLinks": [
+      "sickle_cell_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Steinberg MH. Fetal hemoglobin in sickle hemoglobinopathies: high HbF genotypes and phenotypes. Journal of Clinical Medicine, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700170"
+    },
+    {
+      "id": "c2",
+      "label": "Venkatesan V, et al. Manipulation of developmental gamma-globin gene expression: an approach for healing hemoglobinopathies. Molecular and Cellular Biology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7849396"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hereditary_persistence_of_fetal_haemoglobin-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Haemoglobin analysis",
+          "cells": [
+            {
+              "text": "HbF from under 10 to about 40 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Normal, or slightly small red cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gene test",
+          "cells": [
+            {
+              "text": "Separates it from delta-beta thalassaemia and guides family advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family study",
+          "cells": [
+            {
+              "text": "Helps to work out the type"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hereditary_persistence_of_fetal_haemoglobin-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Delta-beta thalassaemia",
+          "cells": [
+            {
+              "text": "Lower haemoglobin, and HbF in only some red cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sickle cell with beta thalassaemia",
+          "cells": [
+            {
+              "text": "High HbA2"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hereditary_persistence_of_fetal_haemoglobin-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain that it is harmless",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic advice",
+          "cells": [
+            {
+              "text": "Planning children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow up with a haematologist",
+          "cells": [
+            {
+              "text": "Together with sickle haemoglobin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

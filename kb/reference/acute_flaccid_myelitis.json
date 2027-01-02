@@ -1,0 +1,199 @@
+{
+  "id": "acute_flaccid_myelitis",
+  "name": "Acute flaccid myelitis",
+  "hyTerms": [
+    "MRI of spine and brain",
+    "Specimens for virus testing",
+    "Breathing tests and oxygen",
+    "Neurology and infection advice",
+    "Poliomyelitis",
+    "Guillain-Barre syndrome",
+    "Transverse myelitis",
+    "Cord compression or spinal stroke",
+    "Joint or limb injury",
+    "Hospital admission and breathing support",
+    "Specialist-led treatment",
+    "Report the case"
+  ],
+  "aliases": [
+    "AFM",
+    "polio-like illness",
+    "enterovirus D68 myelitis"
+  ],
+  "class": "infective",
+  "system": "Neurology / Paediatrics",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Centers for Disease Control and Prevention. Clinical overview of acute flaccid myelitis, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden floppy weakness of one or more limbs, mostly in children, often 1 to 2 weeks after a feverish cold or stomach illness",
+      "Weakness develops in hours to days, is worse near the trunk, and reflexes are lost",
+      "Enteroviruses D68 and A71 are the best-known causes; it looks like polio",
+      "Breathing can fail quickly, so admit every suspected case",
+      "Feeling is often normal"
+    ],
+    "pathophysiology": "A virus injures the grey matter of the spinal cord, where the motor nerve cells lie. Cranial nerves can be affected too.",
+    "additionalDifferentials": [
+      "Poliomyelitis: Looks the same",
+      "Guillain-Barre syndrome",
+      "Transverse myelitis",
+      "Cord compression or spinal stroke",
+      "Joint or limb injury"
+    ],
+    "additionalInvestigations": [
+      "MRI of spine and brain: Grey matter change in the cord",
+      "Specimens for virus testing: Agree with neurology, infection and public health teams",
+      "Breathing tests and oxygen: Repeat often",
+      "Neurology and infection advice: At the start"
+    ],
+    "redFlags": [
+      "Weak cough, weak cry or trouble swallowing",
+      "Fast breathing or exhaustion",
+      "Unstable pulse, blood pressure or temperature"
+    ],
+    "prognosis": "Some children are left with permanent paralysis.",
+    "pitfalls": [
+      "Overlooking it when it looks like a limb injury or joint inflammation",
+      "Sending the child home, as breathing can fail fast",
+      "Not telling the health department"
+    ],
+    "management": [
+      "Hospital admission and breathing support: Ventilation if needed",
+      "Specialist-led treatment: Agreed with neurology and infection teams",
+      "Report the case: To the health department"
+    ],
+    "references": [
+      "Centers for Disease Control and Prevention. Clinical overview of acute flaccid myelitis, 2024. https://www.cdc.gov/acute-flaccid-myelitis/hcp/clinical-overview/index.html"
+    ],
+    "crossLinks": [
+      "picornaviruses_polio_hepatitisA_norovirus",
+      "gbs",
+      "transverse_myelitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Centers for Disease Control and Prevention. Clinical overview of acute flaccid myelitis, 2024",
+      "kind": "web",
+      "url": "https://www.cdc.gov/acute-flaccid-myelitis/hcp/clinical-overview/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_flaccid_myelitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of spine and brain",
+          "cells": [
+            {
+              "text": "Grey matter change in the cord"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specimens for virus testing",
+          "cells": [
+            {
+              "text": "Agree with neurology, infection and public health teams"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing tests and oxygen",
+          "cells": [
+            {
+              "text": "Repeat often"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurology and infection advice",
+          "cells": [
+            {
+              "text": "At the start"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_flaccid_myelitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Poliomyelitis",
+          "cells": [
+            {
+              "text": "Looks the same"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_flaccid_myelitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hospital admission and breathing support",
+          "cells": [
+            {
+              "text": "Ventilation if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist-led treatment",
+          "cells": [
+            {
+              "text": "Agreed with neurology and infection teams"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Report the case",
+          "cells": [
+            {
+              "text": "To the health department"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "low_milk_supply",
+  "name": "Low milk supply (lactation insufficiency)",
+  "hyTerms": [
+    "Weigh the baby and count wet and dirty nappies",
+    "Watch a whole feed",
+    "Check the baby",
+    "Ask about the mother's health",
+    "Thyroid function",
+    "Worry about supply with a thriving baby",
+    "Illness in the baby",
+    "Feed often, day and night, from both breasts",
+    "Help with position and attachment",
+    "Express milk regularly",
+    "Avoid needless formula and timed feeds",
+    "Medical and specialist breastfeeding review",
+    "Support the mother's mood"
+  ],
+  "aliases": [
+    "lactation failure",
+    "insufficient milk",
+    "not enough breast milk",
+    "lactation insufficiency",
+    "hypogalactia"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Paediatrics",
+  "specialty": "Obstetrics & Gynaecology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jin X, et al. Causes of low milk supply. Advances in Nutrition, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Real low supply affects about 5 to 15 percent of mothers; worry about supply is one of the commonest reasons for stopping",
+      "Too few feeds or poor milk removal lowers the supply",
+      "The baby's weight and wet and dirty nappies show whether milk is enough",
+      "Breast size or shape does not predict supply",
+      "Many parents feel judged, so be kind and practical"
+    ],
+    "pathophysiology": "Milk is made in answer to milk removal. Short, few or poor feeds lower it. Less often the breast tissue or hormones are the cause.",
+    "additionalDifferentials": [
+      "Worry about supply with a thriving baby: Good weight gain",
+      "Illness in the baby"
+    ],
+    "additionalInvestigations": [
+      "Weigh the baby and count wet and dirty nappies: Best guide to intake",
+      "Watch a whole feed: Attachment and swallowing",
+      "Check the baby: Prematurity, weak suck, tongue-tie or cleft palate",
+      "Ask about the mother's health: Diabetes, polycystic ovary syndrome, obesity, breast surgery, smoking",
+      "Thyroid function: If symptoms suggest it"
+    ],
+    "redFlags": [
+      "Weight not rising steadily after the first 2 weeks",
+      "Fewer than 6 wet nappies a day from day 5",
+      "Low mood in the mother"
+    ],
+    "prognosis": "Depends on the cause. Frequent, effective feeding helps most; a true shortage of breast tissue may not correct.",
+    "pitfalls": [
+      "Early formula top-ups, which space out feeds",
+      "Telling a mother that it is always her technique"
+    ],
+    "management": [
+      "Feed often, day and night, from both breasts: First step",
+      "Help with position and attachment: From a trained person",
+      "Express milk regularly: When apart from the baby",
+      "Avoid needless formula and timed feeds: Less removal means less milk",
+      "Medical and specialist breastfeeding review: Poor weight gain or still worried",
+      "Support the mother's mood: Everyone"
+    ],
+    "references": [
+      "Jin X, et al. Causes of low milk supply. Advances in Nutrition, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10831895/",
+      "NHS. Breastfeeding challenges: milk supply, 2023. https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/breastfeeding-challenges/milk-supply/",
+      "Shere H, et al. Chronic lactation insufficiency is a public health issue. Breastfeeding Medicine, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8713446"
+    ],
+    "crossLinks": [
+      "polycystic_ovary_syndrome",
+      "hypothyroidism"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jin X, et al. Causes of low milk supply. Advances in Nutrition, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10831895/"
+    },
+    {
+      "id": "c2",
+      "label": "NHS. Breastfeeding challenges: milk supply, 2023",
+      "kind": "web",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/breastfeeding-challenges/milk-supply/"
+    },
+    {
+      "id": "c3",
+      "label": "Shere H, et al. Chronic lactation insufficiency is a public health issue. Breastfeeding Medicine, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8713446"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "low_milk_supply-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Weigh the baby and count wet and dirty nappies",
+          "cells": [
+            {
+              "text": "Best guide to intake"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Watch a whole feed",
+          "cells": [
+            {
+              "text": "Attachment and swallowing"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Check the baby",
+          "cells": [
+            {
+              "text": "Prematurity, weak suck, tongue-tie or cleft palate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about the mother's health",
+          "cells": [
+            {
+              "text": "Diabetes, polycystic ovary syndrome, obesity, breast surgery, smoking"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function",
+          "cells": [
+            {
+              "text": "If symptoms suggest it"
+            }
+          ],
+          "cite": "c3"
+        }
+      ]
+    },
+    {
+      "id": "low_milk_supply-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Worry about supply with a thriving baby",
+          "cells": [
+            {
+              "text": "Good weight gain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "low_milk_supply-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Feed often, day and night, from both breasts",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Help with position and attachment",
+          "cells": [
+            {
+              "text": "From a trained person"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Express milk regularly",
+          "cells": [
+            {
+              "text": "When apart from the baby"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Avoid needless formula and timed feeds",
+          "cells": [
+            {
+              "text": "Less removal means less milk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medical and specialist breastfeeding review",
+          "cells": [
+            {
+              "text": "Poor weight gain or still worried"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Support the mother's mood",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c3"
+        }
+      ]
+    }
+  ]
+}

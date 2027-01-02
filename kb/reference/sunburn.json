@@ -1,0 +1,234 @@
+{
+  "id": "sunburn",
+  "name": "Sunburn",
+  "hyTerms": [
+    "Clinical diagnosis",
+    "Drug and product history",
+    "Phototesting",
+    "Drug-induced phototoxicity",
+    "Phytophotodermatitis",
+    "Polymorphic light eruption",
+    "Solar urticaria",
+    "Cutaneous lupus",
+    "Erythropoietic protoporphyria",
+    "Stop further exposure",
+    "Cool and soothe",
+    "Simple analgesia",
+    "Blister care",
+    "Hospital care for severe burns"
+  ],
+  "aliases": [
+    "solar erythema",
+    "acute UV burn",
+    "UV burn",
+    "solar burn"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "General Practice / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sunburn. DermNet (reviewed December 2025)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inflammation of the skin after too much ultraviolet light, from the sun, tanning beds, phototherapy or welding",
+      "Redness starts 2 to 6 hours after exposure, peaks at 12 to 24 hours and settles in 3 to 7 days",
+      "Blisters, fever, chills, vomiting or headache mean a severe burn",
+      "A burn after little sun exposure should prompt a search for a drug or a light-sensitive disorder",
+      "A single blistering burn at least doubles melanoma risk"
+    ],
+    "pathophysiology": "Ultraviolet B damages DNA directly and ultraviolet A mainly through reactive oxygen species. Injured keratinocytes release inflammatory mediators, which cause redness and swelling, and heavily damaged cells die, leading to peeling.",
+    "additionalDifferentials": [
+      "Drug-induced phototoxicity: Antibiotics, antifungals, NSAIDs or psoralens",
+      "Phytophotodermatitis: Follows contact with a light-sensitising plant",
+      "Polymorphic light eruption",
+      "Solar urticaria",
+      "Cutaneous lupus",
+      "Erythropoietic protoporphyria"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis: Painful, warm redness limited to exposed skin; redness can be hard to see on dark skin",
+      "Drug and product history: Looks for phototoxic medicines, retinoids, acids and plant contact",
+      "Phototesting: Consider when burning follows minimal exposure"
+    ],
+    "redFlags": [
+      "Extensive blistering",
+      "Dehydration, vomiting, fever or faintness",
+      "Signs of infection",
+      "Infant or frail older person with a large burn"
+    ],
+    "prognosis": "Most burns heal within days to weeks. Skin may stay light-sensitive for weeks. Repeated or severe burns raise the risk of melanoma and other skin cancers.",
+    "pitfalls": [
+      "Removing the roof of intact blisters",
+      "Missing a phototoxic drug",
+      "Relying on topical steroid, for which trial results conflict"
+    ],
+    "management": [
+      "Stop further exposure: Stay in the shade and cover up",
+      "Cool and soothe: Cool compresses or baths, calamine or aloe vera",
+      "Simple analgesia: Paracetamol or an NSAID",
+      "Blister care: Leave intact blisters; clean and dress ruptured ones",
+      "Hospital care for severe burns: Fluids, pain relief and wound care",
+      "Prevention: Avoid the sun from 10 am to 4 pm, wear covering clothes and a hat, and reapply broad-spectrum SPF 50+ sunscreen"
+    ],
+    "references": [
+      "Sunburn. DermNet (reviewed December 2025). https://dermnetnz.org/topics/sunburn"
+    ],
+    "crossLinks": [
+      "melanoma",
+      "heat_stroke",
+      "polymorphic_light_eruption",
+      "erythropoietic_protoporphyria"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sunburn. DermNet (reviewed December 2025)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/sunburn"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sunburn-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical diagnosis",
+          "cells": [
+            {
+              "text": "Painful, warm redness limited to exposed skin; redness can be hard to see on dark skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drug and product history",
+          "cells": [
+            {
+              "text": "Looks for phototoxic medicines, retinoids, acids and plant contact"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Phototesting",
+          "cells": [
+            {
+              "text": "Consider when burning follows minimal exposure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "sunburn-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Drug-induced phototoxicity",
+          "cells": [
+            {
+              "text": "Antibiotics, antifungals, NSAIDs or psoralens"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Phytophotodermatitis",
+          "cells": [
+            {
+              "text": "Follows contact with a light-sensitising plant"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "sunburn-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop further exposure",
+          "cells": [
+            {
+              "text": "Stay in the shade and cover up"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cool and soothe",
+          "cells": [
+            {
+              "text": "Cool compresses or baths, calamine or aloe vera"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Simple analgesia",
+          "cells": [
+            {
+              "text": "Paracetamol or an NSAID"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blister care",
+          "cells": [
+            {
+              "text": "Leave intact blisters; clean and dress ruptured ones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care for severe burns",
+          "cells": [
+            {
+              "text": "Fluids, pain relief and wound care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Avoid the sun from 10 am to 4 pm, wear covering clothes and a hat, and reapply broad-spectrum SPF 50+ sunscreen"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

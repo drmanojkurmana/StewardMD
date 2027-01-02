@@ -1,0 +1,209 @@
+{
+  "id": "nocturia",
+  "name": "Nocturia",
+  "hyTerms": [
+    "Bladder diary",
+    "Urine test",
+    "Check for other illness",
+    "Overactive bladder",
+    "Enlarged prostate",
+    "Obstructive sleep apnoea",
+    "Genital and urinary changes after menopause",
+    "Too much urine made at night",
+    "Less fluid in the evening and better sleep habits",
+    "Move the diuretic to an earlier time",
+    "Treat other illness, such as sleep apnoea",
+    "Medicine for overactive bladder or prostate",
+    "Treat genital and urinary changes of menopause",
+    "Desmopressin"
+  ],
+  "aliases": [
+    "waking at night to pass urine",
+    "night-time urination"
+  ],
+  "class": "non_infective",
+  "system": "Urology",
+  "specialty": "Urology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Getaneh FW, Sussman RD, Iglesia CB. Nocturia. American Family Physician, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Waking to pass urine; twice or more a night matters most",
+      "Affects over 30 percent of people older than 60",
+      "It is often not a bladder problem: ask about sleep apnoea, evening fluids and diuretic timing",
+      "Linked with falls, fractures and low mood",
+      "A bladder diary for 2 to 3 days shows the cause"
+    ],
+    "pathophysiology": "Either too much urine is made at night, the bladder holds too little or does not empty, or sleep is broken for another reason.",
+    "additionalDifferentials": [
+      "Overactive bladder",
+      "Enlarged prostate",
+      "Obstructive sleep apnoea",
+      "Genital and urinary changes after menopause",
+      "Too much urine made at night"
+    ],
+    "additionalInvestigations": [
+      "Bladder diary: Night urine over a third of the day's total means night overproduction",
+      "Urine test: Everyone",
+      "Ask about snoring, ankle swelling, medicines and evening drinks: Common causes",
+      "Check for other illness: Conditions that raise night urine or break sleep"
+    ],
+    "redFlags": [
+      "Falls or fractures at night",
+      "Abnormal urine test",
+      "Bladder that does not empty"
+    ],
+    "prognosis": "Usually improves when the cause is found.",
+    "pitfalls": [
+      "Treating the prostate or bladder without a diary",
+      "Forgetting that desmopressin can lower sodium, above all in older people"
+    ],
+    "management": [
+      "Less fluid in the evening and better sleep habits: First step",
+      "Move the diuretic to an earlier time: If taken late",
+      "Treat other illness, such as sleep apnoea: If present",
+      "Medicine for overactive bladder or prostate: If these are the cause",
+      "Treat genital and urinary changes of menopause: If these are the cause",
+      "Desmopressin: Night overproduction; low sodium is a risk"
+    ],
+    "references": [
+      "Getaneh FW, Sussman RD, Iglesia CB. Nocturia. American Family Physician, 2025. https://www.aafp.org/afp/2025/0600/nocturia"
+    ],
+    "crossLinks": [
+      "overactive_bladder",
+      "obstructive_sleep_apnoea",
+      "benign_prostatic_hyperplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Getaneh FW, Sussman RD, Iglesia CB. Nocturia. American Family Physician, 2025",
+      "kind": "web",
+      "url": "https://www.aafp.org/afp/2025/0600/nocturia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nocturia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Bladder diary",
+          "cells": [
+            {
+              "text": "Night urine over a third of the day's total means night overproduction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine test",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about snoring, ankle swelling, medicines and evening drinks",
+          "cells": [
+            {
+              "text": "Common causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for other illness",
+          "cells": [
+            {
+              "text": "Conditions that raise night urine or break sleep"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nocturia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Less fluid in the evening and better sleep habits",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Move the diuretic to an earlier time",
+          "cells": [
+            {
+              "text": "If taken late"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat other illness, such as sleep apnoea",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine for overactive bladder or prostate",
+          "cells": [
+            {
+              "text": "If these are the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat genital and urinary changes of menopause",
+          "cells": [
+            {
+              "text": "If these are the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Desmopressin",
+          "cells": [
+            {
+              "text": "Night overproduction; low sodium is a risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

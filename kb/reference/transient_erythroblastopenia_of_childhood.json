@@ -1,0 +1,217 @@
+{
+  "id": "transient_erythroblastopenia_of_childhood",
+  "name": "Transient erythroblastopenia of childhood",
+  "hyTerms": [
+    "Blood count and film",
+    "Reticulocyte count",
+    "Parvovirus and other viral tests",
+    "Haemoglobin F and Coombs test",
+    "Bone marrow",
+    "Diamond-Blackfan anaemia",
+    "Leukaemia",
+    "Iron deficiency anaemia",
+    "Haemolytic anaemia",
+    "Haemophagocytic lymphohistiocytosis",
+    "Watch and repeat counts",
+    "Red cell transfusion",
+    "Refer"
+  ],
+  "aliases": [
+    "TEC",
+    "acquired red cell aplasia of childhood"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Paediatrics",
+  "specialty": "Paediatric Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Rivetti G et al. Transient erythroblastopenia of childhood. Italian Journal of Pediatrics, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Temporary stop in red cell production in a well child, usually 4 years old or younger",
+      "Often follows a viral illness",
+      "Haemoglobin is low, red cells are usually normal in size and young red cells (reticulocytes) are very few",
+      "It clears by itself, usually within weeks",
+      "The main task is to tell it from Diamond-Blackfan anaemia"
+    ],
+    "pathophysiology": "An immune reaction, often after a virus, briefly suppresses red cell precursors in the marrow. Parvovirus B19, EBV, CMV and HHV-6 are typical triggers.",
+    "additionalDifferentials": [
+      "Diamond-Blackfan anaemia: Red cells may be large, and it does not clear by itself",
+      "Leukaemia",
+      "Iron deficiency anaemia",
+      "Haemolytic anaemia: High reticulocytes",
+      "Haemophagocytic lymphohistiocytosis"
+    ],
+    "additionalInvestigations": [
+      "Blood count and film: Low haemoglobin, usually with normal MCV",
+      "Reticulocyte count: Very low, then rises with recovery",
+      "Parvovirus and other viral tests: Possible trigger",
+      "Haemoglobin F and Coombs test: Help to exclude other causes",
+      "Bone marrow: Few or no red cell precursors"
+    ],
+    "redFlags": [
+      "Unstable circulation, drowsiness or poor effort tolerance",
+      "Abnormal white cells or platelets",
+      "No recovery after two months"
+    ],
+    "prognosis": "Excellent. Marrow usually restarts within about two weeks of diagnosis and counts are normal in about two months.",
+    "pitfalls": [
+      "Missing the low reticulocyte count",
+      "Transfusing a stable child"
+    ],
+    "management": [
+      "Watch and repeat counts: Until recovery",
+      "Red cell transfusion: Only for unstable or very symptomatic children",
+      "Refer: If no recovery by two months or other counts fall"
+    ],
+    "references": [
+      "Rivetti G et al. Transient erythroblastopenia of childhood. Italian Journal of Pediatrics, 2024. https://ijponline.biomedcentral.com/counter/pdf/10.1186/s13052-024-01700-2.pdf"
+    ],
+    "crossLinks": [
+      "pure_red_cell_aplasia",
+      "diamond_blackfan_anaemia",
+      "iron_deficiency_anemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Rivetti G et al. Transient erythroblastopenia of childhood. Italian Journal of Pediatrics, 2024",
+      "kind": "web",
+      "url": "https://ijponline.biomedcentral.com/counter/pdf/10.1186/s13052-024-01700-2.pdf"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "transient_erythroblastopenia_of_childhood-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and film",
+          "cells": [
+            {
+              "text": "Low haemoglobin, usually with normal MCV"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reticulocyte count",
+          "cells": [
+            {
+              "text": "Very low, then rises with recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parvovirus and other viral tests",
+          "cells": [
+            {
+              "text": "Possible trigger"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin F and Coombs test",
+          "cells": [
+            {
+              "text": "Help to exclude other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow",
+          "cells": [
+            {
+              "text": "Few or no red cell precursors"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "transient_erythroblastopenia_of_childhood-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Diamond-Blackfan anaemia",
+          "cells": [
+            {
+              "text": "Red cells may be large, and it does not clear by itself"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemolytic anaemia",
+          "cells": [
+            {
+              "text": "High reticulocytes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "transient_erythroblastopenia_of_childhood-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch and repeat counts",
+          "cells": [
+            {
+              "text": "Until recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Red cell transfusion",
+          "cells": [
+            {
+              "text": "Only for unstable or very symptomatic children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer",
+          "cells": [
+            {
+              "text": "If no recovery by two months or other counts fall"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
