@@ -14,7 +14,7 @@
  */
 (function () {
   "use strict";
-  var KB = ["/kb/dist/kb.core.js?v=gold364-dsh1", "/kb/dist/kb.clinical.js?v=gold364-dsh1", "/kb/dist/kb.enrichment.js?v=gold413-dsh1", "/kb/dist/kb.enrichment.2.js?v=gold413-dsh1", "/kb/dist/kb.expanded.js?v=gold364-dsh1"];
+  var KB = ["/kb/dist/kb.core.js?v=gold364-dsh1", "/kb/dist/kb.clinical.js?v=gold364-dsh1", "/kb/dist/kb.othernames.js?v=oth1", "/kb/dist/kb.enrichment.js?v=gold413-dsh1", "/kb/dist/kb.enrichment.2.js?v=gold413-dsh1", "/kb/dist/kb.expanded.js?v=gold364-dsh1"];
   var ENC = (typeof window !== "undefined" && window.SMD_KB_ENC === 1);
   var CACHE = "smd_kb_lic";
 

@@ -304,8 +304,10 @@
       var idN = norm(id.replace(/_/g, " "));
       var aliasN = [], aliasSet = {}, aliasToks = [], nameToks = tokens(baseN.length ? baseN : nameN), k;
       var fullToks = tokens(nameN);
-      var al = d.aliases || [];
-      if (Object.prototype.hasOwnProperty.call(OTHER_NAMES, id)) al = al.concat(OTHER_NAMES[id].split("|"));
+      // reviewed other names (kb/other-names.json, shown under the disease name) are searchable like aliases
+      var oth = root.SMD_KB_OTHER && root.SMD_KB_OTHER.byId && root.SMD_KB_OTHER.byId[id];
+      var al = oth && oth.length ? (d.aliases || []).concat(oth) : (d.aliases || []);
+      if (Object.prototype.hasOwnProperty.call(OTHER_NAMES, id)) al = al.concat(OTHER_NAMES[id].split("|"));   // search only, never shown
       for (k = 0; k < al.length; k++) {
         var a = norm(al[k]); if (!a || aliasSet[a]) continue;
         aliasSet[a] = 1; aliasN.push(a);
@@ -427,7 +429,8 @@
     if (e.aliasSet[v]) return 900;
     if (v.length >= 2) {
       if (startsWith(e.nameN, v)) return e.ref ? 780 : 800;
-      for (var a = 0; a < e.aliasN.length; a++) if (v.length >= 3 && startsWith(e.aliasN[a], v)) return 650;
+      // an alias that starts with the phrase never ranks an entry below its own name ("typhoid": Enteric Fever (Typhoid))
+      for (var a = 0; a < e.aliasN.length; a++) if (v.length >= 3 && startsWith(e.aliasN[a], v)) return e.nameN.indexOf(v) >= 0 && vt.every(function (w) { return hasWord(e.nameToks, w); }) ? (!e.ref && endsWith(e.baseN, v) ? 790 : 700) : 650;
     }
     var allName = true, allNA = true, anyNF = false, anyAF = false, anyB = false, anyNA = false, t, i;
     for (i = 0; i < vt.length; i++) {

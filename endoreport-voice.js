@@ -33,6 +33,12 @@
   function liveW() { try { var W = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Whisper; return W && typeof W.liveStart === "function" && typeof W.addListener === "function" ? W : null; } catch (e) { return null; } }
   // The live recogniser falls back to US English for a locale it lacks, so Hindi, Telugu and mixed stay on Whisper.
   function livePresent(lang) { return !!liveW() && (lang || "en") === "en"; }
+  function appLivePick() {
+    try {
+      var V = G.SMD_VOICE, L = V && V.livePick && V.livePick();
+      return (L && L.api && L.api() && L.ready && L.ready() && typeof L.api().startStream === "function") ? L : null;
+    } catch (e) { return null; }
+  }
   function whisperPresent() { try { return !!(nat() && nat().transcribeWhisper && G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Whisper); } catch (e) { return false; } }
   function canFlush() { try { return !!(nat() && nat().whisperCanFlush && nat().whisperCanFlush()); } catch (e) { return false; } }
   function voiceModels() {
@@ -75,7 +81,7 @@
     this.onPartial = opts.onPartial || function () {};   // words heard but not settled yet ("" clears)
     this.onLevel = opts.onLevel || function () {};       // microphone level 0..1 (live engine only)
     this.onProgress = opts.onProgress || function () {}; // speech model download 0..1 (Whisper only)
-    this.subs = []; this.liveFailed = false;
+    this.subs = []; this.liveFailed = false; this.appLiveFailed = false; this.appLiveHandle = null;
     this.clock = opts.clock || null;         // the capture pipeline's Clock, when there is video
     this.allowBluetooth = !!opts.allowBluetooth;
     this.inputUID = opts.inputUID || null;
@@ -84,13 +90,14 @@
     this.state = "idle"; this.engine = null; this.timer = null; this.cancel = null; this.gen = 0;
   }
   Session.prototype.set = function (s, extra) { this.state = s; try { this.onState(s, extra || {}); } catch (e) {} };
-  Session.prototype.available = function () { return { live: livePresent(this.language) && !this.liveFailed, whisper: whisperPresent(), flush: whisperPresent() && canFlush(), typed: true }; };
+  Session.prototype.available = function () { return { appLive: !!appLivePick() && !this.appLiveFailed, live: livePresent(this.language) && !this.liveFailed, whisper: whisperPresent(), flush: whisperPresent() && canFlush(), typed: true }; };
   Session.prototype.start = function (engine) {
     var self = this;
     this.stop();
     var avail = this.available();
-    // Whisper writes the report (more accurate on medical words, takes the vocabulary prompt); Apple live only when Whisper is absent.
-    this.engine = engine || (avail.flush ? "whisper-flush" : (avail.whisper ? "whisper-loop" : (avail.live ? "live" : "typed")));
+    // If the clinician explicitly picked Mai-Voice V2.2 or Mini and it is installed, use it first.
+    // Otherwise Whisper writes the report (more accurate on medical words, takes the vocabulary prompt); Apple live only when Whisper is absent.
+    this.engine = engine || (avail.appLive ? "mai-voice-live" : (avail.flush ? "whisper-flush" : (avail.whisper ? "whisper-loop" : (avail.live ? "live" : "typed"))));
     if (this.engine === "typed") { this.set("typed"); return this.engine; }
     var gen = ++this.gen;
     function emit(text, timing) {
@@ -115,6 +122,37 @@
         if (final) emit(sp.rest, restTiming); else self.pend = { text: sp.rest, timing: restTiming };
       }
       if (gen === self.gen) { try { self.onPartial(self.pend ? self.pend.text : ""); } catch (e) {} }
+    }
+    if (this.engine === "mai-voice-live") {
+      var L = appLivePick(), openedL = false;
+      var fallBackL = function () {
+        if (gen !== self.gen) return;
+        self.appLiveFailed = true;
+        self.appLiveHandle = null;
+        self.start(whisperPresent() ? (canFlush() ? "whisper-flush" : "whisper-loop") : (livePresent(self.language) && !self.liveFailed ? "live" : "typed"));
+      };
+      if (!L) { fallBackL(); return this.engine; }
+      this.set("starting");
+      try {
+        self.appLiveHandle = L.api().startStream({
+          onState: function (s) {
+            if (gen !== self.gen) return;
+            if (s === "listening") { openedL = true; self.set("listening"); }
+            else if (s === "downloading") self.set("downloading");
+          },
+          onPartial: function (t) { if (gen === self.gen) { try { self.onPartial(String(t || "")); } catch (e) {} } },
+          onFlush: function (t) { if (gen === self.gen) piece(String(t || ""), NONE, false); },
+          onFinal: function (t) { if (gen === self.gen) piece(String(t || ""), NONE, true); },
+          onError: function (code) {
+            if (gen !== self.gen) return;
+            var cs = String(code || "error");
+            if (!openedL && !/permission|denied/i.test(cs)) return fallBackL();
+            self.set("error", { code: cs });
+            try { self.onError(errorText(cs)); } catch (e) {}
+          }
+        });
+      } catch (e) { fallBackL(); }
+      return this.engine;
     }
     if (this.engine === "live") {
       var W = liveW(), opened = false;
@@ -253,6 +291,7 @@
     if (this.engine === "typed") { this.set("paused"); return; }
     this.set("paused");
     if (this.timer) { G.clearInterval(this.timer); this.timer = null; }
+    if (this.engine === "mai-voice-live") { if (this.appLiveHandle && this.appLiveHandle.stop) { try { this.appLiveHandle.stop(); } catch (e) {} } this.appLiveHandle = null; try { this.onPartial(""); } catch (e) {} return; }
     if (this.engine === "live") { this.dropLive(); return; }
     try { nat().stopWhisper(); } catch (e) {}   // what was said before the pause is still transcribed
   };
@@ -271,7 +310,8 @@
   Session.prototype.stop = function () {
     this.gen++;
     if (this.timer) { G.clearInterval(this.timer); this.timer = null; }
-    if (this.engine === "live" || this.subs.length) this.dropLive();
+    if (this.engine === "mai-voice-live") { if (this.appLiveHandle && this.appLiveHandle.stop) { try { this.appLiveHandle.stop(); } catch (e) {} } this.appLiveHandle = null; try { this.onPartial(""); } catch (e) {} }
+    else if (this.engine === "live" || this.subs.length) this.dropLive();
     else if (this.engine && this.engine !== "typed") { try { nat().cancelWhisper(); } catch (e) {} }
     this.pend = null;
     this.set("stopped");

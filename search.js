@@ -158,7 +158,8 @@
     var mk = function (hits) {
       return (hits || []).map(function (d) {
         var al = d.aliasN || d.aliases || [];
-        return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: al.length ? al.join(" ") : "", open: function () { G.SMD_KB.open(d.id); } };
+        var aka = ""; try { aka = G.SMD_KB.otherLine ? G.SMD_KB.otherLine(d.id, q) : ""; } catch (e) {}   // other names, the matched one first
+        return { cat: "kb", id: d.id, title: d.name, sub: aka || d.sys || "", kw: al.length ? al.join(" ") : "", open: function () { G.SMD_KB.open(d.id); } };
       });
     };
     try { if (G.SMD_KB && G.SMD_KB.searchAsync) return G.SMD_KB.searchAsync(q, 40).then(mk, function () { return []; }); } catch (e0) {}

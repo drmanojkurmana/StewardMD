@@ -275,10 +275,10 @@
   var W = typeof window !== "undefined" ? window : null;
   var PACK = {
     id: "mai-voice-v2-live",
-    baseUrl: "https://models.stewardmd.in/voice/mai-voice-v2-live-v1",
-    index: { name: "index.json", bytes: 292671, sha256: "ecf50e48c235483a6bfc53c3ee1d145b159b4b513c9e383b259036b9594ba336" },
-    idbName: "smd_mai_voice_v2_live_v1",
-    totalBytes: 259645283,
+    baseUrl: "https://models.stewardmd.in/voice/mai-voice-v2.2-live-v1",
+    index: { name: "index.json", bytes: 292668, sha256: "2fc859a3617db05a2ca3b0a8288581bde303e4bd0c4198822983a0e49855fc94" },
+    idbName: "smd_mai_voice_v2_2_live_v1",
+    totalBytes: 259645280,
     mb: 260,
     licence: "MIT (SraVaani-1.0-live by ARTPARK, IISc)"
   };
@@ -327,7 +327,10 @@
     try { if (W.navigator.storage && W.navigator.storage.persist) W.navigator.storage.persist().catch(function () {}); } catch (e) {}
     dl = need(PACK.index).then(readIndex).then(function (ix) {
       return ix.parts.reduce(function (c, p) { return c.then(function () { return need(p); }); }, Promise.resolve());
-    }).then(function () { return idb("readwrite", function (s) { return s.put(PACK.index.sha256, "done"); }); });
+    }).then(function () { return idb("readwrite", function (s) { return s.put(PACK.index.sha256, "done"); }); }).then(function () {
+      // Reclaim storage from the previous V2.0 cache on upgraded devices (best effort).
+      try { if (W && W.indexedDB && W.indexedDB.deleteDatabase) W.indexedDB.deleteDatabase("smd_mai_voice_v2_live_v1"); } catch (e) {}
+    });
     var over = function () { dl = null; dlSubs = []; };
     dl.then(over, over);
     return dl.then(function () { return true; });

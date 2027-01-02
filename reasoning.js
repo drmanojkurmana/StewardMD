@@ -4345,7 +4345,7 @@
     var html = '<div class="dx-mgmt-top"><button class="dx-back" id="dxMgmtBack" type="button">' + (r.back ? "‹ " + esc(r.backLabel || "Back") : "‹ Back to differential") + '</button>' +
         '<div class="dx-reader-brand"><strong>Management</strong><span>' + esc(r.name) + '</span></div><span class="dx-reader-spacer" aria-hidden="true"></span></div>' +
       '<div class="dx-mgmt-body">' +
-        '<section class="dx-reader-hero">' + kbBannerHTML() + '<h2 class="dx-mgmt-name">' + esc(r.name) + '</h2>' +
+        '<section class="dx-reader-hero">' + kbBannerHTML() + '<h2 class="dx-mgmt-name">' + esc(r.name) + '</h2>' + kbAkaHTML(r.id) +
           '<div class="dx-mgmt-sys">' + (r.system ? esc(r.system) + ' · ' : '') + 'Non-infective</div></section>' +
         (m && m.dx ? sec("How to confirm", '<p>' + medFormat(m.dx) + '</p>') : (r.reason ? sec("Why this", '<p>' + medFormat(r.reason) + '</p>') : '')) +
         sec("Management", tx ? '<ol class="dx-mgmt-tx">' + tx.map(li).join("") + '</ol>'
@@ -4746,7 +4746,8 @@
       return '<section class="dx-reader-sec kbr-sec kbr-sec--related" id="kbr-related" tabindex="-1"><h3>Related topics</h3><ul class="kbr-related">' +
         ids.map(function (rid) {
           var e = idx.byId[rid];
-          return '<li><button type="button" class="kbr-rel" data-kbrel="' + esc(rid) + '"><span>' + esc(e.name) + (e.sys ? '<small>' + esc(e.sys) + '</small>' : '') + '</span><i aria-hidden="true"></i></button></li>';
+          var aka = kbOtherLine(rid);
+          return '<li><button type="button" class="kbr-rel" data-kbrel="' + esc(rid) + '"><span>' + esc(e.name) + (aka ? '<small class="kbr-aka">' + esc(aka) + '</small>' : '') + (e.sys ? '<small>' + esc(e.sys) + '</small>' : '') + '</span><i aria-hidden="true"></i></button></li>';
         }).join("") + '</ul></section>';
     } catch (e) { return ""; }
   }
@@ -4997,7 +4998,7 @@
       '<div class="kbr-sheet" aria-hidden="true"></div>' +
       '<div class="dx-mgmt-body"><div class="kbr-read" data-hl-key="' + esc("kb:" + id) + '">' +
         '<section class="dx-reader-hero">' +
-        '<h2 class="dx-mgmt-name">' + esc(name) + '</h2>' +
+        '<h2 class="dx-mgmt-name">' + esc(name) + '</h2>' + kbAkaHTML(id) +
         '<div class="dx-reader-metarow"><div class="dx-mgmt-sys">' + (system ? esc(system) + ' · ' : '') + (inf ? "Infective" : "Non-infective") + '</div></div></section>' +
         rd.jump +
         (window.SMD_BULLETINS ? SMD_BULLETINS.html(id) : '') +   // signed practice updates (bulletins.js; flag smd_kb_bulletins, default off)
@@ -5897,6 +5898,24 @@
     if (!K || !K.when) { fn(); return true; }
     return K.when(ids, fn);
   }
+  /* Other names of a disease (kb/other-names.json, reviewed page by page; built into kb/dist/kb.othernames.js).
+   * Shown under the disease name everywhere the Library names a disease. Page `aliases` are search words (they mix in
+   * subtypes, genes and topics) and are never shown. Kill switch: ?kbother=0 or localStorage smd_kb_other = "0". */
+  var _kbOtherOn = (function () {
+    try { var q = (location.search.match(/[?&]kbother=([01])/) || [])[1]; if (q) return q === "1"; } catch (e) {}
+    try { return localStorage.getItem("smd_kb_other") !== "0"; } catch (e2) { return true; }
+  })();
+  function kbOther(id) {
+    var o = _kbOtherOn && window.SMD_KB_OTHER && window.SMD_KB_OTHER.byId;
+    o = o && Object.prototype.hasOwnProperty.call(o, id) ? o[id] : null;
+    return o && o.length ? o : [];
+  }
+  // One line of other names for a list row; the one a search matched comes first. "" when the disease has none.
+  function kbOtherLine(id, q) {
+    var o = kbOther(id), t = String(q || "").trim().toLowerCase();
+    if (t.length > 1) o = o.filter(function (n) { return n.toLowerCase().indexOf(t) >= 0; }).concat(o.filter(function (n) { return n.toLowerCase().indexOf(t) < 0; }));
+    return o.join("\u00a0\u00b7 ");   // the dot stays with the name before it
+  }
   function kbIdxLite() { var K = window.SMD_KBDATA; return !!(K && K.allFull && !K.allFull()); }
   var _srchMemo = { idx: null, map: {}, keys: [] };   // FASTUP 4.2 SMD_REASON.search memo
   /* FASTUP 3.1 (flag smd_fastup_kbworker, default ON): the search screens (Knowledge Library, universal search, the
@@ -5905,13 +5924,16 @@
    * lite index (for the rows it draws) and no longer loads the full text just to search. Answers arrive a moment
    * later: a screen that asked repaints on "smd-kb-results"; a new worker index (full text in) fires "smd-kb-index".
    * SMD_REASON.search (ICU care plans) stays synchronous and exact on this thread. Any worker failure falls back. */
-  var KBW_V = "kbw1";
+  var KBW_V = "kbw2";
   var KBW = (function () {
     var w = null, state = "off", gen = 0, lite = true, cache = {}, keys = [], seq = 0, waiting = {}, fullAsked = false;
     function on() { try { return !!(window.Worker && window.SMD_FASTUP && SMD_FASTUP.on("kbworker")); } catch (e) { return false; } }
     function ksUrl() {
       try { var s = document.querySelector('script[src*="/kb-search.js"]'); if (s) return s.getAttribute("src"); } catch (e) {}
       return "/kb-search.js";
+    }
+    function otherUrl() {   // the other-names file this page loaded (kb-loader.js list)
+      try { return ((window.SMD_KBL && SMD_KBL._files) || []).filter(function (u) { return /kb\.othernames\.js/.test(u); })[0] || ""; } catch (e) { return ""; }
     }
     function done(q, ids) {
       var list = waiting[q]; delete waiting[q];
@@ -5944,7 +5966,7 @@
       try { w = new Worker("/kb-search-worker.js?v=" + KBW_V); } catch (e) { state = "failed"; return false; }
       state = "starting";
       w.onmessage = onMsg; w.onerror = function () { fail(); };
-      w.postMessage({ t: "init", ks: ksUrl(), dir: "/kb/dist/enrich/", lite: man.lite, buckets: man.buckets });
+      w.postMessage({ t: "init", ks: ksUrl(), other: otherUrl(), dir: "/kb/dist/enrich/", lite: man.lite, buckets: man.buckets });
       return true;
     }
     function wantFull() { if (w && !fullAsked) { fullAsked = true; w.postMessage({ t: "full" }); } }
@@ -6038,7 +6060,7 @@
         d.redFlags || [], d.pitfalls || [], d.prognosis || []).join(" ");
       arr.push({ id: id, name: d.name || id, sys: d.system || "", branch: kbBranch(d.system),
         cls: d.class === "infective" ? "inf" : "ni", ref: !!d.referenceOnly,
-        text: ((d.name || "") + " " + id.replace(/_/g, " ") + " " + (d.system || "") + " " + (d.aliases || []).join(" ") + " " + know).toLowerCase() });
+        text: ((d.name || "") + " " + id.replace(/_/g, " ") + " " + (d.system || "") + " " + (d.aliases || []).concat(kbOther(id)).join(" ") + " " + know).toLowerCase() });
     }
     arr.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
     if (arr.length) _kbIdx = arr;                 // only memoise once the KB is actually present
@@ -6130,7 +6152,7 @@
       });
     });
   }
-  try { window.SMD_KB = { search: kbSearch, searchAsync: kbSearchAsync, open: kbOpen, branch: kbBranch,
+  try { window.SMD_KB = { search: kbSearch, searchAsync: kbSearchAsync, open: kbOpen, branch: kbBranch, other: kbOther, otherLine: kbOtherLine,
     _worker: function () { return KBW.state(); } }; } catch (e) {}
   function kbReadList(kind) { try { var list = JSON.parse(localStorage.getItem("smd_library_" + kind) || "[]"); return Array.isArray(list) ? list.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
   function kbSaveList(kind, list) { try { localStorage.setItem("smd_library_" + kind, JSON.stringify(list)); return true; } catch (e) { return false; } }
@@ -6142,6 +6164,11 @@
     chev: '<svg class="kbl-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
     book: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10.3 5.2 7.7 4.6 3.5 4.8v13.4c4.2-.2 6.8.4 8.5 1.8 1.7-1.4 4.3-2 8.5-1.8V4.8c-4.2-.2-6.8.4-8.5 1.7z"/><path d="M12 6.5V20"/></svg>'
   };
+  // Every other name, under the title of a disease page. Nothing (no empty line) when there is none.
+  function kbAkaHTML(id) {
+    var o = kbOther(id);
+    return o.length ? '<p class="dx-aka"><span class="dx-aka-l">Also known as</span> ' + o.map(function (n) { return '<span class="dx-aka-n">' + esc(n) + '</span>'; }).join('<span aria-hidden="true">\u00a0\u00b7 </span><span class="dx-aka-sr">, </span>') + '</p>' : '';
+  }
   function kbPersonalHTML(entries) {
     var byId = {}; entries.forEach(function (d) { byId[d.id] = d; });
     var lists = ["favourites", "recent"].map(function (kind) { return { kind: kind, ids: kbReadList(kind).filter(function (id) { return !!byId[id]; }) }; });
@@ -6150,7 +6177,7 @@
       var label = l.kind === "favourites" ? "Favourites" : "Recently viewed";
       return '<details class="kbl-item kbl-' + l.kind + '"><summary><span class="kbl-ico">' + KB_LIB_ICO[l.kind] + '</span><span class="kbl-label">' + label + '</span>' +
         '<span class="kbl-n" aria-label="' + l.ids.length + ' saved">' + l.ids.length + '</span>' + KB_LIB_ICO.chev + '</summary><div class="kbl-list">' +
-        (l.ids.length ? l.ids.map(function (id) { return '<button type="button" class="kblib-row" data-kb="' + esc(id) + '">' + esc(byId[id].name) + '</button>'; }).join('')
+        (l.ids.length ? l.ids.map(function (id) { return '<button type="button" class="kblib-row" data-kb="' + esc(id) + '">' + esc(byId[id].name) + (kbOther(id).length ? '<small class="kblib-aka">' + esc(kbOtherLine(id)) + '</small>' : '') + '</button>'; }).join('')
           : '<p>' + (l.kind === "favourites" ? "Save a disease from its reference page for quick access." : "Diseases you open will appear here.") + '</p>') + '</div></details>';
     }).join('') + '</div>' +
       (empty ? '<div class="kbl-empty"><span class="kbl-empty-ico">' + KB_LIB_ICO.book + '</span><strong>Your library is empty</strong><span>Diseases you open will appear here.</span></div>' : '') +
@@ -6261,6 +6288,7 @@
           '<span class="sp-card-icon">' + (d.cls === "inf" ? rIco("microbe") : rIco("steth")) + '</span><div>' +
           '<div class="sp-card-type">' + (d.cls === "inf" ? "Infective" : "Non-infective") + (d.ref ? " · reference" : " · diagnostic") + '</div>' +
           '<div class="sp-card-title">' + esc(d.name) + '</div></div></div>' +
+          (kbOther(d.id).length ? '<div class="sp-card-desc kblib-aka">' + esc(kbOtherLine(d.id, q)) + '</div>' : '') +
           (d.sys ? '<div class="sp-card-desc">' + esc(d.sys) + '</div>' : '') + '</div>';
       }).join("") + '</div>';
     // Prepend so the Harrison KB shows FIRST, above the legacy syndrome/drug/calc results.
@@ -6567,9 +6595,11 @@
     var clear = document.getElementById("kblibClear"); if (clear) clear.hidden = !(_libState.q || _libState.branch !== "all" || _libState.cls !== "all" || _libState.src !== "all");
     var more = document.getElementById("kblibMore"); if (more) more.hidden = shown >= res.length;
     grid.innerHTML = res.slice(0, _libState.limit).map(function (d) {
+      var aka = kbOtherLine(d.id, _libState.q);
       return '<button class="kblib-row ' + d.cls + '" data-kb="' + d.id + '">' +
         '<div class="kblib-eye">' + (d.cls === "inf" ? "Infective" : "Non-infective") + '</div>' +
         '<div class="kblib-name">' + esc(d.name) + '</div>' +
+        (aka ? '<div class="kblib-aka">' + esc(aka) + '</div>' : '') +
         '<div class="kblib-meta"><span class="kblib-src">' + rIco(d.ref ? "book" : "flask") + (d.ref ? "Reference" : "Diagnostic") + '</span>' +
         (d.sys ? '<span class="kblib-sep">·</span><span class="kblib-sys">' + esc(d.sys) + '</span>' : '') + '</div>' +
         '</button>';
