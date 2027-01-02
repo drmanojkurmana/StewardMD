@@ -2146,3 +2146,8 @@ body:is(.dark,.v3-dark) #clinixRoot .cx-redraw-box { background: #141a20; }
 #clinixRoot .cx-script-dl-fill { height: 100%; width: 0; border-radius: inherit; background: var(--cx-teach); transition: width .3s ease; }
 #clinixRoot .cx-script-dl-pct { margin-left: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cx-teach); }
 @media (prefers-reduced-motion: reduce) { #clinixRoot .cx-script-dl-fill { transition: none; } }
+
+/* audit-ward: dark pure black, flat solid (no mesh gradient) */
+body.dark #clinixRoot,body.v3-dark #clinixRoot{background:#000}
+@media(min-width:700px){#clinixRoot .cx-scroll>*{max-width:840px;margin-left:auto;margin-right:auto}
+#clinixRoot .cx-mode-bar{max-width:480px;margin-left:auto;margin-right:auto}}

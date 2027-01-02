@@ -78,3 +78,7 @@ html body #rxSheet .rx-scroll-body{padding-left:max(14px,env(safe-area-inset-lef
 /* The clinic-details sheet: a centred card on a tablet, and its Save button a full 44 px target. */
 @media (min-width: 760px) { html body #rxSheet .rx-bp { max-width: 640px; border-radius: 20px 20px 0 0; } }
 html body #rxSheet #rxCSave { min-height: 44px; justify-content: center; text-align: center; }
+
+/* audit-ward: flat solid gate (no frosted blur), iPad max-width */
+html body #rxSheet .rx-verify-blur,html body #rxSheet [class*=blur]{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(min-width:700px){html body #rxSheet .rx-btn,html body #rxSheet .rx-hero-export{max-width:440px;margin-left:auto;margin-right:auto}}

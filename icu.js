@@ -5440,7 +5440,8 @@
       if (!_grpSubRetry) {
         var tries = 0;
         _grpSubRetry = setInterval(function () {
-          if (++tries > 40 || _grpSubGroups || !(icuV2On() && icuGroupsOn())) { grpStopSubRetry(); return; }
+          if (++tries > 40) { grpStopSubRetry(); if (_grpList === null && !_grpErr) { _grpErr = "Couldn’t connect to your shared units. Check your connection and retry."; if (ICU.isOpen()) paintPassive(); } return; }
+          if (_grpSubGroups || !(icuV2On() && icuGroupsOn())) { grpStopSubRetry(); return; }
           if (groupsApi() && grpCurrentUser()) { grpStopSubRetry(); grpEnsureGroupsSub(); }
         }, 400);
       }

@@ -696,3 +696,15 @@ body.dark #smdOpdEmr .oe-notif .material-symbols-outlined { color: #f5c26b; }
 @media (min-width: 700px) {
   #smdOpdEmr .oe-canvas { max-width: none; margin: 0; width: auto; padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
 }
+
+/* audit-ward 2027-01-02: Tools FAB must clear the save bar; flat solid bar (no frosted) */
+#smdOpdEmr .oe-fab{bottom:calc(160px + env(safe-area-inset-bottom));right:16px}
+#smdOpdEmr .oe-savebar{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px}
+#smdOpdEmr .oe-canvas{padding-bottom:calc(164px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#smdOpdEmr .oe-fab{right:max(24px,calc((100vw - 960px)/2))}}
+
+/* audit-ward: 48px targets (BEST SMDUI) */
+#smdOpdEmr .oe-back,#smdOpdEmr .oe-close{width:48px;height:48px;min-width:48px;min-height:48px}
+#smdOpdEmr .oe-tab{min-height:48px}
+#smdOpdEmr input[type=checkbox],#smdOpdEmr input[type=radio]{width:24px;height:24px}
+#smdOpdEmr label:has(>input[type=checkbox]),#smdOpdEmr label:has(>input[type=radio]){min-height:48px;display:inline-flex;align-items:center;gap:8px}

@@ -202,7 +202,7 @@
         if (k < 1 && el.isConnected) requestAnimationFrame(step);
         else { el.textContent = String(end); if (bar) bar.style.width = share + "%"; }
       }
-      el.textContent = "0";
+      el.textContent = String(end); /* audit: never flash 0 for a loaded count */
       if (bar) bar.style.width = "0%";
       requestAnimationFrame(step);
     });
@@ -542,7 +542,7 @@
     }
     if (!state.protoIndex.length) {
       return head("Protocols", "02") +
-        emptyState("emergency", "No protocols available", "Protocols could not be loaded. Check your connection and try again.");
+        errorState("Protocols could not be loaded. Check your connection and try again.");
     }
     ensureCatalog();
     function protoRow(p) {
@@ -738,7 +738,7 @@
     }
     if (!state.procList.length) {
       return head("Procedures", "03") +
-        emptyState("surgical", "No procedures available", "Procedures could not be loaded. Check your connection and try again.");
+        errorState("Procedures could not be loaded. Check your connection and try again.");
     }
     ensureCatalog();
     var rows = rowsBySpec(state.procList, function (p) {
@@ -1040,7 +1040,7 @@
       return head("Cases", "05") + loading();
     }
     if (!state.caseList.length) {
-      return head("Cases", "05") + emptyState("psychology", "No cases available", "Cases could not be loaded. Check your connection and try again.");
+      return head("Cases", "05") + errorState("Cases could not be loaded. Check your connection and try again.");
     }
     var lv = caseLevel();
     if (!M()) return head("Cases", "05") + errorState("SURGX did not finish loading.");

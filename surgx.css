@@ -1101,3 +1101,8 @@ body.dark #surgxRoot .sgx-fieldmic, body.v3-dark #surgxRoot .sgx-fieldmic { back
 
 /* The note label sits outside the grouped card, where a borderless box is invisible: it gets the card's own ground. */
 #surgxRoot#surgxRoot .sgx-notewrap .sgx-fld:not(.sgx-notesec .sgx-fld) > input { background: var(--sgx-grouped-card); border-radius: 12px; padding: 12px 16px; min-height: 48px; }
+
+/* audit-ward: dark pure black flat; phone margin 16 */
+body.dark #surgxRoot,body.v3-dark #surgxRoot{background:#000}
+#surgxRoot .sgx-wrap{padding-left:16px;padding-right:16px}
+@media(min-width:700px){#surgxRoot .sgx-wrap{padding-left:24px;padding-right:24px}}
