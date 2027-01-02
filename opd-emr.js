@@ -5694,7 +5694,7 @@
       '<select class="oe-vc-spec1s" data-oe-inp="voice-model" aria-label="Voice model">' +
         '<option value="default"' + (!useMini && !useV2 ? " selected" : "") + '>Default (auto)</option>' +
         '<option value="mai-voice-mini"' + (useMini ? " selected" : "") + '>' + esc(miniLbl) + '</option>' +
-        (V2 && V2.api() ? '<option value="' + V2.key + '"' + (useV2 ? " selected" : "") + '>Mai-Voice V2 Live (' + (V2.ready() ? "ready" : "~260 MB") + ', 5 langs, more accurate)</option>' : "") +
+        (V2 && V2.api() ? '<option value="' + V2.key + '"' + (useV2 ? " selected" : "") + '>Mai-Voice V2.2 (' + (V2.ready() ? "ready" : "~260 MB") + ', 5 langs, live)</option>' : "") +
       '</select>' +
       (st.miniDlNote ? '<span class="oe-vc-mdlnote" aria-live="polite" style="font-variant-numeric:tabular-nums">' + esc(st.miniDlNote) + '</span>' : "") +
       '</div>';

@@ -12116,7 +12116,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function scClinicalAvail() { try { return !!(window.SMD_VOICE && SMD_VOICE.available && SMD_VOICE.available().whisper); } catch (e) { return false; } }
     function scV2Avail() { try { return !!SMD_VOICE.live.v2.api(); } catch (e) { return false; } }
-    var SC_LIVE = { "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2 Live" };
+    var SC_LIVE = { "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2.2" };
     function scMiniAvail() { try { return !!window.SMD_MAI_VOICE_MINI; } catch (e) { return false; } }
     // recGen: every scStart bumps it and each callback checks it, so a late final from a session that was
     // replaced (Clinical watchdog -> Fast) cannot end or overwrite the new one. recWatch: that watchdog.
@@ -12209,7 +12209,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         '<button type="button" class="maik-eng-opt' + (cur === "fast" ? " on" : "") + '" data-eng="fast">' + SC_SPARK + '<span><span class="maik-eng-tt">Fast</span><span class="maik-eng-sb">Instant, on-device. Best for quick notes.</span></span></button>' +
         '<button type="button" class="maik-eng-opt' + (cur === "clinical" ? " on" : "") + '" data-eng="clinical"' + (hasClin ? "" : " disabled") + '>' + SC_PULSE + '<span><span class="maik-eng-tt">Clinical</span><span class="maik-eng-sb">' + (hasClin ? "On-device medical model. Accents &amp; drug names. First use downloads ~181 MB." : "Available in the installed app only.") + '</span></span></button>' +
         (hasMini ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-mini" ? " on" : "") + '" data-eng="mai-voice-mini">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice Mini</span><span class="maik-eng-sb">5 Indian languages, live streaming on device (~134 MB first use).</span></span></button>' : "") +
-        (scV2Avail() ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-v2-live" ? " on" : "") + '" data-eng="mai-voice-v2-live">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice V2 Live</span><span class="maik-eng-sb">5 Indian languages, more accurate, live on device (~260 MB first use).</span></span></button>' : "");
+        (scV2Avail() ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-v2-live" ? " on" : "") + '" data-eng="mai-voice-v2-live">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice V2.2</span><span class="maik-eng-sb">5 Indian languages, live on device (~260 MB first use).</span></span></button>' : "");
       (sheet.querySelector(".maik-cmp") || sheet).appendChild(pop);
       pop.addEventListener("click", function (ev) {
         var b = ev.target && ev.target.closest ? ev.target.closest(".maik-eng-opt") : null;
