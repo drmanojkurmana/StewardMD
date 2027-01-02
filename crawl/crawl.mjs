@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 
 const APP = process.env.APP, OUT = process.env.OUT, MODE = process.env.MODE || 'phone-light';
 const [SIZE, THEME] = [MODE.slice(0, MODE.lastIndexOf('-')), MODE.slice(MODE.lastIndexOf('-') + 1)];
-const SIZES = { phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20] };
+const SIZES = { phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20], iminil: [1133, 744, 24, 20], iprol: [1366, 1024, 24, 20] };
 const [W, H, ST, SB] = SIZES[SIZE]; const DARK = THEME === 'dark';
 const DEPTH = +(process.env.DEPTH || 2), CAP = +(process.env.CAP || 36), DPR = +(process.env.DPR || 1), WORKERS = +(process.env.WORKERS || 4);
 const BUDGET = +(process.env.BUDGET || 900) * 1000, T0 = Date.now();
@@ -176,6 +176,34 @@ async function settle(page, ms, leave) {
   }
   await page.waitForTimeout(250);
 }
+/* Drag a real finger up on three columns of the screen: a pane with more below must move. Also: content cut off in a box that cannot scroll. */
+const SCROLLERS = `(${function () {
+  const W = innerWidth, H = innerHeight, out = []; window.__ts = [];
+  const lab = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+  for (const fx of [.12, .3, .5, .7, .9]) for (const fy of [.45, .7]) {
+    const x = Math.round(W * fx), y = Math.round(H * fy); let sc = null;
+    for (let e = document.elementFromPoint(x, y); e; e = e.parentElement) { const c = getComputedStyle(e); if ((/(auto|scroll)/.test(c.overflowY) || e === document.scrollingElement) && e.scrollHeight > e.clientHeight + 40 && e.clientHeight > 120) { sc = e; break; } }
+    if (sc && !window.__ts.includes(sc)) { sc.scrollTop = 0; window.__ts.push(sc); out.push({ i: window.__ts.length - 1, x, y, s: lab(sc), ta: (() => { const a = []; for (let e = document.elementFromPoint(x, y); e; e = e.parentElement) { const t = getComputedStyle(e).touchAction; if (t !== 'auto') a.push(lab(e) + ':' + t); } return a.slice(0, 3).join(' '); })() }); }
+  }
+  const cut = [];
+  document.querySelectorAll('*').forEach((e) => { const c = getComputedStyle(e); if (!/hidden|clip/.test(c.overflowY) || e.clientHeight < H * .3 || e.clientWidth < 200 || e.scrollHeight < e.clientHeight + 24) return; if (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
+    const r = e.getBoundingClientRect(); if (r.top > H || r.bottom < 0 || r.left > W || r.right < 0) return; const h = document.elementFromPoint(Math.min(W - 2, Math.max(2, r.left + r.width / 2)), Math.min(H - 2, Math.max(2, r.top + r.height / 2))); if (!h || !e.contains(h)) return;
+    const lost = [...e.querySelectorAll('button,a,input,p,h2,h3,li,label')].find((b) => { const q = b.getBoundingClientRect(); if (q.height < 8 || q.width < 8 || q.top < r.bottom + 2 || q.left > W || q.right < 0) return false; if (b.checkVisibility && !b.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; for (let p = b.parentElement; p && p !== e; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowY) || s.position === 'fixed') return false; } return true; });
+    if (lost) cut.push('cut off below and cannot scroll: ' + lab(e) + ' loses "' + (lost.innerText || lost.placeholder || '').trim().slice(0, 40) + '"'); });
+  return { out, cut: cut.slice(0, 4) };
+}})()`;
+async function touchScroll(page) {
+  const bad = []; const { out, cut } = await page.evaluate(SCROLLERS); bad.push(...cut);
+  const cdp = await page.context().newCDPSession(page);
+  for (const o of out) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: o.x, y: o.y }] });
+    for (let k = 1; k <= 8; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: o.x, y: o.y - k * 22 }] }); await page.waitForTimeout(16); }
+    await page.waitForTimeout(60); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(250);
+    const moved = await page.evaluate((i) => window.__ts[i] ? window.__ts[i].scrollTop : -1, o.i);
+    if (moved >= 0 && moved < 20) bad.push(`finger drag does not scroll ${o.s} at ${o.x},${o.y} (moved ${Math.round(moved)}) ${o.ta}`);
+  }
+  await cdp.detach().catch(() => {}); return bad;
+}
 async function capture(page, act, path, errs, info) {
   const name = [act, ...path.map((p) => slug(p[0]) + (p[1] ? '~' + p[1] : ''))].join('__');
   const rec = { act, path, name, root: info.root, issues: [], errs: errs.splice(0) };
@@ -196,6 +224,7 @@ async function capture(page, act, path, errs, info) {
     if (scrolled > 2.4 || path.length === 0) { await page.evaluate(() => { window.__sc.scrollTop = window.__sc.scrollHeight; }).catch(() => {}); await page.waitForTimeout(300); await grab('@end'); }
     await page.evaluate(() => { window.__sc.scrollTop = 0; }).catch(() => {});
   }
+  if (process.env.TOUCH) { try { for (const x of await touchScroll(page)) rec.issues.push({ k: 'noscroll', s: x, at: 'touch' }); } catch (e) { rec.errs.push('touch: ' + String(e.message).slice(0, 80)); } }
   report.push(rec); return rec;
 }
 async function runAct(act) {
@@ -233,6 +262,7 @@ async function runAct(act) {
   await ctx.close().catch(() => {});
   console.log(`${act}: ${n} screens, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
+if (process.env.PROBE) { await (await import(process.env.PROBE)).default({ boot, load, openAct, settle, browser, OUT, MODE, W, H, DARK, CHROME_BITS, join }).catch((e) => console.log('PROBE FAILED', e)); await browser.close(); server.close(); process.exit(0); }
 const q = acts.slice(); await Promise.all(Array.from({ length: WORKERS }, async () => { while (q.length) { const a = q.shift(); await runAct(a); } }));
 await browser.close(); server.close();
 writeFileSync(join(OUT, `report-${si}.json`), JSON.stringify({ mode: MODE, report }, null, 0));
