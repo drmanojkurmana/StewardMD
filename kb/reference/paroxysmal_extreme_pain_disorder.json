@@ -1,0 +1,203 @@
+{
+  "id": "paroxysmal_extreme_pain_disorder",
+  "name": "Paroxysmal extreme pain disorder",
+  "hyTerms": [
+    "Attack history with video",
+    "Family history",
+    "ECG during an attack",
+    "SCN9A gene test",
+    "Erythromelalgia",
+    "Anal fissure",
+    "Trigeminal neuralgia or cluster headache",
+    "Epilepsy",
+    "Hyperekplexia",
+    "Avoid triggers",
+    "Keep stools soft",
+    "Specialist pain clinic",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "familial rectal pain",
+    "PEPD"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Paroxysmal extreme pain disorder, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden severe pain with red, warm skin over the same area",
+      "In babies it is rectal pain brought on by opening the bowels",
+      "Later the pain moves to the eyes and jaw",
+      "Attacks last seconds to minutes, sometimes hours",
+      "Young children may have fits, a slow heart or pauses in breathing"
+    ],
+    "pathophysiology": "Autosomal dominant SCN9A change. Pain nerve sodium channels (NaV1.7) do not close fully.",
+    "additionalDifferentials": [
+      "Erythromelalgia",
+      "Anal fissure",
+      "Trigeminal neuralgia or cluster headache",
+      "Epilepsy: Fits can be part of an attack",
+      "Hyperekplexia"
+    ],
+    "additionalInvestigations": [
+      "Attack history with video: Pain and flushing together",
+      "Family history: Dominant",
+      "ECG during an attack: Slow heart rate",
+      "SCN9A gene test: Confirms"
+    ],
+    "redFlags": [
+      "Pause in breathing or collapse in an attack"
+    ],
+    "prognosis": "The site of pain moves from the lower body to the face with age.",
+    "pitfalls": [
+      "Calling it behaviour, colic or abuse without asking about flushing"
+    ],
+    "management": [
+      "Avoid triggers: Cold wind, spicy food, cold drinks and stress",
+      "Keep stools soft: Children who fear opening the bowels",
+      "Specialist pain clinic: Choice of medicine; the reference does not review treatment",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Paroxysmal extreme pain disorder, 2012. https://medlineplus.gov/genetics/condition/paroxysmal-extreme-pain-disorder/"
+    ],
+    "crossLinks": [
+      "erythromelalgia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Paroxysmal extreme pain disorder, 2012",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/paroxysmal-extreme-pain-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "paroxysmal_extreme_pain_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Attack history with video",
+          "cells": [
+            {
+              "text": "Pain and flushing together"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family history",
+          "cells": [
+            {
+              "text": "Dominant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG during an attack",
+          "cells": [
+            {
+              "text": "Slow heart rate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SCN9A gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paroxysmal_extreme_pain_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Epilepsy",
+          "cells": [
+            {
+              "text": "Fits can be part of an attack"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paroxysmal_extreme_pain_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Avoid triggers",
+          "cells": [
+            {
+              "text": "Cold wind, spicy food, cold drinks and stress"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep stools soft",
+          "cells": [
+            {
+              "text": "Children who fear opening the bowels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist pain clinic",
+          "cells": [
+            {
+              "text": "Choice of medicine; the reference does not review treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "ataxia_pancytopenia_syndrome",
+  "name": "Ataxia-pancytopenia syndrome",
+  "hyTerms": [
+    "Blood count over time",
+    "Brain MRI",
+    "Bone marrow with chromosome test",
+    "SAMD9L gene test",
+    "Ataxia-telangiectasia",
+    "Fanconi anaemia",
+    "Spinocerebellar ataxia",
+    "Vitamin B12 deficiency",
+    "GATA2 deficiency",
+    "Regular blood counts and marrow checks",
+    "Treat infection and bleeding",
+    "Physiotherapy and walking aids",
+    "Haematology centre",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "ATXPC",
+    "myelocerebellar disorder",
+    "SAMD9L syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Haematology",
+  "specialty": "Haematology / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Ataxia-pancytopenia syndrome, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Poor balance together with low blood counts, in one family",
+      "Shaky eye movements, clumsiness and brisk ankle jerks that slowly get worse",
+      "Tiredness, infections or bleeding from low counts",
+      "Raised risk of myelodysplasia and acute myeloid leukaemia"
+    ],
+    "pathophysiology": "Autosomal dominant. Overactive SAMD9L slows cell growth in the marrow. Marrow cells may lose chromosome 7 material, which can lift the counts but invites leukaemia.",
+    "additionalDifferentials": [
+      "Ataxia-telangiectasia",
+      "Fanconi anaemia",
+      "Spinocerebellar ataxia",
+      "Vitamin B12 deficiency",
+      "GATA2 deficiency"
+    ],
+    "additionalInvestigations": [
+      "Blood count over time: Counts can rise and fall",
+      "Brain MRI: Small cerebellum",
+      "Bone marrow with chromosome test: Loss of chromosome 7",
+      "SAMD9L gene test: Confirms"
+    ],
+    "redFlags": [
+      "Fever with low neutrophils",
+      "New bruising or blasts on the film"
+    ],
+    "prognosis": "The ataxia slowly worsens, and some people need a wheelchair.",
+    "pitfalls": [
+      "Treating balance and blood problems as two diseases"
+    ],
+    "management": [
+      "Regular blood counts and marrow checks: Leukaemia watch",
+      "Treat infection and bleeding: As they arise",
+      "Physiotherapy and walking aids: Ataxia",
+      "Haematology centre: Myelodysplasia or severe low counts",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Ataxia-pancytopenia syndrome, 2017. https://medlineplus.gov/genetics/condition/ataxia-pancytopenia-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Ataxia-pancytopenia syndrome, 2017",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/ataxia-pancytopenia-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ataxia_pancytopenia_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count over time",
+          "cells": [
+            {
+              "text": "Counts can rise and fall"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain MRI",
+          "cells": [
+            {
+              "text": "Small cerebellum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow with chromosome test",
+          "cells": [
+            {
+              "text": "Loss of chromosome 7"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SAMD9L gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ataxia_pancytopenia_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Regular blood counts and marrow checks",
+          "cells": [
+            {
+              "text": "Leukaemia watch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat infection and bleeding",
+          "cells": [
+            {
+              "text": "As they arise"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy and walking aids",
+          "cells": [
+            {
+              "text": "Ataxia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haematology centre",
+          "cells": [
+            {
+              "text": "Myelodysplasia or severe low counts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

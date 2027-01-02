@@ -1,0 +1,169 @@
+{
+  "id": "fryns_syndrome",
+  "name": "Fryns syndrome",
+  "hyTerms": [
+    "Antenatal ultrasound",
+    "Chromosome microarray",
+    "PIGN gene test",
+    "Echocardiogram, brain and kidney imaging",
+    "Isolated congenital diaphragmatic hernia",
+    "Pallister-Killian syndrome",
+    "Donnai-Barrow syndrome",
+    "Chromosome 15q26 deletion",
+    "Newborn intensive care and hernia repair",
+    "Honest discussion of outlook",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "diaphragmatic hernia-abnormal face-distal limb anomalies"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Fryns syndrome, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Diaphragmatic hernia with small nails and short finger ends",
+      "Wide-set eyes, broad nose, large mouth, small jaw and low ears",
+      "Cloudy corneas and cleft lip or palate are common",
+      "Up to 1 in 10 babies with a diaphragmatic hernia may have it",
+      "Most babies do not survive infancy"
+    ],
+    "pathophysiology": "Autosomal recessive. Some cases come from PIGN changes, which stop proteins being anchored to the cell surface.",
+    "additionalDifferentials": [
+      "Isolated congenital diaphragmatic hernia",
+      "Pallister-Killian syndrome",
+      "Donnai-Barrow syndrome",
+      "Chromosome 15q26 deletion"
+    ],
+    "additionalInvestigations": [
+      "Antenatal ultrasound: Diaphragmatic hernia with other anomalies",
+      "Chromosome microarray: Excludes chromosome loss that looks the same",
+      "PIGN gene test: Positive in some",
+      "Echocardiogram, brain and kidney imaging: Other anomalies"
+    ],
+    "redFlags": [
+      "Severe breathing failure at birth"
+    ],
+    "prognosis": "Few survive infancy. Survivors often have severe developmental delay.",
+    "pitfalls": [
+      "Treating the hernia as isolated without looking at the nails and face"
+    ],
+    "management": [
+      "Newborn intensive care and hernia repair: If suitable",
+      "Honest discussion of outlook: Early, with genetics and palliative teams",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Fryns syndrome, 2025. https://www.medlineplus.gov/download/genetics/condition/fryns-syndrome.pdf"
+    ],
+    "crossLinks": [
+      "congenital_diaphragmatic_hernia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Fryns syndrome, 2025",
+      "kind": "web",
+      "url": "https://www.medlineplus.gov/download/genetics/condition/fryns-syndrome.pdf"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fryns_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Antenatal ultrasound",
+          "cells": [
+            {
+              "text": "Diaphragmatic hernia with other anomalies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome microarray",
+          "cells": [
+            {
+              "text": "Excludes chromosome loss that looks the same"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PIGN gene test",
+          "cells": [
+            {
+              "text": "Positive in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram, brain and kidney imaging",
+          "cells": [
+            {
+              "text": "Other anomalies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fryns_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Newborn intensive care and hernia repair",
+          "cells": [
+            {
+              "text": "If suitable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Honest discussion of outlook",
+          "cells": [
+            {
+              "text": "Early, with genetics and palliative teams"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

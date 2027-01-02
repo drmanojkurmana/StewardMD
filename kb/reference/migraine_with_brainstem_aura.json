@@ -1,0 +1,191 @@
+{
+  "id": "migraine_with_brainstem_aura",
+  "name": "Migraine with brainstem aura",
+  "hyTerms": [
+    "MRI of the brain with artery imaging",
+    "EEG",
+    "Blood tests and spinal fluid",
+    "Stroke or TIA of the back of the brain",
+    "Vestibular migraine",
+    "Hemiplegic migraine",
+    "Epilepsy",
+    "Miller Fisher syndrome or myasthenia",
+    "Simple painkiller and anti-sickness medicine early",
+    "Specialist advice on triptans",
+    "Preventive medicine"
+  ],
+  "aliases": [
+    "basilar migraine",
+    "basilar-type migraine"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Li X, et al. Chronic migraine characterized by prolonged bilateral visual and brainstem aura: a case report and literature review. BMC Neurology, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Migraine with at least two brainstem symptoms that fully clear",
+      "Vertigo, double vision, slurred speech, ringing ears, unsteadiness or drowsiness",
+      "No limb weakness: weakness means hemiplegic migraine",
+      "Found in about 1 in 10 people with typical aura in one study",
+      "A first attack needs brain and artery imaging"
+    ],
+    "pathophysiology": "The same wave of altered nerve activity as in other aura is thought to involve the brainstem.",
+    "additionalDifferentials": [
+      "Stroke or TIA of the back of the brain",
+      "Vestibular migraine",
+      "Hemiplegic migraine",
+      "Epilepsy: Aura usually under five minutes",
+      "Miller Fisher syndrome or myasthenia"
+    ],
+    "additionalInvestigations": [
+      "MRI of the brain with artery imaging: Normal between attacks",
+      "EEG: If awareness is lost",
+      "Blood tests and spinal fluid: Only if another cause is possible"
+    ],
+    "redFlags": [
+      "First attack",
+      "Sudden onset or signs that do not clear",
+      "Any limb weakness"
+    ],
+    "prognosis": "Symptoms clear between attacks. Evidence on treatment is limited to small reports.",
+    "pitfalls": [
+      "Giving this label to a first attack without excluding a stroke"
+    ],
+    "management": [
+      "Simple painkiller and anti-sickness medicine early: Acute attack",
+      "Specialist advice on triptans: The sumatriptan label rules it out in basilar migraine",
+      "Preventive medicine: Frequent attacks; valproate helped in reports, but not in anyone who could become pregnant"
+    ],
+    "references": [
+      "Li X, et al. Chronic migraine characterized by prolonged bilateral visual and brainstem aura: a case report and literature review. BMC Neurology, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13104203/",
+      "DailyMed. Sumatriptan tablets, prescribing information. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b2503fff-c978-4efa-b1b4-d7740b6b26f2"
+    ],
+    "crossLinks": [
+      "vestibular_migraine",
+      "familial_hemiplegic_migraine"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Li X, et al. Chronic migraine characterized by prolonged bilateral visual and brainstem aura: a case report and literature review. BMC Neurology, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13104203/"
+    },
+    {
+      "id": "c2",
+      "label": "DailyMed. Sumatriptan tablets, prescribing information",
+      "kind": "web",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b2503fff-c978-4efa-b1b4-d7740b6b26f2"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "migraine_with_brainstem_aura-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of the brain with artery imaging",
+          "cells": [
+            {
+              "text": "Normal between attacks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If awareness is lost"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests and spinal fluid",
+          "cells": [
+            {
+              "text": "Only if another cause is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "migraine_with_brainstem_aura-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Epilepsy",
+          "cells": [
+            {
+              "text": "Aura usually under five minutes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "migraine_with_brainstem_aura-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Simple painkiller and anti-sickness medicine early",
+          "cells": [
+            {
+              "text": "Acute attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist advice on triptans",
+          "cells": [
+            {
+              "text": "The sumatriptan label rules it out in basilar migraine"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Preventive medicine",
+          "cells": [
+            {
+              "text": "Frequent attacks; valproate helped in reports, but not in anyone who could become pregnant"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

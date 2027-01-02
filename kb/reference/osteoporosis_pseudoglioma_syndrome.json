@@ -1,0 +1,177 @@
+{
+  "id": "osteoporosis_pseudoglioma_syndrome",
+  "name": "Osteoporosis-pseudoglioma syndrome",
+  "hyTerms": [
+    "Eye examination under anaesthesia",
+    "Spine X-ray",
+    "DXA scan",
+    "LRP5 gene test",
+    "Retinoblastoma",
+    "Osteogenesis imperfecta",
+    "Norrie disease",
+    "Persistent fetal vasculature",
+    "Child abuse",
+    "Bone specialist care",
+    "Fracture and spine care",
+    "Early vision support",
+    "Bone density check of parents",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "OPPG",
+    "ocular form of osteogenesis imperfecta"
+  ],
+  "class": "non_infective",
+  "system": "Bone / Ophthalmology",
+  "specialty": "Medical Genetics / Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Osteoporosis-pseudoglioma syndrome, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blind or nearly blind baby who later breaks bones easily",
+      "Vertebral fractures, curved spine and short stature",
+      "The retina looks like a tumour but is not",
+      "About 1 in 2 million people",
+      "Carriers can have low bone density"
+    ],
+    "pathophysiology": "Autosomal recessive loss of LRP5, needed for bone formation and growth of the retina.",
+    "additionalDifferentials": [
+      "Retinoblastoma",
+      "Osteogenesis imperfecta",
+      "Norrie disease",
+      "Persistent fetal vasculature",
+      "Child abuse"
+    ],
+    "additionalInvestigations": [
+      "Eye examination under anaesthesia: Retinal mass or detachment",
+      "Spine X-ray: Collapsed vertebrae",
+      "DXA scan: Low bone density",
+      "LRP5 gene test: Confirms"
+    ],
+    "redFlags": [
+      "White pupil in a baby",
+      "New back pain or leg weakness"
+    ],
+    "prognosis": "Most people are blind by young adulthood. Fractures go on through childhood.",
+    "pitfalls": [
+      "Removing the eye for a tumour without considering this condition"
+    ],
+    "management": [
+      "Bone specialist care: Includes drug treatment of low bone density",
+      "Fracture and spine care",
+      "Early vision support",
+      "Bone density check of parents: Carriers",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Osteoporosis-pseudoglioma syndrome, 2013. https://medlineplus.gov/download/genetics/condition/osteoporosis-pseudoglioma-syndrome.pdf"
+    ],
+    "crossLinks": [
+      "osteogenesis_imperfecta"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Osteoporosis-pseudoglioma syndrome, 2013",
+      "kind": "web",
+      "url": "https://medlineplus.gov/download/genetics/condition/osteoporosis-pseudoglioma-syndrome.pdf"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "osteoporosis_pseudoglioma_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye examination under anaesthesia",
+          "cells": [
+            {
+              "text": "Retinal mass or detachment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spine X-ray",
+          "cells": [
+            {
+              "text": "Collapsed vertebrae"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DXA scan",
+          "cells": [
+            {
+              "text": "Low bone density"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LRP5 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "osteoporosis_pseudoglioma_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Bone specialist care",
+          "cells": [
+            {
+              "text": "Includes drug treatment of low bone density"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone density check of parents",
+          "cells": [
+            {
+              "text": "Carriers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

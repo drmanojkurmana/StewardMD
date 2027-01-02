@@ -1,0 +1,162 @@
+{
+  "id": "warsaw_breakage_syndrome",
+  "name": "Warsaw breakage syndrome",
+  "hyTerms": [
+    "Hearing test",
+    "Echocardiogram",
+    "Chromosome breakage study",
+    "DDX11 gene test",
+    "Fanconi anaemia",
+    "Roberts syndrome",
+    "Nijmegen breakage syndrome",
+    "Cornelia de Lange syndrome",
+    "Hearing support",
+    "Heart care",
+    "Growth and learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "WABS",
+    "DDX11-related cohesinopathy"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Warsaw breakage syndrome, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small head, short stature and severe hearing loss",
+      "Small jaw and forehead with full cheeks",
+      "Learning disability from mild to severe",
+      "Very rare; only four cases were known in 2014"
+    ],
+    "pathophysiology": "Autosomal recessive loss of DDX11, a DNA helicase. Chromosomes break and separate badly.",
+    "additionalDifferentials": [
+      "Fanconi anaemia",
+      "Roberts syndrome",
+      "Nijmegen breakage syndrome",
+      "Cornelia de Lange syndrome"
+    ],
+    "additionalInvestigations": [
+      "Hearing test: Sensorineural loss",
+      "Echocardiogram: Heart malformation",
+      "Chromosome breakage study: Abnormal",
+      "DDX11 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Signs of heart failure in a baby"
+    ],
+    "prognosis": "The reference gives no data on life span.",
+    "pitfalls": [
+      "Stopping at a positive breakage test and calling it Fanconi anaemia"
+    ],
+    "management": [
+      "Hearing support: Early",
+      "Heart care",
+      "Growth and learning support",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Warsaw breakage syndrome, 2014. https://medlineplus.gov/genetics/condition/warsaw-breakage-syndrome/"
+    ],
+    "crossLinks": [
+      "roberts_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Warsaw breakage syndrome, 2014",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/warsaw-breakage-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "warsaw_breakage_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Sensorineural loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart malformation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome breakage study",
+          "cells": [
+            {
+              "text": "Abnormal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DDX11 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "warsaw_breakage_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing support",
+          "cells": [
+            {
+              "text": "Early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

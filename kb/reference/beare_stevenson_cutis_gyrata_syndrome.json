@@ -1,0 +1,161 @@
+{
+  "id": "beare_stevenson_cutis_gyrata_syndrome",
+  "name": "Beare-Stevenson cutis gyrata syndrome",
+  "hyTerms": [
+    "CT of the skull and airway",
+    "Airway endoscopy",
+    "FGFR2 gene test",
+    "Crouzon syndrome with acanthosis nigricans",
+    "Pfeiffer syndrome",
+    "Apert syndrome",
+    "Thanatophoric dysplasia",
+    "Secure the airway",
+    "Skull surgery",
+    "Skin care in the folds",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "cutis gyrata syndrome of Beare and Stevenson"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Craniofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Beare-Stevenson cutis gyrata syndrome, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Deeply furrowed skin on the face, ears, palms and soles at birth",
+      "Early fused skull bones, often a cloverleaf shape",
+      "Bulging eyes, small upper jaw and blocked nasal passages",
+      "Dark velvety skin on hands, feet and groin",
+      "Airway problems threaten life in infancy"
+    ],
+    "pathophysiology": "New dominant FGFR2 change that leaves the growth signal switched on. Some people have no change found.",
+    "additionalDifferentials": [
+      "Crouzon syndrome with acanthosis nigricans",
+      "Pfeiffer syndrome",
+      "Apert syndrome",
+      "Thanatophoric dysplasia"
+    ],
+    "additionalInvestigations": [
+      "CT of the skull and airway: Fused sutures, choanal atresia",
+      "Airway endoscopy: Stiff cartilage sleeve in the windpipe",
+      "FGFR2 gene test: Confirms most"
+    ],
+    "redFlags": [
+      "Noisy or obstructed breathing",
+      "Raised pressure in the skull"
+    ],
+    "prognosis": "Often fatal in infancy or early childhood. Survivors usually have developmental delay.",
+    "pitfalls": [
+      "Planning anaesthesia without checking the windpipe"
+    ],
+    "management": [
+      "Secure the airway: First priority",
+      "Skull surgery",
+      "Skin care in the folds: Prevents infection",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Beare-Stevenson cutis gyrata syndrome, 2020. https://medlineplus.gov/genetics/condition/beare-stevenson-cutis-gyrata-syndrome/"
+    ],
+    "crossLinks": [
+      "pfeiffer_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Beare-Stevenson cutis gyrata syndrome, 2020",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/beare-stevenson-cutis-gyrata-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "beare_stevenson_cutis_gyrata_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of the skull and airway",
+          "cells": [
+            {
+              "text": "Fused sutures, choanal atresia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Airway endoscopy",
+          "cells": [
+            {
+              "text": "Stiff cartilage sleeve in the windpipe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FGFR2 gene test",
+          "cells": [
+            {
+              "text": "Confirms most"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "beare_stevenson_cutis_gyrata_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Secure the airway",
+          "cells": [
+            {
+              "text": "First priority"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin care in the folds",
+          "cells": [
+            {
+              "text": "Prevents infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

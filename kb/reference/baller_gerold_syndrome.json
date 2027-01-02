@@ -1,0 +1,234 @@
+{
+  "id": "baller_gerold_syndrome",
+  "name": "Baller-Gerold syndrome",
+  "hyTerms": [
+    "Skull X-ray or 3D CT",
+    "Limb X-rays",
+    "RECQL4 gene test",
+    "Echocardiogram",
+    "Rothmund-Thomson syndrome",
+    "RAPADILINO syndrome",
+    "Fanconi anaemia",
+    "Fetal valproate effect",
+    "Crouzon syndrome",
+    "Skull surgery",
+    "Hand surgery and therapy",
+    "Sun protection",
+    "Awareness of cancer signs",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "craniosynostosis-radial aplasia syndrome",
+    "BGS"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Organization for Rare Disorders. Baller-Gerold syndrome, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Early fused skull bones with missing or small thumbs and forearm bones",
+      "Small or absent kneecaps, slow growth and short stature",
+      "A mottled skin rash (poikiloderma) appears in early childhood",
+      "Most people have normal intelligence",
+      "Risk of osteosarcoma, skin cancer and lymphoma is raised"
+    ],
+    "pathophysiology": "Autosomal recessive. Most cases come from RECQL4 changes, which harm DNA repair. Rothmund-Thomson syndrome is caused by the same gene.",
+    "additionalDifferentials": [
+      "Rothmund-Thomson syndrome: Also caused by RECQL4",
+      "RAPADILINO syndrome",
+      "Fanconi anaemia: Bone marrow failure",
+      "Fetal valproate effect: Valproate taken in pregnancy",
+      "Crouzon syndrome"
+    ],
+    "additionalInvestigations": [
+      "Skull X-ray or 3D CT: Fused sutures",
+      "Limb X-rays: Short or absent radius and thumb",
+      "RECQL4 gene test: Confirms most cases",
+      "Echocardiogram: Heart defects can occur"
+    ],
+    "redFlags": [
+      "Signs of raised pressure in the skull",
+      "Bone pain or swelling",
+      "Fever or weight loss without a cause"
+    ],
+    "prognosis": "Depends on the skull and heart problems. Cancer can come later, so bone pain should never be ignored.",
+    "pitfalls": [
+      "Missing Fanconi anaemia, which also affects the thumb"
+    ],
+    "management": [
+      "Skull surgery: Relieves pressure; earlier surgery tends to do better",
+      "Hand surgery and therapy: Improves grip",
+      "Sun protection: Lifelong",
+      "Awareness of cancer signs: Bone, skin and blood",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "National Organization for Rare Disorders. Baller-Gerold syndrome, 2019. https://rarediseases.org/rare-diseases/baller-gerold-syndrome/"
+    ],
+    "crossLinks": [
+      "rothmund_thomson_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Organization for Rare Disorders. Baller-Gerold syndrome, 2019",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/baller-gerold-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "baller_gerold_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skull X-ray or 3D CT",
+          "cells": [
+            {
+              "text": "Fused sutures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Limb X-rays",
+          "cells": [
+            {
+              "text": "Short or absent radius and thumb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RECQL4 gene test",
+          "cells": [
+            {
+              "text": "Confirms most cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Heart defects can occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "baller_gerold_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Rothmund-Thomson syndrome",
+          "cells": [
+            {
+              "text": "Also caused by RECQL4"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fanconi anaemia",
+          "cells": [
+            {
+              "text": "Bone marrow failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal valproate effect",
+          "cells": [
+            {
+              "text": "Valproate taken in pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "baller_gerold_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Skull surgery",
+          "cells": [
+            {
+              "text": "Relieves pressure; earlier surgery tends to do better"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand surgery and therapy",
+          "cells": [
+            {
+              "text": "Improves grip"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sun protection",
+          "cells": [
+            {
+              "text": "Lifelong"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Awareness of cancer signs",
+          "cells": [
+            {
+              "text": "Bone, skin and blood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

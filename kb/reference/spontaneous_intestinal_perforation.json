@@ -1,0 +1,180 @@
+{
+  "id": "spontaneous_intestinal_perforation",
+  "name": "Spontaneous intestinal perforation of the newborn",
+  "hyTerms": [
+    "Abdominal X-ray, lying on the side or across the table",
+    "Blood count, CRP, culture and lactate",
+    "Histology of any bowel removed",
+    "Necrotising enterocolitis",
+    "Meconium obstruction",
+    "Stomach perforation",
+    "Air tracking from the chest",
+    "Stop feeds, drain the stomach and give antibiotics",
+    "Drain placed in the abdomen, or surgery",
+    "Development follow-up"
+  ],
+  "aliases": [
+    "SIP",
+    "focal intestinal perforation",
+    "isolated ileal perforation"
+  ],
+  "class": "non_infective",
+  "system": "Neonatology / Surgery",
+  "specialty": "Neonatology / Paediatric Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Garg PM, et al. Is necrotizing enterocolitis and spontaneous intestinal perforation part of same disease spectrum - new insights? Current Pediatric Reviews, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A single small hole in the bowel of a very preterm baby, usually in the last part of the ileum",
+      "The bowel around it is healthy, unlike necrotising enterocolitis",
+      "Free air on the abdominal X-ray, with no gas in the bowel wall",
+      "At surgery the two conditions are hard to tell apart, and labels are often wrong"
+    ],
+    "pathophysiology": "Immature bowel wall gives way at one point. The exact cause is not settled.",
+    "additionalDifferentials": [
+      "Necrotising enterocolitis: Wide bowel death and gas in the wall, often later",
+      "Meconium obstruction",
+      "Stomach perforation",
+      "Air tracking from the chest"
+    ],
+    "additionalInvestigations": [
+      "Abdominal X-ray, lying on the side or across the table: Free air",
+      "Blood count, CRP, culture and lactate: Sepsis",
+      "Histology of any bowel removed: Focal hole without dead bowel"
+    ],
+    "redFlags": [
+      "Blue, tense abdomen",
+      "Sudden low blood pressure or more breathing support"
+    ],
+    "prognosis": "Linked to a higher risk of death and later disability in preterm babies.",
+    "pitfalls": [
+      "Waiting for bowel wall gas before calling the surgeon"
+    ],
+    "management": [
+      "Stop feeds, drain the stomach and give antibiotics: At once",
+      "Drain placed in the abdomen, or surgery: Surgeon decides by size and condition",
+      "Development follow-up: All survivors"
+    ],
+    "references": [
+      "Garg PM, et al. Is necrotizing enterocolitis and spontaneous intestinal perforation part of same disease spectrum - new insights? Current Pediatric Reviews, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC11458834/"
+    ],
+    "crossLinks": [
+      "necrotising_enterocolitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Garg PM, et al. Is necrotizing enterocolitis and spontaneous intestinal perforation part of same disease spectrum - new insights? Current Pediatric Reviews, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458834/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "spontaneous_intestinal_perforation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Abdominal X-ray, lying on the side or across the table",
+          "cells": [
+            {
+              "text": "Free air"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, CRP, culture and lactate",
+          "cells": [
+            {
+              "text": "Sepsis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Histology of any bowel removed",
+          "cells": [
+            {
+              "text": "Focal hole without dead bowel"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_intestinal_perforation-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Necrotising enterocolitis",
+          "cells": [
+            {
+              "text": "Wide bowel death and gas in the wall, often later"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "spontaneous_intestinal_perforation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop feeds, drain the stomach and give antibiotics",
+          "cells": [
+            {
+              "text": "At once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain placed in the abdomen, or surgery",
+          "cells": [
+            {
+              "text": "Surgeon decides by size and condition"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Development follow-up",
+          "cells": [
+            {
+              "text": "All survivors"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

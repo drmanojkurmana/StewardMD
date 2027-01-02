@@ -1,0 +1,160 @@
+{
+  "id": "subcortical_band_heterotopia",
+  "name": "Subcortical band heterotopia",
+  "hyTerms": [
+    "Brain MRI",
+    "EEG",
+    "DCX and PAFAH1B1 gene tests",
+    "Periventricular nodular heterotopia",
+    "Lissencephaly",
+    "Tuberous sclerosis",
+    "Focal cortical dysplasia",
+    "Antiseizure medicines",
+    "Epilepsy centre",
+    "Learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "double cortex syndrome",
+    "subcortical laminar heterotopia"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Subcortical band heterotopia, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A second band of grey matter lies under the normal cortex on MRI",
+      "Most affected people are female",
+      "Seizures, often from the teens, are the usual first sign",
+      "Thinking ranges from normal to severe disability; a thicker band is worse"
+    ],
+    "pathophysiology": "Young nerve cells stop before they reach the cortex. Most cases come from DCX on the X chromosome, and a few from PAFAH1B1.",
+    "additionalDifferentials": [
+      "Periventricular nodular heterotopia",
+      "Lissencephaly",
+      "Tuberous sclerosis",
+      "Focal cortical dysplasia"
+    ],
+    "additionalInvestigations": [
+      "Brain MRI: Even band on both sides under the cortex",
+      "EEG: Seizure type",
+      "DCX and PAFAH1B1 gene tests: May need tests for mosaic change"
+    ],
+    "redFlags": [
+      "Seizure lasting more than five minutes"
+    ],
+    "prognosis": "Depends on the size of the band and seizure control.",
+    "pitfalls": [
+      "Reading the MRI as normal because the outer cortex looks normal"
+    ],
+    "management": [
+      "Antiseizure medicines: Main treatment",
+      "Epilepsy centre: Two medicines have failed",
+      "Learning support",
+      "Genetic counselling: DCX is on the X chromosome"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Subcortical band heterotopia, 2019. https://medlineplus.gov/download/genetics/condition/subcortical-band-heterotopia.pdf"
+    ],
+    "crossLinks": [
+      "periventricular_nodular_heterotopia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Subcortical band heterotopia, 2019",
+      "kind": "web",
+      "url": "https://medlineplus.gov/download/genetics/condition/subcortical-band-heterotopia.pdf"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "subcortical_band_heterotopia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Brain MRI",
+          "cells": [
+            {
+              "text": "Even band on both sides under the cortex"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Seizure type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DCX and PAFAH1B1 gene tests",
+          "cells": [
+            {
+              "text": "May need tests for mosaic change"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "subcortical_band_heterotopia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antiseizure medicines",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Epilepsy centre",
+          "cells": [
+            {
+              "text": "Two medicines have failed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "DCX is on the X chromosome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

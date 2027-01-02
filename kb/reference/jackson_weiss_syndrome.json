@@ -1,0 +1,171 @@
+{
+  "id": "jackson_weiss_syndrome",
+  "name": "Jackson-Weiss syndrome",
+  "hyTerms": [
+    "Skull X-ray or CT",
+    "X-rays of the feet",
+    "FGFR2 gene test",
+    "Hearing test",
+    "Pfeiffer syndrome",
+    "Crouzon syndrome",
+    "Apert syndrome",
+    "Muenke syndrome",
+    "Skull surgery",
+    "Foot surgery or shoe changes",
+    "Hearing support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "JWS"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Craniofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Jackson-Weiss syndrome, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Early fused skull bones with short wide big toes that turn inward",
+      "The feet are the most constant sign",
+      "The hands are almost always normal",
+      "Normal intelligence and life span are usual"
+    ],
+    "pathophysiology": "Autosomal dominant FGFR2 changes that overdrive bone formation. FGFR1 is also linked.",
+    "additionalDifferentials": [
+      "Pfeiffer syndrome",
+      "Crouzon syndrome",
+      "Apert syndrome",
+      "Muenke syndrome"
+    ],
+    "additionalInvestigations": [
+      "Skull X-ray or CT: Fused sutures",
+      "X-rays of the feet: Short wide first toe, fused bones",
+      "FGFR2 gene test: Confirms",
+      "Hearing test: Loss in some"
+    ],
+    "redFlags": [
+      "Headache, vomiting or swollen optic discs"
+    ],
+    "prognosis": "Good. Life span and intelligence are usually normal.",
+    "pitfalls": [
+      "Examining the face and hands but not the feet"
+    ],
+    "management": [
+      "Skull surgery: If pressure or shape needs it",
+      "Foot surgery or shoe changes: Pain or poor fit",
+      "Hearing support",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Jackson-Weiss syndrome, 2017. https://medlineplus.gov/genetics/condition/jackson-weiss-syndrome/"
+    ],
+    "crossLinks": [
+      "pfeiffer_syndrome",
+      "craniosynostosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Jackson-Weiss syndrome, 2017",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/jackson-weiss-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "jackson_weiss_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skull X-ray or CT",
+          "cells": [
+            {
+              "text": "Fused sutures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-rays of the feet",
+          "cells": [
+            {
+              "text": "Short wide first toe, fused bones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FGFR2 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Loss in some"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "jackson_weiss_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Skull surgery",
+          "cells": [
+            {
+              "text": "If pressure or shape needs it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Foot surgery or shoe changes",
+          "cells": [
+            {
+              "text": "Pain or poor fit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

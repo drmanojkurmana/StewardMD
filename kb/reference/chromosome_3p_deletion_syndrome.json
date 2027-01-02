@@ -1,0 +1,162 @@
+{
+  "id": "chromosome_3p_deletion_syndrome",
+  "name": "Chromosome 3p deletion syndrome",
+  "hyTerms": [
+    "Chromosome microarray",
+    "Parents' chromosomes",
+    "Echocardiogram and hearing test",
+    "EEG",
+    "Wolf-Hirschhorn syndrome",
+    "Cri-du-chat syndrome",
+    "Cornelia de Lange syndrome",
+    "Blepharophimosis syndrome",
+    "Early therapy and speech support",
+    "Heart, eye and bowel care",
+    "Support for autism or obsessive behaviour",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "3p deletion syndrome",
+    "3p- syndrome",
+    "distal monosomy 3p"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. 3p deletion syndrome, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small head, drooping eyelids, small jaw and slow growth",
+      "Learning disability is often severe, and speech stays limited",
+      "Extra fingers, heart defects and bowel anomalies may occur",
+      "Most cases are new, but a parent can carry a balanced change"
+    ],
+    "pathophysiology": "Loss of the end of the short arm of chromosome 3. Size differs, so the picture differs.",
+    "additionalDifferentials": [
+      "Wolf-Hirschhorn syndrome",
+      "Cri-du-chat syndrome",
+      "Cornelia de Lange syndrome",
+      "Blepharophimosis syndrome"
+    ],
+    "additionalInvestigations": [
+      "Chromosome microarray: Size of the deletion",
+      "Parents' chromosomes: Balanced translocation",
+      "Echocardiogram and hearing test: Other problems",
+      "EEG: If seizures"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Poor feeding or blue spells in a baby"
+    ],
+    "prognosis": "Most children learn to walk. The reference gives no data on life span.",
+    "pitfalls": [
+      "Giving a recurrence risk before the parents are tested"
+    ],
+    "management": [
+      "Early therapy and speech support",
+      "Heart, eye and bowel care: As needed",
+      "Support for autism or obsessive behaviour",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. 3p deletion syndrome, 2016. https://medlineplus.gov/genetics/condition/3p-deletion-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. 3p deletion syndrome, 2016",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/3p-deletion-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chromosome_3p_deletion_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chromosome microarray",
+          "cells": [
+            {
+              "text": "Size of the deletion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parents' chromosomes",
+          "cells": [
+            {
+              "text": "Balanced translocation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram and hearing test",
+          "cells": [
+            {
+              "text": "Other problems"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If seizures"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chromosome_3p_deletion_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Heart, eye and bowel care",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

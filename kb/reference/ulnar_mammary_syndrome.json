@@ -1,0 +1,158 @@
+{
+  "id": "ulnar_mammary_syndrome",
+  "name": "Ulnar-mammary syndrome",
+  "hyTerms": [
+    "X-ray of hands and forearms",
+    "Growth hormone and puberty hormone tests",
+    "TBX3 gene test",
+    "Isolated ulnar deficiency",
+    "Kallmann syndrome",
+    "Poland syndrome",
+    "Ectodermal dysplasia",
+    "Hand surgery and therapy",
+    "Hormone treatment",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Schinzel syndrome",
+    "TBX3-related syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Peng N, et al. Ulnar-mammary syndrome with a TBX3 variant: family report and literature review. Journal of Central South University (Medical Sciences)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Missing or stiff little finger side of the hand with small or absent nipples",
+      "Little underarm hair and sweat",
+      "Late puberty, small genitals and short stature in boys",
+      "One parent may have only a stiff little finger"
+    ],
+    "pathophysiology": "Autosomal dominant, caused by TBX3 changes. Signs vary widely within one family.",
+    "additionalDifferentials": [
+      "Isolated ulnar deficiency",
+      "Kallmann syndrome",
+      "Poland syndrome",
+      "Ectodermal dysplasia"
+    ],
+    "additionalInvestigations": [
+      "X-ray of hands and forearms: Ulnar side missing or small",
+      "Growth hormone and puberty hormone tests: Short stature or late puberty",
+      "TBX3 gene test: Confirms"
+    ],
+    "redFlags": [
+      "No signs of puberty by 14 in a boy"
+    ],
+    "prognosis": "In one reported boy, growth and puberty responded to hormone treatment.",
+    "pitfalls": [
+      "Missing a mild parent and calling it a new change"
+    ],
+    "management": [
+      "Hand surgery and therapy: Function",
+      "Hormone treatment: Proven growth hormone or puberty hormone lack",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "Peng N, et al. Ulnar-mammary syndrome with a TBX3 variant: family report and literature review. Journal of Central South University (Medical Sciences). https://pmc.ncbi.nlm.nih.gov/articles/PMC10930273/"
+    ],
+    "crossLinks": [
+      "poland_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Peng N, et al. Ulnar-mammary syndrome with a TBX3 variant: family report and literature review. Journal of Central South University (Medical Sciences)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10930273/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ulnar_mammary_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray of hands and forearms",
+          "cells": [
+            {
+              "text": "Ulnar side missing or small"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Growth hormone and puberty hormone tests",
+          "cells": [
+            {
+              "text": "Short stature or late puberty"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TBX3 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ulnar_mammary_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand surgery and therapy",
+          "cells": [
+            {
+              "text": "Function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hormone treatment",
+          "cells": [
+            {
+              "text": "Proven growth hormone or puberty hormone lack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

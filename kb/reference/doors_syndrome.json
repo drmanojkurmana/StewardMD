@@ -1,0 +1,180 @@
+{
+  "id": "doors_syndrome",
+  "name": "DOORS syndrome",
+  "hyTerms": [
+    "Hearing test",
+    "Hand and foot X-rays",
+    "EEG",
+    "Urine organic acids",
+    "TBC1D24 gene test",
+    "Coffin-Siris syndrome",
+    "Zimmermann-Laband syndrome",
+    "Brachydactyly type B",
+    "Autosomal dominant deafness-onychodystrophy",
+    "Antiseizure medicines with a rescue plan",
+    "Hearing aids or implant assessment",
+    "Thyroid, heart and kidney checks",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "deafness-onychodystrophy-osteodystrophy-intellectual disability-seizures",
+    "TBC1D24-related DOORS syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. DOORS syndrome, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Deafness, tiny or absent nails, short finger ends, learning disability and seizures",
+      "Seizures start in infancy and can become hard to control",
+      "Some have a thumb with three bones",
+      "2-oxoglutaric acid in urine is often raised, but can be normal at times"
+    ],
+    "pathophysiology": "Autosomal recessive TBC1D24 changes in about half. The cause in the rest is unknown.",
+    "additionalDifferentials": [
+      "Coffin-Siris syndrome",
+      "Zimmermann-Laband syndrome",
+      "Brachydactyly type B",
+      "Autosomal dominant deafness-onychodystrophy"
+    ],
+    "additionalInvestigations": [
+      "Hearing test: Profound sensorineural loss",
+      "Hand and foot X-rays: Small end bones, three-part thumb",
+      "EEG: Seizure type",
+      "Urine organic acids: Raised 2-oxoglutarate",
+      "TBC1D24 gene test: Positive in about half"
+    ],
+    "redFlags": [
+      "Seizure lasting more than five minutes"
+    ],
+    "prognosis": "Long seizures are the main danger. Learning disability is often severe.",
+    "pitfalls": [
+      "Ruling it out on one normal urine test"
+    ],
+    "management": [
+      "Antiseizure medicines with a rescue plan: Seizures",
+      "Hearing aids or implant assessment",
+      "Thyroid, heart and kidney checks: Other problems occur",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. DOORS syndrome, 2019. https://medlineplus.gov/genetics/condition/doors-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. DOORS syndrome, 2019",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/doors-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "doors_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Profound sensorineural loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand and foot X-rays",
+          "cells": [
+            {
+              "text": "Small end bones, three-part thumb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Seizure type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine organic acids",
+          "cells": [
+            {
+              "text": "Raised 2-oxoglutarate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TBC1D24 gene test",
+          "cells": [
+            {
+              "text": "Positive in about half"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "doors_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antiseizure medicines with a rescue plan",
+          "cells": [
+            {
+              "text": "Seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid, heart and kidney checks",
+          "cells": [
+            {
+              "text": "Other problems occur"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

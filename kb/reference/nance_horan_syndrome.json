@@ -1,0 +1,182 @@
+{
+  "id": "nance_horan_syndrome",
+  "name": "Nance-Horan syndrome",
+  "hyTerms": [
+    "Eye examination of the baby",
+    "Eye and dental examination of the mother",
+    "NHS gene test, or microarray for a deletion",
+    "Lowe syndrome",
+    "Congenital rubella",
+    "Congenital syphilis",
+    "Galactosaemia",
+    "Early cataract surgery with glasses or lenses",
+    "Regular eye pressure checks",
+    "Dental care",
+    "Learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "cataract-dental syndrome",
+    "X-linked cataract with Hutchinsonian teeth"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Guven Y, et al. Nance-Horan syndrome: characterization of dental, clinical and molecular features in three new families. BMC Oral Health, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Boys born with dense cataracts in both eyes and oddly shaped teeth",
+      "Front teeth are screwdriver shaped or notched, with extra teeth",
+      "Long narrow face, large nose and prominent ears",
+      "Mild to moderate learning disability in many",
+      "Mothers who carry it may have fine lens opacities and tapered front teeth"
+    ],
+    "pathophysiology": "X-linked, caused by changes in the NHS gene, which guides growth of the eye, teeth and brain.",
+    "additionalDifferentials": [
+      "Lowe syndrome",
+      "Congenital rubella",
+      "Congenital syphilis",
+      "Galactosaemia"
+    ],
+    "additionalInvestigations": [
+      "Eye examination of the baby: Cataract, small cornea, nystagmus",
+      "Eye and dental examination of the mother: Mild signs point to the diagnosis",
+      "NHS gene test, or microarray for a deletion: Confirms"
+    ],
+    "redFlags": [
+      "White pupil in a newborn",
+      "Painful, red or enlarging eye after cataract surgery: glaucoma"
+    ],
+    "prognosis": "Vision depends on early cataract surgery. Glaucoma often follows surgery.",
+    "pitfalls": [
+      "Calling notched teeth syphilis without an eye and family history"
+    ],
+    "management": [
+      "Early cataract surgery with glasses or lenses: Protects vision",
+      "Regular eye pressure checks: For life after surgery",
+      "Dental care: Extra teeth removed and others guided into place",
+      "Learning support: As needed",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "Guven Y, et al. Nance-Horan syndrome: characterization of dental, clinical and molecular features in three new families. BMC Oral Health, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10204325/"
+    ],
+    "crossLinks": [
+      "cataract"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Guven Y, et al. Nance-Horan syndrome: characterization of dental, clinical and molecular features in three new families. BMC Oral Health, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10204325/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nance_horan_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye examination of the baby",
+          "cells": [
+            {
+              "text": "Cataract, small cornea, nystagmus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye and dental examination of the mother",
+          "cells": [
+            {
+              "text": "Mild signs point to the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "NHS gene test, or microarray for a deletion",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nance_horan_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early cataract surgery with glasses or lenses",
+          "cells": [
+            {
+              "text": "Protects vision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular eye pressure checks",
+          "cells": [
+            {
+              "text": "For life after surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental care",
+          "cells": [
+            {
+              "text": "Extra teeth removed and others guided into place"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Learning support",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "ocular_siderosis",
+  "name": "Ocular siderosis",
+  "hyTerms": [
+    "CT of the orbits without contrast",
+    "Ultrasound of the eye",
+    "Electroretinogram",
+    "Full eye examination",
+    "Uveitis",
+    "Retinitis pigmentosa",
+    "Fuchs heterochromic cyclitis",
+    "Third nerve palsy",
+    "Surgical removal of the fragment",
+    "Antibiotics and tetanus check",
+    "Treat cataract and glaucoma",
+    "Watching with repeat retinal tests",
+    "Eye protection at work"
+  ],
+  "aliases": [
+    "siderosis bulbi",
+    "iron foreign body in the eye"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Casini G, et al. Ocular siderosis: a misdiagnosed cause of visual loss due to ferrous intraocular foreign bodies. Documenta Ophthalmologica, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Iron left inside the eye slowly poisons the retina",
+      "Typical story: a young man hit while hammering metal, weeks to years before",
+      "One iris turns darker, and that pupil may be wide",
+      "Poor night vision, cataract and glaucoma follow",
+      "CT finds the metal; MRI is unsafe if metal is suspected"
+    ],
+    "pathophysiology": "Iron spreads from the fragment and damages the photoreceptors, pigment layer and vessels.",
+    "additionalDifferentials": [
+      "Uveitis",
+      "Retinitis pigmentosa",
+      "Fuchs heterochromic cyclitis",
+      "Third nerve palsy"
+    ],
+    "additionalInvestigations": [
+      "CT of the orbits without contrast: Best test for the fragment",
+      "Ultrasound of the eye: Fragment, bleeding or detached retina",
+      "Electroretinogram: Shows retinal damage before it can be seen",
+      "Full eye examination: Iris colour, pupil, lens, pressure and retina"
+    ],
+    "redFlags": [
+      "Recent metal-on-metal eye injury, even with good vision",
+      "Pain, pus or falling vision: infection inside the eye"
+    ],
+    "prognosis": "Vision often improves after removal, although retinal test changes may not fully recover.",
+    "pitfalls": [
+      "Ordering MRI before excluding metal",
+      "Accepting a normal-looking eye after a hammering injury"
+    ],
+    "management": [
+      "Surgical removal of the fragment: Usually vitrectomy",
+      "Antibiotics and tetanus check: Fresh injury",
+      "Treat cataract and glaucoma: As needed",
+      "Watching with repeat retinal tests: Selected fragments with no damage",
+      "Eye protection at work: Prevention"
+    ],
+    "references": [
+      "Casini G, et al. Ocular siderosis: a misdiagnosed cause of visual loss due to ferrous intraocular foreign bodies. Documenta Ophthalmologica, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7943509/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Casini G, et al. Ocular siderosis: a misdiagnosed cause of visual loss due to ferrous intraocular foreign bodies. Documenta Ophthalmologica, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7943509/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ocular_siderosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of the orbits without contrast",
+          "cells": [
+            {
+              "text": "Best test for the fragment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound of the eye",
+          "cells": [
+            {
+              "text": "Fragment, bleeding or detached retina"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Electroretinogram",
+          "cells": [
+            {
+              "text": "Shows retinal damage before it can be seen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "Iris colour, pupil, lens, pressure and retina"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_siderosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgical removal of the fragment",
+          "cells": [
+            {
+              "text": "Usually vitrectomy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics and tetanus check",
+          "cells": [
+            {
+              "text": "Fresh injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat cataract and glaucoma",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watching with repeat retinal tests",
+          "cells": [
+            {
+              "text": "Selected fragments with no damage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye protection at work",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

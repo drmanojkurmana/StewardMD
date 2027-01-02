@@ -1,0 +1,193 @@
+{
+  "id": "image_syndrome",
+  "name": "IMAGe syndrome",
+  "hyTerms": [
+    "Sodium, potassium, glucose",
+    "Cortisol, ACTH, renin",
+    "Calcium in blood and urine",
+    "X-rays of long bones and spine",
+    "CDKN1C gene test",
+    "Congenital adrenal hyperplasia",
+    "X-linked adrenal hypoplasia congenita",
+    "Silver-Russell syndrome",
+    "MIRAGE syndrome",
+    "Emergency hydrocortisone, salt and glucose",
+    "Lifelong steroid replacement with sick-day rules",
+    "Surgery for undescended testes or hypospadias",
+    "Spine and bone checks",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "intrauterine growth restriction, metaphyseal dysplasia, adrenal hypoplasia and genital anomalies"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology",
+  "specialty": "Endocrinology / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. IMAGe syndrome, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small baby with adrenal failure soon after birth",
+      "Vomiting, dehydration, low glucose and shock are the danger",
+      "Boys may have a small penis, undescended testes or hypospadias",
+      "Mild bone end changes show on X-ray later",
+      "Passed on only through the mother"
+    ],
+    "pathophysiology": "CDKN1C changes hold back growth before birth. Only the copy from the mother is active, so a change from the father has no effect.",
+    "additionalDifferentials": [
+      "Congenital adrenal hyperplasia",
+      "X-linked adrenal hypoplasia congenita",
+      "Silver-Russell syndrome",
+      "MIRAGE syndrome"
+    ],
+    "additionalInvestigations": [
+      "Sodium, potassium, glucose: Salt loss and low glucose",
+      "Cortisol, ACTH, renin: Adrenal failure",
+      "Calcium in blood and urine: Can be high",
+      "X-rays of long bones and spine: Bone end changes, scoliosis",
+      "CDKN1C gene test: Confirms"
+    ],
+    "redFlags": [
+      "Vomiting, floppiness or collapse in a small newborn"
+    ],
+    "prognosis": "Adrenal failure is the main threat to life and is treatable.",
+    "pitfalls": [
+      "Blaming poor feeding on small size alone"
+    ],
+    "management": [
+      "Emergency hydrocortisone, salt and glucose: Adrenal crisis",
+      "Lifelong steroid replacement with sick-day rules: Carry an emergency plan",
+      "Surgery for undescended testes or hypospadias: Boys",
+      "Spine and bone checks",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. IMAGe syndrome, 2013. https://medlineplus.gov/genetics/condition/image-syndrome/"
+    ],
+    "crossLinks": [
+      "x_linked_adrenal_hypoplasia_congenita"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. IMAGe syndrome, 2013",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/image-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "image_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Sodium, potassium, glucose",
+          "cells": [
+            {
+              "text": "Salt loss and low glucose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cortisol, ACTH, renin",
+          "cells": [
+            {
+              "text": "Adrenal failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium in blood and urine",
+          "cells": [
+            {
+              "text": "Can be high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-rays of long bones and spine",
+          "cells": [
+            {
+              "text": "Bone end changes, scoliosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CDKN1C gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "image_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emergency hydrocortisone, salt and glucose",
+          "cells": [
+            {
+              "text": "Adrenal crisis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lifelong steroid replacement with sick-day rules",
+          "cells": [
+            {
+              "text": "Carry an emergency plan"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for undescended testes or hypospadias",
+          "cells": [
+            {
+              "text": "Boys"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

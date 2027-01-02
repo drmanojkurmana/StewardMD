@@ -1,0 +1,181 @@
+{
+  "id": "anauxetic_dysplasia",
+  "name": "Anauxetic dysplasia",
+  "hyTerms": [
+    "X-ray survey of the skeleton",
+    "Flexion and extension neck X-rays, or MRI",
+    "RMRP and POP1 gene tests",
+    "Lung function",
+    "Cartilage-hair hypoplasia",
+    "Achondroplasia",
+    "Morquio syndrome",
+    "Pseudoachondroplasia",
+    "Neck fusion",
+    "Spine bracing or surgery",
+    "Breathing and dental care",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "spondylometaepiphyseal dysplasia Menger type"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Anauxetic dysplasia, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Extreme short stature that starts before birth, with very short limbs",
+      "The top two neck bones can slip and press on the spinal cord",
+      "Barrel chest and curved spine can restrict breathing",
+      "Loose joints, few teeth, large tongue and a prominent chin",
+      "Mild learning disability in some"
+    ],
+    "pathophysiology": "Autosomal recessive changes in RMRP or POP1, which work in the RNase MRP complex. Cartilage-hair hypoplasia comes from the same RMRP gene.",
+    "additionalDifferentials": [
+      "Cartilage-hair hypoplasia",
+      "Achondroplasia",
+      "Morquio syndrome",
+      "Pseudoachondroplasia"
+    ],
+    "additionalInvestigations": [
+      "X-ray survey of the skeleton: Severe spine and limb changes",
+      "Flexion and extension neck X-rays, or MRI: Unstable neck",
+      "RMRP and POP1 gene tests: Confirm",
+      "Lung function: Chest restriction"
+    ],
+    "redFlags": [
+      "New weakness, numbness or bladder change",
+      "Breathing pauses"
+    ],
+    "prognosis": "Cord compression in early childhood can be fatal. An untreated curved spine can restrict breathing.",
+    "pitfalls": [
+      "Anaesthesia or contact sport without checking the neck"
+    ],
+    "management": [
+      "Neck fusion: Unstable neck or cord compression",
+      "Spine bracing or surgery: Progressive curve",
+      "Breathing and dental care: As needed",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Anauxetic dysplasia, 2017. https://medlineplus.gov/genetics/condition/anauxetic-dysplasia/"
+    ],
+    "crossLinks": [
+      "cartilage_hair_hypoplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Anauxetic dysplasia, 2017",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/anauxetic-dysplasia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anauxetic_dysplasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray survey of the skeleton",
+          "cells": [
+            {
+              "text": "Severe spine and limb changes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Flexion and extension neck X-rays, or MRI",
+          "cells": [
+            {
+              "text": "Unstable neck"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RMRP and POP1 gene tests",
+          "cells": [
+            {
+              "text": "Confirm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lung function",
+          "cells": [
+            {
+              "text": "Chest restriction"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anauxetic_dysplasia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Neck fusion",
+          "cells": [
+            {
+              "text": "Unstable neck or cord compression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spine bracing or surgery",
+          "cells": [
+            {
+              "text": "Progressive curve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing and dental care",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

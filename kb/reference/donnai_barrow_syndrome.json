@@ -1,0 +1,196 @@
+{
+  "id": "donnai_barrow_syndrome",
+  "name": "Donnai-Barrow syndrome",
+  "hyTerms": [
+    "Hearing test",
+    "Eye examination",
+    "Brain MRI",
+    "Urine protein",
+    "LRP2 gene test",
+    "Fryns syndrome",
+    "Stickler syndrome",
+    "Craniofrontonasal syndrome",
+    "Lowe syndrome",
+    "Repair of hernia or abdominal wall defect",
+    "Hearing aids or implant assessment",
+    "Regular retinal checks",
+    "Learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "facio-oculo-acoustico-renal syndrome",
+    "FOAR syndrome",
+    "LRP2-related syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Donnai-Barrow syndrome, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Wide-set prominent eyes, severe short sight and severe hearing loss",
+      "The corpus callosum is absent or small in almost all",
+      "Diaphragmatic hernia or omphalocele may be found at birth",
+      "Retinal detachment can take sight",
+      "Small proteins leak into the urine"
+    ],
+    "pathophysiology": "Autosomal recessive loss of megalin (LRP2), which takes up proteins and vitamins in the kidney, eye, ear and brain.",
+    "additionalDifferentials": [
+      "Fryns syndrome",
+      "Stickler syndrome",
+      "Craniofrontonasal syndrome",
+      "Lowe syndrome"
+    ],
+    "additionalInvestigations": [
+      "Hearing test: Sensorineural loss",
+      "Eye examination: High myopia, retinal changes, iris coloboma",
+      "Brain MRI: Corpus callosum absent or small",
+      "Urine protein: Low molecular weight proteins",
+      "LRP2 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Sudden floaters, flashes or a curtain over the vision",
+      "Breathing trouble at birth"
+    ],
+    "prognosis": "Mild to moderate learning disability is usual. Sight may fall with time.",
+    "pitfalls": [
+      "Putting short sight and deafness down to separate causes"
+    ],
+    "management": [
+      "Repair of hernia or abdominal wall defect: Newborn",
+      "Hearing aids or implant assessment: Early",
+      "Regular retinal checks: Detachment",
+      "Learning support",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Donnai-Barrow syndrome, 2013. https://medlineplus.gov/genetics/condition/donnai-barrow-syndrome/"
+    ],
+    "crossLinks": [
+      "congenital_diaphragmatic_hernia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Donnai-Barrow syndrome, 2013",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/donnai-barrow-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "donnai_barrow_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Sensorineural loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "High myopia, retinal changes, iris coloboma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain MRI",
+          "cells": [
+            {
+              "text": "Corpus callosum absent or small"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine protein",
+          "cells": [
+            {
+              "text": "Low molecular weight proteins"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LRP2 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "donnai_barrow_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Repair of hernia or abdominal wall defect",
+          "cells": [
+            {
+              "text": "Newborn"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing aids or implant assessment",
+          "cells": [
+            {
+              "text": "Early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular retinal checks",
+          "cells": [
+            {
+              "text": "Detachment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

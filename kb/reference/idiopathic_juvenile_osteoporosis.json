@@ -1,0 +1,195 @@
+{
+  "id": "idiopathic_juvenile_osteoporosis",
+  "name": "Idiopathic juvenile osteoporosis",
+  "hyTerms": [
+    "X-ray or MRI of the spine",
+    "DXA scan",
+    "Calcium, vitamin D, thyroid and cortisol tests",
+    "Blood count, and bone marrow if needed",
+    "Osteogenesis imperfecta",
+    "Leukaemia",
+    "Steroid treatment or Cushing syndrome",
+    "Coeliac or inflammatory bowel disease",
+    "Hyperthyroidism",
+    "Calcium and vitamin D",
+    "Avoid heavy bags and high-impact sport",
+    "Physiotherapy",
+    "Bisphosphonate by drip",
+    "Spine specialist"
+  ],
+  "aliases": [
+    "IJO",
+    "primary osteoporosis of childhood"
+  ],
+  "class": "non_infective",
+  "system": "Bone / Endocrine",
+  "specialty": "Paediatrics / Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tan LO, et al. Primary osteoporosis in children. BMJ Case Reports, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bone thinning with no cause in a child who was well before",
+      "Usually starts between 8 and 14, two to three years before puberty",
+      "Back pain, trouble walking and broken bones",
+      "About 1 in 100,000 children",
+      "Often gets better by itself around puberty"
+    ],
+    "pathophysiology": "The cause is unknown. It can be named only after other causes are excluded.",
+    "additionalDifferentials": [
+      "Osteogenesis imperfecta",
+      "Leukaemia",
+      "Steroid treatment or Cushing syndrome",
+      "Coeliac or inflammatory bowel disease",
+      "Hyperthyroidism"
+    ],
+    "additionalInvestigations": [
+      "X-ray or MRI of the spine: Collapsed vertebrae",
+      "DXA scan: Low bone density for age",
+      "Calcium, vitamin D, thyroid and cortisol tests: Exclude other causes",
+      "Blood count, and bone marrow if needed: Excludes leukaemia"
+    ],
+    "redFlags": [
+      "Leg weakness or loss of bladder control",
+      "Fever, bruising or weight loss"
+    ],
+    "prognosis": "Remission usually comes with puberty. Curved spine or other deformity can stay.",
+    "pitfalls": [
+      "Settling on this diagnosis before leukaemia is excluded"
+    ],
+    "management": [
+      "Calcium and vitamin D: Correct any lack",
+      "Avoid heavy bags and high-impact sport: Protects the spine",
+      "Physiotherapy: Strength and posture",
+      "Bisphosphonate by drip: Vertebral fractures, in specialist care",
+      "Spine specialist: Deformity"
+    ],
+    "references": [
+      "Tan LO, et al. Primary osteoporosis in children. BMJ Case Reports, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5589026/"
+    ],
+    "crossLinks": [
+      "osteogenesis_imperfecta"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tan LO, et al. Primary osteoporosis in children. BMJ Case Reports, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5589026/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "idiopathic_juvenile_osteoporosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray or MRI of the spine",
+          "cells": [
+            {
+              "text": "Collapsed vertebrae"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DXA scan",
+          "cells": [
+            {
+              "text": "Low bone density for age"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium, vitamin D, thyroid and cortisol tests",
+          "cells": [
+            {
+              "text": "Exclude other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, and bone marrow if needed",
+          "cells": [
+            {
+              "text": "Excludes leukaemia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "idiopathic_juvenile_osteoporosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Calcium and vitamin D",
+          "cells": [
+            {
+              "text": "Correct any lack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid heavy bags and high-impact sport",
+          "cells": [
+            {
+              "text": "Protects the spine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy",
+          "cells": [
+            {
+              "text": "Strength and posture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bisphosphonate by drip",
+          "cells": [
+            {
+              "text": "Vertebral fractures, in specialist care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spine specialist",
+          "cells": [
+            {
+              "text": "Deformity"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

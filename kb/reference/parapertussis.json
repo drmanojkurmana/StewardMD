@@ -1,0 +1,174 @@
+{
+  "id": "parapertussis",
+  "name": "Parapertussis",
+  "hyTerms": [
+    "Nose and throat swab for culture or a species-specific test",
+    "Blood count",
+    "Pertussis",
+    "Viral bronchitis or bronchiolitis",
+    "Mycoplasma infection",
+    "Asthma",
+    "Treat as pertussis until the test is back",
+    "Azithromycin early",
+    "Preventive azithromycin for the household"
+  ],
+  "aliases": [
+    "Bordetella parapertussis infection",
+    "mild whooping cough"
+  ],
+  "class": "infective",
+  "system": "Infection / Respiratory",
+  "specialty": "Infection / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MSD Manual Professional. Pertussis, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cough illness like whooping cough, usually milder and less often fatal",
+      "It cannot be told from pertussis by symptoms",
+      "Needs a test that looks for Bordetella parapertussis",
+      "Azithromycin in the first week shortened the cough in one outbreak"
+    ],
+    "pathophysiology": "Bordetella parapertussis infects the airway lining and spreads within households.",
+    "additionalDifferentials": [
+      "Pertussis: Often more severe",
+      "Viral bronchitis or bronchiolitis",
+      "Mycoplasma infection",
+      "Asthma"
+    ],
+    "additionalInvestigations": [
+      "Nose and throat swab for culture or a species-specific test: Separates it from pertussis",
+      "Blood count: If pertussis is possible"
+    ],
+    "redFlags": [
+      "Pauses in breathing, blue spells or poor feeding in a baby"
+    ],
+    "prognosis": "Most recover. In one outbreak the cough lasted about 10 days with early treatment and 19 without.",
+    "pitfalls": [
+      "A pertussis-only test that is negative, taken to exclude it"
+    ],
+    "management": [
+      "Treat as pertussis until the test is back: Babies and severe cases",
+      "Azithromycin early: Shorter cough in one outbreak",
+      "Preventive azithromycin for the household: May stop spread; evidence is limited"
+    ],
+    "references": [
+      "MSD Manual Professional. Pertussis, 2026. https://www.msdmanuals.com/professional/infectious-diseases/gram-negative-bacilli/pertussis",
+      "Koepke R, et al. Widespread Bordetella parapertussis infections, Wisconsin, 2011-2012. Clinical Infectious Diseases, 2015. https://stacks.cdc.gov/view/cdc/87764"
+    ],
+    "crossLinks": [
+      "pertussis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MSD Manual Professional. Pertussis, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/infectious-diseases/gram-negative-bacilli/pertussis"
+    },
+    {
+      "id": "c2",
+      "label": "Koepke R, et al. Widespread Bordetella parapertussis infections, Wisconsin, 2011-2012. Clinical Infectious Diseases, 2015",
+      "kind": "web",
+      "url": "https://stacks.cdc.gov/view/cdc/87764"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "parapertussis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nose and throat swab for culture or a species-specific test",
+          "cells": [
+            {
+              "text": "Separates it from pertussis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "If pertussis is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "parapertussis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Pertussis",
+          "cells": [
+            {
+              "text": "Often more severe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "parapertussis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat as pertussis until the test is back",
+          "cells": [
+            {
+              "text": "Babies and severe cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Azithromycin early",
+          "cells": [
+            {
+              "text": "Shorter cough in one outbreak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Preventive azithromycin for the household",
+          "cells": [
+            {
+              "text": "May stop spread; evidence is limited"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

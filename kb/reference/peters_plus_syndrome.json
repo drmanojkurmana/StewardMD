@@ -1,0 +1,163 @@
+{
+  "id": "peters_plus_syndrome",
+  "name": "Peters plus syndrome",
+  "hyTerms": [
+    "Eye examination",
+    "Skeletal X-rays",
+    "Heart, kidney and brain imaging",
+    "B3GLCT gene test",
+    "Isolated Peters anomaly",
+    "Fetal alcohol spectrum disorder",
+    "Weill-Marchesani syndrome",
+    "Congenital glaucoma",
+    "Early eye surgery and glaucoma checks",
+    "Cleft repair",
+    "Growth, hearing and learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Krause-Kivlin syndrome",
+    "Peters anomaly with short-limb dwarfism"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Peters plus syndrome, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cloudy corneas at birth with short limbs and short stature",
+      "Cleft lip, with or without cleft palate, in about half",
+      "Strong Cupid's bow, narrow eyes and small ears",
+      "Learning disability in most, from mild to severe"
+    ],
+    "pathophysiology": "Autosomal recessive B3GLCT loss, which stops a sugar being added to certain proteins.",
+    "additionalDifferentials": [
+      "Isolated Peters anomaly",
+      "Fetal alcohol spectrum disorder",
+      "Weill-Marchesani syndrome",
+      "Congenital glaucoma"
+    ],
+    "additionalInvestigations": [
+      "Eye examination: Central corneal opacity, iris or lens stuck to it",
+      "Skeletal X-rays: Short upper limbs and fingers",
+      "Heart, kidney and brain imaging: Other anomalies",
+      "B3GLCT gene test: Confirms"
+    ],
+    "redFlags": [
+      "Cloudy cornea in a newborn: same-week eye review",
+      "Large, painful or watering eye"
+    ],
+    "prognosis": "Sight often worsens with time. The reference gives no life expectancy.",
+    "pitfalls": [
+      "Operating on the eye without looking for the syndrome"
+    ],
+    "management": [
+      "Early eye surgery and glaucoma checks: Corneal specialist",
+      "Cleft repair",
+      "Growth, hearing and learning support",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Peters plus syndrome, 2013. https://medlineplus.gov/genetics/condition/peters-plus-syndrome/"
+    ],
+    "crossLinks": [
+      "peters_anomaly"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Peters plus syndrome, 2013",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/peters-plus-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "peters_plus_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Central corneal opacity, iris or lens stuck to it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skeletal X-rays",
+          "cells": [
+            {
+              "text": "Short upper limbs and fingers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart, kidney and brain imaging",
+          "cells": [
+            {
+              "text": "Other anomalies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "B3GLCT gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "peters_plus_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early eye surgery and glaucoma checks",
+          "cells": [
+            {
+              "text": "Corneal specialist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "hereditary_folate_malabsorption",
+  "name": "Hereditary folate malabsorption",
+  "hyTerms": [
+    "Blood count and film",
+    "Blood folate",
+    "Spinal fluid folate",
+    "Immunoglobulins",
+    "SLC46A1 gene test",
+    "Cerebral folate deficiency",
+    "Combined immunodeficiency",
+    "Vitamin B12 disorders",
+    "Poor diet or coeliac disease",
+    "Folinic acid by injection every day",
+    "Repeat spinal fluid folate",
+    "Look for and treat infection",
+    "Test brothers and sisters",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "congenital folate malabsorption",
+    "PCFT deficiency",
+    "SLC46A1 deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Metabolic / Haematology",
+  "specialty": "Metabolic Medicine / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zhao R, et al. The proton-coupled folate transporter and the syndrome of systemic and cerebral folate deficiency of infancy: hereditary folate malabsorption. Molecular Aspects of Medicine, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A baby a few months old with severe large-cell anaemia, poor growth, diarrhoea and mouth ulcers",
+      "Low antibodies and serious infections, such as Pneumocystis pneumonia",
+      "Fits, poor coordination and delay appear if the brain stays short of folate",
+      "Spinal fluid folate stays very low even when blood folate is corrected",
+      "Use folinic acid, not folic acid"
+    ],
+    "pathophysiology": "Autosomal recessive loss of the SLC46A1 folate carrier in the gut and brain lining.",
+    "additionalDifferentials": [
+      "Cerebral folate deficiency: No anaemia and normal blood folate",
+      "Combined immunodeficiency: Looks alike; check folate first",
+      "Vitamin B12 disorders",
+      "Poor diet or coeliac disease"
+    ],
+    "additionalInvestigations": [
+      "Blood count and film: Macrocytic anaemia, often with low white cells and platelets",
+      "Blood folate: Very low",
+      "Spinal fluid folate: Very low, even after blood level is normal",
+      "Immunoglobulins: Low",
+      "SLC46A1 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Pneumonia, which can get worse quickly after folate is started",
+      "Seizures"
+    ],
+    "prognosis": "Blood, gut and immune problems recover with treatment. Brain outcome depends on how early and how well spinal fluid folate is raised.",
+    "pitfalls": [
+      "Treating with folic acid, which can block transport into the brain",
+      "Following blood folate only"
+    ],
+    "management": [
+      "Folinic acid by injection every day: Main treatment",
+      "Repeat spinal fluid folate: Guides treatment",
+      "Look for and treat infection: At diagnosis",
+      "Test brothers and sisters: Treat before symptoms",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "Zhao R, et al. The proton-coupled folate transporter and the syndrome of systemic and cerebral folate deficiency of infancy: hereditary folate malabsorption. Molecular Aspects of Medicine, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5253092/"
+    ],
+    "crossLinks": [
+      "dihydrofolate_reductase_deficiency"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zhao R, et al. The proton-coupled folate transporter and the syndrome of systemic and cerebral folate deficiency of infancy: hereditary folate malabsorption. Molecular Aspects of Medicine, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253092/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hereditary_folate_malabsorption-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and film",
+          "cells": [
+            {
+              "text": "Macrocytic anaemia, often with low white cells and platelets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood folate",
+          "cells": [
+            {
+              "text": "Very low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal fluid folate",
+          "cells": [
+            {
+              "text": "Very low, even after blood level is normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunoglobulins",
+          "cells": [
+            {
+              "text": "Low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SLC46A1 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hereditary_folate_malabsorption-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cerebral folate deficiency",
+          "cells": [
+            {
+              "text": "No anaemia and normal blood folate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Combined immunodeficiency",
+          "cells": [
+            {
+              "text": "Looks alike; check folate first"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hereditary_folate_malabsorption-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Folinic acid by injection every day",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat spinal fluid folate",
+          "cells": [
+            {
+              "text": "Guides treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for and treat infection",
+          "cells": [
+            {
+              "text": "At diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Test brothers and sisters",
+          "cells": [
+            {
+              "text": "Treat before symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

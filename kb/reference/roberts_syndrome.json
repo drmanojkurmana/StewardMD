@@ -1,0 +1,161 @@
+{
+  "id": "roberts_syndrome",
+  "name": "Roberts syndrome",
+  "hyTerms": [
+    "Antenatal ultrasound",
+    "Chromosome study",
+    "ESCO2 gene test",
+    "Heart and kidney ultrasound",
+    "Thalidomide exposure",
+    "Thrombocytopenia-absent radius syndrome",
+    "Cornelia de Lange syndrome",
+    "Tetra-amelia",
+    "Cleft, hand and limb care",
+    "Growth and learning support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Roberts-SC phocomelia syndrome",
+    "SC phocomelia",
+    "pseudothalidomide syndrome",
+    "ESCO2 spectrum disorder"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Roberts syndrome, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "All four limbs are short on both sides, arms worse than legs",
+      "Cleft lip and palate, small jaw, wide-set eyes and small head",
+      "Slow growth before and after birth",
+      "About half have learning disability",
+      "The milder form was once called SC phocomelia"
+    ],
+    "pathophysiology": "Autosomal recessive ESCO2 loss. Sister chromatids come apart too early at the centromere, and dividing cells die.",
+    "additionalDifferentials": [
+      "Thalidomide exposure",
+      "Thrombocytopenia-absent radius syndrome",
+      "Cornelia de Lange syndrome",
+      "Tetra-amelia"
+    ],
+    "additionalInvestigations": [
+      "Antenatal ultrasound: Short limbs with cleft lip",
+      "Chromosome study: Early separation near the centromere",
+      "ESCO2 gene test: Confirms",
+      "Heart and kidney ultrasound: Other anomalies"
+    ],
+    "redFlags": [
+      "Breathing or feeding failure in the newborn"
+    ],
+    "prognosis": "Severely affected babies are often stillborn or die soon after birth. Mildly affected people can reach adulthood.",
+    "pitfalls": [
+      "Standard chromosome count alone, which is normal"
+    ],
+    "management": [
+      "Cleft, hand and limb care: Surgery, prostheses and therapy",
+      "Growth and learning support",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Roberts syndrome, 2019. https://www.medlineplus.gov/download/genetics/condition/roberts-syndrome.pdf"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Roberts syndrome, 2019",
+      "kind": "web",
+      "url": "https://www.medlineplus.gov/download/genetics/condition/roberts-syndrome.pdf"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "roberts_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Antenatal ultrasound",
+          "cells": [
+            {
+              "text": "Short limbs with cleft lip"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chromosome study",
+          "cells": [
+            {
+              "text": "Early separation near the centromere"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ESCO2 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart and kidney ultrasound",
+          "cells": [
+            {
+              "text": "Other anomalies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "roberts_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cleft, hand and limb care",
+          "cells": [
+            {
+              "text": "Surgery, prostheses and therapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "ochoa_syndrome",
+  "name": "Ochoa syndrome",
+  "hyTerms": [
+    "Watch the child smile",
+    "Kidney and bladder ultrasound",
+    "Creatinine and urine culture",
+    "Bladder pressure tests and cystogram",
+    "HPSE2 gene test",
+    "Spina bifida occulta or tethered cord",
+    "Posterior urethral valves",
+    "Facial palsy",
+    "Dysfunctional voiding",
+    "Regular emptying of the bladder, by catheter if needed",
+    "Treat infection and constipation",
+    "Kidney checks for life",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "urofacial syndrome",
+    "inverted smile-neurogenic bladder"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Medical Genetics",
+  "specialty": "Paediatric Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Ochoa syndrome, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A child whose smile or laugh looks like a grimace or cry",
+      "Wetting, infections and a bladder that does not empty",
+      "Constipation or soiling in two thirds",
+      "Kidney failure can follow if the bladder is not treated"
+    ],
+    "pathophysiology": "Autosomal recessive HPSE2 loss in most. Nerve control of the bladder and face is affected.",
+    "additionalDifferentials": [
+      "Spina bifida occulta or tethered cord",
+      "Posterior urethral valves",
+      "Facial palsy",
+      "Dysfunctional voiding"
+    ],
+    "additionalInvestigations": [
+      "Watch the child smile: Corners of the mouth turn down",
+      "Kidney and bladder ultrasound: Swelling and leftover urine",
+      "Creatinine and urine culture: Damage and infection",
+      "Bladder pressure tests and cystogram: High pressure and reflux",
+      "HPSE2 gene test: Confirms most"
+    ],
+    "redFlags": [
+      "Fever with urine infection",
+      "Rising creatinine"
+    ],
+    "prognosis": "Kidney damage can build up and end in kidney failure.",
+    "pitfalls": [
+      "Treating bedwetting as a habit without seeing the smile"
+    ],
+    "management": [
+      "Regular emptying of the bladder, by catheter if needed: Protects the kidneys",
+      "Treat infection and constipation",
+      "Kidney checks for life",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Ochoa syndrome, 2012. https://medlineplus.gov/genetics/condition/ochoa-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Ochoa syndrome, 2012",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/ochoa-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ochoa_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch the child smile",
+          "cells": [
+            {
+              "text": "Corners of the mouth turn down"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney and bladder ultrasound",
+          "cells": [
+            {
+              "text": "Swelling and leftover urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creatinine and urine culture",
+          "cells": [
+            {
+              "text": "Damage and infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bladder pressure tests and cystogram",
+          "cells": [
+            {
+              "text": "High pressure and reflux"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HPSE2 gene test",
+          "cells": [
+            {
+              "text": "Confirms most"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ochoa_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Regular emptying of the bladder, by catheter if needed",
+          "cells": [
+            {
+              "text": "Protects the kidneys"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

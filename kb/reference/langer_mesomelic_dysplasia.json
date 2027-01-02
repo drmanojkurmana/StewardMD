@@ -1,0 +1,147 @@
+{
+  "id": "langer_mesomelic_dysplasia",
+  "name": "Langer mesomelic dysplasia",
+  "hyTerms": [
+    "X-rays of limbs",
+    "SHOX deletion and gene test",
+    "Examine and test both parents",
+    "Leri-Weill dyschondrosteosis",
+    "Robinow syndrome",
+    "Nievergelt syndrome",
+    "Achondroplasia",
+    "Orthopaedic care",
+    "Home and school adaptations",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "homozygous dyschondrosteosis",
+    "LMD"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Langer mesomelic dysplasia, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very short forearms and lower legs with severe short stature",
+      "The ulna and fibula are tiny or absent, and the radius and tibia are thick and bowed",
+      "Both SHOX copies are lost; loss of one gives the milder Leri-Weill type",
+      "A small lower jaw is seen in some"
+    ],
+    "pathophysiology": "Both copies of SHOX, a gene shared by the X and Y chromosomes, are deleted or changed.",
+    "additionalDifferentials": [
+      "Leri-Weill dyschondrosteosis",
+      "Robinow syndrome",
+      "Nievergelt syndrome",
+      "Achondroplasia"
+    ],
+    "additionalInvestigations": [
+      "X-rays of limbs: Small ulna and fibula, bowed radius and tibia, Madelung wrist",
+      "SHOX deletion and gene test: Both copies affected",
+      "Examine and test both parents: Each usually has one changed copy"
+    ],
+    "redFlags": [
+      "Painful wrist with loss of movement"
+    ],
+    "prognosis": "The reference gives no data on life span.",
+    "pitfalls": [
+      "Missing mild short stature and wrist deformity in the parents"
+    ],
+    "management": [
+      "Orthopaedic care: Bowing, wrist pain and mobility",
+      "Home and school adaptations",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Langer mesomelic dysplasia, 2012. https://medlineplus.gov/download/genetics/condition/langer-mesomelic-dysplasia.pdf"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Langer mesomelic dysplasia, 2012",
+      "kind": "web",
+      "url": "https://medlineplus.gov/download/genetics/condition/langer-mesomelic-dysplasia.pdf"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "langer_mesomelic_dysplasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-rays of limbs",
+          "cells": [
+            {
+              "text": "Small ulna and fibula, bowed radius and tibia, Madelung wrist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SHOX deletion and gene test",
+          "cells": [
+            {
+              "text": "Both copies affected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examine and test both parents",
+          "cells": [
+            {
+              "text": "Each usually has one changed copy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "langer_mesomelic_dysplasia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Orthopaedic care",
+          "cells": [
+            {
+              "text": "Bowing, wrist pain and mobility"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

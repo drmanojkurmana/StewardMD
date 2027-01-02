@@ -1,0 +1,193 @@
+{
+  "id": "gnathodiaphyseal_dysplasia",
+  "name": "Gnathodiaphyseal dysplasia",
+  "hyTerms": [
+    "X-rays of long bones",
+    "Dental X-ray or CT of the jaw",
+    "DXA scan",
+    "ANO5 gene test",
+    "Osteogenesis imperfecta",
+    "Fibrous dysplasia",
+    "Florid cemento-osseous dysplasia",
+    "Medicine-related jaw necrosis",
+    "Preventive dental care",
+    "Antibiotics and surgery",
+    "Fracture care",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "GDD",
+    "Levin syndrome 2",
+    "osteogenesis imperfecta with unusual skeletal lesions"
+  ],
+  "class": "non_infective",
+  "system": "Bone",
+  "specialty": "Medical Genetics / Oral Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Gnathodiaphyseal dysplasia, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Easy fractures in childhood plus jaw bone trouble",
+      "Long bones are bowed with thick hard shafts, though bone density is low",
+      "Jaw lesions, slow healing after tooth removal and jaw infection",
+      "Fractures heal well, without loss of height"
+    ],
+    "pathophysiology": "Autosomal dominant ANO5 changes in a membrane protein. How they weaken bone is unclear.",
+    "additionalDifferentials": [
+      "Osteogenesis imperfecta: Fractures leave deformity or loss of height",
+      "Fibrous dysplasia",
+      "Florid cemento-osseous dysplasia",
+      "Medicine-related jaw necrosis"
+    ],
+    "additionalInvestigations": [
+      "X-rays of long bones: Thick cortex and bowing",
+      "Dental X-ray or CT of the jaw: Mixed fibrous and cement-like areas",
+      "DXA scan: Low density",
+      "ANO5 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Jaw swelling, pus or loose teeth",
+      "Exposed jaw bone"
+    ],
+    "prognosis": "Fractures heal normally. Jaw infection is the main long-term problem.",
+    "pitfalls": [
+      "Pulling teeth without preparing for poor healing"
+    ],
+    "management": [
+      "Preventive dental care: Avoid tooth removal where possible",
+      "Antibiotics and surgery: Jaw infection",
+      "Fracture care",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Gnathodiaphyseal dysplasia, 2014. https://medlineplus.gov/genetics/condition/gnathodiaphyseal-dysplasia/"
+    ],
+    "crossLinks": [
+      "osteogenesis_imperfecta"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Gnathodiaphyseal dysplasia, 2014",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/gnathodiaphyseal-dysplasia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gnathodiaphyseal_dysplasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-rays of long bones",
+          "cells": [
+            {
+              "text": "Thick cortex and bowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental X-ray or CT of the jaw",
+          "cells": [
+            {
+              "text": "Mixed fibrous and cement-like areas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DXA scan",
+          "cells": [
+            {
+              "text": "Low density"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ANO5 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gnathodiaphyseal_dysplasia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Osteogenesis imperfecta",
+          "cells": [
+            {
+              "text": "Fractures leave deformity or loss of height"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gnathodiaphyseal_dysplasia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Preventive dental care",
+          "cells": [
+            {
+              "text": "Avoid tooth removal where possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics and surgery",
+          "cells": [
+            {
+              "text": "Jaw infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

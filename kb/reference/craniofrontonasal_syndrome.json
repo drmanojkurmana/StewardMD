@@ -1,0 +1,165 @@
+{
+  "id": "craniofrontonasal_syndrome",
+  "name": "Craniofrontonasal syndrome",
+  "hyTerms": [
+    "3D CT of the skull",
+    "Eye examination",
+    "Brain MRI",
+    "EFNB1 gene test",
+    "Frontonasal dysplasia",
+    "Saethre-Chotzen syndrome",
+    "Muenke syndrome",
+    "Opitz G/BBB syndrome",
+    "Craniofacial surgery",
+    "Squint and dental care",
+    "Shoulder and spine review",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "craniofrontonasal dysplasia",
+    "CFNS",
+    "EFNB1-related syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Craniofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Craniofrontonasal syndrome, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Early fused coronal suture, very wide-set eyes and a groove in the nose tip",
+      "Girls are affected more than boys, which is unusual for an X-linked condition",
+      "Ridged nails and wiry hair are good clues",
+      "Sloping shoulders, webbed neck, scoliosis and sunken chest may be present",
+      "Intelligence is usually normal"
+    ],
+    "pathophysiology": "X-linked loss of ephrin-B1. In girls, cells with and without it mix in patches, which disturbs the pattern of tissues.",
+    "additionalDifferentials": [
+      "Frontonasal dysplasia",
+      "Saethre-Chotzen syndrome",
+      "Muenke syndrome",
+      "Opitz G/BBB syndrome"
+    ],
+    "additionalInvestigations": [
+      "3D CT of the skull: Fused coronal suture",
+      "Eye examination: Squint and nystagmus",
+      "Brain MRI: Corpus callosum",
+      "EFNB1 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Headache, vomiting or swollen optic discs"
+    ],
+    "prognosis": "The reference gives no figures. Intelligence is usually normal.",
+    "pitfalls": [
+      "Missing a mildly affected father, who passes it to all his daughters"
+    ],
+    "management": [
+      "Craniofacial surgery: Planned by age",
+      "Squint and dental care",
+      "Shoulder and spine review",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Craniofrontonasal syndrome, 2020. https://medlineplus.gov/genetics/condition/craniofrontonasal-syndrome/"
+    ],
+    "crossLinks": [
+      "frontonasal_dysplasia",
+      "craniosynostosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Craniofrontonasal syndrome, 2020",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/craniofrontonasal-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "craniofrontonasal_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "3D CT of the skull",
+          "cells": [
+            {
+              "text": "Fused coronal suture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Squint and nystagmus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain MRI",
+          "cells": [
+            {
+              "text": "Corpus callosum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EFNB1 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "craniofrontonasal_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Craniofacial surgery",
+          "cells": [
+            {
+              "text": "Planned by age"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

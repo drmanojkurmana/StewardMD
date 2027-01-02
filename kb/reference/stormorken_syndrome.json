@@ -1,0 +1,191 @@
+{
+  "id": "stormorken_syndrome",
+  "name": "Stormorken syndrome",
+  "hyTerms": [
+    "Blood film and count",
+    "Ultrasound of the spleen",
+    "CK and muscle biopsy",
+    "Calcium",
+    "STIM1 gene test",
+    "Horner syndrome",
+    "Opioid use",
+    "Immune thrombocytopenia",
+    "Isolated congenital asplenia",
+    "Vaccination and prompt antibiotics for fever",
+    "Bleeding plan",
+    "Physiotherapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "thrombocytopathy-asplenia-miosis syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Neuromuscular",
+  "specialty": "Haematology / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Stormorken syndrome, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small fixed pupils, bruising and no working spleen",
+      "Muscle weakness from tubular aggregate myopathy",
+      "Dry scaly skin, headaches and dyslexia may be present",
+      "Infection risk is high because the spleen does not work"
+    ],
+    "pathophysiology": "Autosomal dominant STIM1 change keeps calcium channels open. Platelets break down early. Tubular aggregate myopathy is part of the same spectrum.",
+    "additionalDifferentials": [
+      "Horner syndrome",
+      "Opioid use",
+      "Immune thrombocytopenia",
+      "Isolated congenital asplenia"
+    ],
+    "additionalInvestigations": [
+      "Blood film and count: Low platelets",
+      "Ultrasound of the spleen: Absent or small",
+      "CK and muscle biopsy: Tubular aggregates",
+      "Calcium: Check, as the channel controls calcium",
+      "STIM1 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Any fever: treat as possible severe infection",
+      "Heavy bleeding"
+    ],
+    "prognosis": "About a dozen cases were known when the reference was written, so the outlook is uncertain.",
+    "pitfalls": [
+      "Overlooking small pupils in a person with low platelets"
+    ],
+    "management": [
+      "Vaccination and prompt antibiotics for fever: No working spleen",
+      "Bleeding plan: Before surgery or birth",
+      "Physiotherapy: Weakness",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Stormorken syndrome, 2014. https://medlineplus.gov/genetics/condition/stormorken-syndrome/"
+    ],
+    "crossLinks": [
+      "tubular_aggregate_myopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Stormorken syndrome, 2014",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/stormorken-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "stormorken_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film and count",
+          "cells": [
+            {
+              "text": "Low platelets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound of the spleen",
+          "cells": [
+            {
+              "text": "Absent or small"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CK and muscle biopsy",
+          "cells": [
+            {
+              "text": "Tubular aggregates"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium",
+          "cells": [
+            {
+              "text": "Check, as the channel controls calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "STIM1 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stormorken_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Vaccination and prompt antibiotics for fever",
+          "cells": [
+            {
+              "text": "No working spleen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bleeding plan",
+          "cells": [
+            {
+              "text": "Before surgery or birth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy",
+          "cells": [
+            {
+              "text": "Weakness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

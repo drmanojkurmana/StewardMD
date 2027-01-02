@@ -1,0 +1,157 @@
+{
+  "id": "craniofacial_deafness_hand_syndrome",
+  "name": "Craniofacial-deafness-hand syndrome",
+  "hyTerms": [
+    "Hearing test",
+    "X-rays of the face and hands",
+    "PAX3 gene test",
+    "Waardenburg syndrome type 3",
+    "Freeman-Sheldon syndrome",
+    "Binder syndrome",
+    "Distal arthrogryposis",
+    "Hearing aids or implant assessment",
+    "Hand splints, therapy or surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "CDHS"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MedlinePlus Genetics. Craniofacial-deafness-hand syndrome, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Flat nose with small or missing nasal bones",
+      "Profound deafness from birth",
+      "Fingers bend and drift toward the little finger side",
+      "Extremely rare, and caused by PAX3"
+    ],
+    "pathophysiology": "Autosomal dominant PAX3 change, which disturbs neural crest cells that form nerve tissue, the skull and face bones, and muscle.",
+    "additionalDifferentials": [
+      "Waardenburg syndrome type 3",
+      "Freeman-Sheldon syndrome",
+      "Binder syndrome",
+      "Distal arthrogryposis"
+    ],
+    "additionalInvestigations": [
+      "Hearing test: Profound sensorineural loss",
+      "X-rays of the face and hands: Absent nasal bones, ulnar drift",
+      "PAX3 gene test: Confirms"
+    ],
+    "redFlags": [
+      "Blocked nose with breathing trouble in a newborn"
+    ],
+    "prognosis": "The reference gives no long-term data.",
+    "pitfalls": [
+      "Not testing hearing in a baby with bent fingers"
+    ],
+    "management": [
+      "Hearing aids or implant assessment: Early",
+      "Hand splints, therapy or surgery: Stiff bent fingers",
+      "Genetic counselling: Parents and wider family"
+    ],
+    "references": [
+      "MedlinePlus Genetics. Craniofacial-deafness-hand syndrome, 2012. https://medlineplus.gov/genetics/condition/craniofacial-deafness-hand-syndrome/"
+    ],
+    "crossLinks": [
+      "waardenburg_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MedlinePlus Genetics. Craniofacial-deafness-hand syndrome, 2012",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/craniofacial-deafness-hand-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "craniofacial_deafness_hand_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Profound sensorineural loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-rays of the face and hands",
+          "cells": [
+            {
+              "text": "Absent nasal bones, ulnar drift"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PAX3 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "craniofacial_deafness_hand_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing aids or implant assessment",
+          "cells": [
+            {
+              "text": "Early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand splints, therapy or surgery",
+          "cells": [
+            {
+              "text": "Stiff bent fingers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Parents and wider family"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

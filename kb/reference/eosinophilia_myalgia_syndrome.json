@@ -1,0 +1,196 @@
+{
+  "id": "eosinophilia_myalgia_syndrome",
+  "name": "Eosinophilia-myalgia syndrome",
+  "hyTerms": [
+    "Eosinophil count",
+    "Aldolase",
+    "Liver tests",
+    "Supplement history",
+    "Skin and muscle biopsy",
+    "Eosinophilic fasciitis",
+    "Eosinophilic granulomatosis with polyangiitis",
+    "Hypereosinophilic syndrome",
+    "Trichinellosis",
+    "Fibromyalgia",
+    "Stop the supplement and report it",
+    "Pain relief and support",
+    "Keep active",
+    "Heart, lung and nerve follow-up"
+  ],
+  "aliases": [
+    "EMS",
+    "L-tryptophan syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Rheumatology / Toxicology",
+  "specialty": "Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Organization for Rare Disorders. Eosinophilia-myalgia syndrome, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe muscle pain with a very high eosinophil count",
+      "The 1989 outbreak came from contaminated L-tryptophan supplements",
+      "Early: cough, breathlessness, swelling, rash and fatigue for 3 to 6 months",
+      "Later: thick hard skin, hair loss and nerve damage",
+      "Always ask about supplements, including 5-HTP"
+    ],
+    "pathophysiology": "The exact contaminant is still not known. Eosinophils inflame muscle, skin, lung and nerve.",
+    "additionalDifferentials": [
+      "Eosinophilic fasciitis",
+      "Eosinophilic granulomatosis with polyangiitis",
+      "Hypereosinophilic syndrome",
+      "Trichinellosis",
+      "Fibromyalgia"
+    ],
+    "additionalInvestigations": [
+      "Eosinophil count: Markedly raised",
+      "Aldolase: Often raised",
+      "Liver tests: Abnormal in about half",
+      "Supplement history: Tryptophan or 5-HTP",
+      "Skin and muscle biopsy: If in doubt"
+    ],
+    "redFlags": [
+      "Breathing failure",
+      "Weakness that is getting worse",
+      "Irregular heartbeat"
+    ],
+    "prognosis": "The outbreak caused more than 1,500 illnesses and 37 deaths. Many had lasting nerve damage.",
+    "pitfalls": [
+      "Not asking about over-the-counter supplements"
+    ],
+    "management": [
+      "Stop the supplement and report it: First step",
+      "Pain relief and support: No treatment is proven to shorten it",
+      "Keep active: Chronic phase",
+      "Heart, lung and nerve follow-up: As needed"
+    ],
+    "references": [
+      "National Organization for Rare Disorders. Eosinophilia-myalgia syndrome, 2017. https://rarediseases.org/rare-diseases/eosinophilia-myalgia-syndrome/"
+    ],
+    "crossLinks": [
+      "eosinophilic_fasciitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Organization for Rare Disorders. Eosinophilia-myalgia syndrome, 2017",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/eosinophilia-myalgia-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "eosinophilia_myalgia_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eosinophil count",
+          "cells": [
+            {
+              "text": "Markedly raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aldolase",
+          "cells": [
+            {
+              "text": "Often raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests",
+          "cells": [
+            {
+              "text": "Abnormal in about half"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supplement history",
+          "cells": [
+            {
+              "text": "Tryptophan or 5-HTP"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin and muscle biopsy",
+          "cells": [
+            {
+              "text": "If in doubt"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "eosinophilia_myalgia_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop the supplement and report it",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief and support",
+          "cells": [
+            {
+              "text": "No treatment is proven to shorten it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep active",
+          "cells": [
+            {
+              "text": "Chronic phase"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart, lung and nerve follow-up",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
