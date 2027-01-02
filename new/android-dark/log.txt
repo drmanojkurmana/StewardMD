@@ -1,0 +1,25 @@
+menu open behind sb-drawer open
+open {"vh":923,"card":[997,1846],"cls":"on","sh":848,"ch":602,"st":0,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[1764,1814],"saveHit":false,"mid":"DIV.#sbMenu","font":"Inter, -apple-system, \"SF Pro Display\", ","bodyCls":"dark mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok dark"}
+drag title moved 0 []
+drag label moved 245 []
+drag input moved 245 []
+drag name moved 245 []
+drag pick moved 245 []
+drag seg moved 245 []
+drag edge moved 245 []
+end {"vh":923,"card":[74,923],"cls":"on","sh":848,"ch":602,"st":245,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[841,891],"saveHit":true,"mid":"BUTTON.pfs-pick unset#pfs_city","font":"Inter, -apple-system, \"SF Pro Display\", ","bodyCls":"dark mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok dark"}
+kb {"vh":535,"card":[60,535],"cls":"on","sh":848,"ch":332,"st":10,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[453,503],"saveHit":true,"mid":"DIV.pfs-gh#","font":"Inter, -apple-system, \"SF Pro Display\", ","bodyCls":"dark mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok dark"}
+kb drag moved 135
+kb end {"vh":535,"card":[60,535],"cls":"on","sh":848,"ch":332,"st":516,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[453,503],"saveHit":true,"mid":"BUTTON.pfs-pick unset#pfs_speciality","font":"Inter, -apple-system, \"SF Pro Display\", ","bodyCls":"dark mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok dark"}
+gender at start Male:false,Female:false
+save empty: errors role,name,phone,hospital,degree,speciality
+pick state rows 36 chose Andhra Pradesh
+pick city rows 80 chose Visakhapatnam
+pick hospital rows 80 chose Andhra Medical College / King George Hospital
+pick degree rows 9 chose MD
+pick speciality rows 56 chose Internal Medicine
+before save {"vh":923,"card":[74,923],"cls":"on","sh":868,"ch":602,"st":254,"oy":"auto","ta":"pan-y","rta":"auto","pe":"auto","rad":"16px","maxH":"none","disp":"block","save":[841,891],"saveHit":true,"mid":"BUTTON.pfs-pick#pfs_city","font":"Inter, -apple-system, \"SF Pro Display\", ","bodyCls":"dark mkchat rds-on ui-v2","htmlCls":"rds-on smd-refined smd-splash-v2 abx-ui smd-ob-teal sbr-classic us-on mkai-ok mkai-wok dark"}
+saved {"saved":{"role":"doctor","name":"Dr Demo Rao","phone":"9000000000","state":"Andhra Pradesh","city":"Visakhapatnam","hospital":"Andhra Medical College / King George Hospital","degree":"MD","speciality":"Internal Medicine","profileComplete":true,"updatedAt":1798866068262,"gender":"female"},"toasts":["6 things left to fill in.","Profile saved"],"open":false}
+later closes true
+verify number phv-body 184>78 moved 0
+errs ["exception: db.runTransaction is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: u.getIdTokenResult is not a function","exception: Cannot read properties of null (reading 'currentUser')"]
