@@ -87,17 +87,23 @@
 }
 
 /* 7. Profile setup (profile-setup.js #pfSetupRoot): a 560 px sheet glued to the bottom edge becomes a centred form
-      sheet. In landscape the eight fields sit in two columns in a 760 px card, so the form fits an 820 px tall
+      sheet. In landscape its two groups of fields sit side by side, so the form fits an 820 px tall
       screen without scrolling; the picker view (.pfs-choose, one search list) keeps its single column. */
 @media (min-width: 700px) {
   html.smd-tablet #pfSetupRoot { align-items: center; padding: 24px; }
-  html.smd-tablet #pfSetupRoot .pfs-card { border-radius: 20px; max-height: min(92vh, 980px); padding-bottom: 20px; }
+  html.smd-tablet #pfSetupRoot .pfs-card { border-radius: 24px; max-height: min(100%, 980px); padding-bottom: 20px; }
+  html.smd-tablet #pfSetupRoot .pfs-card.pfs-form { padding: 0; }
+  html.smd-tablet #pfSetupRoot .pfs-form > .pfs-acts { justify-content: flex-end; padding: 12px 24px; }
+  html.smd-tablet #pfSetupRoot .pfs-form > .pfs-acts > .pfs-btn { flex: 0 0 180px; }
+  html.smd-tablet #pfSetupRoot .pfs-head { padding-left: 24px; padding-right: 24px; }
+  html.smd-tablet #pfSetupRoot .pfs-scroll { padding-left: 24px; padding-right: 24px; }
+  /* opened in the Settings pane, the pane already sets the side margins */
+  html.smd-tablet #pfSetupRoot.sv2-inpane :is(.pfs-head, .pfs-scroll, .pfs-form > .pfs-acts) { padding-left: 0; padding-right: 0; }
 }
 @media (min-width: 960px) and (orientation: landscape) {
-  html.smd-tablet #pfSetupRoot .pfs-card:not(.pfs-choose) { max-width: 760px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-content: start; padding: 22px 24px 20px; }
-  html.smd-tablet #pfSetupRoot .pfs-card:not(.pfs-choose) > :not(.pfs-f) { grid-column: 1 / -1; }
-  html.smd-tablet #pfSetupRoot .pfs-card:not(.pfs-choose) > .pfs-acts { justify-content: flex-end; }
-  html.smd-tablet #pfSetupRoot .pfs-card:not(.pfs-choose) > .pfs-acts > .pfs-btn { flex: 0 0 180px; }
+  html.smd-tablet #pfSetupRoot .pfs-card.pfs-form { max-width: 880px; }
+  html.smd-tablet #pfSetupRoot .pfs-form .pfs-scroll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  html.smd-tablet #pfSetupRoot .pfs-form .pfs-col > .pfs-gh:first-child { margin-top: 4px; }
 }
 
 /* 8. Verify your mobile number (phone-verify.js #phvRoot): centred form sheet instead of a bottom sheet. With the

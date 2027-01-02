@@ -1405,7 +1405,9 @@ It contains only static files plus `_worker.js`, which forwards `/api/*` server-
 
 - Source: `wardsynq/site/` (`index.html`, `shell.js`, `shell.css`, `_worker.js`, `pages/*.js`).
 - Build + publish: `scripts/build-wardsynq-site.sh --deploy` (assembles `dist-wardsynq/`, gitignored;
-  deploys from inside that directory so the repo's `wrangler.toml` is never read for this project).
+  deploys from a temporary folder outside the repo with a config of its own that names `wardsynq` and lists no
+  bindings. Before 2027-01-02 it deployed from inside `dist-wardsynq/`, where Wrangler found the repo's `wrangler.toml`
+  in the folder above and gave this project StewardMD's bindings).
 - The shell adds only sign-in (account / staff email-or-PIN / GHIS, the same endpoints as opd.html),
   hospital selection (`GET /api/queue/orgs`, owner + member hospitals; `POST /onboard/wardsynq` creates
   a WardSynQ hospital = record tenant + org in mode `wardsynq`), a role-aware home, and four pages
