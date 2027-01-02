@@ -1,1411 +1,6959 @@
 {
-  "_comment": "Human pressure-relief valve applied by build_classmap.py AFTER RxClass + legacy tags. Order: (1) start from legacy_drugclasses tags ∪ RxClass-derived tags; (2) union pin_classes; (3) remove deny_classes; (4) drop exclude_generics; (5) register alias_generics into the brands/generics maps. Pins guarantee the clinically critical classifications even when an open source under-classifies; denies preserve deliberate legacy scoping.",
-  "exclude_generics": [
-    "act"
+ "_comment": "Human pressure-relief valve applied by build_classmap.py AFTER RxClass + legacy tags. Order: (1) start from legacy_drugclasses tags \u222a RxClass-derived tags; (2) union pin_classes; (3) remove deny_classes; (4) drop exclude_generics; (5) register alias_generics into the brands/generics maps. Pins guarantee the clinically critical classifications even when an open source under-classifies; denies preserve deliberate legacy scoping.",
+ "exclude_generics": [
+  "act"
+ ],
+ "pin_classes": {
+  "sildenafil": [
+   "pde5_inhibitor",
+   "vasodilator",
+   "cyp3a4_sensitive_substrate",
+   "cyp2c9_substrate"
   ],
-  "pin_classes": {
-    "sildenafil": [
-      "pde5_inhibitor",
-      "vasodilator",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "tadalafil": [
-      "pde5_inhibitor",
-      "vasodilator",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "vardenafil": [
-      "pde5_inhibitor",
-      "vasodilator",
-      "cyp3a4_sensitive_substrate",
-      "qt_prolonging"
-    ],
-    "avanafil": [
-      "pde5_inhibitor",
-      "vasodilator",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "nitroglycerin": [
-      "nitrate",
-      "vasodilator"
-    ],
-    "nitroglycerin (gtn)": [
-      "nitrate",
-      "vasodilator"
-    ],
-    "isosorbide mononitrate": [
-      "nitrate",
-      "vasodilator"
-    ],
-    "isosorbide dinitrate": [
-      "nitrate",
-      "vasodilator"
-    ],
-    "isosorbide": [
-      "nitrate",
-      "vasodilator"
-    ],
-    "nicorandil": [
-      "nitrate",
-      "vasodilator"
-    ],
-    "nifedipine": [
-      "dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "vasodilator",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "amlodipine": [
-      "dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "vasodilator"
-    ],
-    "felodipine": [
-      "dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "vasodilator",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "nimodipine": [
-      "dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "nicardipine": [
-      "dihydropyridine_ccb",
-      "calcium_channel_blocker"
-    ],
-    "clevidipine": [
-      "dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "vasodilator"
-    ],
-    "simvastatin": [
-      "statin",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "lovastatin": [
-      "statin",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "atorvastatin": [
-      "statin",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "ketoconazole": [
-      "azole_antifungal",
-      "cyp3a4_inhibitor",
-      "qt_prolonging",
-      "cyp3a4_strong_inhibitor",
-      "qt_known"
-    ],
-    "itraconazole": [
-      "azole_antifungal",
-      "cyp3a4_inhibitor",
-      "cyp3a4_strong_inhibitor"
-    ],
-    "clarithromycin": [
-      "macrolide",
-      "cyp3a4_inhibitor",
-      "qt_prolonging",
-      "qt_known",
-      "cyp3a4_strong_inhibitor",
-      "pgp_inhibitor"
-    ],
-    "erythromycin": [
-      "macrolide",
-      "cyp3a4_inhibitor",
-      "qt_prolonging",
-      "cyp3a4_moderate_inhibitor",
-      "qt_known"
-    ],
-    "ritonavir": [
-      "cyp3a4_inhibitor",
-      "antiretroviral",
-      "protease_inhibitor",
-      "cyp3a4_strong_inhibitor"
-    ],
-    "lithium": [
-      "lithium"
-    ],
-    "theophylline": [
-      "methylxanthine",
-      "cyp1a2_substrate"
-    ],
-    "gemfibrozil": [
-      "fibrate",
-      "oatp_inhibitor",
-      "cyp2c8_inhibitor"
-    ],
-    "fenofibrate": [
-      "fibrate"
-    ],
-    "phenelzine": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "tranylcypromine": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "linezolid": [
-      "mao_inhibitor",
-      "serotonergic",
-      "antibiotic",
-      "serotonergic_high"
-    ],
-    "tacrolimus": [
-      "calcineurin_inhibitor",
-      "cyp3a4_sensitive_substrate",
-      "nephrotoxic",
-      "qt_prolonging",
-      "qt_possible"
-    ],
-    "ciclosporin": [
-      "calcineurin_inhibitor",
-      "cyp3a4_sensitive_substrate",
-      "nephrotoxic",
-      "pgp_inhibitor"
-    ],
-    "digoxin": [
-      "cardiac_glycoside",
-      "pgp_substrate"
-    ],
-    "nefopam": [
-      "cns_depressant"
-    ],
-    "flupirtine (as maleate)": [
-      "cns_depressant"
-    ],
-    "noscapine": [
-      "cns_depressant"
-    ],
-    "levocloperastine (levocloperastine fendizoate/hydrochloride)": [
-      "cns_depressant"
-    ],
-    "buspirone": [
-      "serotonergic"
-    ],
-    "amiodarone": [
-      "cyp2c9_inhibitor",
-      "qt_known",
-      "antiarrhythmic",
-      "cyp1a2_inhibitor",
-      "cyp2d6_inhibitor",
-      "pgp_inhibitor"
-    ],
-    "metronidazole": [
-      "cyp2c9_inhibitor",
-      "nitroimidazole",
-      "antibiotic"
-    ],
-    "co-trimoxazole": [
-      "cyp2c9_inhibitor"
-    ],
-    "cotrimoxazole": [
-      "cyp2c9_inhibitor",
-      "qt_prolonging"
-    ],
-    "paracetamol": [
-      "analgesic"
-    ],
-    "fluvoxamine": [
-      "cyp1a2_inhibitor",
-      "cyp2c19_inhibitor",
-      "ssri",
-      "serotonergic"
-    ],
-    "cimetidine": [
-      "cyp1a2_inhibitor",
-      "h2_blocker",
-      "cyp_inhibitor_broad"
-    ],
-    "insulin": [
-      "insulin",
-      "hypoglycemic"
-    ],
-    "prednisolone": [
-      "systemic_corticosteroid"
-    ],
-    "prednisone": [
-      "systemic_corticosteroid"
-    ],
-    "methylprednisolone": [
-      "systemic_corticosteroid"
-    ],
-    "dexamethasone": [
-      "systemic_corticosteroid"
-    ],
-    "hydrocortisone": [
-      "systemic_corticosteroid"
-    ],
-    "betamethasone": [
-      "systemic_corticosteroid"
-    ],
-    "triamcinolone": [
-      "systemic_corticosteroid"
-    ],
-    "deflazacort": [
-      "systemic_corticosteroid"
-    ],
-    "cortisone": [
-      "systemic_corticosteroid"
-    ],
-    "rifampin": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer",
-      "pgp_inducer",
-      "cyp2c9_inducer",
-      "cyp2c19_inducer",
-      "cyp1a2_inducer"
-    ],
-    "rifampicin": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer",
-      "pgp_inducer"
-    ],
-    "carbamazepine": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer",
-      "pgp_inducer",
-      "antiepileptic"
-    ],
-    "phenytoin": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer",
-      "pgp_inducer",
-      "antiepileptic",
-      "cyp2c9_substrate"
-    ],
-    "fosphenytoin": [
-      "cyp3a4_inducer",
-      "antiepileptic"
-    ],
-    "phenobarbital": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer",
-      "antiepileptic",
-      "barbiturate",
-      "cns_depressant"
-    ],
-    "primidone": [
-      "cyp3a4_inducer",
-      "antiepileptic",
-      "barbiturate",
-      "cns_depressant"
-    ],
-    "st john's wort": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer",
-      "pgp_inducer",
-      "serotonergic"
-    ],
-    "enzalutamide": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer"
-    ],
-    "mitotane": [
-      "cyp3a4_inducer",
-      "cyp3a4_strong_inducer"
-    ],
-    "bosentan": [
-      "cyp3a4_inducer",
-      "cyp2c9_inducer"
-    ],
-    "efavirenz": [
-      "cyp3a4_inducer",
-      "antiretroviral"
-    ],
-    "nevirapine": [
-      "cyp3a4_inducer",
-      "antiretroviral"
-    ],
-    "etravirine": [
-      "cyp3a4_inducer",
-      "antiretroviral"
-    ],
-    "modafinil": [
-      "cyp3a4_inducer"
-    ],
-    "oxcarbazepine": [
-      "cyp3a4_inducer",
-      "antiepileptic"
-    ],
-    "eslicarbazepine": [
-      "cyp3a4_inducer",
-      "antiepileptic"
-    ],
-    "rufinamide": [
-      "cyp3a4_inducer",
-      "antiepileptic"
-    ],
-    "cenobamate": [
-      "cyp3a4_inducer",
-      "antiepileptic",
-      "cns_depressant"
-    ],
-    "topiramate": [
-      "cyp3a4_inducer",
-      "antiepileptic",
-      "carbonic_anhydrase_inhibitor"
-    ],
-    "valproic acid": [
-      "antiepileptic",
-      "cyp2c9_inhibitor",
-      "ugt_inhibitor"
-    ],
-    "lamotrigine": [
-      "antiepileptic"
-    ],
-    "levetiracetam": [
-      "antiepileptic"
-    ],
-    "lacosamide": [
-      "antiepileptic",
-      "pr_prolonging"
-    ],
-    "zonisamide": [
-      "antiepileptic",
-      "carbonic_anhydrase_inhibitor"
-    ],
-    "perampanel": [
-      "antiepileptic",
-      "cyp3a4_inducer"
-    ],
-    "vigabatrin": [
-      "antiepileptic"
-    ],
-    "tiagabine": [
-      "antiepileptic"
-    ],
-    "gabapentin": [
-      "gabapentinoid",
-      "cns_depressant"
-    ],
-    "pregabalin": [
-      "gabapentinoid",
-      "cns_depressant"
-    ],
-    "mirogabalin": [
-      "gabapentinoid",
-      "cns_depressant"
-    ],
-    "meropenem": [
-      "carbapenem",
-      "antibiotic"
-    ],
-    "imipenem": [
-      "carbapenem",
-      "antibiotic"
-    ],
-    "ertapenem": [
-      "carbapenem",
-      "antibiotic"
-    ],
-    "doripenem": [
-      "carbapenem",
-      "antibiotic"
-    ],
-    "ferrous sulfate": [
-      "cation",
-      "iron_salt"
-    ],
-    "ferrous fumarate": [
-      "cation",
-      "iron_salt"
-    ],
-    "ferrous gluconate": [
-      "cation",
-      "iron_salt"
-    ],
-    "ferric carboxymaltose": [
-      "iron_salt"
-    ],
-    "calcium carbonate": [
-      "cation",
-      "antacid"
-    ],
-    "calcium acetate": [
-      "cation"
-    ],
-    "calcium citrate": [
-      "cation"
-    ],
-    "magnesium hydroxide": [
-      "cation",
-      "antacid"
-    ],
-    "magnesium oxide": [
-      "cation"
-    ],
-    "aluminium hydroxide": [
-      "cation",
-      "antacid"
-    ],
-    "aluminum hydroxide": [
-      "cation",
-      "antacid"
-    ],
-    "zinc sulfate": [
-      "cation"
-    ],
-    "sucralfate": [
-      "cation_binder"
-    ],
-    "sevelamer": [
-      "cation_binder"
-    ],
-    "cholestyramine": [
-      "bile_acid_sequestrant"
-    ],
-    "colesevelam": [
-      "bile_acid_sequestrant"
-    ],
-    "colestipol": [
-      "bile_acid_sequestrant"
-    ],
-    "levothyroxine": [
-      "thyroid_hormone"
-    ],
-    "alendronate": [
-      "oral_bisphosphonate"
-    ],
-    "alendronic acid": [
-      "oral_bisphosphonate"
-    ],
-    "risedronate": [
-      "oral_bisphosphonate"
-    ],
-    "ibandronate": [
-      "oral_bisphosphonate"
-    ],
-    "zoledronic acid": [
-      "bisphosphonate"
-    ],
-    "levodopa": [
-      "dopaminergic"
-    ],
-    "carbidopa": [
-      "dopaminergic"
-    ],
-    "dolutegravir": [
-      "antiretroviral",
-      "integrase_inhibitor"
-    ],
-    "bictegravir": [
-      "antiretroviral",
-      "integrase_inhibitor"
-    ],
-    "eltrombopag": [
-      "thrombopoietin_agonist"
-    ],
-    "ethinyl estradiol": [
-      "hormonal_contraceptive",
-      "estrogen"
-    ],
-    "levonorgestrel": [
-      "hormonal_contraceptive",
-      "progestin"
-    ],
-    "desogestrel": [
-      "hormonal_contraceptive",
-      "progestin"
-    ],
-    "norethindrone": [
-      "hormonal_contraceptive",
-      "progestin"
-    ],
-    "norethisterone": [
-      "hormonal_contraceptive",
-      "progestin"
-    ],
-    "drospirenone": [
-      "hormonal_contraceptive",
-      "progestin",
-      "potassium_sparing"
-    ],
-    "dienogest": [
-      "hormonal_contraceptive",
-      "progestin"
-    ],
-    "etonogestrel": [
-      "hormonal_contraceptive",
-      "progestin"
-    ],
-    "ulipristal": [
-      "hormonal_contraceptive"
-    ],
-    "fluoxetine": [
-      "cyp2d6_strong_inhibitor",
-      "cyp2d6_inhibitor"
-    ],
-    "paroxetine": [
-      "cyp2d6_strong_inhibitor",
-      "cyp2d6_inhibitor"
-    ],
-    "bupropion": [
-      "cyp2d6_strong_inhibitor",
-      "cyp2d6_inhibitor"
-    ],
-    "quinidine": [
-      "cyp2d6_strong_inhibitor",
-      "cyp2d6_inhibitor",
-      "qt_known",
-      "antiarrhythmic"
-    ],
-    "terbinafine": [
-      "cyp2d6_inhibitor",
-      "antifungal"
-    ],
-    "duloxetine": [
-      "cyp2d6_inhibitor"
-    ],
-    "mirabegron": [
-      "cyp2d6_inhibitor"
-    ],
-    "cinacalcet": [
-      "cyp2d6_inhibitor"
-    ],
-    "tamoxifen": [
-      "cyp2d6_substrate",
-      "serm"
-    ],
-    "codeine": [
-      "cyp2d6_substrate",
-      "opioid",
-      "cns_depressant"
-    ],
-    "tramadol": [
-      "cyp2d6_substrate",
-      "serotonergic_high"
-    ],
-    "meperidine": [
-      "serotonergic_high",
-      "opioid",
-      "cns_depressant"
-    ],
-    "pethidine": [
-      "serotonergic_high",
-      "opioid",
-      "cns_depressant"
-    ],
-    "dextromethorphan": [
-      "serotonergic_high"
-    ],
-    "methylene blue": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "tapentadol": [
-      "serotonergic",
-      "opioid",
-      "cns_depressant"
-    ],
-    "methadone": [
-      "serotonergic",
-      "opioid",
-      "cns_depressant",
-      "qt_known"
-    ],
-    "fentanyl": [
-      "serotonergic_conditional",
-      "opioid",
-      "cns_depressant"
-    ],
-    "atomoxetine": [
-      "cyp2d6_substrate"
-    ],
-    "vortioxetine": [
-      "serotonergic",
-      "ssri",
-      "cyp2d6_substrate"
-    ],
-    "mirtazapine": [
-      "serotonergic",
-      "qt_possible"
-    ],
-    "trazodone": [
-      "serotonergic",
-      "qt_possible"
-    ],
-    "diltiazem": [
-      "cyp3a4_moderate_inhibitor",
-      "cyp3a4_inhibitor",
-      "non_dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "pgp_inhibitor"
-    ],
-    "verapamil": [
-      "cyp3a4_moderate_inhibitor",
-      "cyp3a4_inhibitor",
-      "non_dihydropyridine_ccb",
-      "calcium_channel_blocker",
-      "pgp_inhibitor"
-    ],
-    "fluconazole": [
-      "cyp3a4_moderate_inhibitor",
-      "cyp2c9_inhibitor",
-      "cyp2c19_inhibitor",
-      "azole_antifungal",
-      "qt_possible"
-    ],
-    "aprepitant": [
-      "cyp3a4_moderate_inhibitor"
-    ],
-    "imatinib": [
-      "cyp3a4_moderate_inhibitor",
-      "tyrosine_kinase_inhibitor"
-    ],
-    "crizotinib": [
-      "cyp3a4_moderate_inhibitor",
-      "tyrosine_kinase_inhibitor",
-      "qt_possible"
-    ],
-    "grapefruit": [
-      "cyp3a4_moderate_inhibitor"
-    ],
-    "midazolam": [
-      "benzodiazepine_cyp3a4",
-      "benzodiazepine",
-      "cns_depressant"
-    ],
-    "triazolam": [
-      "benzodiazepine_cyp3a4",
-      "benzodiazepine",
-      "cns_depressant"
-    ],
-    "alprazolam": [
-      "benzodiazepine_cyp3a4",
-      "benzodiazepine",
-      "cns_depressant"
-    ],
-    "ticagrelor": [
-      "cyp3a4_sensitive_substrate",
-      "antiplatelet",
-      "p2y12_inhibitor"
-    ],
-    "ivabradine": [
-      "cyp3a4_sensitive_substrate",
-      "qt_conditional"
-    ],
-    "ranolazine": [
-      "cyp3a4_sensitive_substrate",
-      "qt_possible"
-    ],
-    "lurasidone": [
-      "cyp3a4_sensitive_substrate",
-      "antipsychotic"
-    ],
-    "pimozide": [
-      "cyp3a4_sensitive_substrate",
-      "qt_known",
-      "antipsychotic"
-    ],
-    "ergotamine": [
-      "ergot_alkaloid"
-    ],
-    "dihydroergotamine": [
-      "ergot_alkaloid"
-    ],
-    "methylergonovine": [
-      "ergot_alkaloid"
-    ],
-    "sirolimus": [
-      "mtor_inhibitor",
-      "immunosuppressant",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "everolimus": [
-      "mtor_inhibitor",
-      "immunosuppressant",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "cyclosporine": [
-      "calcineurin_inhibitor",
-      "cyp3a4_sensitive_substrate",
-      "nephrotoxic",
-      "pgp_inhibitor"
-    ],
-    "sacubitril": [
-      "neprilysin_inhibitor"
-    ],
-    "aliskiren": [
-      "direct_renin_inhibitor",
-      "raas"
-    ],
-    "zolpidem": [
-      "z_drug",
-      "cns_depressant"
-    ],
-    "eszopiclone": [
-      "z_drug",
-      "cns_depressant"
-    ],
-    "zopiclone": [
-      "z_drug",
-      "cns_depressant"
-    ],
-    "zaleplon": [
-      "z_drug",
-      "cns_depressant"
-    ],
-    "baclofen": [
-      "cns_depressant",
-      "muscle_relaxant"
-    ],
-    "tizanidine": [
-      "cns_depressant",
-      "muscle_relaxant",
-      "cyp1a2_substrate"
-    ],
-    "cyclobenzaprine": [
-      "cns_depressant",
-      "muscle_relaxant",
-      "anticholinergic"
-    ],
-    "carisoprodol": [
-      "cns_depressant",
-      "muscle_relaxant"
-    ],
-    "clozapine": [
-      "antipsychotic",
-      "cns_depressant",
-      "qt_possible",
-      "cyp1a2_substrate"
-    ],
-    "olanzapine": [
-      "antipsychotic",
-      "qt_conditional",
-      "cyp1a2_substrate"
-    ],
-    "isoniazid": [
-      "cyp2c9_inhibitor",
-      "cyp2c19_inhibitor",
-      "antitubercular"
-    ],
-    "famotidine": [
-      "h2_blocker"
-    ],
-    "ranitidine": [
-      "h2_blocker"
-    ],
-    "voriconazole": [
-      "azole_antifungal",
-      "cyp3a4_inhibitor",
-      "cyp2c19_inhibitor",
-      "qt_possible"
-    ],
-    "posaconazole": [
-      "azole_antifungal",
-      "cyp3a4_strong_inhibitor",
-      "cyp3a4_inhibitor",
-      "qt_possible"
-    ],
-    "isavuconazole": [
-      "azole_antifungal",
-      "cyp3a4_moderate_inhibitor"
-    ],
-    "atazanavir": [
-      "antiretroviral",
-      "protease_inhibitor",
-      "cyp3a4_inhibitor"
-    ],
-    "darunavir": [
-      "antiretroviral",
-      "protease_inhibitor",
-      "cyp3a4_inhibitor"
-    ],
-    "cobicistat": [
-      "cyp3a4_strong_inhibitor",
-      "cyp3a4_inhibitor"
-    ],
-    "rilpivirine": [
-      "antiretroviral",
-      "qt_possible"
-    ],
-    "dasatinib": [
-      "tyrosine_kinase_inhibitor",
-      "qt_possible"
-    ],
-    "erlotinib": [
-      "tyrosine_kinase_inhibitor"
-    ],
-    "gefitinib": [
-      "tyrosine_kinase_inhibitor"
-    ],
-    "venetoclax": [
-      "cyp3a4_sensitive_substrate",
-      "antineoplastic"
-    ],
-    "ibrutinib": [
-      "cyp3a4_sensitive_substrate",
-      "antineoplastic",
-      "antiplatelet_effect"
-    ],
-    "nilotinib": [
-      "tyrosine_kinase_inhibitor",
-      "qt_known"
-    ],
-    "capecitabine": [
-      "fluoropyrimidine",
-      "antineoplastic"
-    ],
-    "fluorouracil": [
-      "fluoropyrimidine",
-      "antineoplastic"
-    ],
-    "mercaptopurine": [
-      "thiopurine"
-    ],
-    "azathioprine": [
-      "thiopurine",
-      "immunosuppressant"
-    ],
-    "febuxostat": [
-      "xanthine_oxidase_inhibitor"
-    ],
-    "riociguat": [
-      "sgc_stimulator"
-    ],
-    "apomorphine": [
-      "dopaminergic"
-    ],
-    "ondansetron": [
-      "qt_known",
-      "5ht3_antagonist"
-    ],
-    "domperidone": [
-      "qt_known"
-    ],
-    "droperidol": [
-      "qt_known",
-      "antipsychotic"
-    ],
-    "haloperidol": [
-      "qt_known",
-      "antipsychotic"
-    ],
-    "chlorpromazine": [
-      "qt_known",
-      "antipsychotic",
-      "anticholinergic"
-    ],
-    "thioridazine": [
-      "qt_known",
-      "antipsychotic",
-      "anticholinergic"
-    ],
-    "sotalol": [
-      "qt_known",
-      "antiarrhythmic",
-      "beta_blocker"
-    ],
-    "dofetilide": [
-      "qt_known",
-      "antiarrhythmic"
-    ],
-    "procainamide": [
-      "qt_known",
-      "antiarrhythmic"
-    ],
-    "disopyramide": [
-      "qt_known",
-      "antiarrhythmic"
-    ],
-    "dronedarone": [
-      "qt_known",
-      "antiarrhythmic",
-      "cyp3a4_moderate_inhibitor",
-      "pgp_inhibitor"
-    ],
-    "moxifloxacin": [
-      "qt_known",
-      "fluoroquinolone",
-      "antibiotic"
-    ],
-    "azithromycin": [
-      "qt_known",
-      "macrolide",
-      "antibiotic"
-    ],
-    "citalopram": [
-      "qt_known",
-      "ssri",
-      "serotonergic",
-      "cyp2c19_substrate"
-    ],
-    "escitalopram": [
-      "qt_known",
-      "ssri",
-      "serotonergic"
-    ],
-    "hydroxyzine": [
-      "qt_known",
-      "antihistamine",
-      "anticholinergic",
-      "cns_depressant"
-    ],
-    "vandetanib": [
-      "qt_known",
-      "tyrosine_kinase_inhibitor"
-    ],
-    "ribociclib": [
-      "qt_known",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "osimertinib": [
-      "qt_possible",
-      "tyrosine_kinase_inhibitor"
-    ],
-    "sertraline": [
-      "qt_possible",
-      "ssri",
-      "serotonergic"
-    ],
-    "venlafaxine": [
-      "qt_possible",
-      "snri",
-      "serotonergic"
-    ],
-    "quetiapine": [
-      "qt_possible",
-      "antipsychotic",
-      "cns_depressant"
-    ],
-    "risperidone": [
-      "qt_possible",
-      "antipsychotic"
-    ],
-    "ciprofloxacin": [
-      "qt_possible",
-      "fluoroquinolone",
-      "cyp1a2_inhibitor",
-      "antibiotic"
-    ],
-    "levofloxacin": [
-      "qt_possible",
-      "fluoroquinolone",
-      "antibiotic"
-    ],
-    "ofloxacin": [
-      "qt_possible",
-      "fluoroquinolone",
-      "antibiotic"
-    ],
-    "bezafibrate": [
-      "fibrate"
-    ],
-    "pitavastatin": [
-      "statin"
-    ],
-    "pravastatin": [
-      "statin"
-    ],
-    "fluvastatin": [
-      "statin"
-    ],
-    "rosuvastatin": [
-      "statin"
-    ],
-    "metformin": [
-      "biguanide",
-      "hypoglycemic"
-    ],
-    "trimethoprim": [
-      "antifolate",
-      "antibiotic",
-      "hyperkalaemia_risk"
-    ],
-    "sulfamethoxazole": [
-      "sulfonamide",
-      "antibiotic",
-      "cyp2c9_inhibitor"
-    ],
-    "disulfiram": [
-      "cyp2c9_inhibitor"
-    ],
-    "chloramphenicol": [
-      "antibiotic",
-      "cyp2c9_inhibitor"
-    ],
-    "vancomycin": [
-      "glycopeptide",
-      "nephrotoxic"
-    ],
-    "piperacillin": [
-      "penicillin",
-      "antibiotic"
-    ],
-    "tazobactam": [
-      "beta_lactamase_inhibitor"
-    ],
-    "amphotericin b": [
-      "nephrotoxic",
-      "antifungal"
-    ],
-    "gentamicin": [
-      "aminoglycoside",
-      "nephrotoxic"
-    ],
-    "amikacin": [
-      "aminoglycoside",
-      "nephrotoxic"
-    ],
-    "tobramycin": [
-      "aminoglycoside",
-      "nephrotoxic"
-    ],
-    "streptomycin": [
-      "aminoglycoside",
-      "nephrotoxic"
-    ],
-    "enoxaparin": [
-      "anticoagulant",
-      "lmwh"
-    ],
-    "dalteparin": [
-      "anticoagulant",
-      "lmwh"
-    ],
-    "tinzaparin": [
-      "anticoagulant",
-      "lmwh"
-    ],
-    "fondaparinux": [
-      "anticoagulant"
-    ],
-    "heparin": [
-      "anticoagulant"
-    ],
-    "acenocoumarol": [
-      "anticoagulant",
-      "vitamin_k_antagonist"
-    ],
-    "warfarin": [
-      "anticoagulant",
-      "vitamin_k_antagonist",
-      "cyp2c9_substrate"
-    ],
-    "apixaban": [
-      "anticoagulant",
-      "doac",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "rivaroxaban": [
-      "anticoagulant",
-      "doac",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "edoxaban": [
-      "anticoagulant",
-      "doac"
-    ],
-    "dabigatran": [
-      "anticoagulant",
-      "doac",
-      "pgp_substrate"
-    ],
-    "clonidine": [
-      "central_alpha2_agonist"
-    ],
-    "methyldopa": [
-      "central_alpha2_agonist"
-    ],
-    "isotretinoin": [
-      "retinoid_teratogen"
-    ],
-    "acitretin": [
-      "retinoid_teratogen"
-    ],
-    "thalidomide": [
-      "teratogen"
-    ],
-    "lenalidomide": [
-      "teratogen",
-      "antineoplastic"
-    ],
-    "pomalidomide": [
-      "teratogen",
-      "antineoplastic"
-    ],
-    "methotrexate": [
-      "antifolate",
-      "dmard",
-      "teratogen"
-    ],
-    "misoprostol": [
-      "prostaglandin"
-    ],
-    "doxycycline": [
-      "tetracycline",
-      "antibiotic"
-    ],
-    "tetracycline": [
-      "tetracycline",
-      "antibiotic"
-    ],
-    "minocycline": [
-      "tetracycline",
-      "antibiotic"
-    ],
-    "tigecycline": [
-      "tetracycline",
-      "antibiotic"
-    ],
-    "flucloxacillin": [
-      "penicillin",
-      "antibiotic"
-    ],
-    "acetaminophen": [
-      "analgesic"
-    ],
-    "alcohol": [
-      "cns_depressant"
-    ],
-    "caffeine": [
-      "methylxanthine"
-    ],
-    "folic acid": [
-      "vitamin"
-    ],
-    "pyridoxine": [
-      "vitamin"
-    ],
-    "ginkgo": [
-      "bleeding_risk_supplement"
-    ],
-    "fish oil": [
-      "bleeding_risk_supplement"
-    ],
-    "vitamin e": [
-      "bleeding_risk_supplement"
-    ],
-    "fluticasone": [
-      "corticosteroid_inhaled",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "budesonide": [
-      "corticosteroid",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "timolol": [
-      "beta_blocker"
-    ],
-    "metoprolol": [
-      "beta_blocker",
-      "cyp2d6_substrate"
-    ],
-    "carvedilol": [
-      "beta_blocker",
-      "alpha_blocker"
-    ],
-    "nebivolol": [
-      "beta_blocker",
-      "cyp2d6_substrate"
-    ],
-    "propranolol": [
-      "beta_blocker"
-    ],
-    "flecainide": [
-      "antiarrhythmic",
-      "cyp2d6_substrate",
-      "pr_prolonging"
-    ],
-    "propafenone": [
-      "antiarrhythmic",
-      "cyp2d6_substrate",
-      "beta_blocker"
-    ],
-    "amitriptyline": [
-      "tricyclic",
-      "anticholinergic",
-      "serotonergic",
-      "qt_possible",
-      "cns_depressant"
-    ],
-    "imipramine": [
-      "tricyclic",
-      "anticholinergic",
-      "serotonergic",
-      "qt_possible"
-    ],
-    "clomipramine": [
-      "tricyclic",
-      "anticholinergic",
-      "serotonergic",
-      "qt_possible"
-    ],
-    "nortriptyline": [
-      "tricyclic",
-      "anticholinergic",
-      "serotonergic"
-    ],
-    "doxepin": [
-      "tricyclic",
-      "anticholinergic",
-      "cns_depressant"
-    ],
-    "aripiprazole": [
-      "antipsychotic",
-      "qt_conditional",
-      "cyp2d6_substrate",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "brexpiprazole": [
-      "antipsychotic",
-      "cyp2d6_substrate"
-    ],
-    "iloperidone": [
-      "antipsychotic",
-      "qt_possible",
-      "cyp2d6_substrate"
-    ],
-    "pimavanserin": [
-      "qt_known",
-      "cyp3a4_sensitive_substrate"
-    ],
-    "sumatriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "rizatriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "zolmitriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "eletriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "naratriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "almotriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "frovatriptan": [
-      "triptan",
-      "serotonergic"
-    ],
-    "isocarboxazid": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "selegiline": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "rasagiline": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "safinamide": [
-      "mao_inhibitor",
-      "serotonergic_high"
-    ],
-    "rasagiline mesylate": [
-      "mao_inhibitor"
-    ]
-  },
-  "deny_classes": {
-    "verapamil": [
-      "dihydropyridine_ccb"
-    ],
-    "diltiazem": [],
-    "azithromycin": [
-      "cyp3a4_inhibitor"
-    ],
-    "naloxone": [
-      "opioid",
-      "cns_depressant"
-    ],
-    "cotrimoxazole": [
-      "azole_antifungal",
-      "cyp3a4_inhibitor"
-    ],
-    "lisinopril": [
-      "diuretic",
-      "thiazide_diuretic"
-    ],
-    "clozapine": [
-      "benzodiazepine"
-    ],
-    "protamine sulfate": [
-      "anticoagulant"
-    ],
-    "sodium citrate": [
-      "anticoagulant"
-    ],
-    "edetic acid": [
-      "anticoagulant"
-    ],
-    "fondaparinux": [
-      "doac"
-    ],
-    "bivalirudin": [
-      "doac"
-    ],
-    "abciximab": [
-      "pgp_inhibitor"
-    ],
-    "zonisamide": [
-      "pgp_inhibitor"
-    ],
-    "sarecycline": [
-      "pgp_inhibitor"
-    ],
-    "sarecycline hydrochloride": [
-      "pgp_inhibitor"
-    ],
-    "metformin": [
-      "dpp4_inhibitor"
-    ],
-    "spironolactone": [
-      "qt_prolonging"
-    ],
-    "furosemide": [
-      "qt_prolonging"
-    ],
-    "hydrochlorothiazide": [
-      "qt_prolonging"
-    ],
-    "tizanidine": [
-      "qt_prolonging",
-      "sympathomimetic"
-    ],
-    "naltrexone": [
-      "opioid"
-    ],
-    "trazodone": [
-      "ssri"
-    ],
-    "vilazodone": [
-      "ssri"
-    ],
-    "rosuvastatin": [
-      "cyp3a4_sensitive_substrate"
-    ]
-  },
-  "_notes_august_2026_ddi_fixes": "Ported 2026-10-02 from the August R1-reviewed fixes that were hand-edited into interaction-rules.js only (qa-report/clinical_safety.md; commits 34fc51533 CR1-CR3, 4f3180121, b2a23bcaa + 3f9550bf0 HIGH, b2889f7f9 + 0905c1a58 MEDIUM). Pins: cyp2c9_inhibitor (CR1, warfarin), cotrimoxazole = co-trimoxazole (CR1 hyphen bug), paracetamol analgesic (CR3), cyp1a2_inhibitor (M follow-up, theophylline), bare insulin (M5, insulin + sulfonylurea), systemic_corticosteroid (M follow-up: steroid + NSAID fires for systemic steroids only). Denies: verapamil is not a DHP (M3; mech-cyp3a4strong-nondhp-ccb covers clarithromycin), lisinopril is not a thiazide (H4), clozapine is not a benzodiazepine (M3), protamine/citrate/edetate are not anticoagulants and fondaparinux/bivalirudin not DOACs (H follow-up), abciximab/zonisamide/sarecycline are not P-gp inhibitors (H follow-up). Rules: mechanism_rules.json (20); superseded legacy rules retired in legacy_rules.json.",
-  "_notes_2026_10_02": "Owner-approved. build_gold.py no longer reads 'Non-opioid' as opioid (nor non-benzodiazepine, non-NSAID, Non-dihydropyridine, insulin secretagogue/sensitizer). Pins: nefopam, flupirtine, noscapine, levocloperastine keep cns_depressant (central and sedating, but NOT opioids). verapamil's dihydropyridine_ccb pin was removed the same day: mech-cyp3a4strong-nondhp-ccb now ships in both artifacts (see _notes_august_2026_ddi_fixes). buspirone: not a benzodiazepine or CNS depressant, but serotonergic (serotonin syndrome with tramadol, SSRIs/SNRIs; labelled against MAOIs and linezolid), pinned so removing its wrong tags does not leave it with no alert (R1, owner 2026-10-02). Deny: naloxone is an antagonist, not an opioid or CNS depressant. naltrexone is deliberately left tagged opioid + cns_depressant until an opioid antagonist + agonist rule is signed off (its wrong tag is today the only alert for naltrexone + morphine).",
-  "alias_generics": {
-    "nitroglycerin (gtn)": "nitroglycerin",
-    "glyceryl trinitrate": "nitroglycerin",
-    "gtn": "nitroglycerin",
-    "ntg": "nitroglycerin",
-    "trinitroglycerin": "nitroglycerin",
-    "isosorbide": "isosorbide mononitrate",
-    "viagra": "sildenafil",
-    "revatio": "sildenafil",
-    "cialis": "tadalafil",
-    "levitra": "vardenafil",
-    "adrenaline (epinephrine)": "adrenaline",
-    "noradrenaline (norepinephrine)": "noradrenaline"
-  },
-  "_notes_2027_01_02_audit_fix": "Diltiazem/verapamil cyp3a4_inhibitor deny removed: they are moderate CYP3A4 inhibitors and the generic statin rule that motivated the deny was retired in favour of per-statin dose-cap rules. QT tiers curated from FDA labels; CredibleMeds removed (licence unresolved). Dead epc:* duplicate rules removed; coverage counts firing rules only. New major/contraindicated rules are pending clinician sign-off in signoff.json."
+  "tadalafil": [
+   "pde5_inhibitor",
+   "vasodilator",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "vardenafil": [
+   "pde5_inhibitor",
+   "vasodilator",
+   "cyp3a4_sensitive_substrate",
+   "qt_prolonging"
+  ],
+  "avanafil": [
+   "pde5_inhibitor",
+   "vasodilator",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "nitroglycerin": [
+   "nitrate",
+   "vasodilator"
+  ],
+  "nitroglycerin (gtn)": [
+   "nitrate",
+   "vasodilator"
+  ],
+  "isosorbide mononitrate": [
+   "nitrate",
+   "vasodilator"
+  ],
+  "isosorbide dinitrate": [
+   "nitrate",
+   "vasodilator"
+  ],
+  "isosorbide": [
+   "nitrate",
+   "vasodilator"
+  ],
+  "nicorandil": [
+   "nitrate",
+   "vasodilator",
+   "antianginal"
+  ],
+  "nifedipine": [
+   "dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "vasodilator",
+   "cyp3a4_sensitive_substrate",
+   "pgp_inhibitor"
+  ],
+  "amlodipine": [
+   "dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "vasodilator"
+  ],
+  "felodipine": [
+   "dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "vasodilator",
+   "cyp3a4_sensitive_substrate",
+   "pgp_inhibitor"
+  ],
+  "nimodipine": [
+   "dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "nicardipine": [
+   "dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "pgp_inhibitor",
+   "vasodilator"
+  ],
+  "clevidipine": [
+   "dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "vasodilator"
+  ],
+  "simvastatin": [
+   "statin",
+   "cyp3a4_sensitive_substrate",
+   "oatp1b_substrate",
+   "lipid_lowering"
+  ],
+  "lovastatin": [
+   "statin",
+   "cyp3a4_sensitive_substrate",
+   "lipid_lowering"
+  ],
+  "atorvastatin": [
+   "statin",
+   "cyp3a4_sensitive_substrate",
+   "oatp1b_substrate",
+   "lipid_lowering"
+  ],
+  "ketoconazole": [
+   "azole_antifungal",
+   "cyp3a4_inhibitor",
+   "qt_prolonging",
+   "cyp3a4_strong_inhibitor",
+   "qt_known",
+   "cyp2c19_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "hepatotoxic",
+   "acid_suppression_sensitive"
+  ],
+  "itraconazole": [
+   "azole_antifungal",
+   "cyp3a4_inhibitor",
+   "cyp3a4_strong_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "acid_suppression_sensitive"
+  ],
+  "clarithromycin": [
+   "macrolide",
+   "cyp3a4_inhibitor",
+   "qt_prolonging",
+   "qt_known",
+   "cyp3a4_strong_inhibitor",
+   "pgp_inhibitor",
+   "pgp_strong_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "erythromycin": [
+   "macrolide",
+   "cyp3a4_inhibitor",
+   "qt_prolonging",
+   "cyp3a4_moderate_inhibitor",
+   "qt_known",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "ritonavir": [
+   "cyp3a4_inhibitor",
+   "antiretroviral",
+   "protease_inhibitor",
+   "cyp3a4_strong_inhibitor",
+   "cyp2b6_inducer",
+   "cyp2c19_inducer",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "ugt_inducer",
+   "hyperglycaemia_risk"
+  ],
+  "lithium": [
+   "lithium",
+   "serotonergic",
+   "nephrotoxic"
+  ],
+  "theophylline": [
+   "methylxanthine",
+   "cyp1a2_substrate",
+   "seizure_threshold_lowering",
+   "hypokalaemia_risk"
+  ],
+  "gemfibrozil": [
+   "fibrate",
+   "oatp_inhibitor",
+   "cyp2c8_inhibitor",
+   "cyp2c8_strong_inhibitor",
+   "cyp2c9_inhibitor",
+   "oatp1b_inhibitor",
+   "lipid_lowering"
+  ],
+  "fenofibrate": [
+   "fibrate",
+   "cyp2c9_inhibitor",
+   "lipid_lowering"
+  ],
+  "phenelzine": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "serotonergic"
+  ],
+  "tranylcypromine": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "serotonergic"
+  ],
+  "linezolid": [
+   "mao_inhibitor",
+   "serotonergic",
+   "antibiotic",
+   "serotonergic_high",
+   "myelosuppressive"
+  ],
+  "tacrolimus": [
+   "calcineurin_inhibitor",
+   "cyp3a4_sensitive_substrate",
+   "nephrotoxic",
+   "qt_prolonging",
+   "qt_possible",
+   "pgp_substrate",
+   "hypomagnesaemia_risk",
+   "hyperkalaemia_risk",
+   "immunosuppressant",
+   "hyperglycaemia_risk"
+  ],
+  "ciclosporin": [
+   "calcineurin_inhibitor",
+   "cyp3a4_sensitive_substrate",
+   "nephrotoxic",
+   "pgp_inhibitor",
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "bcrp_inhibitor",
+   "hypomagnesaemia_risk",
+   "hyperkalaemia_risk",
+   "immunosuppressant",
+   "hyperglycaemia_risk"
+  ],
+  "digoxin": [
+   "cardiac_glycoside",
+   "pgp_substrate",
+   "bradycardic"
+  ],
+  "nefopam": [
+   "cns_depressant",
+   "analgesic"
+  ],
+  "flupirtine (as maleate)": [
+   "cns_depressant"
+  ],
+  "noscapine": [
+   "cns_depressant"
+  ],
+  "levocloperastine (levocloperastine fendizoate/hydrochloride)": [
+   "cns_depressant"
+  ],
+  "buspirone": [
+   "serotonergic"
+  ],
+  "amiodarone": [
+   "cyp2c9_inhibitor",
+   "qt_known",
+   "antiarrhythmic",
+   "cyp1a2_inhibitor",
+   "cyp2d6_inhibitor",
+   "pgp_inhibitor",
+   "cyp2d6_moderate_inhibitor",
+   "pgp_strong_inhibitor",
+   "bradycardic"
+  ],
+  "metronidazole": [
+   "cyp2c9_inhibitor",
+   "nitroimidazole",
+   "antibiotic",
+   "seizure_threshold_lowering"
+  ],
+  "co-trimoxazole": [
+   "cyp2c9_inhibitor"
+  ],
+  "cotrimoxazole": [
+   "cyp2c9_inhibitor",
+   "qt_prolonging"
+  ],
+  "paracetamol": [
+   "analgesic",
+   "hepatotoxic"
+  ],
+  "fluvoxamine": [
+   "cyp1a2_inhibitor",
+   "cyp2c19_inhibitor",
+   "ssri",
+   "serotonergic",
+   "cyp1a2_strong_inhibitor",
+   "cyp2c9_inhibitor",
+   "cyp2c19_strong_inhibitor",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia"
+  ],
+  "cimetidine": [
+   "cyp1a2_inhibitor",
+   "h2_blocker",
+   "cyp_inhibitor_broad",
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "oct2_mate_inhibitor",
+   "acid_suppressant"
+  ],
+  "insulin": [
+   "insulin",
+   "hypoglycemic",
+   "hypokalaemia_risk"
+  ],
+  "prednisolone": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "prednisone": [
+   "systemic_corticosteroid",
+   "cyp2c19_inducer",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "methylprednisolone": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "dexamethasone": [
+   "systemic_corticosteroid",
+   "pgp_inducer",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "hydrocortisone": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "betamethasone": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "triamcinolone": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "deflazacort": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "cortisone": [
+   "systemic_corticosteroid",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "corticosteroid"
+  ],
+  "rifampin": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "pgp_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "cyp1a2_inducer",
+   "cyp2b6_inducer",
+   "cyp2c8_inducer",
+   "ugt_inducer",
+   "hepatotoxic",
+   "antibiotic"
+  ],
+  "rifampicin": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "pgp_inducer"
+  ],
+  "carbamazepine": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "pgp_inducer",
+   "antiepileptic",
+   "cyp1a2_inducer",
+   "cyp2b6_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "ugt_inducer",
+   "myelosuppressive",
+   "hepatotoxic",
+   "siadh_hyponatraemia",
+   "teratogen"
+  ],
+  "phenytoin": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "pgp_inducer",
+   "antiepileptic",
+   "cyp2c9_substrate",
+   "cyp1a2_inducer",
+   "cyp2b6_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_substrate",
+   "cyp2c19_inducer",
+   "ugt_inducer",
+   "hepatotoxic",
+   "teratogen"
+  ],
+  "fosphenytoin": [
+   "cyp3a4_inducer",
+   "antiepileptic"
+  ],
+  "phenobarbital": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "antiepileptic",
+   "barbiturate",
+   "cns_depressant",
+   "cyp1a2_inducer",
+   "cyp2b6_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_substrate",
+   "cyp2c19_inducer",
+   "pgp_inducer",
+   "ugt_inducer"
+  ],
+  "primidone": [
+   "cyp3a4_inducer",
+   "antiepileptic",
+   "barbiturate",
+   "cns_depressant",
+   "cyp1a2_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_substrate",
+   "cyp2c19_inducer",
+   "pgp_inducer"
+  ],
+  "st john's wort": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "pgp_inducer",
+   "serotonergic",
+   "cyp2b6_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "ugt_inducer"
+  ],
+  "enzalutamide": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "cyp2c8_substrate",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "pgp_inducer",
+   "antiandrogen"
+  ],
+  "mitotane": [
+   "cyp3a4_inducer",
+   "cyp3a4_strong_inducer",
+   "cyp2b6_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "pgp_inducer"
+  ],
+  "bosentan": [
+   "cyp3a4_inducer",
+   "cyp2c9_inducer",
+   "cyp2c8_inducer",
+   "cyp2c9_substrate",
+   "pgp_inducer",
+   "oatp1b_substrate",
+   "hepatotoxic",
+   "endothelin_antagonist"
+  ],
+  "efavirenz": [
+   "cyp3a4_inducer",
+   "antiretroviral",
+   "cyp2b6_substrate",
+   "cyp2b6_inducer",
+   "cyp2c9_inhibitor",
+   "cyp2c19_inducer",
+   "pgp_inducer",
+   "ugt_inducer",
+   "nnrti"
+  ],
+  "nevirapine": [
+   "cyp3a4_inducer",
+   "antiretroviral",
+   "cyp2b6_inducer",
+   "pgp_inducer",
+   "ugt_inducer",
+   "nnrti"
+  ],
+  "etravirine": [
+   "cyp3a4_inducer",
+   "antiretroviral",
+   "cyp2c9_inhibitor",
+   "pgp_inducer",
+   "ugt_inducer",
+   "nnrti"
+  ],
+  "modafinil": [
+   "cyp3a4_inducer",
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor",
+   "pgp_inducer",
+   "cns_stimulant"
+  ],
+  "oxcarbazepine": [
+   "cyp3a4_inducer",
+   "antiepileptic",
+   "cyp2c19_inhibitor",
+   "pgp_inducer",
+   "siadh_hyponatraemia"
+  ],
+  "eslicarbazepine": [
+   "cyp3a4_inducer",
+   "antiepileptic",
+   "cyp2c19_inhibitor",
+   "siadh_hyponatraemia"
+  ],
+  "rufinamide": [
+   "cyp3a4_inducer",
+   "antiepileptic",
+   "pgp_inducer"
+  ],
+  "cenobamate": [
+   "cyp3a4_inducer",
+   "antiepileptic",
+   "cns_depressant"
+  ],
+  "topiramate": [
+   "cyp3a4_inducer",
+   "antiepileptic",
+   "carbonic_anhydrase_inhibitor",
+   "cyp2c19_inhibitor",
+   "pgp_inducer"
+  ],
+  "valproic acid": [
+   "antiepileptic",
+   "cyp2c9_inhibitor",
+   "ugt_inhibitor",
+   "cyp2b6_substrate",
+   "hepatotoxic",
+   "teratogen"
+  ],
+  "lamotrigine": [
+   "antiepileptic",
+   "ugt_substrate"
+  ],
+  "levetiracetam": [
+   "antiepileptic"
+  ],
+  "lacosamide": [
+   "antiepileptic",
+   "pr_prolonging",
+   "cyp2c9_substrate",
+   "cyp2c19_substrate",
+   "bradycardic"
+  ],
+  "zonisamide": [
+   "antiepileptic",
+   "carbonic_anhydrase_inhibitor"
+  ],
+  "perampanel": [
+   "antiepileptic",
+   "cyp3a4_inducer",
+   "cyp2c19_substrate"
+  ],
+  "vigabatrin": [
+   "antiepileptic"
+  ],
+  "tiagabine": [
+   "antiepileptic"
+  ],
+  "gabapentin": [
+   "gabapentinoid",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "pregabalin": [
+   "gabapentinoid",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "mirogabalin": [
+   "gabapentinoid",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "meropenem": [
+   "carbapenem",
+   "antibiotic"
+  ],
+  "imipenem": [
+   "carbapenem",
+   "antibiotic",
+   "seizure_threshold_lowering"
+  ],
+  "ertapenem": [
+   "carbapenem",
+   "antibiotic"
+  ],
+  "doripenem": [
+   "carbapenem",
+   "antibiotic"
+  ],
+  "ferrous sulfate": [
+   "cation",
+   "iron_salt"
+  ],
+  "ferrous fumarate": [
+   "cation",
+   "iron_salt"
+  ],
+  "ferrous gluconate": [
+   "cation",
+   "iron_salt"
+  ],
+  "ferric carboxymaltose": [
+   "iron_salt"
+  ],
+  "calcium carbonate": [
+   "cation",
+   "antacid",
+   "acid_suppressant",
+   "phosphate_binder"
+  ],
+  "calcium acetate": [
+   "cation",
+   "phosphate_binder"
+  ],
+  "calcium citrate": [
+   "cation"
+  ],
+  "magnesium hydroxide": [
+   "cation",
+   "antacid",
+   "acid_suppressant"
+  ],
+  "magnesium oxide": [
+   "cation"
+  ],
+  "aluminium hydroxide": [
+   "cation",
+   "antacid",
+   "acid_suppressant"
+  ],
+  "aluminum hydroxide": [
+   "cation",
+   "antacid",
+   "acid_suppressant"
+  ],
+  "zinc sulfate": [
+   "cation"
+  ],
+  "sucralfate": [
+   "cation_binder"
+  ],
+  "sevelamer": [
+   "cation_binder",
+   "phosphate_binder"
+  ],
+  "cholestyramine": [
+   "bile_acid_sequestrant"
+  ],
+  "colesevelam": [
+   "bile_acid_sequestrant"
+  ],
+  "colestipol": [
+   "bile_acid_sequestrant"
+  ],
+  "levothyroxine": [
+   "thyroid_hormone"
+  ],
+  "alendronate": [
+   "oral_bisphosphonate",
+   "bisphosphonate"
+  ],
+  "alendronic acid": [
+   "oral_bisphosphonate",
+   "bisphosphonate"
+  ],
+  "risedronate": [
+   "oral_bisphosphonate",
+   "bisphosphonate"
+  ],
+  "ibandronate": [
+   "oral_bisphosphonate",
+   "bisphosphonate"
+  ],
+  "zoledronic acid": [
+   "bisphosphonate"
+  ],
+  "levodopa": [
+   "dopaminergic"
+  ],
+  "carbidopa": [
+   "dopaminergic",
+   "dopa_decarboxylase_inhibitor"
+  ],
+  "dolutegravir": [
+   "antiretroviral",
+   "integrase_inhibitor",
+   "oct2_mate_inhibitor",
+   "ugt_substrate"
+  ],
+  "bictegravir": [
+   "antiretroviral",
+   "integrase_inhibitor",
+   "oct2_mate_inhibitor",
+   "ugt_substrate"
+  ],
+  "eltrombopag": [
+   "thrombopoietin_agonist",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "hepatotoxic"
+  ],
+  "ethinyl estradiol": [
+   "hormonal_contraceptive",
+   "estrogen"
+  ],
+  "levonorgestrel": [
+   "hormonal_contraceptive",
+   "progestin"
+  ],
+  "desogestrel": [
+   "hormonal_contraceptive",
+   "progestin"
+  ],
+  "norethindrone": [
+   "hormonal_contraceptive",
+   "progestin",
+   "cyp2c19_inducer"
+  ],
+  "norethisterone": [
+   "hormonal_contraceptive",
+   "progestin"
+  ],
+  "drospirenone": [
+   "hormonal_contraceptive",
+   "progestin",
+   "potassium_sparing",
+   "hyperkalaemia_risk"
+  ],
+  "dienogest": [
+   "hormonal_contraceptive",
+   "progestin"
+  ],
+  "etonogestrel": [
+   "hormonal_contraceptive",
+   "progestin"
+  ],
+  "ulipristal": [
+   "hormonal_contraceptive"
+  ],
+  "fluoxetine": [
+   "cyp2d6_strong_inhibitor",
+   "cyp2d6_inhibitor",
+   "cyp2c9_substrate",
+   "cyp2c19_inhibitor",
+   "cyp2c19_strong_inhibitor",
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia",
+   "ssri",
+   "serotonergic"
+  ],
+  "paroxetine": [
+   "cyp2d6_strong_inhibitor",
+   "cyp2d6_inhibitor",
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia",
+   "ssri",
+   "serotonergic",
+   "anticholinergic"
+  ],
+  "bupropion": [
+   "cyp2d6_strong_inhibitor",
+   "cyp2d6_inhibitor",
+   "cyp2b6_substrate",
+   "seizure_threshold_lowering"
+  ],
+  "quinidine": [
+   "cyp2d6_strong_inhibitor",
+   "cyp2d6_inhibitor",
+   "qt_known",
+   "antiarrhythmic",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oct2_mate_inhibitor",
+   "ototoxic",
+   "antimalarial"
+  ],
+  "terbinafine": [
+   "cyp2d6_inhibitor",
+   "antifungal",
+   "cyp2d6_moderate_inhibitor",
+   "hepatotoxic"
+  ],
+  "duloxetine": [
+   "cyp2d6_inhibitor",
+   "cyp1a2_substrate",
+   "cyp2d6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "siadh_hyponatraemia",
+   "snri",
+   "serotonergic"
+  ],
+  "mirabegron": [
+   "cyp2d6_inhibitor",
+   "cyp2d6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "beta3_agonist"
+  ],
+  "cinacalcet": [
+   "cyp2d6_inhibitor",
+   "cyp2d6_moderate_inhibitor",
+   "calcimimetic"
+  ],
+  "tamoxifen": [
+   "cyp2d6_substrate",
+   "serm",
+   "cyp2b6_substrate",
+   "cyp2c9_substrate"
+  ],
+  "codeine": [
+   "cyp2d6_substrate",
+   "opioid",
+   "cns_depressant"
+  ],
+  "tramadol": [
+   "cyp2d6_substrate",
+   "serotonergic_high",
+   "cyp2b6_substrate",
+   "seizure_threshold_lowering",
+   "opioid",
+   "serotonergic",
+   "cns_depressant"
+  ],
+  "meperidine": [
+   "serotonergic_high",
+   "opioid",
+   "cns_depressant",
+   "serotonergic"
+  ],
+  "pethidine": [
+   "serotonergic_high",
+   "opioid",
+   "cns_depressant",
+   "serotonergic"
+  ],
+  "dextromethorphan": [
+   "serotonergic_high",
+   "cyp2d6_substrate",
+   "serotonergic",
+   "nmda_antagonist"
+  ],
+  "methylene blue": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "serotonergic",
+   "antidote"
+  ],
+  "tapentadol": [
+   "serotonergic",
+   "opioid",
+   "cns_depressant"
+  ],
+  "methadone": [
+   "serotonergic",
+   "opioid",
+   "cns_depressant",
+   "qt_known",
+   "cyp2b6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "cyp3a4_opioid_substrate"
+  ],
+  "fentanyl": [
+   "serotonergic_conditional",
+   "opioid",
+   "cns_depressant",
+   "serotonergic",
+   "cyp3a4_opioid_substrate"
+  ],
+  "atomoxetine": [
+   "cyp2d6_substrate",
+   "cns_stimulant"
+  ],
+  "vortioxetine": [
+   "serotonergic",
+   "cyp2d6_substrate"
+  ],
+  "mirtazapine": [
+   "serotonergic",
+   "qt_possible",
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia"
+  ],
+  "trazodone": [
+   "serotonergic",
+   "qt_possible",
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia"
+  ],
+  "diltiazem": [
+   "cyp3a4_moderate_inhibitor",
+   "cyp3a4_inhibitor",
+   "non_dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "pgp_inhibitor",
+   "pgp_strong_inhibitor",
+   "bradycardic",
+   "vasodilator"
+  ],
+  "verapamil": [
+   "cyp3a4_moderate_inhibitor",
+   "cyp3a4_inhibitor",
+   "non_dihydropyridine_ccb",
+   "calcium_channel_blocker",
+   "pgp_inhibitor",
+   "cyp2c8_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "pgp_strong_inhibitor",
+   "oct2_mate_inhibitor",
+   "bradycardic",
+   "vasodilator"
+  ],
+  "fluconazole": [
+   "cyp3a4_moderate_inhibitor",
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor",
+   "azole_antifungal",
+   "qt_possible"
+  ],
+  "aprepitant": [
+   "cyp3a4_moderate_inhibitor",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "pgp_inducer",
+   "nk1_antagonist",
+   "antiemetic"
+  ],
+  "imatinib": [
+   "cyp3a4_moderate_inhibitor",
+   "tyrosine_kinase_inhibitor",
+   "cyp2c8_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "pgp_substrate",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "antineoplastic"
+  ],
+  "crizotinib": [
+   "cyp3a4_moderate_inhibitor",
+   "tyrosine_kinase_inhibitor",
+   "qt_possible",
+   "pgp_substrate",
+   "oct2_mate_inhibitor",
+   "qt_known",
+   "antineoplastic"
+  ],
+  "grapefruit": [
+   "cyp3a4_moderate_inhibitor"
+  ],
+  "midazolam": [
+   "benzodiazepine_cyp3a4",
+   "benzodiazepine",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "triazolam": [
+   "benzodiazepine_cyp3a4",
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "alprazolam": [
+   "benzodiazepine_cyp3a4",
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "ticagrelor": [
+   "cyp3a4_sensitive_substrate",
+   "antiplatelet",
+   "p2y12_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor"
+  ],
+  "ivabradine": [
+   "cyp3a4_sensitive_substrate",
+   "qt_conditional",
+   "bradycardic",
+   "antianginal"
+  ],
+  "ranolazine": [
+   "cyp3a4_sensitive_substrate",
+   "qt_possible",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oct2_mate_inhibitor",
+   "antianginal"
+  ],
+  "lurasidone": [
+   "cyp3a4_sensitive_substrate",
+   "antipsychotic",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "cns_depressant"
+  ],
+  "pimozide": [
+   "cyp3a4_sensitive_substrate",
+   "qt_known",
+   "antipsychotic",
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "pgp_inhibitor",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "cns_depressant",
+   "pimozide_thioridazine"
+  ],
+  "ergotamine": [
+   "ergot_alkaloid"
+  ],
+  "dihydroergotamine": [
+   "ergot_alkaloid"
+  ],
+  "methylergonovine": [
+   "ergot_alkaloid",
+   "oxytocic"
+  ],
+  "sirolimus": [
+   "mtor_inhibitor",
+   "immunosuppressant",
+   "cyp3a4_sensitive_substrate",
+   "pgp_substrate",
+   "hyperglycaemia_risk",
+   "nephrotoxic"
+  ],
+  "everolimus": [
+   "mtor_inhibitor",
+   "immunosuppressant",
+   "cyp3a4_sensitive_substrate",
+   "pgp_substrate",
+   "hyperglycaemia_risk",
+   "nephrotoxic"
+  ],
+  "cyclosporine": [
+   "calcineurin_inhibitor",
+   "cyp3a4_sensitive_substrate",
+   "nephrotoxic",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "bcrp_inhibitor",
+   "hypomagnesaemia_risk",
+   "hyperkalaemia_risk",
+   "immunosuppressant",
+   "hyperglycaemia_risk"
+  ],
+  "sacubitril": [
+   "neprilysin_inhibitor",
+   "hyperkalaemia_risk"
+  ],
+  "aliskiren": [
+   "direct_renin_inhibitor",
+   "raas",
+   "pgp_substrate",
+   "hyperkalaemia_risk",
+   "pgp_substrate_narrow"
+  ],
+  "zolpidem": [
+   "z_drug",
+   "cns_depressant"
+  ],
+  "eszopiclone": [
+   "z_drug",
+   "cns_depressant"
+  ],
+  "zopiclone": [
+   "z_drug",
+   "cns_depressant",
+   "cyp2c8_substrate"
+  ],
+  "zaleplon": [
+   "z_drug",
+   "cns_depressant"
+  ],
+  "baclofen": [
+   "cns_depressant",
+   "muscle_relaxant"
+  ],
+  "tizanidine": [
+   "cns_depressant",
+   "muscle_relaxant",
+   "cyp1a2_substrate",
+   "bradycardic",
+   "central_alpha2_agonist"
+  ],
+  "cyclobenzaprine": [
+   "cns_depressant",
+   "muscle_relaxant",
+   "anticholinergic",
+   "serotonergic"
+  ],
+  "carisoprodol": [
+   "cns_depressant",
+   "muscle_relaxant",
+   "cyp2c19_substrate"
+  ],
+  "clozapine": [
+   "antipsychotic",
+   "cns_depressant",
+   "qt_possible",
+   "cyp1a2_substrate",
+   "dopamine_antagonist",
+   "seizure_threshold_lowering",
+   "myelosuppressive",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "anticholinergic"
+  ],
+  "olanzapine": [
+   "antipsychotic",
+   "qt_conditional",
+   "cyp1a2_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "anticholinergic",
+   "cns_depressant"
+  ],
+  "isoniazid": [
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor",
+   "antitubercular",
+   "seizure_threshold_lowering",
+   "hepatotoxic",
+   "antibiotic"
+  ],
+  "famotidine": [
+   "h2_blocker",
+   "oct2_mate_substrate",
+   "acid_suppressant"
+  ],
+  "ranitidine": [
+   "h2_blocker",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "acid_suppressant"
+  ],
+  "voriconazole": [
+   "azole_antifungal",
+   "cyp3a4_inhibitor",
+   "cyp2c19_inhibitor",
+   "qt_possible",
+   "cyp2b6_inhibitor",
+   "cyp2c9_inhibitor",
+   "cyp2c19_substrate",
+   "cyp2c19_strong_inhibitor"
+  ],
+  "posaconazole": [
+   "azole_antifungal",
+   "cyp3a4_strong_inhibitor",
+   "cyp3a4_inhibitor",
+   "qt_possible",
+   "acid_suppression_sensitive"
+  ],
+  "isavuconazole": [
+   "azole_antifungal",
+   "cyp3a4_moderate_inhibitor",
+   "oct2_mate_inhibitor"
+  ],
+  "atazanavir": [
+   "antiretroviral",
+   "protease_inhibitor",
+   "cyp3a4_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "hyperglycaemia_risk",
+   "acid_suppression_sensitive"
+  ],
+  "darunavir": [
+   "antiretroviral",
+   "protease_inhibitor",
+   "cyp3a4_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "hyperglycaemia_risk"
+  ],
+  "cobicistat": [
+   "cyp3a4_strong_inhibitor",
+   "cyp3a4_inhibitor",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oct2_mate_inhibitor",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "rilpivirine": [
+   "antiretroviral",
+   "qt_possible",
+   "nnrti",
+   "acid_suppression_sensitive"
+  ],
+  "dasatinib": [
+   "tyrosine_kinase_inhibitor",
+   "qt_possible",
+   "pgp_substrate",
+   "bcrp_substrate",
+   "antineoplastic",
+   "acid_suppression_sensitive"
+  ],
+  "erlotinib": [
+   "tyrosine_kinase_inhibitor",
+   "cyp1a2_substrate",
+   "pgp_substrate",
+   "oct2_mate_inhibitor",
+   "antineoplastic",
+   "acid_suppression_sensitive"
+  ],
+  "gefitinib": [
+   "tyrosine_kinase_inhibitor",
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "antineoplastic",
+   "acid_suppression_sensitive"
+  ],
+  "venetoclax": [
+   "cyp3a4_sensitive_substrate",
+   "antineoplastic",
+   "pgp_substrate"
+  ],
+  "ibrutinib": [
+   "cyp3a4_sensitive_substrate",
+   "antineoplastic",
+   "antiplatelet_effect",
+   "btki"
+  ],
+  "nilotinib": [
+   "tyrosine_kinase_inhibitor",
+   "qt_known",
+   "pgp_substrate",
+   "bcrp_substrate",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "antineoplastic",
+   "acid_suppression_sensitive"
+  ],
+  "capecitabine": [
+   "fluoropyrimidine",
+   "antineoplastic",
+   "cyp2c9_inhibitor",
+   "antimetabolite"
+  ],
+  "fluorouracil": [
+   "fluoropyrimidine",
+   "antineoplastic",
+   "cyp2c9_inhibitor",
+   "antimetabolite"
+  ],
+  "mercaptopurine": [
+   "thiopurine",
+   "myelosuppressive",
+   "hepatotoxic",
+   "immunosuppressant",
+   "antineoplastic",
+   "dmard",
+   "antimetabolite"
+  ],
+  "azathioprine": [
+   "thiopurine",
+   "immunosuppressant",
+   "myelosuppressive",
+   "hepatotoxic",
+   "antineoplastic",
+   "dmard",
+   "antimetabolite"
+  ],
+  "febuxostat": [
+   "xanthine_oxidase_inhibitor",
+   "cyp2c9_inhibitor"
+  ],
+  "riociguat": [
+   "sgc_stimulator",
+   "cyp1a2_substrate",
+   "vasodilator"
+  ],
+  "apomorphine": [
+   "dopaminergic",
+   "dopamine_agonist"
+  ],
+  "ondansetron": [
+   "qt_known",
+   "5ht3_antagonist",
+   "cyp2d6_substrate",
+   "serotonergic",
+   "antiemetic"
+  ],
+  "domperidone": [
+   "qt_known",
+   "dopamine_antagonist",
+   "antiemetic"
+  ],
+  "droperidol": [
+   "qt_known",
+   "antipsychotic"
+  ],
+  "haloperidol": [
+   "qt_known",
+   "antipsychotic",
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "cns_depressant"
+  ],
+  "chlorpromazine": [
+   "qt_known",
+   "antipsychotic",
+   "anticholinergic",
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "cns_depressant"
+  ],
+  "thioridazine": [
+   "qt_known",
+   "antipsychotic",
+   "anticholinergic",
+   "cyp2d6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "cns_depressant",
+   "pimozide_thioridazine"
+  ],
+  "sotalol": [
+   "qt_known",
+   "antiarrhythmic",
+   "beta_blocker",
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "nonselective_beta_blocker"
+  ],
+  "dofetilide": [
+   "qt_known",
+   "antiarrhythmic",
+   "oct2_mate_substrate",
+   "bradycardic"
+  ],
+  "procainamide": [
+   "qt_known",
+   "antiarrhythmic",
+   "oct2_mate_inhibitor",
+   "oct2_mate_substrate"
+  ],
+  "disopyramide": [
+   "qt_known",
+   "antiarrhythmic",
+   "bradycardic"
+  ],
+  "dronedarone": [
+   "qt_known",
+   "antiarrhythmic",
+   "cyp3a4_moderate_inhibitor",
+   "pgp_inhibitor",
+   "pgp_strong_inhibitor",
+   "bradycardic"
+  ],
+  "moxifloxacin": [
+   "qt_known",
+   "fluoroquinolone",
+   "antibiotic",
+   "seizure_threshold_lowering"
+  ],
+  "azithromycin": [
+   "qt_known",
+   "macrolide",
+   "antibiotic",
+   "pgp_inhibitor",
+   "ototoxic"
+  ],
+  "citalopram": [
+   "qt_known",
+   "ssri",
+   "serotonergic",
+   "cyp2c19_substrate",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia",
+   "cyp2c19_qt_substrate"
+  ],
+  "escitalopram": [
+   "qt_known",
+   "ssri",
+   "serotonergic",
+   "cyp2c19_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia",
+   "cyp2c19_qt_substrate"
+  ],
+  "hydroxyzine": [
+   "qt_known",
+   "antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "sedating_antihistamine"
+  ],
+  "vandetanib": [
+   "qt_known",
+   "tyrosine_kinase_inhibitor",
+   "bcrp_inhibitor",
+   "oct2_mate_inhibitor",
+   "antineoplastic",
+   "vegf_inhibitor"
+  ],
+  "ribociclib": [
+   "qt_known",
+   "cyp3a4_sensitive_substrate",
+   "cdk_inhibitor"
+  ],
+  "osimertinib": [
+   "qt_possible",
+   "tyrosine_kinase_inhibitor",
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic"
+  ],
+  "sertraline": [
+   "qt_possible",
+   "ssri",
+   "serotonergic",
+   "cyp2b6_substrate",
+   "cyp2c19_substrate",
+   "cyp2d6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia"
+  ],
+  "venlafaxine": [
+   "qt_possible",
+   "snri",
+   "serotonergic",
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia"
+  ],
+  "quetiapine": [
+   "qt_possible",
+   "antipsychotic",
+   "cns_depressant",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "anticholinergic"
+  ],
+  "risperidone": [
+   "qt_possible",
+   "antipsychotic",
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "cns_depressant"
+  ],
+  "ciprofloxacin": [
+   "qt_possible",
+   "fluoroquinolone",
+   "cyp1a2_inhibitor",
+   "antibiotic",
+   "cyp1a2_strong_inhibitor",
+   "seizure_threshold_lowering"
+  ],
+  "levofloxacin": [
+   "qt_possible",
+   "fluoroquinolone",
+   "antibiotic",
+   "seizure_threshold_lowering"
+  ],
+  "ofloxacin": [
+   "qt_possible",
+   "fluoroquinolone",
+   "antibiotic",
+   "seizure_threshold_lowering"
+  ],
+  "bezafibrate": [
+   "fibrate",
+   "lipid_lowering"
+  ],
+  "pitavastatin": [
+   "statin",
+   "oatp1b_substrate",
+   "lipid_lowering"
+  ],
+  "pravastatin": [
+   "statin",
+   "oatp1b_substrate",
+   "lipid_lowering"
+  ],
+  "fluvastatin": [
+   "statin",
+   "cyp2c9_substrate",
+   "oatp1b_substrate",
+   "lipid_lowering"
+  ],
+  "rosuvastatin": [
+   "statin",
+   "oatp1b_substrate",
+   "bcrp_substrate",
+   "lipid_lowering"
+  ],
+  "metformin": [
+   "biguanide",
+   "hypoglycemic",
+   "oct2_mate_substrate"
+  ],
+  "trimethoprim": [
+   "antifolate",
+   "antibiotic",
+   "hyperkalaemia_risk",
+   "cyp2c8_inhibitor",
+   "cyp2c9_inhibitor",
+   "oct2_mate_inhibitor"
+  ],
+  "sulfamethoxazole": [
+   "sulfonamide",
+   "antibiotic",
+   "cyp2c9_inhibitor"
+  ],
+  "disulfiram": [
+   "cyp2c9_inhibitor"
+  ],
+  "chloramphenicol": [
+   "antibiotic",
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor"
+  ],
+  "vancomycin": [
+   "glycopeptide",
+   "nephrotoxic",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "piperacillin": [
+   "penicillin",
+   "antibiotic",
+   "seizure_threshold_lowering",
+   "hypokalaemia_risk"
+  ],
+  "tazobactam": [
+   "beta_lactamase_inhibitor"
+  ],
+  "amphotericin b": [
+   "nephrotoxic",
+   "antifungal",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "ototoxic"
+  ],
+  "gentamicin": [
+   "aminoglycoside",
+   "nephrotoxic",
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "amikacin": [
+   "aminoglycoside",
+   "nephrotoxic",
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "tobramycin": [
+   "aminoglycoside",
+   "nephrotoxic",
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "streptomycin": [
+   "aminoglycoside",
+   "nephrotoxic",
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic"
+  ],
+  "enoxaparin": [
+   "anticoagulant",
+   "lmwh",
+   "hyperkalaemia_risk"
+  ],
+  "dalteparin": [
+   "anticoagulant",
+   "lmwh",
+   "hyperkalaemia_risk"
+  ],
+  "tinzaparin": [
+   "anticoagulant",
+   "lmwh",
+   "hyperkalaemia_risk"
+  ],
+  "fondaparinux": [
+   "anticoagulant",
+   "hyperkalaemia_risk"
+  ],
+  "heparin": [
+   "anticoagulant",
+   "hyperkalaemia_risk"
+  ],
+  "acenocoumarol": [
+   "anticoagulant",
+   "vitamin_k_antagonist",
+   "cyp2c9_substrate"
+  ],
+  "warfarin": [
+   "anticoagulant",
+   "vitamin_k_antagonist",
+   "teratogen"
+  ],
+  "apixaban": [
+   "anticoagulant",
+   "doac",
+   "cyp3a4_sensitive_substrate",
+   "pgp_substrate"
+  ],
+  "rivaroxaban": [
+   "anticoagulant",
+   "doac",
+   "cyp3a4_sensitive_substrate",
+   "pgp_substrate"
+  ],
+  "edoxaban": [
+   "anticoagulant",
+   "doac",
+   "pgp_substrate"
+  ],
+  "dabigatran": [
+   "anticoagulant",
+   "doac",
+   "pgp_substrate"
+  ],
+  "clonidine": [
+   "central_alpha2_agonist",
+   "cyp2d6_substrate",
+   "bradycardic"
+  ],
+  "methyldopa": [
+   "central_alpha2_agonist",
+   "bradycardic"
+  ],
+  "isotretinoin": [
+   "retinoid_teratogen",
+   "teratogen",
+   "retinoid"
+  ],
+  "acitretin": [
+   "retinoid_teratogen",
+   "teratogen",
+   "retinoid"
+  ],
+  "thalidomide": [
+   "teratogen"
+  ],
+  "lenalidomide": [
+   "teratogen",
+   "antineoplastic"
+  ],
+  "pomalidomide": [
+   "teratogen",
+   "antineoplastic"
+  ],
+  "methotrexate": [
+   "antifolate",
+   "dmard",
+   "teratogen",
+   "oatp1b_substrate",
+   "bcrp_substrate",
+   "myelosuppressive",
+   "hepatotoxic",
+   "immunosuppressant",
+   "antineoplastic",
+   "nephrotoxic",
+   "antimetabolite"
+  ],
+  "misoprostol": [
+   "prostaglandin",
+   "teratogen",
+   "oxytocic"
+  ],
+  "doxycycline": [
+   "tetracycline",
+   "antibiotic",
+   "antimalarial"
+  ],
+  "tetracycline": [
+   "tetracycline",
+   "antibiotic"
+  ],
+  "minocycline": [
+   "tetracycline",
+   "antibiotic"
+  ],
+  "tigecycline": [
+   "tetracycline",
+   "antibiotic"
+  ],
+  "flucloxacillin": [
+   "penicillin",
+   "antibiotic",
+   "hepatotoxic"
+  ],
+  "acetaminophen": [
+   "analgesic",
+   "hepatotoxic"
+  ],
+  "alcohol": [
+   "cns_depressant"
+  ],
+  "caffeine": [
+   "methylxanthine",
+   "cyp1a2_substrate"
+  ],
+  "folic acid": [
+   "vitamin"
+  ],
+  "pyridoxine": [
+   "vitamin"
+  ],
+  "ginkgo": [
+   "bleeding_risk_supplement",
+   "cyp2c19_inducer"
+  ],
+  "fish oil": [
+   "bleeding_risk_supplement"
+  ],
+  "vitamin e": [
+   "bleeding_risk_supplement"
+  ],
+  "fluticasone": [
+   "corticosteroid_inhaled",
+   "cyp3a4_sensitive_substrate",
+   "corticosteroid"
+  ],
+  "budesonide": [
+   "corticosteroid",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "timolol": [
+   "beta_blocker",
+   "cyp2d6_substrate",
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "nonselective_beta_blocker"
+  ],
+  "metoprolol": [
+   "beta_blocker",
+   "cyp2d6_substrate",
+   "bradycardic",
+   "hyperkalaemia_risk"
+  ],
+  "carvedilol": [
+   "beta_blocker",
+   "alpha_blocker",
+   "cyp2d6_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "nonselective_beta_blocker"
+  ],
+  "nebivolol": [
+   "beta_blocker",
+   "cyp2d6_substrate",
+   "bradycardic",
+   "hyperkalaemia_risk"
+  ],
+  "propranolol": [
+   "beta_blocker",
+   "cyp2c19_substrate",
+   "cyp2d6_substrate",
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "nonselective_beta_blocker"
+  ],
+  "flecainide": [
+   "antiarrhythmic",
+   "cyp2d6_substrate",
+   "pr_prolonging",
+   "bradycardic"
+  ],
+  "propafenone": [
+   "antiarrhythmic",
+   "cyp2d6_substrate",
+   "beta_blocker",
+   "cyp1a2_inhibitor",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "bradycardic"
+  ],
+  "amitriptyline": [
+   "tricyclic",
+   "anticholinergic",
+   "serotonergic",
+   "qt_possible",
+   "cns_depressant",
+   "cyp2c9_substrate",
+   "cyp2c19_substrate",
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia"
+  ],
+  "imipramine": [
+   "tricyclic",
+   "anticholinergic",
+   "serotonergic",
+   "qt_possible",
+   "cyp2c19_substrate",
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia"
+  ],
+  "clomipramine": [
+   "tricyclic",
+   "anticholinergic",
+   "serotonergic",
+   "qt_possible",
+   "cyp2c19_substrate",
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "seizure_threshold_lowering",
+   "siadh_hyponatraemia"
+  ],
+  "nortriptyline": [
+   "tricyclic",
+   "anticholinergic",
+   "serotonergic",
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia"
+  ],
+  "doxepin": [
+   "tricyclic",
+   "anticholinergic",
+   "cns_depressant",
+   "cyp2c19_substrate",
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia",
+   "serotonergic"
+  ],
+  "aripiprazole": [
+   "antipsychotic",
+   "qt_conditional",
+   "cyp2d6_substrate",
+   "cyp3a4_sensitive_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "cns_depressant"
+  ],
+  "brexpiprazole": [
+   "antipsychotic",
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "cns_depressant"
+  ],
+  "iloperidone": [
+   "antipsychotic",
+   "qt_possible",
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "cns_depressant"
+  ],
+  "pimavanserin": [
+   "qt_known",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "sumatriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "rizatriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "zolmitriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "eletriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "naratriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "almotriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "frovatriptan": [
+   "triptan",
+   "serotonergic"
+  ],
+  "isocarboxazid": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "serotonergic"
+  ],
+  "selegiline": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "cyp2b6_substrate",
+   "serotonergic"
+  ],
+  "rasagiline": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "cyp1a2_substrate",
+   "serotonergic"
+  ],
+  "safinamide": [
+   "mao_inhibitor",
+   "serotonergic_high",
+   "serotonergic"
+  ],
+  "rasagiline mesylate": [
+   "mao_inhibitor"
+  ],
+  "pirfenidone": [
+   "cyp1a2_substrate",
+   "hepatotoxic"
+  ],
+  "agomelatine": [
+   "cyp1a2_substrate",
+   "melatonin_agonist",
+   "hepatotoxic"
+  ],
+  "ropinirole": [
+   "cyp1a2_substrate",
+   "dopamine_agonist"
+  ],
+  "aminophylline": [
+   "cyp1a2_substrate",
+   "seizure_threshold_lowering",
+   "hypokalaemia_risk",
+   "methylxanthine"
+  ],
+  "melatonin": [
+   "cyp1a2_substrate",
+   "melatonin_agonist"
+  ],
+  "mexiletine": [
+   "cyp1a2_substrate",
+   "cyp1a2_inhibitor",
+   "cyp2d6_substrate",
+   "antiarrhythmic"
+  ],
+  "flutamide": [
+   "cyp1a2_substrate",
+   "antiandrogen"
+  ],
+  "pomaglumetad": [
+   "cyp1a2_substrate"
+  ],
+  "enoxacin": [
+   "cyp1a2_inhibitor"
+  ],
+  "methoxsalen": [
+   "cyp1a2_inhibitor"
+  ],
+  "vemurafenib": [
+   "cyp1a2_inhibitor",
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "zileuton": [
+   "cyp1a2_inhibitor",
+   "cyp2c8_inhibitor",
+   "leukotriene_antagonist"
+  ],
+  "furafylline": [
+   "cyp1a2_inhibitor"
+  ],
+  "deferasirox": [
+   "cyp1a2_inhibitor",
+   "cyp2c8_inhibitor",
+   "chelator",
+   "antidote"
+  ],
+  "obeticholic acid": [
+   "cyp1a2_inhibitor"
+  ],
+  "peginterferon alfa-2a": [
+   "cyp1a2_inhibitor",
+   "interferon"
+  ],
+  "lansoprazole": [
+   "cyp1a2_inducer",
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "hypomagnesaemia_risk",
+   "acid_suppressant",
+   "ppi"
+  ],
+  "omeprazole": [
+   "cyp1a2_inducer",
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "hypomagnesaemia_risk",
+   "acid_suppressant",
+   "ppi"
+  ],
+  "cyclophosphamide": [
+   "cyp2b6_substrate",
+   "cyp2c19_substrate",
+   "myelosuppressive",
+   "siadh_hyponatraemia",
+   "immunosuppressant",
+   "antineoplastic",
+   "dmard",
+   "alkylating_agent"
+  ],
+  "ifosfamide": [
+   "cyp2b6_substrate",
+   "cyp2c19_substrate",
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "artemether": [
+   "cyp2b6_substrate",
+   "antimalarial"
+  ],
+  "ketamine": [
+   "cyp2b6_substrate",
+   "cns_depressant",
+   "general_anaesthetic",
+   "nmda_antagonist"
+  ],
+  "propofol": [
+   "cyp2b6_substrate",
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "ticlopidine": [
+   "cyp2b6_inhibitor",
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor",
+   "cyp2c19_strong_inhibitor"
+  ],
+  "clopidogrel": [
+   "cyp2b6_inhibitor",
+   "cyp2c8_inhibitor",
+   "cyp2c8_strong_inhibitor",
+   "cyp2c19_substrate",
+   "antiplatelet",
+   "p2y12_inhibitor"
+  ],
+  "thiotepa": [
+   "cyp2b6_inhibitor"
+  ],
+  "memantine": [
+   "cyp2b6_inhibitor",
+   "nmda_antagonist"
+  ],
+  "lopinavir": [
+   "cyp2b6_inducer",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "ugt_inducer",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "artemisinin": [
+   "cyp2b6_inducer",
+   "cyp2c19_inducer"
+  ],
+  "lumacaftor": [
+   "cyp2b6_inducer",
+   "cyp2c8_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "pgp_inducer"
+  ],
+  "repaglinide": [
+   "cyp2c8_substrate",
+   "cyp2c9_substrate",
+   "oatp1b_substrate",
+   "hypoglycemic",
+   "glinide"
+  ],
+  "pioglitazone": [
+   "cyp2c8_substrate",
+   "hypoglycemic",
+   "thiazolidinedione"
+  ],
+  "rosiglitazone": [
+   "cyp2c8_substrate",
+   "cyp2c9_substrate",
+   "hypoglycemic",
+   "thiazolidinedione"
+  ],
+  "selexipag": [
+   "cyp2c8_substrate",
+   "prostacyclin"
+  ],
+  "montelukast": [
+   "cyp2c8_substrate",
+   "cyp2c8_inhibitor",
+   "leukotriene_antagonist"
+  ],
+  "paclitaxel": [
+   "cyp2c8_substrate",
+   "pgp_substrate",
+   "antineoplastic",
+   "taxane"
+  ],
+  "amodiaquine": [
+   "cyp2c8_substrate"
+  ],
+  "dabrafenib": [
+   "cyp2c8_substrate",
+   "cyp2c8_inducer",
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "pgp_substrate",
+   "pgp_inducer",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "treprostinil": [
+   "cyp2c8_substrate"
+  ],
+  "cerivastatin": [
+   "cyp2c8_substrate"
+  ],
+  "dasabuvir": [
+   "cyp2c8_substrate"
+  ],
+  "sorafenib": [
+   "cyp2c8_substrate",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "tretinoin": [
+   "cyp2c8_substrate",
+   "retinoid"
+  ],
+  "teriflunomide": [
+   "cyp2c8_inhibitor",
+   "cyp2c9_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "hepatotoxic",
+   "immunosuppressant"
+  ],
+  "leflunomide": [
+   "cyp2c8_inhibitor",
+   "cyp2c9_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "hepatotoxic",
+   "immunosuppressant",
+   "dmard"
+  ],
+  "quercetin": [
+   "cyp2c8_inhibitor"
+  ],
+  "glimepiride": [
+   "cyp2c9_substrate",
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "gliclazide": [
+   "cyp2c9_substrate",
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "glyburide": [
+   "cyp2c9_substrate",
+   "oatp1b_substrate",
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "glibenclamide": [
+   "cyp2c9_substrate",
+   "oatp1b_substrate",
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "glipizide": [
+   "cyp2c9_substrate",
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "tolbutamide": [
+   "cyp2c9_substrate",
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "celecoxib": [
+   "cyp2c9_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "meloxicam": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "diclofenac": [
+   "cyp2c9_substrate",
+   "hepatotoxic",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "losartan": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "irbesartan": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "torsemide": [
+   "cyp2c9_substrate",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "ototoxic",
+   "diuretic",
+   "loop_diuretic"
+  ],
+  "siponimod": [
+   "cyp2c9_substrate",
+   "immunosuppressant",
+   "s1p_modulator",
+   "bradycardic"
+  ],
+  "erdafitinib": [
+   "cyp2c9_substrate",
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "ibuprofen": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "naproxen": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "indomethacin": [
+   "cyp2c9_substrate",
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "piroxicam": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "valsartan": [
+   "cyp2c9_substrate",
+   "oatp1b_substrate",
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "candesartan": [
+   "cyp2c9_substrate",
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "zidovudine": [
+   "cyp2c9_substrate",
+   "ugt_substrate",
+   "myelosuppressive",
+   "antiretroviral",
+   "nrti"
+  ],
+  "dronabinol": [
+   "cyp2c9_substrate"
+  ],
+  "nateglinide": [
+   "cyp2c9_substrate",
+   "oatp1b_substrate",
+   "hypoglycemic",
+   "glinide"
+  ],
+  "phenprocoumon": [
+   "cyp2c9_substrate",
+   "anticoagulant"
+  ],
+  "mafenide": [
+   "cyp2c9_substrate"
+  ],
+  "miconazole": [
+   "cyp2c9_inhibitor",
+   "azole_antifungal"
+  ],
+  "benzbromarone": [
+   "cyp2c9_inhibitor"
+  ],
+  "delavirdine": [
+   "cyp2c9_inhibitor"
+  ],
+  "sulfaphenazole": [
+   "cyp2c9_inhibitor"
+  ],
+  "probenecid": [
+   "cyp2c9_inhibitor",
+   "cyp2c19_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor"
+  ],
+  "rifapentine": [
+   "cyp2c9_inducer",
+   "cyp2c19_inducer",
+   "pgp_inducer",
+   "antibiotic"
+  ],
+  "secobarbital": [
+   "cyp2c9_inducer"
+  ],
+  "esomeprazole": [
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "hypomagnesaemia_risk",
+   "acid_suppressant",
+   "ppi"
+  ],
+  "pantoprazole": [
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "hypomagnesaemia_risk",
+   "acid_suppressant",
+   "ppi"
+  ],
+  "rabeprazole": [
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "hypomagnesaemia_risk",
+   "acid_suppressant",
+   "ppi"
+  ],
+  "dexlansoprazole": [
+   "cyp2c19_substrate",
+   "hypomagnesaemia_risk",
+   "acid_suppressant",
+   "ppi"
+  ],
+  "diazepam": [
+   "cyp2c19_substrate",
+   "benzodiazepine",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "clobazam": [
+   "cyp2c19_substrate",
+   "benzodiazepine",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "brivaracetam": [
+   "cyp2c19_substrate",
+   "antiepileptic"
+  ],
+  "mavacamten": [
+   "cyp2c19_substrate",
+   "cardiac_myosin_inhibitor",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "proguanil": [
+   "cyp2c19_substrate",
+   "antimalarial"
+  ],
+  "moclobemide": [
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "cyp2c19_strong_inhibitor",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "mao_inhibitor",
+   "serotonergic"
+  ],
+  "nelfinavir": [
+   "cyp2c19_substrate",
+   "pgp_inhibitor",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "progesterone": [
+   "cyp2c19_substrate",
+   "pgp_inhibitor",
+   "progestin"
+  ],
+  "labetalol": [
+   "cyp2c19_substrate",
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "nonselective_beta_blocker",
+   "beta_blocker"
+  ],
+  "mephenytoin": [
+   "cyp2c19_substrate"
+  ],
+  "nilutamide": [
+   "cyp2c19_substrate",
+   "antiandrogen"
+  ],
+  "teniposide": [
+   "cyp2c19_substrate",
+   "antineoplastic",
+   "topoisomerase_inhibitor"
+  ],
+  "cilostazol": [
+   "cyp2c19_substrate",
+   "antiplatelet"
+  ],
+  "cannabidiol": [
+   "cyp2c19_substrate",
+   "cyp2c19_inhibitor",
+   "antiepileptic"
+  ],
+  "felbamate": [
+   "cyp2c19_inhibitor",
+   "antiepileptic"
+  ],
+  "oral contraceptives": [
+   "cyp2c19_inhibitor"
+  ],
+  "tipranavir": [
+   "cyp2c19_inducer",
+   "pgp_inducer",
+   "ugt_inducer",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "desipramine": [
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "siadh_hyponatraemia",
+   "tricyclic",
+   "serotonergic",
+   "anticholinergic"
+  ],
+  "eliglustat": [
+   "cyp2d6_substrate"
+  ],
+  "tetrabenazine": [
+   "cyp2d6_substrate",
+   "vmat2_inhibitor"
+  ],
+  "valbenazine": [
+   "cyp2d6_substrate",
+   "vmat2_inhibitor"
+  ],
+  "perphenazine": [
+   "cyp2d6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "tolterodine": [
+   "cyp2d6_substrate",
+   "anticholinergic"
+  ],
+  "darifenacin": [
+   "cyp2d6_substrate",
+   "anticholinergic"
+  ],
+  "hydrocodone": [
+   "cyp2d6_substrate",
+   "opioid",
+   "cns_depressant",
+   "cyp3a4_opioid_substrate"
+  ],
+  "zuclopenthixol": [
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "fluphenazine": [
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "levomepromazine": [
+   "cyp2d6_substrate",
+   "cyp2d6_inhibitor",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "promethazine": [
+   "cyp2d6_substrate",
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "dopamine_antagonist",
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine",
+   "antiemetic"
+  ],
+  "amphetamine": [
+   "cyp2d6_substrate",
+   "seizure_threshold_lowering",
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "methamphetamine": [
+   "cyp2d6_substrate",
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "mdma": [
+   "cyp2d6_substrate"
+  ],
+  "dextroamphetamine": [
+   "cyp2d6_substrate",
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "lisdexamfetamine": [
+   "cyp2d6_substrate",
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "guanfacine": [
+   "cyp2d6_substrate",
+   "bradycardic",
+   "central_alpha2_agonist"
+  ],
+  "lidocaine": [
+   "cyp2d6_substrate",
+   "antiarrhythmic",
+   "local_anaesthetic"
+  ],
+  "encainide": [
+   "cyp2d6_substrate"
+  ],
+  "sparteine": [
+   "cyp2d6_substrate"
+  ],
+  "debrisoquine": [
+   "cyp2d6_substrate"
+  ],
+  "phenformin": [
+   "cyp2d6_substrate"
+  ],
+  "bufuralol": [
+   "cyp2d6_substrate"
+  ],
+  "dihydrocodeine": [
+   "cyp2d6_substrate",
+   "opioid",
+   "cns_depressant"
+  ],
+  "oxycodone": [
+   "cyp2d6_substrate",
+   "opioid",
+   "cns_depressant",
+   "cyp3a4_opioid_substrate"
+  ],
+  "deutetrabenazine": [
+   "cyp2d6_substrate",
+   "vmat2_inhibitor"
+  ],
+  "fesoterodine": [
+   "cyp2d6_substrate",
+   "anticholinergic"
+  ],
+  "tamsulosin": [
+   "cyp2d6_substrate",
+   "alpha_blocker"
+  ],
+  "alfuzosin": [
+   "cyp2d6_substrate",
+   "alpha_blocker"
+  ],
+  "silodosin": [
+   "cyp2d6_substrate",
+   "alpha_blocker"
+  ],
+  "desvenlafaxine": [
+   "cyp2d6_substrate",
+   "siadh_hyponatraemia",
+   "snri",
+   "serotonergic"
+  ],
+  "tropisetron": [
+   "cyp2d6_substrate"
+  ],
+  "granisetron": [
+   "cyp2d6_substrate",
+   "serotonergic",
+   "5ht3_antagonist",
+   "antiemetic"
+  ],
+  "palonosetron": [
+   "cyp2d6_substrate",
+   "serotonergic",
+   "5ht3_antagonist",
+   "antiemetic"
+  ],
+  "metoclopramide": [
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "antiemetic"
+  ],
+  "prochlorperazine": [
+   "cyp2d6_substrate",
+   "dopamine_antagonist",
+   "antiemetic"
+  ],
+  "abiraterone": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor"
+  ],
+  "rolapitant": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "nk1_antagonist",
+   "antiemetic"
+  ],
+  "chloroquine": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "qt_known",
+   "antimalarial",
+   "dmard"
+  ],
+  "diphenhydramine": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "halofantrine": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor"
+  ],
+  "hydroxychloroquine": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor",
+   "qt_known",
+   "antimalarial",
+   "dmard"
+  ],
+  "tripelennamine": [
+   "cyp2d6_moderate_inhibitor",
+   "cyp2d6_inhibitor"
+  ],
+  "colchicine": [
+   "pgp_substrate",
+   "cyp3a4_sensitive_substrate",
+   "myelosuppressive"
+  ],
+  "fexofenadine": [
+   "pgp_substrate",
+   "oatp1b_substrate",
+   "antihistamine",
+   "pgp_substrate_narrow"
+  ],
+  "loperamide": [
+   "pgp_substrate",
+   "opioid",
+   "antidiarrhoeal",
+   "pgp_substrate_narrow"
+  ],
+  "naloxegol": [
+   "pgp_substrate",
+   "opioid_antagonist"
+  ],
+  "sofosbuvir": [
+   "pgp_substrate",
+   "antiviral",
+   "hcv_antiviral"
+  ],
+  "velpatasvir": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "bcrp_inhibitor",
+   "antiviral",
+   "acid_suppression_sensitive",
+   "hcv_antiviral"
+  ],
+  "ledipasvir": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "bcrp_inhibitor",
+   "antiviral",
+   "acid_suppression_sensitive",
+   "hcv_antiviral"
+  ],
+  "voxilaprevir": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "oatp1b_substrate",
+   "bcrp_inhibitor",
+   "antiviral",
+   "protease_inhibitor",
+   "hcv_antiviral"
+  ],
+  "glecaprevir": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "oatp1b_substrate",
+   "bcrp_inhibitor",
+   "antiviral",
+   "protease_inhibitor",
+   "hcv_antiviral"
+  ],
+  "pibrentasvir": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "bcrp_inhibitor",
+   "antiviral",
+   "hcv_antiviral"
+  ],
+  "elbasvir": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "bcrp_inhibitor",
+   "hcv_antiviral"
+  ],
+  "vincristine": [
+   "pgp_substrate",
+   "siadh_hyponatraemia",
+   "antineoplastic",
+   "vinca_alkaloid",
+   "myelosuppressive",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "doxorubicin": [
+   "pgp_substrate",
+   "antineoplastic",
+   "anthracycline"
+  ],
+  "etoposide": [
+   "pgp_substrate",
+   "antineoplastic",
+   "topoisomerase_inhibitor"
+  ],
+  "topotecan": [
+   "pgp_substrate",
+   "bcrp_substrate",
+   "antineoplastic",
+   "topoisomerase_inhibitor"
+  ],
+  "irinotecan": [
+   "pgp_substrate",
+   "bcrp_substrate",
+   "ugt_substrate",
+   "antineoplastic",
+   "topoisomerase_inhibitor"
+  ],
+  "lapatinib": [
+   "pgp_substrate",
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "ceritinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "alectinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "brigatinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "lorlatinib": [
+   "pgp_substrate",
+   "pgp_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "entrectinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "larotrectinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "selpercatinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "pemigatinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "avapritinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "ripretinib": [
+   "pgp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "quizartinib": [
+   "pgp_substrate",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "midostaurin": [
+   "pgp_substrate",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "cobimetinib": [
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "selumetinib": [
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "afatinib": [
+   "pgp_substrate",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "neratinib": [
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "tucatinib": [
+   "pgp_substrate",
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "amivantamab": [
+   "pgp_substrate",
+   "antineoplastic"
+  ],
+  "trastuzumab deruxtecan": [
+   "pgp_substrate"
+  ],
+  "enfortumab vedotin": [
+   "pgp_substrate"
+  ],
+  "tisotumab vedotin": [
+   "pgp_substrate"
+  ],
+  "mirvetuximab soravtansine": [
+   "pgp_substrate"
+  ],
+  "sacituzumab govitecan": [
+   "pgp_substrate"
+  ],
+  "datopotamab deruxtecan": [
+   "pgp_substrate"
+  ],
+  "patritumab deruxtecan": [
+   "pgp_substrate"
+  ],
+  "trastuzumab emtansine": [
+   "pgp_substrate"
+  ],
+  "brentuximab vedotin": [
+   "pgp_substrate"
+  ],
+  "polatuzumab vedotin": [
+   "pgp_substrate"
+  ],
+  "inotuzumab ozogamicin": [
+   "pgp_substrate"
+  ],
+  "gemtuzumab ozogamicin": [
+   "pgp_substrate"
+  ],
+  "moxetumomab pasudotox": [
+   "pgp_substrate"
+  ],
+  "belantamab mafodotin": [
+   "pgp_substrate"
+  ],
+  "loncastuximab tesirine": [
+   "pgp_substrate"
+  ],
+  "simeprevir": [
+   "pgp_strong_inhibitor",
+   "pgp_inhibitor",
+   "oatp1b_inhibitor",
+   "oatp_inhibitor",
+   "oatp1b_substrate",
+   "bcrp_inhibitor",
+   "protease_inhibitor",
+   "hcv_antiviral"
+  ],
+  "captopril": [
+   "pgp_inhibitor",
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "conivaptan": [
+   "pgp_inhibitor",
+   "vaptan"
+  ],
+  "mifepristone": [
+   "pgp_inhibitor"
+  ],
+  "nitrendipine": [
+   "pgp_inhibitor",
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "saquinavir": [
+   "pgp_inhibitor",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "telaprevir": [
+   "pgp_inhibitor"
+  ],
+  "valspodar": [
+   "pgp_inhibitor"
+  ],
+  "vorapaxar": [
+   "pgp_inhibitor",
+   "antiplatelet"
+  ],
+  "zosuquidar": [
+   "pgp_inhibitor"
+  ],
+  "olmesartan": [
+   "oatp1b_substrate",
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "ezetimibe": [
+   "oatp1b_substrate",
+   "cholesterol_absorption_inhibitor",
+   "lipid_lowering"
+  ],
+  "encorafenib": [
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "binimetinib": [
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "trametinib": [
+   "bcrp_inhibitor",
+   "bcrp_substrate",
+   "oct2_mate_inhibitor",
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "ugt_inducer",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "pimasertib": [
+   "bcrp_inhibitor"
+  ],
+  "refametinib": [
+   "bcrp_inhibitor"
+  ],
+  "mirdametinib": [
+   "bcrp_inhibitor"
+  ],
+  "avutometinib": [
+   "bcrp_inhibitor"
+  ],
+  "defactinib": [
+   "bcrp_inhibitor"
+  ],
+  "divarasib": [
+   "bcrp_inhibitor"
+  ],
+  "garsorasib": [
+   "bcrp_inhibitor"
+  ],
+  "fulzerasib": [
+   "bcrp_inhibitor"
+  ],
+  "olomorasib": [
+   "bcrp_inhibitor"
+  ],
+  "d3s-001": [
+   "bcrp_inhibitor"
+  ],
+  "rm-018": [
+   "bcrp_inhibitor"
+  ],
+  "rm-023": [
+   "bcrp_inhibitor"
+  ],
+  "rm-036": [
+   "bcrp_inhibitor"
+  ],
+  "rm-029": [
+   "bcrp_inhibitor"
+  ],
+  "rm-041": [
+   "bcrp_inhibitor"
+  ],
+  "rm-042": [
+   "bcrp_inhibitor"
+  ],
+  "rm-044": [
+   "bcrp_inhibitor"
+  ],
+  "rm-045": [
+   "bcrp_inhibitor"
+  ],
+  "rm-046": [
+   "bcrp_inhibitor"
+  ],
+  "rm-047": [
+   "bcrp_inhibitor"
+  ],
+  "rm-048": [
+   "bcrp_inhibitor"
+  ],
+  "rm-049": [
+   "bcrp_inhibitor"
+  ],
+  "rm-050": [
+   "bcrp_inhibitor"
+  ],
+  "sulfasalazine": [
+   "bcrp_substrate",
+   "dmard",
+   "aminosalicylate",
+   "myelosuppressive",
+   "hepatotoxic"
+  ],
+  "mitoxantrone": [
+   "bcrp_substrate",
+   "antineoplastic",
+   "anthracycline"
+  ],
+  "sunitinib": [
+   "bcrp_substrate",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "baloxavir": [
+   "bcrp_substrate",
+   "antiviral"
+  ],
+  "pyrimethamine": [
+   "oct2_mate_inhibitor",
+   "antifolate"
+  ],
+  "cisplatin": [
+   "oct2_mate_substrate",
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antineoplastic",
+   "nephrotoxic",
+   "platinum_agent"
+  ],
+  "indinavir": [
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "regorafenib": [
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "pazopanib": [
+   "ugt1a1_inhibitor",
+   "ugt_inhibitor",
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor",
+   "acid_suppression_sensitive"
+  ],
+  "belinostat": [
+   "ugt_substrate"
+  ],
+  "raltegravir": [
+   "ugt_substrate",
+   "antiretroviral",
+   "integrase_inhibitor"
+  ],
+  "cabotegravir": [
+   "ugt_substrate",
+   "antiretroviral",
+   "integrase_inhibitor"
+  ],
+  "mycophenolate mofetil": [
+   "ugt_substrate",
+   "myelosuppressive",
+   "immunosuppressant",
+   "teratogen"
+  ],
+  "mycophenolic acid": [
+   "ugt_substrate",
+   "myelosuppressive",
+   "immunosuppressant",
+   "teratogen"
+  ],
+  "morphine": [
+   "ugt_substrate",
+   "opioid",
+   "cns_depressant"
+  ],
+  "lorazepam": [
+   "ugt_substrate",
+   "benzodiazepine",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "oxazepam": [
+   "ugt_substrate",
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "temazepam": [
+   "ugt_substrate",
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "fosamprenavir": [
+   "ugt_inducer",
+   "hyperglycaemia_risk",
+   "antiretroviral",
+   "protease_inhibitor"
+  ],
+  "cisapride": [
+   "qt_known",
+   "5ht4_agonist",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "terfenadine": [
+   "qt_known",
+   "antihistamine",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "astemizole": [
+   "qt_known",
+   "antihistamine",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "ziprasidone": [
+   "qt_known",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "amisulpride": [
+   "qt_known",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "sulpiride": [
+   "qt_known",
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "sertindole": [
+   "qt_known"
+  ],
+  "mesoridazine": [
+   "qt_known"
+  ],
+  "dolasetron": [
+   "qt_known",
+   "5ht3_antagonist",
+   "antiemetic"
+  ],
+  "gatifloxacin": [
+   "qt_known",
+   "seizure_threshold_lowering",
+   "antibiotic",
+   "fluoroquinolone"
+  ],
+  "sparfloxacin": [
+   "qt_known"
+  ],
+  "arsenic trioxide": [
+   "qt_known"
+  ],
+  "bedaquiline": [
+   "qt_known",
+   "antibiotic"
+  ],
+  "delamanid": [
+   "qt_known",
+   "antibiotic"
+  ],
+  "quinine": [
+   "qt_known",
+   "hypokalaemia_risk",
+   "ototoxic",
+   "antimalarial",
+   "hypoglycaemia_risk",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "ibutilide": [
+   "qt_known",
+   "antiarrhythmic"
+  ],
+  "lenvatinib": [
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "cabozantinib": [
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "axitinib": [
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "tivozanib": [
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "fruquintinib": [
+   "qt_known",
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor",
+   "vegf_inhibitor"
+  ],
+  "atenolol": [
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "beta_blocker"
+  ],
+  "bisoprolol": [
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "beta_blocker"
+  ],
+  "esmolol": [
+   "bradycardic",
+   "hyperkalaemia_risk",
+   "beta_blocker"
+  ],
+  "betaxolol": [
+   "bradycardic",
+   "beta_blocker"
+  ],
+  "pindolol": [
+   "bradycardic",
+   "nonselective_beta_blocker",
+   "beta_blocker"
+  ],
+  "acebutolol": [
+   "bradycardic",
+   "beta_blocker"
+  ],
+  "celiprolol": [
+   "bradycardic",
+   "beta_blocker"
+  ],
+  "nadolol": [
+   "bradycardic",
+   "nonselective_beta_blocker",
+   "beta_blocker"
+  ],
+  "oxprenolol": [
+   "bradycardic",
+   "nonselective_beta_blocker",
+   "beta_blocker"
+  ],
+  "penbutolol": [
+   "bradycardic",
+   "nonselective_beta_blocker",
+   "beta_blocker"
+  ],
+  "donepezil": [
+   "bradycardic",
+   "cholinesterase_inhibitor",
+   "cyp2d6_substrate",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "rivastigmine": [
+   "bradycardic",
+   "cholinesterase_inhibitor"
+  ],
+  "galantamine": [
+   "bradycardic",
+   "cholinesterase_inhibitor",
+   "cyp2d6_substrate"
+  ],
+  "pramipexole": [
+   "dopamine_agonist"
+  ],
+  "rotigotine": [
+   "dopamine_agonist"
+  ],
+  "bromocriptine": [
+   "dopamine_agonist",
+   "ergot_derivative"
+  ],
+  "cabergoline": [
+   "dopamine_agonist",
+   "ergot_derivative"
+  ],
+  "levosulpiride": [
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "asenapine": [
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "blonanserin": [
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "cariprazine": [
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "paliperidone": [
+   "dopamine_antagonist",
+   "siadh_hyponatraemia",
+   "atypical_antipsychotic",
+   "hyperglycaemia_risk",
+   "antipsychotic",
+   "cns_depressant"
+  ],
+  "norfloxacin": [
+   "seizure_threshold_lowering",
+   "antibiotic",
+   "fluoroquinolone"
+  ],
+  "penicillin": [
+   "seizure_threshold_lowering",
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "ampicillin": [
+   "seizure_threshold_lowering",
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "amoxicillin": [
+   "seizure_threshold_lowering",
+   "hepatotoxic",
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "cefepime": [
+   "seizure_threshold_lowering",
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "ceftazidime": [
+   "seizure_threshold_lowering",
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefuroxime": [
+   "seizure_threshold_lowering",
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "ceftriaxone": [
+   "seizure_threshold_lowering",
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "maprotiline": [
+   "seizure_threshold_lowering"
+  ],
+  "amoxapine": [
+   "seizure_threshold_lowering"
+  ],
+  "cocaine": [
+   "seizure_threshold_lowering",
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "methylphenidate": [
+   "seizure_threshold_lowering",
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "thioguanine": [
+   "myelosuppressive",
+   "antineoplastic",
+   "thiopurine",
+   "antimetabolite",
+   "hepatotoxic"
+  ],
+  "chlorambucil": [
+   "myelosuppressive",
+   "immunosuppressant",
+   "antineoplastic",
+   "dmard",
+   "alkylating_agent"
+  ],
+  "ganciclovir": [
+   "myelosuppressive",
+   "antiviral",
+   "nephrotoxic"
+  ],
+  "valganciclovir": [
+   "myelosuppressive",
+   "antiviral",
+   "nephrotoxic"
+  ],
+  "ribavirin": [
+   "myelosuppressive",
+   "antiviral"
+  ],
+  "pyrazinamide": [
+   "hepatotoxic",
+   "antibiotic"
+  ],
+  "clavulanate": [
+   "hepatotoxic"
+  ],
+  "nitrofurantoin": [
+   "hepatotoxic",
+   "antibiotic"
+  ],
+  "milnacipran": [
+   "siadh_hyponatraemia",
+   "snri",
+   "serotonergic"
+  ],
+  "levomilnacipran": [
+   "siadh_hyponatraemia",
+   "snri",
+   "serotonergic"
+  ],
+  "desmopressin": [
+   "siadh_hyponatraemia",
+   "vasopressin_analog"
+  ],
+  "hydrochlorothiazide": [
+   "siadh_hyponatraemia",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "diuretic",
+   "thiazide_diuretic",
+   "oct2_mate_inhibitor"
+  ],
+  "chlorthalidone": [
+   "siadh_hyponatraemia",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "diuretic",
+   "thiazide_diuretic"
+  ],
+  "indapamide": [
+   "siadh_hyponatraemia",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "diuretic",
+   "thiazide_diuretic"
+  ],
+  "metolazone": [
+   "siadh_hyponatraemia",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "diuretic",
+   "thiazide_diuretic"
+  ],
+  "bendroflumethiazide": [
+   "siadh_hyponatraemia",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "diuretic",
+   "thiazide_diuretic"
+  ],
+  "chlorothiazide": [
+   "siadh_hyponatraemia",
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "hyperglycaemia_risk",
+   "diuretic",
+   "thiazide_diuretic"
+  ],
+  "furosemide": [
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "ototoxic",
+   "diuretic",
+   "loop_diuretic"
+  ],
+  "bumetanide": [
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "ototoxic",
+   "diuretic",
+   "loop_diuretic"
+  ],
+  "ethacrynic acid": [
+   "hypomagnesaemia_risk",
+   "hypokalaemia_risk",
+   "ototoxic",
+   "diuretic",
+   "loop_diuretic"
+  ],
+  "neomycin": [
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic",
+   "aminoglycoside",
+   "nephrotoxic"
+  ],
+  "kanamycin": [
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic",
+   "aminoglycoside",
+   "nephrotoxic"
+  ],
+  "paromomycin": [
+   "hypomagnesaemia_risk",
+   "ototoxic",
+   "antibiotic",
+   "aminoglycoside",
+   "nephrotoxic"
+  ],
+  "foscarnet": [
+   "hypomagnesaemia_risk",
+   "antiviral",
+   "nephrotoxic",
+   "hypocalcaemia_risk"
+  ],
+  "pentamidine": [
+   "hypomagnesaemia_risk",
+   "antiprotozoal",
+   "qt_known",
+   "nephrotoxic",
+   "hypoglycaemia_risk"
+  ],
+  "cetuximab": [
+   "hypomagnesaemia_risk",
+   "antineoplastic",
+   "monoclonal_antibody"
+  ],
+  "panitumumab": [
+   "hypomagnesaemia_risk",
+   "antineoplastic",
+   "monoclonal_antibody"
+  ],
+  "salbutamol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "albuterol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "levosalbutamol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "terbutaline": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "formoterol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "salmeterol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "indacaterol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "olodaterol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "vilanterol": [
+   "hypokalaemia_risk",
+   "sympathomimetic",
+   "beta2_agonist"
+  ],
+  "ticarcillin": [
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "carbenicillin": [
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "mezlocillin": [
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "azlocillin": [
+   "hypokalaemia_risk",
+   "antibiotic",
+   "penicillin"
+  ],
+  "senna": [
+   "hypokalaemia_risk",
+   "laxative"
+  ],
+  "bisacodyl": [
+   "hypokalaemia_risk",
+   "laxative"
+  ],
+  "docusate": [
+   "hypokalaemia_risk",
+   "laxative"
+  ],
+  "lactulose": [
+   "hypokalaemia_risk",
+   "laxative"
+  ],
+  "polyethylene glycol": [
+   "hypokalaemia_risk",
+   "laxative"
+  ],
+  "sodium bicarbonate": [
+   "hypokalaemia_risk",
+   "acid_suppressant",
+   "antacid",
+   "antidote"
+  ],
+  "finerenone": [
+   "hyperkalaemia_risk",
+   "potassium_sparing_diuretic",
+   "aldosterone_antagonist",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "ketorolac": [
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "etoricoxib": [
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "aceclofenac": [
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "nimesulide": [
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "mefenamic acid": [
+   "hyperkalaemia_risk",
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "succinylcholine": [
+   "hyperkalaemia_risk",
+   "neuromuscular_blocker",
+   "depolarising_blocker"
+  ],
+  "spironolactone": [
+   "hyperkalaemia_risk",
+   "diuretic",
+   "potassium_sparing_diuretic",
+   "aldosterone_antagonist"
+  ],
+  "eplerenone": [
+   "hyperkalaemia_risk",
+   "diuretic",
+   "potassium_sparing_diuretic",
+   "aldosterone_antagonist"
+  ],
+  "amiloride": [
+   "hyperkalaemia_risk",
+   "diuretic",
+   "potassium_sparing_diuretic"
+  ],
+  "triamterene": [
+   "hyperkalaemia_risk",
+   "diuretic",
+   "potassium_sparing_diuretic"
+  ],
+  "enalapril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "ramipril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "lisinopril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "perindopril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "benazepril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "fosinopril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "quinapril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "trandolapril": [
+   "hyperkalaemia_risk",
+   "ace_inhibitor"
+  ],
+  "telmisartan": [
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "azilsartan": [
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "eprosartan": [
+   "hyperkalaemia_risk",
+   "arb"
+  ],
+  "alteplase": [
+   "thrombolytic"
+  ],
+  "tenecteplase": [
+   "thrombolytic"
+  ],
+  "reteplase": [
+   "thrombolytic"
+  ],
+  "streptokinase": [
+   "thrombolytic"
+  ],
+  "urokinase": [
+   "thrombolytic"
+  ],
+  "abciximab": [
+   "gp2b3a_inhibitor",
+   "antiplatelet"
+  ],
+  "eptifibatide": [
+   "gp2b3a_inhibitor",
+   "antiplatelet"
+  ],
+  "tirofiban": [
+   "gp2b3a_inhibitor",
+   "antiplatelet"
+  ],
+  "acalabrutinib": [
+   "btki"
+  ],
+  "zanubrutinib": [
+   "btki"
+  ],
+  "nizatidine": [
+   "acid_suppressant",
+   "h2_blocker"
+  ],
+  "roxidine": [
+   "acid_suppressant",
+   "h2_blocker"
+  ],
+  "magaldrate": [
+   "acid_suppressant",
+   "antacid"
+  ],
+  "hydrotalcite": [
+   "acid_suppressant",
+   "antacid"
+  ],
+  "teicoplanin": [
+   "ototoxic",
+   "antibiotic",
+   "glycopeptide",
+   "nephrotoxic"
+  ],
+  "carboplatin": [
+   "ototoxic",
+   "antineoplastic",
+   "nephrotoxic",
+   "platinum_agent"
+  ],
+  "oxaliplatin": [
+   "ototoxic",
+   "antineoplastic",
+   "nephrotoxic",
+   "platinum_agent"
+  ],
+  "aspirin": [
+   "ototoxic",
+   "antiplatelet",
+   "nephrotoxic"
+  ],
+  "salicylic acid": [
+   "ototoxic"
+  ],
+  "adalimumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "infliximab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "etanercept": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "golimumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "certolizumab pegol": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "rituximab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "ocrelizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "ofatumumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "obinutuzumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "alemtuzumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "basiliximab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "daclizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "muromonab": [
+   "immunosuppressant"
+  ],
+  "antithymocyte immunoglobulins": [
+   "immunosuppressant"
+  ],
+  "belatacept": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "abatacept": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "tocilizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "sarilumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "siltuximab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "anakinra": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "canakinumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "rilonacept": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "ustekinumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "guselkumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "risankizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "tildrakizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "secukinumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "ixekizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "brodalumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "bimekizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "dupilumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "tralokinumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "lebrikizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "nemolizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "omalizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "mepolizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "benralizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "reslizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "tezepelumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "vedolizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "natalizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "fingolimod": [
+   "immunosuppressant"
+  ],
+  "ozanimod": [
+   "immunosuppressant"
+  ],
+  "ponesimod": [
+   "immunosuppressant"
+  ],
+  "dimethyl fumarate": [
+   "immunosuppressant"
+  ],
+  "diroximel fumarate": [
+   "immunosuppressant"
+  ],
+  "monomethyl fumarate": [
+   "immunosuppressant"
+  ],
+  "cladribine": [
+   "immunosuppressant"
+  ],
+  "ublituximab": [
+   "immunosuppressant"
+  ],
+  "inebilizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "satralizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "eculizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "ravulizumab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "crovalimab": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "pegcetacoplan": [
+   "immunosuppressant",
+   "biologic"
+  ],
+  "iptacopan": [
+   "immunosuppressant"
+  ],
+  "danicopan": [
+   "immunosuppressant"
+  ],
+  "avacopan": [
+   "immunosuppressant"
+  ],
+  "baricitinib": [
+   "immunosuppressant",
+   "jak_inhibitor"
+  ],
+  "ruxolitinib": [
+   "immunosuppressant",
+   "jak_inhibitor"
+  ],
+  "pacritinib": [
+   "immunosuppressant"
+  ],
+  "momelotinib": [
+   "immunosuppressant"
+  ],
+  "abrocitinib": [
+   "immunosuppressant",
+   "jak_inhibitor"
+  ],
+  "deucravacitinib": [
+   "immunosuppressant",
+   "jak_inhibitor"
+  ],
+  "bcg": [
+   "live_vaccine"
+  ],
+  "bacillus calmette-guerin": [
+   "live_vaccine"
+  ],
+  "measles": [
+   "live_vaccine"
+  ],
+  "mumps": [
+   "live_vaccine"
+  ],
+  "rubella": [
+   "live_vaccine"
+  ],
+  "varicella": [
+   "live_vaccine"
+  ],
+  "yellow fever": [
+   "live_vaccine"
+  ],
+  "rotavirus": [
+   "live_vaccine"
+  ],
+  "oral polio": [
+   "live_vaccine"
+  ],
+  "intranasal influenza": [
+   "live_vaccine"
+  ],
+  "smallpox": [
+   "live_vaccine"
+  ],
+  "dengue": [
+   "live_vaccine"
+  ],
+  "iohexol": [
+   "iodinated_contrast",
+   "imaging_contrast"
+  ],
+  "iopamidol": [
+   "iodinated_contrast",
+   "imaging_contrast"
+  ],
+  "iodixanol": [
+   "iodinated_contrast",
+   "imaging_contrast"
+  ],
+  "ioversol": [
+   "iodinated_contrast",
+   "imaging_contrast"
+  ],
+  "iopromide": [
+   "iodinated_contrast",
+   "imaging_contrast"
+  ],
+  "diatrizoate": [
+   "iodinated_contrast",
+   "imaging_contrast"
+  ],
+  "ioxaglate": [
+   "iodinated_contrast"
+  ],
+  "iothalamate": [
+   "iodinated_contrast"
+  ],
+  "metrizamide": [
+   "iodinated_contrast"
+  ],
+  "gadobutrol": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadoterate": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadopentetate": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadodiamide": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadoversetamide": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadoxetate": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadobenate": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "gadoteridol": [
+   "gadolinium_contrast",
+   "imaging_contrast"
+  ],
+  "chlorpheniramine": [
+   "sedating_antihistamine",
+   "serotonergic",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "brompheniramine": [
+   "sedating_antihistamine",
+   "serotonergic",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "meclizine": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine",
+   "antiemetic"
+  ],
+  "cyclizine": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine",
+   "antiemetic"
+  ],
+  "doxylamine": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine",
+   "antiemetic"
+  ],
+  "cyproheptadine": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "pheniramine": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "triprolidine": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "dimenhydrinate": [
+   "sedating_antihistamine",
+   "anticholinergic",
+   "cns_depressant",
+   "antihistamine"
+  ],
+  "dexmethylphenidate": [
+   "cns_stimulant",
+   "sympathomimetic"
+  ],
+  "armodafinil": [
+   "cns_stimulant"
+  ],
+  "niacin": [
+   "hyperglycaemia_risk",
+   "lipid_lowering",
+   "vitamin"
+  ],
+  "diazoxide": [
+   "hyperglycaemia_risk",
+   "vasodilator"
+  ],
+  "octreotide": [
+   "hyperglycaemia_risk",
+   "somatostatin_analog"
+  ],
+  "lanreotide": [
+   "hyperglycaemia_risk",
+   "somatostatin_analog"
+  ],
+  "pasireotide": [
+   "hyperglycaemia_risk",
+   "somatostatin_analog"
+  ],
+  "dicloxacillin": [
+   "antibiotic",
+   "penicillin"
+  ],
+  "oxacillin": [
+   "antibiotic",
+   "penicillin"
+  ],
+  "nafcillin": [
+   "antibiotic",
+   "penicillin"
+  ],
+  "cloxacillin": [
+   "antibiotic",
+   "penicillin"
+  ],
+  "benzathine penicillin": [
+   "antibiotic",
+   "penicillin"
+  ],
+  "procaine penicillin": [
+   "antibiotic",
+   "penicillin"
+  ],
+  "cefazolin": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cephalexin": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefotaxime": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefixime": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefpodoxime": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefdinir": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "ceftibuten": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefoperazone": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefotetan": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefoxitin": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefaclor": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefadroxil": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefradine": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefapirin": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cephradine": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefazedone": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefamandole": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefonicid": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "ceforanide": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefotiam": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefmenoxime": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefpiramide": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefsulodin": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "ceftizoxime": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "ceftolozane": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "cefiderocol": [
+   "antibiotic",
+   "cephalosporin"
+  ],
+  "aztreonam": [
+   "antibiotic"
+  ],
+  "roxithromycin": [
+   "antibiotic",
+   "macrolide"
+  ],
+  "spiramycin": [
+   "antibiotic",
+   "macrolide"
+  ],
+  "fidaxomicin": [
+   "antibiotic",
+   "macrolide"
+  ],
+  "clindamycin": [
+   "antibiotic"
+  ],
+  "lincomycin": [
+   "antibiotic"
+  ],
+  "dalbavancin": [
+   "antibiotic",
+   "glycopeptide"
+  ],
+  "oritavancin": [
+   "antibiotic",
+   "glycopeptide"
+  ],
+  "telavancin": [
+   "antibiotic",
+   "glycopeptide"
+  ],
+  "tedizolid": [
+   "antibiotic"
+  ],
+  "colistin": [
+   "antibiotic",
+   "nephrotoxic"
+  ],
+  "polymyxin b": [
+   "antibiotic",
+   "nephrotoxic"
+  ],
+  "daptomycin": [
+   "antibiotic"
+  ],
+  "fosfomycin": [
+   "antibiotic"
+  ],
+  "tinidazole": [
+   "antibiotic"
+  ],
+  "rifabutin": [
+   "antibiotic"
+  ],
+  "ethambutol": [
+   "antibiotic"
+  ],
+  "pretomanid": [
+   "antibiotic"
+  ],
+  "clofazimine": [
+   "antibiotic"
+  ],
+  "cycloserine": [
+   "antibiotic"
+  ],
+  "ethionamide": [
+   "antibiotic"
+  ],
+  "prothionamide": [
+   "antibiotic"
+  ],
+  "para-aminosalicylic acid": [
+   "antibiotic"
+  ],
+  "gemifloxacin": [
+   "antibiotic",
+   "fluoroquinolone"
+  ],
+  "delafloxacin": [
+   "antibiotic",
+   "fluoroquinolone"
+  ],
+  "omadacycline": [
+   "antibiotic",
+   "tetracycline"
+  ],
+  "eravacycline": [
+   "antibiotic",
+   "tetracycline"
+  ],
+  "sarecycline": [
+   "antibiotic",
+   "tetracycline"
+  ],
+  "clotrimazole": [
+   "azole_antifungal"
+  ],
+  "econazole": [
+   "azole_antifungal"
+  ],
+  "sertaconazole": [
+   "azole_antifungal"
+  ],
+  "luliconazole": [
+   "azole_antifungal"
+  ],
+  "acyclovir": [
+   "antiviral",
+   "nephrotoxic"
+  ],
+  "valacyclovir": [
+   "antiviral"
+  ],
+  "famciclovir": [
+   "antiviral"
+  ],
+  "cidofovir": [
+   "antiviral",
+   "nephrotoxic"
+  ],
+  "oseltamivir": [
+   "antiviral"
+  ],
+  "zanamivir": [
+   "antiviral"
+  ],
+  "peramivir": [
+   "antiviral"
+  ],
+  "daclatasvir": [
+   "antiviral"
+  ],
+  "tenofovir": [
+   "antiviral",
+   "antiretroviral",
+   "nephrotoxic",
+   "nrti"
+  ],
+  "entecavir": [
+   "antiviral"
+  ],
+  "lamivudine": [
+   "antiviral",
+   "antiretroviral",
+   "nrti"
+  ],
+  "adefovir": [
+   "antiviral"
+  ],
+  "telbivudine": [
+   "antiviral"
+  ],
+  "emtricitabine": [
+   "antiretroviral",
+   "nrti"
+  ],
+  "abacavir": [
+   "antiretroviral",
+   "nrti"
+  ],
+  "stavudine": [
+   "antiretroviral",
+   "nrti"
+  ],
+  "didanosine": [
+   "antiretroviral",
+   "nrti"
+  ],
+  "doravirine": [
+   "antiretroviral",
+   "nnrti"
+  ],
+  "elvitegravir": [
+   "antiretroviral",
+   "integrase_inhibitor"
+  ],
+  "maraviroc": [
+   "antiretroviral"
+  ],
+  "enfuvirtide": [
+   "antiretroviral"
+  ],
+  "ibalizumab": [
+   "antiretroviral"
+  ],
+  "fostemsavir": [
+   "antiretroviral"
+  ],
+  "lenacapavir": [
+   "antiretroviral"
+  ],
+  "mefloquine": [
+   "antimalarial"
+  ],
+  "lumefantrine": [
+   "antimalarial"
+  ],
+  "artesunate": [
+   "antimalarial"
+  ],
+  "dihydroartemisinin": [
+   "antimalarial"
+  ],
+  "piperaquine": [
+   "antimalarial"
+  ],
+  "primaquine": [
+   "antimalarial"
+  ],
+  "tafenoquine": [
+   "antimalarial"
+  ],
+  "atovaquone": [
+   "antimalarial"
+  ],
+  "albendazole": [
+   "anthelmintic"
+  ],
+  "mebendazole": [
+   "anthelmintic"
+  ],
+  "ivermectin": [
+   "anthelmintic"
+  ],
+  "praziquantel": [
+   "anthelmintic"
+  ],
+  "diethylcarbamazine": [
+   "anthelmintic"
+  ],
+  "pyrantel": [
+   "anthelmintic"
+  ],
+  "levamisole": [
+   "anthelmintic"
+  ],
+  "cytarabine": [
+   "antineoplastic",
+   "antimetabolite"
+  ],
+  "gemcitabine": [
+   "antineoplastic",
+   "antimetabolite"
+  ],
+  "daunorubicin": [
+   "antineoplastic",
+   "anthracycline"
+  ],
+  "epirubicin": [
+   "antineoplastic",
+   "anthracycline"
+  ],
+  "idarubicin": [
+   "antineoplastic",
+   "anthracycline"
+  ],
+  "bleomycin": [
+   "antineoplastic"
+  ],
+  "mitomycin": [
+   "antineoplastic"
+  ],
+  "dactinomycin": [
+   "antineoplastic"
+  ],
+  "vinblastine": [
+   "antineoplastic",
+   "vinca_alkaloid"
+  ],
+  "vinorelbine": [
+   "antineoplastic",
+   "vinca_alkaloid"
+  ],
+  "vindesine": [
+   "antineoplastic",
+   "vinca_alkaloid"
+  ],
+  "docetaxel": [
+   "antineoplastic",
+   "taxane"
+  ],
+  "cabazitaxel": [
+   "antineoplastic",
+   "taxane"
+  ],
+  "busulfan": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "melphalan": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "bendamustine": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "temozolomide": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "dacarbazine": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "procarbazine": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "lomustine": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "carmustine": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "streptozocin": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "altretamine": [
+   "antineoplastic",
+   "alkylating_agent"
+  ],
+  "hydroxyurea": [
+   "antineoplastic",
+   "antimetabolite"
+  ],
+  "asparaginase": [
+   "antineoplastic"
+  ],
+  "pegaspargase": [
+   "antineoplastic"
+  ],
+  "dacomitinib": [
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "bosutinib": [
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "ponatinib": [
+   "antineoplastic",
+   "tyrosine_kinase_inhibitor"
+  ],
+  "trastuzumab": [
+   "antineoplastic",
+   "her2_antibody",
+   "monoclonal_antibody"
+  ],
+  "pertuzumab": [
+   "antineoplastic",
+   "her2_antibody"
+  ],
+  "bevacizumab": [
+   "antineoplastic",
+   "vegf_inhibitor"
+  ],
+  "ramucirumab": [
+   "antineoplastic",
+   "vegf_inhibitor"
+  ],
+  "aflibercept": [
+   "antineoplastic",
+   "vegf_inhibitor"
+  ],
+  "ciprofibrate": [
+   "fibrate",
+   "lipid_lowering"
+  ],
+  "lercanidipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "cilnidipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "benidipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "azelnidipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "efonidipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "manidipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "nisoldipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "isradipine": [
+   "calcium_channel_blocker",
+   "dihydropyridine_ccb",
+   "vasodilator"
+  ],
+  "zofenopril": [
+   "ace_inhibitor"
+  ],
+  "imidapril": [
+   "ace_inhibitor"
+  ],
+  "moexipril": [
+   "ace_inhibitor"
+  ],
+  "spirapril": [
+   "ace_inhibitor"
+  ],
+  "cilazapril": [
+   "ace_inhibitor"
+  ],
+  "fimasartan": [
+   "arb"
+  ],
+  "acetazolamide": [
+   "diuretic",
+   "carbonic_anhydrase_inhibitor"
+  ],
+  "mannitol": [
+   "diuretic",
+   "osmotic_diuretic"
+  ],
+  "doxazosin": [
+   "alpha_blocker"
+  ],
+  "prazosin": [
+   "alpha_blocker"
+  ],
+  "terazosin": [
+   "alpha_blocker"
+  ],
+  "phenoxybenzamine": [
+   "alpha_blocker"
+  ],
+  "phentolamine": [
+   "alpha_blocker"
+  ],
+  "argatroban": [
+   "anticoagulant"
+  ],
+  "bivalirudin": [
+   "anticoagulant"
+  ],
+  "danaparoid": [
+   "anticoagulant"
+  ],
+  "prasugrel": [
+   "antiplatelet",
+   "p2y12_inhibitor"
+  ],
+  "cangrelor": [
+   "antiplatelet",
+   "p2y12_inhibitor"
+  ],
+  "dipyridamole": [
+   "antiplatelet"
+  ],
+  "ketoprofen": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "flurbiprofen": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "fenoprofen": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "tolmetin": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "sulindac": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "etodolac": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "nabumetone": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "oxaprozin": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "diflunisal": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "salsalate": [
+   "nsaid",
+   "nephrotoxic"
+  ],
+  "hydromorphone": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "oxymorphone": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "sufentanil": [
+   "opioid",
+   "cns_depressant",
+   "cyp3a4_opioid_substrate"
+  ],
+  "alfentanil": [
+   "opioid",
+   "cns_depressant",
+   "cyp3a4_opioid_substrate"
+  ],
+  "remifentanil": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "buprenorphine": [
+   "opioid",
+   "cns_depressant",
+   "cyp3a4_opioid_substrate"
+  ],
+  "pentazocine": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "nalbuphine": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "butorphanol": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "diphenoxylate": [
+   "opioid",
+   "antidiarrhoeal"
+  ],
+  "clonazepam": [
+   "benzodiazepine",
+   "cns_depressant",
+   "antiepileptic"
+  ],
+  "chlordiazepoxide": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "nitrazepam": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "flurazepam": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "estazolam": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "quazepam": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "bromazepam": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "etizolam": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "clotiazepam": [
+   "benzodiazepine"
+  ],
+  "trimipramine": [
+   "tricyclic"
+  ],
+  "protriptyline": [
+   "tricyclic"
+  ],
+  "nefazodone": [
+   "serotonergic",
+   "cyp3a4_inhibitor",
+   "hepatotoxic"
+  ],
+  "vilazodone": [
+   "serotonergic"
+  ],
+  "oxybutynin": [
+   "anticholinergic"
+  ],
+  "solifenacin": [
+   "anticholinergic"
+  ],
+  "trospium": [
+   "anticholinergic"
+  ],
+  "propiverine": [
+   "anticholinergic"
+  ],
+  "flavoxate": [
+   "anticholinergic"
+  ],
+  "dicyclomine": [
+   "anticholinergic"
+  ],
+  "hyoscine": [
+   "anticholinergic"
+  ],
+  "scopolamine": [
+   "anticholinergic"
+  ],
+  "atropine": [
+   "anticholinergic",
+   "antidote"
+  ],
+  "glycopyrrolate": [
+   "anticholinergic"
+  ],
+  "ipratropium": [
+   "anticholinergic"
+  ],
+  "tiotropium": [
+   "anticholinergic"
+  ],
+  "glycopyrronium": [
+   "anticholinergic"
+  ],
+  "umeclidinium": [
+   "anticholinergic"
+  ],
+  "aclidinium": [
+   "anticholinergic"
+  ],
+  "revefenacin": [
+   "anticholinergic"
+  ],
+  "benztropine": [
+   "anticholinergic"
+  ],
+  "trihexyphenidyl": [
+   "anticholinergic"
+  ],
+  "procyclidine": [
+   "anticholinergic"
+  ],
+  "biperiden": [
+   "anticholinergic"
+  ],
+  "orphenadrine": [
+   "anticholinergic",
+   "cns_depressant",
+   "muscle_relaxant"
+  ],
+  "methocarbamol": [
+   "cns_depressant",
+   "muscle_relaxant"
+  ],
+  "chlorzoxazone": [
+   "cns_depressant",
+   "muscle_relaxant"
+  ],
+  "metaxalone": [
+   "cns_depressant",
+   "muscle_relaxant"
+  ],
+  "etomidate": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "thiopental": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "sevoflurane": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "desflurane": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "isoflurane": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "halothane": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "nitrous oxide": [
+   "cns_depressant",
+   "general_anaesthetic"
+  ],
+  "chlorpropamide": [
+   "hypoglycemic",
+   "sulfonylurea"
+  ],
+  "sitagliptin": [
+   "hypoglycemic",
+   "dpp4_inhibitor"
+  ],
+  "vildagliptin": [
+   "hypoglycemic",
+   "dpp4_inhibitor"
+  ],
+  "linagliptin": [
+   "hypoglycemic",
+   "dpp4_inhibitor"
+  ],
+  "saxagliptin": [
+   "hypoglycemic",
+   "dpp4_inhibitor"
+  ],
+  "alogliptin": [
+   "hypoglycemic",
+   "dpp4_inhibitor"
+  ],
+  "empagliflozin": [
+   "hypoglycemic",
+   "sglt2_inhibitor"
+  ],
+  "dapagliflozin": [
+   "hypoglycemic",
+   "sglt2_inhibitor"
+  ],
+  "canagliflozin": [
+   "hypoglycemic",
+   "sglt2_inhibitor"
+  ],
+  "ertugliflozin": [
+   "hypoglycemic",
+   "sglt2_inhibitor"
+  ],
+  "semaglutide": [
+   "hypoglycemic",
+   "glp1_agonist"
+  ],
+  "dulaglutide": [
+   "hypoglycemic",
+   "glp1_agonist"
+  ],
+  "liraglutide": [
+   "hypoglycemic",
+   "glp1_agonist"
+  ],
+  "exenatide": [
+   "hypoglycemic",
+   "glp1_agonist"
+  ],
+  "lixisenatide": [
+   "hypoglycemic",
+   "glp1_agonist"
+  ],
+  "tirzepatide": [
+   "hypoglycemic",
+   "glp1_agonist"
+  ],
+  "acarbose": [
+   "hypoglycemic",
+   "alpha_glucosidase_inhibitor"
+  ],
+  "voglibose": [
+   "hypoglycemic",
+   "alpha_glucosidase_inhibitor"
+  ],
+  "miglitol": [
+   "hypoglycemic",
+   "alpha_glucosidase_inhibitor"
+  ],
+  "insulin glargine": [
+   "insulin"
+  ],
+  "insulin detemir": [
+   "insulin"
+  ],
+  "insulin degludec": [
+   "insulin"
+  ],
+  "insulin aspart": [
+   "insulin"
+  ],
+  "insulin lispro": [
+   "insulin"
+  ],
+  "insulin glulisine": [
+   "insulin"
+  ],
+  "insulin regular": [
+   "insulin"
+  ],
+  "calcium chloride": [
+   "cation"
+  ],
+  "calcium gluconate": [
+   "cation",
+   "antidote"
+  ],
+  "magnesium sulfate": [
+   "cation"
+  ],
+  "zinc gluconate": [
+   "cation"
+  ],
+  "iron sucrose": [
+   "iron_salt"
+  ],
+  "ferric derisomaltose": [
+   "iron_salt"
+  ],
+  "ferumoxytol": [
+   "iron_salt"
+  ],
+  "beclomethasone": [
+   "corticosteroid"
+  ],
+  "mometasone": [
+   "corticosteroid"
+  ],
+  "ciclesonide": [
+   "corticosteroid"
+  ],
+  "ethosuximide": [
+   "antiepileptic"
+  ],
+  "stiripentol": [
+   "antiepileptic"
+  ],
+  "fenfluramine": [
+   "antiepileptic"
+  ],
+  "ergometrine": [
+   "ergot_alkaloid",
+   "oxytocic"
+  ],
+  "udenafil": [
+   "pde5_inhibitor",
+   "vasodilator"
+  ],
+  "hydralazine": [
+   "vasodilator"
+  ],
+  "minoxidil": [
+   "vasodilator"
+  ],
+  "sodium nitroprusside": [
+   "vasodilator"
+  ],
+  "vericiguat": [
+   "vasodilator",
+   "sgc_stimulator"
+  ],
+  "pseudoephedrine": [
+   "sympathomimetic"
+  ],
+  "phenylephrine": [
+   "sympathomimetic"
+  ],
+  "xylometazoline": [
+   "sympathomimetic"
+  ],
+  "oxymetazoline": [
+   "sympathomimetic"
+  ],
+  "naphazoline": [
+   "sympathomimetic"
+  ],
+  "tetrahydrozoline": [
+   "sympathomimetic"
+  ],
+  "epinephrine": [
+   "sympathomimetic"
+  ],
+  "adrenaline": [
+   "sympathomimetic"
+  ],
+  "norepinephrine": [
+   "sympathomimetic"
+  ],
+  "noradrenaline": [
+   "sympathomimetic"
+  ],
+  "dopamine": [
+   "sympathomimetic"
+  ],
+  "dobutamine": [
+   "sympathomimetic"
+  ],
+  "isoproterenol": [
+   "sympathomimetic"
+  ],
+  "isoprenaline": [
+   "sympathomimetic"
+  ],
+  "cetirizine": [
+   "antihistamine"
+  ],
+  "levocetirizine": [
+   "antihistamine"
+  ],
+  "loratadine": [
+   "antihistamine"
+  ],
+  "desloratadine": [
+   "antihistamine"
+  ],
+  "bilastine": [
+   "antihistamine"
+  ],
+  "ebastine": [
+   "antihistamine"
+  ],
+  "rupatadine": [
+   "antihistamine"
+  ],
+  "olopatadine": [
+   "antihistamine"
+  ],
+  "ketotifen": [
+   "antihistamine"
+  ],
+  "zafirlukast": [
+   "leukotriene_antagonist"
+  ],
+  "medroxyprogesterone": [
+   "hormonal_contraceptive",
+   "progestin"
+  ],
+  "estradiol": [
+   "estrogen"
+  ],
+  "estriol": [
+   "estrogen"
+  ],
+  "conjugated estrogens": [
+   "estrogen"
+  ],
+  "dydrogesterone": [
+   "progestin"
+  ],
+  "pemetrexed": [
+   "antifolate"
+  ],
+  "pralatrexate": [
+   "antifolate"
+  ],
+  "allopurinol": [
+   "xanthine_oxidase_inhibitor"
+  ],
+  "pamidronate": [
+   "bisphosphonate"
+  ],
+  "clodronate": [
+   "bisphosphonate"
+  ],
+  "etidronate": [
+   "bisphosphonate"
+  ],
+  "liothyronine": [
+   "thyroid_hormone"
+  ],
+  "carbimazole": [
+   "antithyroid"
+  ],
+  "methimazole": [
+   "antithyroid"
+  ],
+  "propylthiouracil": [
+   "antithyroid"
+  ],
+  "bupivacaine": [
+   "local_anaesthetic"
+  ],
+  "ropivacaine": [
+   "local_anaesthetic"
+  ],
+  "levobupivacaine": [
+   "local_anaesthetic"
+  ],
+  "mepivacaine": [
+   "local_anaesthetic"
+  ],
+  "prilocaine": [
+   "local_anaesthetic"
+  ],
+  "articaine": [
+   "local_anaesthetic"
+  ],
+  "benzocaine": [
+   "local_anaesthetic"
+  ],
+  "tetracaine": [
+   "local_anaesthetic"
+  ],
+  "procaine": [
+   "local_anaesthetic"
+  ],
+  "chloroprocaine": [
+   "local_anaesthetic"
+  ],
+  "rocuronium": [
+   "neuromuscular_blocker"
+  ],
+  "vecuronium": [
+   "neuromuscular_blocker"
+  ],
+  "atracurium": [
+   "neuromuscular_blocker"
+  ],
+  "cisatracurium": [
+   "neuromuscular_blocker"
+  ],
+  "pancuronium": [
+   "neuromuscular_blocker"
+  ],
+  "mivacurium": [
+   "neuromuscular_blocker"
+  ],
+  "fosaprepitant": [
+   "nk1_antagonist",
+   "antiemetic"
+  ],
+  "netupitant": [
+   "nk1_antagonist",
+   "antiemetic"
+  ],
+  "dinoprostone": [
+   "prostaglandin",
+   "oxytocic"
+  ],
+  "carboprost": [
+   "prostaglandin",
+   "oxytocic"
+  ],
+  "alprostadil": [
+   "prostaglandin"
+  ],
+  "latanoprost": [
+   "prostaglandin"
+  ],
+  "travoprost": [
+   "prostaglandin"
+  ],
+  "bimatoprost": [
+   "prostaglandin"
+  ],
+  "tafluprost": [
+   "prostaglandin"
+  ],
+  "ambrisentan": [
+   "endothelin_antagonist"
+  ],
+  "macitentan": [
+   "endothelin_antagonist"
+  ],
+  "temsirolimus": [
+   "mtor_inhibitor"
+  ],
+  "olaparib": [
+   "parp_inhibitor"
+  ],
+  "niraparib": [
+   "parp_inhibitor"
+  ],
+  "rucaparib": [
+   "parp_inhibitor"
+  ],
+  "talazoparib": [
+   "parp_inhibitor"
+  ],
+  "bortezomib": [
+   "proteasome_inhibitor"
+  ],
+  "carfilzomib": [
+   "proteasome_inhibitor"
+  ],
+  "ixazomib": [
+   "proteasome_inhibitor"
+  ],
+  "palbociclib": [
+   "cdk_inhibitor"
+  ],
+  "abemaciclib": [
+   "cdk_inhibitor"
+  ],
+  "pembrolizumab": [
+   "checkpoint_inhibitor"
+  ],
+  "nivolumab": [
+   "checkpoint_inhibitor"
+  ],
+  "atezolizumab": [
+   "checkpoint_inhibitor"
+  ],
+  "durvalumab": [
+   "checkpoint_inhibitor"
+  ],
+  "avelumab": [
+   "checkpoint_inhibitor"
+  ],
+  "cemiplimab": [
+   "checkpoint_inhibitor"
+  ],
+  "ipilimumab": [
+   "checkpoint_inhibitor"
+  ],
+  "tremelimumab": [
+   "checkpoint_inhibitor"
+  ],
+  "letrozole": [
+   "aromatase_inhibitor"
+  ],
+  "anastrozole": [
+   "aromatase_inhibitor"
+  ],
+  "exemestane": [
+   "aromatase_inhibitor"
+  ],
+  "bicalutamide": [
+   "antiandrogen"
+  ],
+  "apalutamide": [
+   "antiandrogen"
+  ],
+  "darolutamide": [
+   "antiandrogen"
+  ],
+  "leuprolide": [
+   "gnrh_analog"
+  ],
+  "goserelin": [
+   "gnrh_analog"
+  ],
+  "triptorelin": [
+   "gnrh_analog"
+  ],
+  "buserelin": [
+   "gnrh_analog"
+  ],
+  "nafarelin": [
+   "gnrh_analog"
+  ],
+  "degarelix": [
+   "gnrh_antagonist"
+  ],
+  "elagolix": [
+   "gnrh_antagonist"
+  ],
+  "linzagolix": [
+   "gnrh_antagonist"
+  ],
+  "entacapone": [
+   "comt_inhibitor"
+  ],
+  "tolcapone": [
+   "comt_inhibitor"
+  ],
+  "opicapone": [
+   "comt_inhibitor"
+  ],
+  "benserazide": [
+   "dopa_decarboxylase_inhibitor"
+  ],
+  "amantadine": [
+   "nmda_antagonist"
+  ],
+  "erenumab": [
+   "cgrp_antagonist"
+  ],
+  "galcanezumab": [
+   "cgrp_antagonist"
+  ],
+  "fremanezumab": [
+   "cgrp_antagonist"
+  ],
+  "eptinezumab": [
+   "cgrp_antagonist"
+  ],
+  "rimegepant": [
+   "cgrp_antagonist"
+  ],
+  "ubrogepant": [
+   "cgrp_antagonist"
+  ],
+  "atogepant": [
+   "cgrp_antagonist"
+  ],
+  "zavegepant": [
+   "cgrp_antagonist"
+  ],
+  "suvorexant": [
+   "orexin_antagonist"
+  ],
+  "lemborexant": [
+   "orexin_antagonist"
+  ],
+  "daridorexant": [
+   "orexin_antagonist"
+  ],
+  "ramelteon": [
+   "melatonin_agonist"
+  ],
+  "tasimelteon": [
+   "melatonin_agonist"
+  ],
+  "finasteride": [
+   "5alpha_reductase_inhibitor"
+  ],
+  "dutasteride": [
+   "5alpha_reductase_inhibitor"
+  ],
+  "vibegron": [
+   "beta3_agonist"
+  ],
+  "denosumab": [
+   "rankl_inhibitor"
+  ],
+  "teriparatide": [
+   "parathyroid_hormone"
+  ],
+  "abaloparatide": [
+   "parathyroid_hormone"
+  ],
+  "etelcalcetide": [
+   "calcimimetic"
+  ],
+  "calcitriol": [
+   "vitamin_d"
+  ],
+  "alfacalcidol": [
+   "vitamin_d"
+  ],
+  "cholecalciferol": [
+   "vitamin_d"
+  ],
+  "ergocalciferol": [
+   "vitamin_d"
+  ],
+  "calcifediol": [
+   "vitamin_d"
+  ],
+  "paricalcitol": [
+   "vitamin_d"
+  ],
+  "doxercalciferol": [
+   "vitamin_d"
+  ],
+  "evolocumab": [
+   "pcsk9_inhibitor",
+   "lipid_lowering"
+  ],
+  "alirocumab": [
+   "pcsk9_inhibitor",
+   "lipid_lowering"
+  ],
+  "inclisiran": [
+   "pcsk9_inhibitor",
+   "lipid_lowering"
+  ],
+  "bempedoic acid": [
+   "lipid_lowering"
+  ],
+  "icosapent ethyl": [
+   "lipid_lowering"
+  ],
+  "trimetazidine": [
+   "antianginal"
+  ],
+  "methazolamide": [
+   "carbonic_anhydrase_inhibitor"
+  ],
+  "dichlorphenamide": [
+   "carbonic_anhydrase_inhibitor"
+  ],
+  "mesalamine": [
+   "aminosalicylate"
+  ],
+  "balsalazide": [
+   "aminosalicylate"
+  ],
+  "olsalazine": [
+   "aminosalicylate"
+  ],
+  "eluxadoline": [
+   "antidiarrhoeal"
+  ],
+  "lubiprostone": [
+   "laxative"
+  ],
+  "linaclotide": [
+   "laxative"
+  ],
+  "plecanatide": [
+   "laxative"
+  ],
+  "prucalopride": [
+   "laxative"
+  ],
+  "patiromer": [
+   "cation_binder",
+   "potassium_binder"
+  ],
+  "sodium zirconium cyclosilicate": [
+   "cation_binder",
+   "potassium_binder"
+  ],
+  "calcium polystyrene sulphonate": [
+   "potassium_binder"
+  ],
+  "sodium polystyrene sulfonate": [
+   "potassium_binder"
+  ],
+  "lanthanum": [
+   "phosphate_binder"
+  ],
+  "ferric citrate": [
+   "phosphate_binder"
+  ],
+  "sucroferric oxyhydroxide": [
+   "phosphate_binder"
+  ],
+  "deferoxamine": [
+   "chelator",
+   "antidote"
+  ],
+  "deferiprone": [
+   "chelator",
+   "antidote"
+  ],
+  "penicillamine": [
+   "chelator",
+   "antidote"
+  ],
+  "dimercaprol": [
+   "chelator",
+   "antidote"
+  ],
+  "succimer": [
+   "chelator",
+   "antidote"
+  ],
+  "trientine": [
+   "chelator"
+  ],
+  "naloxone": [
+   "antidote",
+   "opioid_antagonist"
+  ],
+  "flumazenil": [
+   "antidote",
+   "benzodiazepine_antagonist"
+  ],
+  "acetylcysteine": [
+   "antidote"
+  ],
+  "pralidoxime": [
+   "antidote"
+  ],
+  "physostigmine": [
+   "antidote"
+  ],
+  "glucagon": [
+   "antidote"
+  ],
+  "hydroxocobalamin": [
+   "antidote",
+   "vitamin"
+  ],
+  "fomepizole": [
+   "antidote"
+  ],
+  "ethanol": [
+   "antidote"
+  ],
+  "naltrexone": [
+   "opioid_antagonist"
+  ],
+  "nalmefene": [
+   "opioid_antagonist"
+  ],
+  "methylnaltrexone": [
+   "opioid_antagonist"
+  ],
+  "thiamine": [
+   "vitamin"
+  ],
+  "riboflavin": [
+   "vitamin"
+  ],
+  "pantothenic acid": [
+   "vitamin"
+  ],
+  "biotin": [
+   "vitamin"
+  ],
+  "ascorbic acid": [
+   "vitamin"
+  ],
+  "cyanocobalamin": [
+   "vitamin"
+  ],
+  "methylcobalamin": [
+   "vitamin"
+  ],
+  "phytomenadione": [
+   "vitamin_k"
+  ],
+  "menadione": [
+   "vitamin_k"
+  ],
+  "garlic": [
+   "bleeding_risk_supplement"
+  ],
+  "ginseng": [
+   "bleeding_risk_supplement"
+  ],
+  "turmeric": [
+   "bleeding_risk_supplement"
+  ],
+  "curcumin": [
+   "bleeding_risk_supplement"
+  ],
+  "tranexamic acid": [
+   "antifibrinolytic"
+  ],
+  "aminocaproic acid": [
+   "antifibrinolytic"
+  ],
+  "vasopressin": [
+   "vasopressin_analog"
+  ],
+  "terlipressin": [
+   "vasopressin_analog"
+  ],
+  "tolvaptan": [
+   "vaptan"
+  ],
+  "oxytocin": [
+   "oxytocic"
+  ],
+  "testosterone": [
+   "androgen"
+  ],
+  "nandrolone": [
+   "androgen"
+  ],
+  "stanozolol": [
+   "androgen"
+  ],
+  "oxandrolone": [
+   "androgen"
+  ],
+  "danazol": [
+   "androgen"
+  ],
+  "raloxifene": [
+   "serm"
+  ],
+  "bazedoxifene": [
+   "serm"
+  ],
+  "clomifene": [
+   "serm",
+   "hormonal_contraceptive"
+  ],
+  "alitretinoin": [
+   "retinoid"
+  ],
+  "bexarotene": [
+   "retinoid"
+  ],
+  "adapalene": [
+   "retinoid"
+  ],
+  "tazarotene": [
+   "retinoid"
+  ],
+  "interferon alfa": [
+   "interferon"
+  ],
+  "interferon beta": [
+   "interferon"
+  ],
+  "interferon gamma": [
+   "interferon"
+  ],
+  "peginterferon alfa-2b": [
+   "interferon"
+  ],
+  "epoetin alfa": [
+   "esa"
+  ],
+  "darbepoetin alfa": [
+   "esa"
+  ],
+  "methoxy polyethylene glycol-epoetin beta": [
+   "esa"
+  ],
+  "roxadustat": [
+   "esa"
+  ],
+  "daprodustat": [
+   "esa"
+  ],
+  "vadadustat": [
+   "esa"
+  ],
+  "molidustat": [
+   "esa"
+  ],
+  "filgrastim": [
+   "growth_factor"
+  ],
+  "pegfilgrastim": [
+   "growth_factor"
+  ],
+  "sargramostim": [
+   "growth_factor"
+  ],
+  "romiplostim": [
+   "thrombopoietin_agonist"
+  ],
+  "avatrombopag": [
+   "thrombopoietin_agonist"
+  ],
+  "lusutrombopag": [
+   "thrombopoietin_agonist"
+  ],
+  "factor vii": [
+   "clotting_factor"
+  ],
+  "factor viii": [
+   "clotting_factor"
+  ],
+  "factor ix": [
+   "clotting_factor"
+  ],
+  "factor x": [
+   "clotting_factor"
+  ],
+  "factor xiii": [
+   "clotting_factor"
+  ],
+  "fibrinogen": [
+   "clotting_factor"
+  ],
+  "immunoglobulin": [
+   "immunoglobulin"
+  ],
+  "antivenin": [
+   "antivenom"
+  ],
+  "berotralstat": [
+   "pgp_inhibitor",
+   "cyp2d6_inhibitor",
+   "cyp3a4_inhibitor"
+  ],
+  "relugolix": [
+   "pgp_substrate",
+   "cyp3a4_sensitive_substrate",
+   "gnrh_antagonist"
+  ],
+  "upadacitinib": [
+   "jak_inhibitor",
+   "immunosuppressant",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "tofacitinib": [
+   "jak_inhibitor",
+   "immunosuppressant",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "fedratinib": [
+   "jak_inhibitor",
+   "antineoplastic",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "gilteritinib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic",
+   "qt_possible"
+  ],
+  "sotorasib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic",
+   "cyp3a4_inducer"
+  ],
+  "adagrasib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic",
+   "qt_possible",
+   "cyp3a4_inhibitor"
+  ],
+  "asciminib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic"
+  ],
+  "capmatinib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic"
+  ],
+  "tepotinib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic",
+   "pgp_inhibitor"
+  ],
+  "mobocertinib": [
+   "tyrosine_kinase_inhibitor",
+   "antineoplastic",
+   "qt_known"
+  ],
+  "voclosporin": [
+   "calcineurin_inhibitor",
+   "immunosuppressant",
+   "nephrotoxic"
+  ],
+  "fostamatinib": [
+   "immunosuppressant",
+   "cyp3a4_sensitive_substrate"
+  ],
+  "sugammadex": [
+   "neuromuscular_reversal"
+  ],
+  "carbocisteine": [
+   "mucolytic"
+  ],
+  "fusidic acid": [
+   "antibiotic",
+   "cyp3a4_inhibitor"
+  ],
+  "brivudine": [
+   "antiviral",
+   "dpd_inhibitor"
+  ],
+  "grazoprevir": [
+   "hcv_antiviral"
+  ]
+ },
+ "deny_classes": {
+  "verapamil": [
+   "dihydropyridine_ccb"
+  ],
+  "diltiazem": [],
+  "azithromycin": [
+   "cyp3a4_inhibitor",
+   "cyp3a4_strong_inhibitor",
+   "cyp3a4_moderate_inhibitor"
+  ],
+  "naloxone": [
+   "opioid",
+   "cns_depressant"
+  ],
+  "cotrimoxazole": [
+   "azole_antifungal",
+   "cyp3a4_inhibitor"
+  ],
+  "lisinopril": [
+   "diuretic",
+   "thiazide_diuretic"
+  ],
+  "clozapine": [
+   "benzodiazepine"
+  ],
+  "protamine sulfate": [
+   "anticoagulant"
+  ],
+  "sodium citrate": [
+   "anticoagulant"
+  ],
+  "edetic acid": [
+   "anticoagulant"
+  ],
+  "fondaparinux": [
+   "doac"
+  ],
+  "bivalirudin": [
+   "doac"
+  ],
+  "abciximab": [
+   "pgp_inhibitor"
+  ],
+  "zonisamide": [
+   "pgp_inhibitor"
+  ],
+  "sarecycline": [
+   "pgp_inhibitor"
+  ],
+  "sarecycline hydrochloride": [
+   "pgp_inhibitor"
+  ],
+  "metformin": [
+   "dpp4_inhibitor"
+  ],
+  "spironolactone": [
+   "qt_prolonging",
+   "qt_known",
+   "qt_possible"
+  ],
+  "furosemide": [
+   "qt_prolonging",
+   "qt_known",
+   "qt_possible"
+  ],
+  "hydrochlorothiazide": [
+   "qt_prolonging",
+   "qt_known",
+   "qt_possible"
+  ],
+  "tizanidine": [
+   "qt_prolonging",
+   "sympathomimetic"
+  ],
+  "naltrexone": [
+   "opioid"
+  ],
+  "trazodone": [
+   "ssri"
+  ],
+  "vilazodone": [
+   "ssri"
+  ],
+  "rosuvastatin": [
+   "cyp3a4_sensitive_substrate"
+  ],
+  "flumazenil": [
+   "benzodiazepine",
+   "cns_depressant"
+  ],
+  "trastuzumab": [
+   "cyp3a4_sensitive_substrate"
+  ],
+  "cetuximab": [
+   "cyp3a4_sensitive_substrate"
+  ],
+  "panitumumab": [
+   "cyp3a4_sensitive_substrate"
+  ],
+  "stanozolol": [
+   "beta_blocker"
+  ],
+  "azacitidine": [
+   "h2_blocker"
+  ],
+  "nefazodone": [
+   "ssri"
+  ],
+  "vortioxetine": [
+   "ssri"
+  ],
+  "aspirin": [
+   "nsaid"
+  ],
+  "clopidogrel": [
+   "cyp2c9_inhibitor"
+  ],
+  "sertraline": [
+   "cyp2c9_substrate"
+  ],
+  "rifampin": [
+   "oatp1b_inhibitor",
+   "oatp_inhibitor"
+  ],
+  "warfarin": [
+   "cyp2c9_substrate"
+  ]
+ },
+ "_notes_august_2026_ddi_fixes": "Ported 2026-10-02 from the August R1-reviewed fixes that were hand-edited into interaction-rules.js only (qa-report/clinical_safety.md; commits 34fc51533 CR1-CR3, 4f3180121, b2a23bcaa + 3f9550bf0 HIGH, b2889f7f9 + 0905c1a58 MEDIUM). Pins: cyp2c9_inhibitor (CR1, warfarin), cotrimoxazole = co-trimoxazole (CR1 hyphen bug), paracetamol analgesic (CR3), cyp1a2_inhibitor (M follow-up, theophylline), bare insulin (M5, insulin + sulfonylurea), systemic_corticosteroid (M follow-up: steroid + NSAID fires for systemic steroids only). Denies: verapamil is not a DHP (M3; mech-cyp3a4strong-nondhp-ccb covers clarithromycin), lisinopril is not a thiazide (H4), clozapine is not a benzodiazepine (M3), protamine/citrate/edetate are not anticoagulants and fondaparinux/bivalirudin not DOACs (H follow-up), abciximab/zonisamide/sarecycline are not P-gp inhibitors (H follow-up). Rules: mechanism_rules.json (20); superseded legacy rules retired in legacy_rules.json.",
+ "_notes_2026_10_02": "Owner-approved. build_gold.py no longer reads 'Non-opioid' as opioid (nor non-benzodiazepine, non-NSAID, Non-dihydropyridine, insulin secretagogue/sensitizer). Pins: nefopam, flupirtine, noscapine, levocloperastine keep cns_depressant (central and sedating, but NOT opioids). verapamil's dihydropyridine_ccb pin was removed the same day: mech-cyp3a4strong-nondhp-ccb now ships in both artifacts (see _notes_august_2026_ddi_fixes). buspirone: not a benzodiazepine or CNS depressant, but serotonergic (serotonin syndrome with tramadol, SSRIs/SNRIs; labelled against MAOIs and linezolid), pinned so removing its wrong tags does not leave it with no alert (R1, owner 2026-10-02). Deny: naloxone is an antagonist, not an opioid or CNS depressant. naltrexone is deliberately left tagged opioid + cns_depressant until an opioid antagonist + agonist rule is signed off (its wrong tag is today the only alert for naltrexone + morphine).",
+ "alias_generics": {
+  "nitroglycerin (gtn)": "nitroglycerin",
+  "glyceryl trinitrate": "nitroglycerin",
+  "gtn": "nitroglycerin",
+  "ntg": "nitroglycerin",
+  "trinitroglycerin": "nitroglycerin",
+  "isosorbide": "isosorbide mononitrate",
+  "viagra": "sildenafil",
+  "revatio": "sildenafil",
+  "cialis": "tadalafil",
+  "levitra": "vardenafil",
+  "adrenaline (epinephrine)": "adrenaline",
+  "noradrenaline (norepinephrine)": "noradrenaline"
+ },
+ "_notes_2027_01_02_audit_fix": "Diltiazem/verapamil cyp3a4_inhibitor deny removed: they are moderate CYP3A4 inhibitors and the generic statin rule that motivated the deny was retired in favour of per-statin dose-cap rules. QT tiers curated from FDA labels; CredibleMeds removed (licence unresolved). Dead epc:* duplicate rules removed; coverage counts firing rules only. New major/contraindicated rules are pending clinician sign-off in signoff.json.",
+ "brands": {
+  "pacimol": "paracetamol",
+  "pyrigesic": "paracetamol",
+  "metacin": "paracetamol",
+  "paracip": "paracetamol",
+  "nise": "nimesulide",
+  "hifenac": "aceclofenac",
+  "dolonex": "piroxicam",
+  "indocap": "indomethacin",
+  "naprosyn": "naproxen",
+  "arcoxia": "etoricoxib",
+  "nucoxia": "etoricoxib",
+  "celebrex": "celecoxib",
+  "cobix": "celecoxib",
+  "contramal": "tramadol",
+  "droxyl": "cefadroxil",
+  "phexin": "cephalexin",
+  "taxim-o": "cefixime",
+  "mahacef": "cefixime",
+  "cepodem": "cefpodoxime",
+  "monocef-o": "cefpodoxime",
+  "gudcef": "cefpodoxime",
+  "supacef": "cefuroxime",
+  "zocef": "cefuroxime",
+  "levoday": "levofloxacin",
+  "l-cin": "levofloxacin",
+  "norbactin": "norfloxacin",
+  "utibid": "norfloxacin",
+  "ciprobid": "ciprofloxacin",
+  "tarivid": "ofloxacin",
+  "zenflox": "ofloxacin",
+  "dazolic": "ornidazole",
+  "secnil": "secnidazole",
+  "zentel": "albendazole",
+  "bandy": "albendazole",
+  "mebex": "mebendazole",
+  "vermox": "mebendazole",
+  "hcqs": "hydroxychloroquine",
+  "plaquenil": "hydroxychloroquine",
+  "zy-q": "hydroxychloroquine",
+  "combutol": "ethambutol",
+  "pyzina": "pyrazinamide",
+  "rimactane": "rifampin",
+  "flucos": "fluconazole",
+  "syscan": "fluconazole",
+  "sebifin": "terbinafine",
+  "terbicip": "terbinafine",
+  "grisovin": "griseofulvin",
+  "vorizol": "voriconazole",
+  "candid": "clotrimazole",
+  "canesten": "clotrimazole",
+  "herpex": "acyclovir",
+  "lovir": "acyclovir",
+  "valavir": "valacyclovir",
+  "valtrex": "valacyclovir",
+  "famtrex": "famciclovir",
+  "entavir": "entecavir",
+  "baraclude": "entecavir",
+  "daclahep": "daclatasvir",
+  "natdac": "daclatasvir",
+  "ricovir": "tenofovir",
+  "efavir": "efavirenz",
+  "stocrin": "efavirenz",
+  "amlovas": "amlodipine",
+  "amlopres": "amlodipine",
+  "nexovas": "cilnidipine",
+  "micardis": "telmisartan",
+  "telvas": "telmisartan",
+  "olmezest": "olmesartan",
+  "olmat": "olmesartan",
+  "benicar": "olmesartan",
+  "valzaar": "valsartan",
+  "diovan": "valsartan",
+  "irovel": "irbesartan",
+  "aprovel": "irbesartan",
+  "cozaar": "losartan",
+  "candesar": "candesartan",
+  "atacand": "candesartan",
+  "azilday": "azilsartan",
+  "edarbi": "azilsartan",
+  "hopace": "ramipril",
+  "enam": "enalapril",
+  "listril": "lisinopril",
+  "lipril": "lisinopril",
+  "zestril": "lisinopril",
+  "coversyl": "perindopril",
+  "perigard": "perindopril",
+  "benace": "benazepril",
+  "fovas": "fosinopril",
+  "seloken": "metoprolol",
+  "aten": "atenolol",
+  "tenolol": "atenolol",
+  "tenormin": "atenolol",
+  "betacard": "atenolol",
+  "bisocor": "bisoprolol",
+  "nebilong": "nebivolol",
+  "cardivas": "carvedilol",
+  "lobet": "labetalol",
+  "sotagard": "sotalol",
+  "brevibloc": "esmolol",
+  "cardizem": "diltiazem",
+  "dixin": "digoxin",
+  "cardarone": "amiodarone",
+  "tambocor": "flecainide",
+  "rytmonorm": "propafenone",
+  "adenocard": "adenosine",
+  "ivabrad": "ivabradine",
+  "coralan": "ivabradine",
+  "ivabid": "ivabradine",
+  "ranexa": "ranolazine",
+  "ranozex": "ranolazine",
+  "vastarel": "trimetazidine",
+  "trivedon": "trimetazidine",
+  "nepresol": "hydralazine",
+  "apresoline": "hydralazine",
+  "alphadopa": "methyldopa",
+  "aldomet": "methyldopa",
+  "catapres": "clonidine",
+  "prazopress": "prazosin",
+  "hytrin": "terazosin",
+  "teralfa": "terazosin",
+  "doxacard": "doxazosin",
+  "cardura": "doxazosin",
+  "alfusin": "alfuzosin",
+  "xatral": "alfuzosin",
+  "veltam": "tamsulosin",
+  "tamflo": "tamsulosin",
+  "silodal": "silodosin",
+  "rapilif": "silodosin",
+  "proscar": "finasteride",
+  "avodart": "dutasteride",
+  "duprost": "dutasteride",
+  "tide": "torsemide",
+  "eptus": "eplerenone",
+  "aquazide": "hydrochlorothiazide",
+  "thalitone": "chlorthalidone",
+  "natrilix": "indapamide",
+  "lorvas": "indapamide",
+  "diamox": "acetazolamide",
+  "loprin": "aspirin",
+  "colsprin": "aspirin",
+  "prasita": "prasugrel",
+  "axcer": "ticagrelor",
+  "cilodoc": "cilostazol",
+  "pletal": "cilostazol",
+  "cilovas": "cilostazol",
+  "persantin": "dipyridamole",
+  "lonopin": "enoxaparin",
+  "lupenox": "enoxaparin",
+  "fragmin": "dalteparin",
+  "arixtra": "fondaparinux",
+  "apigat": "apixaban",
+  "rivaxa": "rivaroxaban",
+  "dabigat": "dabigatran",
+  "aztor": "atorvastatin",
+  "lipikind": "atorvastatin",
+  "tonact": "atorvastatin",
+  "atorfit": "atorvastatin",
+  "roseday": "rosuvastatin",
+  "rosulip": "rosuvastatin",
+  "simvotin": "simvastatin",
+  "pivasta": "pitavastatin",
+  "livalo": "pitavastatin",
+  "ezetrol": "ezetimibe",
+  "zetia": "ezetimibe",
+  "duralast": "dapoxetine",
+  "priligy": "dapoxetine",
+  "cystran": "oxybutynin",
+  "ditropan": "oxybutynin",
+  "mirago": "mirabegron",
+  "myrbetriq": "mirabegron",
+  "soliten": "solifenacin",
+  "vesicare": "solifenacin",
+  "terol": "tolterodine",
+  "detrol": "tolterodine",
+  "enablex": "darifenacin",
+  "pyridium": "phenazopyridine",
+  "urispas": "flavoxate",
+  "obimet": "metformin",
+  "walaphage": "metformin",
+  "gluformin": "metformin",
+  "glyciphage": "metformin",
+  "cetapin": "metformin",
+  "glimestar": "glimepiride",
+  "zoryl": "glimepiride",
+  "euglim": "glimepiride",
+  "glimcip": "glimepiride",
+  "diamicron": "gliclazide",
+  "reclide": "gliclazide",
+  "glizid": "gliclazide",
+  "glynase": "glipizide",
+  "minidiab": "glipizide",
+  "daonil": "glibenclamide",
+  "euglucon": "glibenclamide",
+  "volibo": "voglibose",
+  "volix": "voglibose",
+  "voglimac": "voglibose",
+  "glucobay": "acarbose",
+  "carbose": "acarbose",
+  "pioglit": "pioglitazone",
+  "pioz": "pioglitazone",
+  "actos": "pioglitazone",
+  "istavel": "sitagliptin",
+  "jalra": "vildagliptin",
+  "zomelis": "vildagliptin",
+  "onglyza": "saxagliptin",
+  "ondero": "linagliptin",
+  "tenglyn": "teneligliptin",
+  "teniva": "teneligliptin",
+  "ziten": "teneligliptin",
+  "oxra": "dapagliflozin",
+  "gibtulio": "empagliflozin",
+  "prominad": "canagliflozin",
+  "basalog": "insulin glargine",
+  "glaritus": "insulin glargine",
+  "fiasp": "insulin aspart",
+  "tresiba": "insulin degludec",
+  "levemir": "insulin detemir",
+  "wegovy": "semaglutide",
+  "saxenda": "liraglutide",
+  "thyrox": "levothyroxine",
+  "thyrocab": "carbimazole",
+  "tapazole": "methimazole",
+  "methimez": "methimazole",
+  "pansec": "pantoprazole",
+  "pantodac": "pantoprazole",
+  "ocid": "omeprazole",
+  "losec": "omeprazole",
+  "sompraz": "esomeprazole",
+  "esomac": "esomeprazole",
+  "rabicip": "rabeprazole",
+  "rablet": "rabeprazole",
+  "veloz": "rabeprazole",
+  "lanzol": "lansoprazole",
+  "prevacid": "lansoprazole",
+  "dexilant": "dexlansoprazole",
+  "motilium": "domperidone",
+  "granicip": "granisetron",
+  "kytril": "granisetron",
+  "palnox": "palonosetron",
+  "aloxi": "palonosetron",
+  "emend": "aprepitant",
+  "aprecap": "aprepitant",
+  "ganaton": "itopride",
+  "lesuride": "levosulpiride",
+  "mosap": "mosapride",
+  "mozax": "mosapride",
+  "dulcolax": "bisacodyl",
+  "mebiz": "mebeverine",
+  "colospa": "mebeverine",
+  "drotin": "drotaverine",
+  "udiliv": "ursodeoxycholic acid",
+  "ursocol": "ursodeoxycholic acid",
+  "silybon": "silymarin",
+  "mesacol": "mesalamine",
+  "pentasa": "mesalamine",
+  "asacol": "mesalamine",
+  "saaz": "sulfasalazine",
+  "salazopyrin": "sulfasalazine",
+  "budez": "budesonide",
+  "entocort": "budesonide",
+  "ventolin": "albuterol",
+  "spiriva": "tiotropium",
+  "seebri": "glycopyrronium",
+  "onbrez": "indacaterol",
+  "romilast": "montelukast",
+  "accolate": "zafirlukast",
+  "mucolite": "ambroxol",
+  "bisolvon": "bromhexine",
+  "mucomix": "acetylcysteine",
+  "fluimucil": "acetylcysteine",
+  "nacfil": "acetylcysteine",
+  "xyzal": "levocetirizine",
+  "teczine": "levocetirizine",
+  "fexova": "fexofenadine",
+  "lorfast": "loratadine",
+  "deslor": "desloratadine",
+  "clarinex": "desloratadine",
+  "bilaxten": "bilastine",
+  "bilasure": "bilastine",
+  "hicope": "hydroxyzine",
+  "phenergan": "promethazine",
+  "practin": "cyproheptadine",
+  "mazetol": "carbamazepine",
+  "oxetol": "oxcarbazepine",
+  "trileptal": "oxcarbazepine",
+  "epilex": "valproic acid",
+  "levera": "levetiracetam",
+  "lamitor": "lamotrigine",
+  "lamictal": "lamotrigine",
+  "topaz": "topiramate",
+  "topamax": "topiramate",
+  "neurontin": "gabapentin",
+  "gabapin": "gabapentin",
+  "pregalin": "pregabalin",
+  "maxgalin": "pregabalin",
+  "pregabid": "pregabalin",
+  "lacotab": "lacosamide",
+  "vimpat": "lacosamide",
+  "briviact": "brivaracetam",
+  "fycompa": "perampanel",
+  "lobazam": "clobazam",
+  "rivotril": "clonazepam",
+  "placidox": "diazepam",
+  "larpose": "lorazepam",
+  "trika": "alprazolam",
+  "etilaam": "etizolam",
+  "nitrest": "zolpidem",
+  "zopicon": "zopiclone",
+  "imovane": "zopiclone",
+  "cipralex": "escitalopram",
+  "feliz s": "escitalopram",
+  "zoloft": "sertraline",
+  "daxid": "sertraline",
+  "prozac": "fluoxetine",
+  "flunil": "fluoxetine",
+  "paxil": "paroxetine",
+  "xet": "paroxetine",
+  "fluvoxin": "fluvoxamine",
+  "uvox": "fluvoxamine",
+  "effexor": "venlafaxine",
+  "veniz": "venlafaxine",
+  "cymbalta": "duloxetine",
+  "dulane": "duloxetine",
+  "desval": "desvenlafaxine",
+  "pristiq": "desvenlafaxine",
+  "mirnite": "mirtazapine",
+  "remeron": "mirtazapine",
+  "elavil": "amitriptyline",
+  "sensival": "nortriptyline",
+  "pamelor": "nortriptyline",
+  "depsonil": "imipramine",
+  "tofranil": "imipramine",
+  "clofranil": "clomipramine",
+  "anafranil": "clomipramine",
+  "wellbutrin": "bupropion",
+  "budep": "bupropion",
+  "trazalon": "trazodone",
+  "agoprex": "agomelatine",
+  "valdoxan": "agomelatine",
+  "vortidif": "vortioxetine",
+  "trintellix": "vortioxetine",
+  "zyprexa": "olanzapine",
+  "oliza": "olanzapine",
+  "risperdal": "risperidone",
+  "risdone": "risperidone",
+  "seroquel": "quetiapine",
+  "quel": "quetiapine",
+  "abilify": "aripiprazole",
+  "asprito": "aripiprazole",
+  "sizopin": "clozapine",
+  "thorazine": "chlorpromazine",
+  "stelazine": "trifluoperazine",
+  "amazeo": "amisulpride",
+  "solian": "amisulpride",
+  "sulpitac": "amisulpride",
+  "palido": "paliperidone",
+  "invega": "paliperidone",
+  "latuda": "lurasidone",
+  "lurafic": "lurasidone",
+  "donep": "donepezil",
+  "aricept": "donepezil",
+  "admenta": "memantine",
+  "ebixa": "memantine",
+  "namenda": "memantine",
+  "exelon": "rivastigmine",
+  "rivadem": "rivastigmine",
+  "pramipex": "pramipexole",
+  "mirapex": "pramipexole",
+  "ropark": "ropinirole",
+  "requip": "ropinirole",
+  "pacitane": "trihexyphenidyl",
+  "artane": "trihexyphenidyl",
+  "liofen": "baclofen",
+  "lioresal": "baclofen",
+  "tizan": "tizanidine",
+  "sirdalud": "tizanidine",
+  "myoril": "eperisone",
+  "thiospas": "thiocolchicoside",
+  "depo-medrol": "methylprednisolone",
+  "betnovate": "betamethasone",
+  "kenacort": "triamcinolone",
+  "defcort": "deflazacort",
+  "calcort": "deflazacort",
+  "mycept": "mycophenolate mofetil",
+  "cellcept": "mycophenolate mofetil",
+  "myfortic": "mycophenolate sodium",
+  "azoran": "azathioprine",
+  "imuran": "azathioprine",
+  "folitrax": "methotrexate",
+  "lefra": "leflunomide",
+  "arava": "leflunomide",
+  "xeljanz": "tofacitinib",
+  "tofacinix": "tofacitinib",
+  "olumiant": "baricitinib",
+  "barinat": "baricitinib",
+  "rinvoq": "upadacitinib",
+  "gleevec": "imatinib",
+  "veenat": "imatinib",
+  "imatib": "imatinib",
+  "geftinat": "gefitinib",
+  "iressa": "gefitinib",
+  "erlonat": "erlotinib",
+  "tarceva": "erlotinib",
+  "tagrisso": "osimertinib",
+  "nexavar": "sorafenib",
+  "sutent": "sunitinib",
+  "lenangio": "lenalidomide",
+  "revlimid": "lenalidomide",
+  "thalix": "thalidomide",
+  "velcade": "bortezomib",
+  "mabthera": "rituximab",
+  "reditux": "rituximab",
+  "herclon": "trastuzumab",
+  "herceptin": "trastuzumab",
+  "avastin": "bevacizumab",
+  "bevatas": "bevacizumab",
+  "erbitux": "cetuximab",
+  "taxol": "paclitaxel",
+  "intaxel": "paclitaxel",
+  "taxotere": "docetaxel",
+  "paraplatin": "carboplatin",
+  "eloxatin": "oxaliplatin",
+  "gemcite": "gemcitabine",
+  "gemzar": "gemcitabine",
+  "xeloda": "capecitabine",
+  "capgard": "capecitabine",
+  "endoxan": "cyclophosphamide",
+  "cytoxan": "cyclophosphamide",
+  "holoxan": "ifosfamide",
+  "adriamycin": "doxorubicin",
+  "doxol": "doxorubicin",
+  "pharmorubicin": "epirubicin",
+  "oncovin": "vincristine",
+  "velbe": "vinblastine",
+  "vepesid": "etoposide",
+  "campto": "irinotecan",
+  "hycamtin": "topotecan",
+  "tamodex": "tamoxifen",
+  "nolvadex": "tamoxifen",
+  "arimidex": "anastrozole",
+  "altraz": "anastrozole",
+  "femara": "letrozole",
+  "letoval": "letrozole",
+  "aromasin": "exemestane",
+  "xtane": "exemestane",
+  "zytiga": "abiraterone",
+  "abirapro": "abiraterone",
+  "xtandi": "enzalutamide",
+  "casodex": "bicalutamide",
+  "calutide": "bicalutamide",
+  "lupride": "leuprolide",
+  "eligard": "leuprolide",
+  "sandostatin": "octreotide",
+  "octride": "octreotide",
+  "durogesic": "fentanyl",
+  "oxycontin": "oxycodone",
+  "buprigesic": "buprenorphine",
+  "temgesic": "buprenorphine",
+  "tapal": "tapentadol",
+  "nucynta": "tapentadol",
+  "aloric": "allopurinol",
+  "zyloric": "allopurinol",
+  "febutaz": "febuxostat",
+  "zurig": "febuxostat",
+  "glucomol": "timolol",
+  "timolet": "timolol",
+  "latoprost": "latanoprost",
+  "xalatan": "latanoprost",
+  "lumigan": "bimatoprost",
+  "careprost": "bimatoprost",
+  "alphagan": "brimonidine",
+  "brimodin": "brimonidine",
+  "dorzox": "dorzolamide",
+  "trusopt": "dorzolamide",
+  "vigamox": "moxifloxacin",
+  "metaspray": "mometasone",
+  "momate": "mometasone",
+  "flixonase": "fluticasone",
+  "flutivate": "fluticasone",
+  "azep": "azelastine",
+  "otrivin": "xylometazoline",
+  "nasivion": "oxymetazoline",
+  "tenovate": "clobetasol",
+  "lobate": "clobetasol",
+  "t-bact": "mupirocin",
+  "bactroban": "mupirocin",
+  "fucidin": "fusidic acid",
+  "soframycin": "framycetin",
+  "silverex": "silver sulfadiazine",
+  "primolut-n": "norethisterone",
+  "regestrone": "norethisterone",
+  "meprate": "medroxyprogesterone",
+  "provera": "medroxyprogesterone",
+  "duphaston": "dydrogesterone",
+  "susten": "progesterone",
+  "gestofit": "progesterone",
+  "fertomid": "clomiphene",
+  "siphene": "clomiphene",
+  "clomid": "clomiphene",
+  "cytolog": "misoprostol",
+  "misoprost": "misoprostol",
+  "mifeprin": "mifepristone",
+  "mifegest": "mifepristone",
+  "pitocin": "oxytocin",
+  "syntocinon": "oxytocin",
+  "folvite": "folic acid",
+  "cipcal": "calcium",
+  "uprise-d3": "cholecalciferol",
+  "calcirol": "cholecalciferol",
+  "arachitol": "cholecalciferol",
+  "methycobal": "methylcobalamin",
+  "diprivan": "propofol",
+  "ketalar": "ketamine",
+  "aneket": "ketamine",
+  "dormicum": "midazolam",
+  "amidate": "etomidate",
+  "scoline": "succinylcholine",
+  "norcuron": "vecuronium",
+  "esmeron": "rocuronium",
+  "tracrium": "atracurium",
+  "nimbex": "cisatracurium",
+  "prostigmin": "neostigmine",
+  "pyrolate": "glycopyrrolate",
+  "robinul": "glycopyrrolate",
+  "tropine": "atropine",
+  "xylocaine": "lidocaine",
+  "lox": "lidocaine",
+  "sensorcaine": "bupivacaine",
+  "marcaine": "bupivacaine",
+  "naropin": "ropivacaine",
+  "dexem": "dexmedetomidine",
+  "precedex": "dexmedetomidine",
+  "sevorane": "sevoflurane",
+  "forane": "isoflurane",
+  "intropin": "dopamine",
+  "dobutrex": "dobutamine",
+  "neo-synephrine": "phenylephrine",
+  "primacor": "milrinone",
+  "simendan": "levosimendan",
+  "anexate": "flumazenil"
+ }
 }

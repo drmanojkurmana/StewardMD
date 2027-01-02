@@ -517,7 +517,19 @@
   }
 
   // Shared line-icon accessor (window.ICONS catalog); guarded for load order, empty fallback.
-  function mlIco(name, cls) { return (window.ICONS && ICONS.get) ? ICONS.get(name, cls || "ml-ico") : ""; }
+  function mlIco(name, cls) {
+    if (window.ICONS && ICONS.get) return ICONS.get(name, cls || "ml-ico");
+    var paths = { search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+      trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 15h10l1-15"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+      chev: '<path d="m9 6 6 6-6 6"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+      snapshot: '<rect x="3" y="7" width="18" height="14" rx="2"/><circle cx="12" cy="14" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+      ward: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M12 7v6M9 10h6"/>',
+      warn: '<path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18h.01"/>' };
+    var d = paths[name]; if (!d) return "";
+    return '<svg class="' + (cls || "ml-ico") + '" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
   // Premium icon set for this screen: the app's own SVG catalogue (home.js
   // ICONS) — self-contained, crisp offline/native (an icon font degrades to
   // ligature text there). Glyphs chosen to read instantly: list = paste a
@@ -1370,33 +1382,50 @@
     REVIEW_DIMENSIONS.forEach(function (d) { list.appendChild(el("div", { cls: "ml-review-chip", text: d })); });
     card.appendChild(list);
     card.appendChild(el("div", { cls: "ml-aside-note",
-      text: "Add patient context so kidney, QTc, potassium, pregnancy and age rules can fire. Kept in memory only, never saved." }));
+      text: "Add patient context so kidney, QTc, electrolyte, pregnancy, age and comorbidity rules can fire. Kept in memory only, never saved." }));
     var form = el("div", { cls: "ml-ctx-form" });
     function ctxField(label, key, type, placeholder) {
       var wrap = el("label", { cls: "ml-ctx-field" });
       wrap.appendChild(el("span", { cls: "ml-ctx-label", text: label }));
       var input;
-      if (type === "pregnancy" || type === "hepatic") {
+      if (type === "pregnancy" || type === "hepatic" || type === "yesno") {
         input = el("select", { cls: "ml-ctx-input", attrs: { "aria-label": label } });
-        var opts = type === "pregnancy" ? [["", "Not answered"], ["no", "No"], ["yes", "Yes"]]
-                                        : [["", "Not answered"], ["none", "None"], ["mild", "Mild / moderate"], ["severe", "Severe"]];
+        var opts = type === "hepatic" ? [["", "Not answered"], ["none", "None"], ["mild", "Mild / moderate"], ["severe", "Severe"]]
+                                        : [["", "Not answered"], ["no", "No"], ["yes", "Yes"]];
         opts.forEach(function (o) { var op = el("option", { text: o[1], attrs: { value: o[0] } }); input.appendChild(op); });
         input.value = _ctx[key] || "";
       } else {
-        input = el("input", { cls: "ml-ctx-input", attrs: { type: "number", inputmode: "decimal", placeholder: placeholder || "", "aria-label": label } });
+        var range = { age: [0, 120], egfr: [0, 200], potassium: [1, 10], magnesium: [0.1, 5], calcium: [0.5, 5], heartRate: [20, 250], qtcMs: [250, 800] }[key] || [0, 9999];
+        input = el("input", { cls: "ml-ctx-input", attrs: { type: "number", inputmode: "decimal", min: range[0], max: range[1], step: "any", placeholder: placeholder || "", "aria-label": label } });
         input.value = _ctx[key] != null ? _ctx[key] : "";
       }
-      input.addEventListener("change", function () {
-        if (input.value === "") delete _ctx[key]; else _ctx[key] = input.value;
-      });
+      function saveCtx() {
+        if (input.value === "") { delete _ctx[key]; return; }
+        if (input.type === "number") {
+          var n = Number(input.value);
+          if (!isFinite(n) || n < Number(input.min) || n > Number(input.max)) { delete _ctx[key]; return; }
+        }
+        _ctx[key] = input.value;
+      }
+      input.addEventListener("change", saveCtx);
+      input.addEventListener("input", saveCtx);
       wrap.appendChild(input); form.appendChild(wrap);
     }
     ctxField("Age (years)", "age", "number", "e.g. 68");
     ctxField("eGFR / CrCl", "egfr", "number", "e.g. 45");
     ctxField("Potassium (mmol/L)", "potassium", "number", "e.g. 4.6");
     ctxField("QTc (ms)", "qtcMs", "number", "e.g. 460");
+    ctxField("Magnesium (mmol/L)", "magnesium", "number", "e.g. 0.8");
+    ctxField("Calcium (mmol/L)", "calcium", "number", "e.g. 2.3");
+    ctxField("Heart rate (bpm)", "heartRate", "number", "e.g. 72");
     ctxField("Pregnant?", "pregnancy", "pregnancy");
+    ctxField("Breastfeeding?", "breastfeeding", "yesno");
     ctxField("Liver impairment", "hepatic", "hepatic");
+    ctxField("Heart failure?", "heart_failure", "yesno");
+    ctxField("Asthma / COPD?", "asthma_copd", "yesno");
+    ctxField("Alcohol use?", "alcohol_use", "yesno");
+    ctxField("Recently stopped smoking?", "smoking_cessation", "yesno");
+    ctxField("G6PD deficiency?", "g6pd_deficiency", "yesno");
     card.appendChild(form);
     container.appendChild(card);
   }
@@ -1741,9 +1770,9 @@
     summaryChip(chips, "duplicate", "Minor / monitor", minorCount);
     panel.appendChild(chips);
     var assessed = (cov.contextAssessed || {});
-    var assessedNames = [["age","age"],["egfr","kidney function"],["potassium","potassium"],["qtc","QTc"],["pregnancy","pregnancy"],["hepatic","liver"]]
+    var assessedNames = [["age","age"],["egfr","kidney function"],["potassium","potassium"],["magnesium","magnesium"],["calcium","calcium"],["heartRate","heart rate"],["qtc","QTc"],["pregnancy","pregnancy"],["hepatic","liver"],["heartFailure","heart failure"],["alcoholUse","alcohol"],["breastfeeding","breastfeeding"],["asthmaCopd","asthma/COPD"],["smokingCessation","smoking cessation"]]
       .filter(function (p) { return assessed[p[0]]; }).map(function (p) { return p[1]; });
-    var missingNames = [["age","age"],["egfr","kidney function"],["potassium","potassium"],["qtc","QTc"],["pregnancy","pregnancy"],["hepatic","liver"]]
+    var missingNames = [["age","age"],["egfr","kidney function"],["potassium","potassium"],["magnesium","magnesium"],["qtc","QTc"],["pregnancy","pregnancy"],["hepatic","liver"]]
       .filter(function (p) { return !assessed[p[0]]; }).map(function (p) { return p[1]; });
     panel.appendChild(el("div", { cls: "ml-aside-note",
       text: (window.SMD_DRUGS_SAFETY ? SMD_DRUGS_SAFETY.coverageText(SMD_DRUGS_SAFETY.coverage(window.INTERACTION_RULES)) + " " : "") +
@@ -2081,6 +2110,23 @@
 ".mlr-card,.mlr-card-critical,.mlr-card-major,.mlr-card-moderate,.mlr-card-monitor,.mlr-card-minor{background:var(--panel);box-shadow:none;border:1px solid var(--line);border-radius:11px;padding:16px;margin:12px 0 0}.mlr-card-pair{font-size:17px;letter-spacing:-.02em}.mlr-consequence{font-size:13px;font-weight:500}.mlr-detail{display:grid;grid-template-columns:60px minmax(0,1fr);gap:9px;border-top:1px solid var(--line);padding-top:11px;margin-top:12px}.mlr-detail-label{text-transform:none;letter-spacing:0;font-size:12px;color:var(--teal)}.mlr-detail-val{font-size:13px}",
 ".mlr-coverage-warn{border-radius:10px;margin:0 0 17px}.mlr-none{border-radius:10px}.mlr-explain-btn{background:none;border:0;border-radius:0;padding:8px 0;min-height:40px}.mlr-whatnow{box-shadow:none}.mlr-explain-out{box-shadow:none}",
 "@media(max-width:899px){.ml-work{gap:20px}.ml-aside{order:2}.ml-aside-card{padding:15px}.ml-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}",
+"/* 2027-01-02 100/100: 48px targets, search hero, iPad */",
+".ml-search-hero{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--line,#d7dee3);border-radius:14px;background:var(--panel,#fff);color:var(--slate,#2d4356);font:600 16px var(--sans);cursor:pointer;text-align:left;box-sizing:border-box}",
+".ml-search-hero-ic{display:inline-flex;flex:0 0 auto}.ml-search-hero-ic svg{width:20px;height:20px}",
+".ml-eyebrow{font:750 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--teal,#0e6e63);margin-bottom:6px}",
+".ml-list-badge{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63);font:700 11px var(--sans)}",
+".ml-progress{height:6px;border-radius:999px;background:var(--line,#d7dee3);overflow:hidden;margin:10px 0 6px}.ml-progress-fill{height:100%;background:var(--teal,#0e6e63);border-radius:999px;transition:width .25s ease}.ml-progress-label{font:600 12px var(--sans);color:var(--slate,#2d4356)}",
+".ml-check-btn{color:var(--ddi-on-accent,#fff)}",
+".ddi-back{width:48px;height:48px;min-width:48px;min-height:48px}",
+".ml-mini-btn,.mlr-filter-btn,.mlr-back-btn,.ml-ward-btn,.mlr-whatnow-btn,.mlr-explain-btn,.ml-undo-btn{min-height:48px}",
+".ml-action-grid-compact .ml-action-card{min-height:48px}",
+".ml-icon-btn,.ml-sheet-close,.ml-search-clear,.ml-index-add,.mlr-remove-drug{width:48px;height:48px;min-width:48px;min-height:48px}",
+".ml-chip{min-height:48px}",
+".ml-ctx-form{grid-template-columns:1fr 1fr}@media(max-width:380px){.ml-ctx-form{grid-template-columns:1fr}}",
+"@media(min-width:700px) and (max-width:899px){.ml-work{max-width:820px}.ml-ctx-form{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+"@media(min-width:900px){.ml-ctx-form{grid-template-columns:1fr 1fr}.mlr-card{padding:18px}}",
+"@media(min-width:1100px){.ml-work{max-width:1180px}}"
+,
 "@media(max-width:500px){.ddi-head{padding-left:14px;padding-right:14px}.ddi-advisory{padding-left:16px;padding-right:16px}.ml-work{padding:19px 16px 28px}.ml-empty-title,.mlr-summary-title{font-size:25px}.ml-list-count{font-size:22px}.ml-review-list{grid-template-columns:1fr}.ml-action-grid-compact .ml-action-card{flex:1 1 44%}.mlr-chip{min-width:70px;padding-right:6px}.mlr-chip-num{font-size:18px}}"
 ].join("");
     var st = document.createElement("style");

@@ -1,835 +1,3609 @@
 {
-  "_comment": "Clinician sign-off manifest. validate.py FAILS the build if any emitted rule with severity 'contraindicated' or 'major' is neither listed in 'signed' (status 'signed') nor covered by grandfather_legacy. A 'signed' entry with a placeholder reviewer or status!='signed' produces a WARNING (build proceeds, flagged) — used for rules still awaiting review. This mirrors the KB clinician sign-off workflow; content remains advisory and requires local verification.",
-  "grandfather_legacy": true,
-  "grandfather_note": "The 38 rules migrated from interaction-rules.js v0.1.0-starter were the app's existing shipped starter set; they retain their original reviewDate and are grandfathered here. New rules require explicit sign-off below.",
-  "signed": [
-    {
-      "id": "mech-nitrate-pde5i",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-sympathomimetic-maoi",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-lithium-nsaid",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-lithium-raas-diuretic",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-pde5i-dhp-ccb",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-simvastatin",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-lovastatin",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-atorvastatin",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-pde5i",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-calcineurin",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-dhp-ccb",
-      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
-      "date": "2026-07-10",
-      "status": "signed"
-    },
-    {
-      "id": "mech-cyp3a4strong-nondhp-ccb",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-lithium-thiazide",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-lithium-loop",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-potassium-sparing-supplement",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-xanthineoxidase-azathioprine",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-digoxin-pgp",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-doac-pgp",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-amiodarone-statin",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-carbamazepine-cyp3a4",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-phenytoin-cyp2c9",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-phenytoin-azole",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-theophylline-cyp1a2",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-corticosteroid-nsaid",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-loop-aminoglycoside",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-anticoagulant-antiplatelet",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-warfarin-cyp2c9",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-warfarin-fluoroquinolone",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-colchicine-cyp3a4strong",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-colchicine-pgp",
-      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
-      "date": "2026-08-05",
-      "status": "pending"
-    },
-    {
-      "id": "pair-sacubitril-acei",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-riociguat-pde5i",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-riociguat-nitrate",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-pethidine-maoi",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-methyleneblue-serotonergic",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-mercaptopurine-xoi",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ergotamine-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ergotamine-triptan",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-dihydroergotamine-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-dihydroergotamine-triptan",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ivabradine-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ivabradine-nondhp-ccb",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-meropenem-valproate",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-imipenem-valproate",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ertapenem-valproate",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-apixaban-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-rivaroxaban-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-dabigatran-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-midazolam-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-fentanyl-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ethinylestradiol-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-bedaquiline-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ticagrelor-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-voriconazole-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-clozapine-carbamazepine",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-disulfiram-metronidazole",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-bupropion-maoi",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-nevirapine-rifampicin",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "pair-eplerenone-cyp3a4strong",
-      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
-      "date": "2026-12-25",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-doac",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-warfarin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-contraceptive",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-calcineurin-mtor",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-mtor",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-azole",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-antiretroviral",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-ticagrelor-ivabradine",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inducer-methadone",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-pgp-inducer-dabigatran-digoxin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4strong-benzo",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4strong-ticagrelor",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4moderate-ticagrelor",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4strong-ivabradine-ranolazine-lurasidone",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4-ergot",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4moderate-calcineurin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4-mtor",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp3a4-venetoclax-ibrutinib",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-inhaled-steroid-ritonavir",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-simvastatin-nondhp",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-rosuvastatin-ciclosporin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-pitavastatin-erythromycin-ciclosporin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-statin-gemfibrozil",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-fluoroquinolone-cation",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-bisphosphonate-cation",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-azole-acid-suppression",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-atazanavir-rilpivirine-ppi",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp2d6-tamoxifen",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp2d6-codeine-tramadol",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp2d6-metoprolol-atomoxetine-tca",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-valproate-carbapenem",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-valproate-phenytoin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-phenytoin-isoniazid",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-valproate-lamotrigine",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-estrogen-lamotrigine",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-phenytoin-warfarin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-levodopa-antipsychotic",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "combo-serotonin-high",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "combo-qt-known-known",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-domperidone-azole-macrolide",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ondansetron-apomorphine",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-anticoagulant-nsaid",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-trimethoprim-raas",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-trimethoprim-potassium-sparing",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ace-sacubitril",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-ace-arb-aliskiren",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-vancomycin-aminoglycoside",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-amphotericin-nephrotoxic",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-nsaid-aminoglycoside",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-gabapentinoid-opioid",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-zdrug-opioid-benzo",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-tizanidine-cyp1a2",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-clozapine-cyp1a2",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-digoxin-macrolide",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-clonidine-betablocker",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-riociguat-pde5-nitrate",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-metronidazole-warfarin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-cotrimoxazole-warfarin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-capecitabine-warfarin",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-methotrexate-ppi",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "pair-xanthine-thiopurine",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "dup-zdrug",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-raas-pregnancy",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-valproate-pregnancy",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-methotrexate-isotretinoin-pregnancy",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-warfarin-pregnancy",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-nsaid-pregnancy",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-tetracycline-fq-pregnancy",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-metformin-renal",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-gabapentinoid-renal",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-digoxin-renal-electrolyte",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-lithium-renal",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-qt-electrolyte",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-elderly-sedative",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-elderly-nsaid-su",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-paediatric-aspirin-codeine",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-hepatic-paracetamol-mtx",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "ctx-hyperkalaemia-raas-trimethoprim",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
-    },
-    {
-      "id": "mech-cyp2d6-tricyclic",
-      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
-      "date": "2027-01-02",
-      "status": "pending"
+ "_comment": "Clinician sign-off manifest. validate.py FAILS the build if any emitted rule with severity 'contraindicated' or 'major' is neither listed in 'signed' (status 'signed') nor covered by grandfather_legacy. A 'signed' entry with a placeholder reviewer or status!='signed' produces a WARNING (build proceeds, flagged) \u2014 used for rules still awaiting review. This mirrors the KB clinician sign-off workflow; content remains advisory and requires local verification.",
+ "grandfather_legacy": true,
+ "grandfather_note": "The 38 rules migrated from interaction-rules.js v0.1.0-starter were the app's existing shipped starter set; they retain their original reviewDate and are grandfathered here. New rules require explicit sign-off below.",
+ "signed": [
+  {
+   "id": "mech-nitrate-pde5i",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-sympathomimetic-maoi",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-lithium-nsaid",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-lithium-raas-diuretic",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-pde5i-dhp-ccb",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-cyp3a4strong-simvastatin",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-cyp3a4strong-lovastatin",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-cyp3a4strong-atorvastatin",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-cyp3a4strong-pde5i",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-cyp3a4strong-calcineurin",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  },
+  {
+   "id": "mech-cyp3a4strong-dhp-ccb",
+   "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+   "date": "2026-07-10",
+   "status": "signed"
+  }
+ ],
+ "pending": [
+  {
+   "ruleId": "cyp1a2strong-pirfenidone",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp1a2_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "pirfenidone"
     }
-  ]
+   ],
+   "mechanism": "Fluvoxamine (strong CYP1A2 inhibitor) markedly increases pirfenidone exposure; ciprofloxacin also raises levels.",
+   "action": "Do not combine with fluvoxamine. Reduce pirfenidone dose with ciprofloxacin per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp1a2strong-agomelatine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp1a2_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "agomelatine"
+    }
+   ],
+   "mechanism": "Strong CYP1A2 inhibitors (fluvoxamine, ciprofloxacin) markedly increase agomelatine exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-smoking-cessation",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp1a2_substrate"
+    },
+    {
+     "kind": "context",
+     "value": "smoking_cessation"
+    }
+   ],
+   "mechanism": "Tobacco smoke induces CYP1A2; stopping smoking removes induction and raises clozapine, theophylline and olanzapine levels.",
+   "action": "Review dose when smoking stops or reduces; check clozapine/theophylline level in 1-2 weeks.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2b6inh-bupropion",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2b6_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "bupropion"
+    }
+   ],
+   "mechanism": "Ticlopidine/clopidogrel inhibit CYP2B6, raising bupropion and lowering hydroxybupropion.",
+   "action": "Cap bupropion at 150 mg daily with ticlopidine/clopidogrel per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c8strong-repaglinide-gemfibrozil",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "gemfibrozil"
+    },
+    {
+     "kind": "generic",
+     "value": "repaglinide"
+    }
+   ],
+   "mechanism": "Gemfibrozil inhibits CYP2C8 and OATP, increasing repaglinide AUC about 8-fold.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c8-clopidogrel-repaglinide",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "clopidogrel"
+    },
+    {
+     "kind": "generic",
+     "value": "repaglinide"
+    }
+   ],
+   "mechanism": "Clopidogrel glucuronide inhibits CYP2C8, increasing repaglinide exposure 4-5 fold.",
+   "action": "Avoid; if unavoidable start repaglinide 0.5 mg, maximum 4 mg daily, with glucose monitoring.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c8inh-selexipag",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c8_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "selexipag"
+    }
+   ],
+   "mechanism": "Strong CYP2C8 inhibitors (gemfibrozil) markedly increase selexipag active metabolite exposure.",
+   "action": "Do not combine with gemfibrozil.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c8inh-pioglitazone-enzalutamide",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c8_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "pioglitazone"
+    }
+   ],
+   "mechanism": "Gemfibrozil increases pioglitazone exposure; label caps pioglitazone at 15 mg daily.",
+   "action": "Cap pioglitazone at 15 mg daily with gemfibrozil; monitor glucose and oedema.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c9inh-sulfonylurea",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c9_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "sulfonylurea"
+    }
+   ],
+   "mechanism": "CYP2C9 inhibitors (fluconazole, co-trimoxazole, metronidazole, miconazole) reduce sulfonylurea clearance.",
+   "action": "Reduce sulfonylurea dose and monitor glucose for 3-5 days after starting/stopping the inhibitor.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c9ind-substrate",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c9_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "cyp2c9_substrate"
+    }
+   ],
+   "mechanism": "CYP2C9 inducers lower warfarin, sulfonylurea and phenytoin exposure.",
+   "action": "Monitor INR/glucose/phenytoin on starting and for 2-4 weeks after stopping.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c19strong-mavacamten",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c19_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "mavacamten"
+    }
+   ],
+   "mechanism": "Strong CYP2C19 inhibitors markedly increase mavacamten exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c19ind-mavacamten",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c19_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "mavacamten"
+    }
+   ],
+   "mechanism": "CYP2C19/3A4 inducers lower mavacamten exposure.",
+   "action": "Do not combine with rifampin, carbamazepine, phenytoin or St John's wort.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c19ind-voriconazole",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c19_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "voriconazole"
+    }
+   ],
+   "mechanism": "Rifampin, carbamazepine, phenytoin, St John's wort and high-dose efavirenz markedly lower voriconazole levels.",
+   "action": "Avoid the combination; choose an alternative antifungal.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2c19inh-citalopram",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2c19_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "citalopram"
+    }
+   ],
+   "mechanism": "CYP2C19 inhibitors (omeprazole, fluvoxamine) raise citalopram exposure.",
+   "action": "Cap citalopram at 20 mg daily with CYP2C19 inhibitors; correct potassium/magnesium.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2d6-eliglustat",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "eliglustat"
+    }
+   ],
+   "mechanism": "CYP2D6 inhibitors raise eliglustat exposure; combined CYP2D6 plus CYP3A4 inhibition is contraindicated in defined metaboliser groups.",
+   "action": "Genotype-guided dosing; avoid prohibited inhibitor combinations per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2d6-pimozide-thioridazine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "pimozide"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors raise pimozide (and thioridazine) exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2d6inh-tetrabenazine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "tetrabenazine"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors raise tetrabenazine active metabolites; valbenazine exposure also rises.",
+   "action": "Cap tetrabenazine at 50 mg daily with strong CYP2D6 inhibitors; reduce valbenazine per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp2d6inh-antiarrhythmic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "flecainide"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors raise flecainide, propafenone and mexiletine exposure.",
+   "action": "Reduce dose and monitor ECG/levels.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-lurasidone",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "lurasidone"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase lurasidone exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-antipsychotic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "atypical_antipsychotic"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise quetiapine, cariprazine, aripiprazole and brexpiprazole exposure.",
+   "action": "Quetiapine to one-sixth dose; halve aripiprazole/brexpiprazole per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4ind-antipsychotic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "atypical_antipsychotic"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inducers lower lurasidone (contraindicated), quetiapine, aripiprazole, brexpiprazole and cariprazine exposure.",
+   "action": "Avoid or apply label dose increases with specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-opioid-buspirone",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "fentanyl"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise fentanyl, oxycodone, hydrocodone, methadone, buprenorphine and buspirone exposure.",
+   "action": "Reduce dose, monitor sedation; ensure naloxone awareness.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-eletriptan",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "eletriptan"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase eletriptan exposure; label prohibits use within 72 hours.",
+   "action": "Do not use eletriptan within 72 hours of a strong CYP3A4 inhibitor.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-ranolazine-dronedarone",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "ranolazine"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise ranolazine (and dronedarone) exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-finerenone",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "finerenone"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase finerenone exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-naloxegol-tolvaptan",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "naloxegol"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise naloxegol, tolvaptan and lomitapide exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "dual-doac-inhibitor",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "pgp_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "doac"
+    }
+   ],
+   "mechanism": "Combined P-gp and CYP3A4 inhibition (ketoconazole, itraconazole, ritonavir, clarithromycin) raises apixaban/rivaroxaban/edoxaban exposure.",
+   "action": "Apixaban dose-reduce or avoid; avoid rivaroxaban with strong dual inhibitors; edoxaban dose-reduce with P-gp inhibitors per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4inh-btki",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "btki"
+    }
+   ],
+   "mechanism": "CYP3A4 inhibitors raise ibrutinib, acalabrutinib and zanubrutinib exposure.",
+   "action": "Apply label dose reductions; avoid strong inhibitors where specified.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4ind-btki-oncology",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "btki"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inducers lower BTK inhibitor and many oral oncology drug exposures.",
+   "action": "Avoid strong inducers.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cyp3a4strong-cisapride-terfenadine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "cisapride"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise cisapride, terfenadine and astemizole exposure.",
+   "action": "Do not combine. These drugs are withdrawn in many countries.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "pgpinh-edoxaban-dabigatran",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "pgp_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "edoxaban"
+    }
+   ],
+   "mechanism": "Strong P-gp inhibitors raise edoxaban and dabigatran exposure.",
+   "action": "Edoxaban dose-reduce with verapamil/quinidine/dronedarone-type inhibitors; dabigatran avoid/reduce per renal function.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "pgpind-digoxin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "pgp_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "digoxin"
+    }
+   ],
+   "mechanism": "P-gp inducers (rifampin, St John's wort, carbamazepine) lower digoxin exposure.",
+   "action": "Avoid; monitor digoxin level and heart rate.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "pgpind-hcv",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "pgp_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "sofosbuvir"
+    }
+   ],
+   "mechanism": "P-gp/CYP inducers markedly lower sofosbuvir, velpatasvir, ledipasvir, glecaprevir/pibrentasvir and voxilaprevir exposure.",
+   "action": "Do not combine with rifampin, carbamazepine, phenytoin or St John's wort.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "oatpinh-statin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "oatp1b_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "statin"
+    }
+   ],
+   "mechanism": "OATP1B1 inhibitors (ciclosporin, gemfibrozil, rifampin single dose, HCV protease inhibitors) raise rosuvastatin, pravastatin, pitavastatin and atorvastatin plasma levels.",
+   "action": "Apply statin dose caps: rosuvastatin max 10 mg with ciclosporin; pitavastatin contraindicated with ciclosporin.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "oatpinh-bosentan",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "oatp1b_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "bosentan"
+    }
+   ],
+   "mechanism": "Ciclosporin and other OATP inhibitors raise bosentan exposure; ciclosporin plus bosentan is contraindicated.",
+   "action": "Do not combine ciclosporin with bosentan.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "oct2-dofetilide",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "oct2_mate_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "dofetilide"
+    }
+   ],
+   "mechanism": "Renal cation transport inhibitors (cimetidine, trimethoprim, ketoconazole, verapamil, hydrochlorothiazide, dolutegravir) raise dofetilide levels.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ugt1a1inh-irinotecan",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "ugt1a1_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "irinotecan"
+    }
+   ],
+   "mechanism": "UGT1A1 inhibitors (atazanavir, regorafenib) reduce SN-38 glucuronidation.",
+   "action": "Avoid or dose-reduce with oncology advice; consider UGT1A1*28.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ugtind-raltegravir-dolutegravir",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "ugt_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "raltegravir"
+    }
+   ],
+   "mechanism": "UGT inducers (rifampin) lower raltegravir and dolutegravir exposure.",
+   "action": "Raltegravir 800 mg twice daily and dolutegravir twice daily with rifampin per label, specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ugtind-mycophenolate",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "ugt_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "mycophenolate mofetil"
+    }
+   ],
+   "mechanism": "Rifampin induces mycophenolate glucuronidation and enterohepatic changes, lowering exposure.",
+   "action": "Avoid rifampin with mycophenolate where possible; specialist monitoring.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-qt-electrolyte-bradycardia",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "qt_known"
+    },
+    {
+     "kind": "context",
+     "value": "hypomagnesaemia"
+    }
+   ],
+   "mechanism": "Hypomagnesaemia, hypocalcaemia, bradycardia, heart failure and congenital long QT markedly increase torsades risk with known QT drugs.",
+   "action": "Correct magnesium/potassium/calcium, obtain ECG, choose a non-QT alternative where possible.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "bleeding-thrombolytic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "thrombolytic"
+    },
+    {
+     "kind": "class",
+     "value": "anticoagulant"
+    }
+   ],
+   "mechanism": "Thrombolytics plus anticoagulants, antiplatelets or NSAIDs impair clotting and platelet function.",
+   "action": "Specialist protocol only; document indication and stop dates.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "bleeding-gp2b3a",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "gp2b3a_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "anticoagulant"
+    }
+   ],
+   "mechanism": "GP IIb/IIIa inhibitors plus anticoagulants/antiplatelets markedly increase bleeding.",
+   "action": "Cardiology protocol only.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "bleeding-btki",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "btki"
+    },
+    {
+     "kind": "class",
+     "value": "anticoagulant"
+    }
+   ],
+   "mechanism": "BTK inhibitors impair platelet function; combined with anticoagulants, antiplatelets, NSAIDs or SSRIs bleeding risk rises.",
+   "action": "Hold peri-procedure per label; add PPI if GI risk; review need for each antithrombotic.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "warfarin-paracetamol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    },
+    {
+     "kind": "generic",
+     "value": "paracetamol"
+    }
+   ],
+   "mechanism": "Sustained paracetamol 2 g/day or more increases INR.",
+   "action": "Check INR within 3-5 days of regular paracetamol starting/stopping; keep dose consistent.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "warfarin-tramadol-tamoxifen-danazol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    },
+    {
+     "kind": "generic",
+     "value": "tramadol"
+    }
+   ],
+   "mechanism": "Tramadol, tamoxifen, danazol, fluvoxamine and amiodarone increase warfarin effect.",
+   "action": "Check INR 3-5 days after starting/stopping and adjust dose.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "serotonin-cyclobenzaprine-maoi",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "cyclobenzaprine"
+    },
+    {
+     "kind": "class",
+     "value": "mao_inhibitor"
+    }
+   ],
+   "mechanism": "Cyclobenzaprine is tricyclic-like and serotonergic; combined with MAO inhibitors it can precipitate serotonin syndrome/hyperpyretic crisis.",
+   "action": "Do not combine with MAO inhibitors; observe washout.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cns-opioid-alcohol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "opioid"
+    },
+    {
+     "kind": "generic",
+     "value": "alcohol"
+    }
+   ],
+   "mechanism": "Alcohol additively depresses respiration with opioids.",
+   "action": "Avoid alcohol; counsel and consider naloxone in high risk.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cns-benzo-alcohol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "benzodiazepine"
+    },
+    {
+     "kind": "generic",
+     "value": "alcohol"
+    }
+   ],
+   "mechanism": "Alcohol additively depresses respiration with benzodiazepines and Z-drugs.",
+   "action": "Avoid alcohol; taper sedative where possible.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "nephro-aminoglycoside-combo",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    },
+    {
+     "kind": "class",
+     "value": "nephrotoxic"
+    }
+   ],
+   "mechanism": "Aminoglycosides plus vancomycin, amphotericin, cisplatin, calcineurin inhibitors or contrast compound tubular injury.",
+   "action": "Once-daily dosing where appropriate, levels, hydration, shortest course.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "nephro-cisplatin-combo",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "cisplatin"
+    },
+    {
+     "kind": "class",
+     "value": "nephrotoxic"
+    }
+   ],
+   "mechanism": "Cisplatin plus aminoglycosides, amphotericin, vancomycin, NSAIDs, loop diuretics or contrast compounds nephrotoxicity and electrolyte wasting.",
+   "action": "Hydration and electrolyte protocol; avoid other nephrotoxics.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "nephro-calcineurin-nsaid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "calcineurin_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "nsaid"
+    }
+   ],
+   "mechanism": "Calcineurin inhibitor afferent vasoconstriction plus NSAID prostaglandin blockade reduces GFR.",
+   "action": "Avoid NSAIDs; monitor creatinine, potassium and trough.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "methotrexate-penicillin-probenecid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "methotrexate"
+    },
+    {
+     "kind": "class",
+     "value": "penicillin"
+    }
+   ],
+   "mechanism": "Penicillins and probenecid reduce methotrexate renal secretion.",
+   "action": "Avoid around high-dose methotrexate; monitor counts/creatinine, leucovorin readiness.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "oto-aminoglycoside-loop",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    },
+    {
+     "kind": "class",
+     "value": "loop_diuretic"
+    }
+   ],
+   "mechanism": "Aminoglycosides plus loop diuretics (ethacrynic acid highest), cisplatin or vancomycin cause cochlear/vestibular toxicity.",
+   "action": "Avoid IV loop bolus with aminoglycosides; monitor levels and hearing.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "hyperk-finerenone-heparin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "finerenone"
+    },
+    {
+     "kind": "class",
+     "value": "raas"
+    }
+   ],
+   "mechanism": "Finerenone, heparin, calcineurin inhibitors, drospirenone and succinylcholine raise potassium, additive with RAAS blockers, potassium-sparing diuretics and trimethoprim.",
+   "action": "Check potassium/eGFR within a week of starting or dose change.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "hypok-qt-digoxin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "hypokalaemia_risk"
+    },
+    {
+     "kind": "class",
+     "value": "qt_known"
+    }
+   ],
+   "mechanism": "Diuretics, steroids, beta2 agonists, insulin and amphotericin lower potassium/magnesium, sensitising heart to QT drugs and digoxin.",
+   "action": "Keep potassium above 4 mmol/L and magnesium replete.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "hypoglycaemia-sulfonylurea-potentiators",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "sulfonylurea"
+    },
+    {
+     "kind": "generic",
+     "value": "alcohol"
+    }
+   ],
+   "mechanism": "Alcohol, quinine, disopyramide, tramadol, SSRIs/SNRIs, ACE inhibitors, fibrates, salicylates and sulfonamides potentiate sulfonylurea hypoglycaemia.",
+   "action": "Counsel, glucose monitoring, dose review; avoid alcohol on empty stomach.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "chelation-eltrombopag-cation",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "eltrombopag"
+    },
+    {
+     "kind": "class",
+     "value": "cation"
+    }
+   ],
+   "mechanism": "Polyvalent cations chelate eltrombopag and baloxavir.",
+   "action": "Eltrombopag at least 2 hours before or 4 hours after cations; avoid cations with baloxavir.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "absorption-mycophenolate-binder",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "mycophenolate mofetil"
+    },
+    {
+     "kind": "class",
+     "value": "cation_binder"
+    }
+   ],
+   "mechanism": "Antacids, sevelamer, PPIs and bile-acid sequestrants reduce mycophenolate absorption/enterohepatic recycling.",
+   "action": "Separate antacid/sevelamer; avoid sequestrants; specialist monitoring.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "acid-suppression-weak-base",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "acid_suppressant"
+    },
+    {
+     "kind": "generic",
+     "value": "dasatinib"
+    }
+   ],
+   "mechanism": "Raised gastric pH from PPIs, H2 blockers and antacids reduces absorption of dasatinib, nilotinib, erlotinib, gefitinib, pazopanib, atazanavir, rilpivirine, ledipasvir and velpatasvir.",
+   "action": "Avoid PPIs with pH-dependent drugs; use label antacid/H2 timing if unavoidable.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "bradycardia-combo",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "bradycardic"
+    },
+    {
+     "kind": "class",
+     "value": "bradycardic"
+    }
+   ],
+   "mechanism": "Two bradycardic drugs (beta blocker, verapamil/diltiazem, digoxin, ivabradine, amiodarone, clonidine, donepezil/rivastigmine/galantamine) additively slow SA/AV node.",
+   "action": "Heart rate/ECG/BP; avoid ivabradine with verapamil/diltiazem.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "dopamine-agonist-antagonist",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "dopamine_agonist"
+    },
+    {
+     "kind": "class",
+     "value": "dopamine_antagonist"
+    }
+   ],
+   "mechanism": "Dopamine antagonists (antipsychotics, metoclopramide, prochlorperazine, promethazine) oppose levodopa and dopamine agonists.",
+   "action": "Avoid dopamine antagonists in Parkinson disease; specialist alternatives only.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "myelosuppression-clozapine-carbamazepine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "clozapine"
+    },
+    {
+     "kind": "generic",
+     "value": "carbamazepine"
+    }
+   ],
+   "mechanism": "Carbamazepine adds agranulocytosis risk and lowers clozapine levels.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "myelosuppression-antiviral-chemo",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "zidovudine"
+    },
+    {
+     "kind": "class",
+     "value": "myelosuppressive"
+    }
+   ],
+   "mechanism": "Zidovudine, ganciclovir/valganciclovir and linezolid add marrow suppression to chemotherapy and other myelosuppressants.",
+   "action": "Blood counts, dose reduction or growth factor with specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "vincristine-azole",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "vincristine"
+    },
+    {
+     "kind": "class",
+     "value": "azole_antifungal"
+    }
+   ],
+   "mechanism": "Azole antifungals inhibit vincristine CYP3A4/P-gp clearance.",
+   "action": "Avoid itraconazole/posaconazole/voriconazole around vincristine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "anthracycline-trastuzumab",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "anthracycline"
+    },
+    {
+     "kind": "generic",
+     "value": "trastuzumab"
+    }
+   ],
+   "mechanism": "Anthracyclines plus trastuzumab additively cause cardiomyopathy.",
+   "action": "Sequence and cumulative dose limits; echo monitoring.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "retinoid-tetracycline-vitamina",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "retinoid_teratogen"
+    },
+    {
+     "kind": "class",
+     "value": "tetracycline"
+    }
+   ],
+   "mechanism": "Isotretinoin/acitretin plus tetracyclines or vitamin A increases intracranial pressure; plus methotrexate increases hepatotoxicity.",
+   "action": "Avoid the combination.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "lactic-acidosis-metformin-contrast",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "metformin"
+    },
+    {
+     "kind": "class",
+     "value": "iodinated_contrast"
+    }
+   ],
+   "mechanism": "Iodinated contrast, acute illness, hypoxia, heart failure and alcohol increase metformin-associated lactic acidosis risk when AKI occurs.",
+   "action": "Hold metformin for contrast/AKI risk per eGFR bands; restart when renal function stable.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "hyponatraemia-desmopressin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "desmopressin"
+    },
+    {
+     "kind": "class",
+     "value": "siadh_hyponatraemia"
+    }
+   ],
+   "mechanism": "Desmopressin plus SSRIs, thiazides, NSAIDs, RAAS blockers or loperamide markedly increases hyponatraemia risk.",
+   "action": "Fluid restriction counselling; check sodium early.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "live-vaccine-immunosuppressant",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "live_vaccine"
+    },
+    {
+     "kind": "class",
+     "value": "immunosuppressant"
+    }
+   ],
+   "mechanism": "Live vaccines (BCG, MMR, varicella, yellow fever, rotavirus, oral polio) can cause disseminated infection during immunosuppression.",
+   "action": "Do not give live vaccines during significant immunosuppression; follow vaccine timing guidance.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "succinylcholine-cholinesterase",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "succinylcholine"
+    },
+    {
+     "kind": "class",
+     "value": "cholinesterase_inhibitor"
+    }
+   ],
+   "mechanism": "Cholinesterase inhibitors prolong succinylcholine blockade; succinylcholine also raises potassium.",
+   "action": "Anaesthetist review; monitor neuromuscular blockade and potassium.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "neuromuscular-aminoglycoside-magnesium",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "neuromuscular_blocker"
+    },
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    }
+   ],
+   "mechanism": "Aminoglycosides, magnesium, calcium-channel blockers and volatile anaesthetics potentiate neuromuscular blockade.",
+   "action": "Neuromuscular monitoring; reversal readiness.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "doac-strong-inhibitor-bleeding",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "doac"
+    }
+   ],
+   "mechanism": "Strong CYP3A4/P-gp inhibitors raise DOAC exposure.",
+   "action": "Apply DOAC-specific dose reduction or avoidance per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "statin-fusidic-acid",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "statin"
+    },
+    {
+     "kind": "generic",
+     "value": "fusidic acid"
+    }
+   ],
+   "mechanism": "Fusidic acid markedly increases statin exposure.",
+   "action": "Stop statin during fusidic acid and for 7 days after.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "tacrolimus-nephrotoxic-hyperk",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "tacrolimus"
+    },
+    {
+     "kind": "class",
+     "value": "nephrotoxic"
+    }
+   ],
+   "mechanism": "Tacrolimus plus nephrotoxics compounds AKI; plus RAAS/potassium-sparing drugs compounds hyperkalaemia.",
+   "action": "Monitor creatinine, potassium and trough.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ciclosporin-statin-nifedipine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "ciclosporin"
+    },
+    {
+     "kind": "class",
+     "value": "statin"
+    }
+   ],
+   "mechanism": "Ciclosporin raises statin exposure via OATP/CYP3A4; with nifedipine it worsens gingival hyperplasia.",
+   "action": "Statin dose caps; dental review.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "sofosbuvir-amiodarone",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "sofosbuvir"
+    },
+    {
+     "kind": "generic",
+     "value": "amiodarone"
+    }
+   ],
+   "mechanism": "Sofosbuvir-containing regimens plus amiodarone cause symptomatic bradycardia.",
+   "action": "Avoid; cardiology monitoring if unavoidable.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "velpatasvir-ppi",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "velpatasvir"
+    },
+    {
+     "kind": "class",
+     "value": "ppi"
+    }
+   ],
+   "mechanism": "PPIs reduce velpatasvir and ledipasvir absorption.",
+   "action": "Avoid PPIs or follow label dose/timing limits.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "glecaprevir-statin-ee",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "glecaprevir"
+    },
+    {
+     "kind": "class",
+     "value": "statin"
+    }
+   ],
+   "mechanism": "Glecaprevir/pibrentasvir raises statin exposure and ethinyl estradiol ALT risk.",
+   "action": "Statin dose caps; avoid ethinyl estradiol contraceptives.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "bedaquiline-qt-cyp3a4",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "bedaquiline"
+    },
+    {
+     "kind": "class",
+     "value": "qt_known"
+    }
+   ],
+   "mechanism": "Bedaquiline prolongs QT and is a CYP3A4 substrate; inhibitors raise levels, inducers lower efficacy.",
+   "action": "ECG/electrolytes; avoid strong CYP3A4 inducers, limit inhibitors per label.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "mefloquine-qt-antipsychotic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "mefloquine"
+    },
+    {
+     "kind": "class",
+     "value": "qt_known"
+    }
+   ],
+   "mechanism": "Mefloquine prolongs QT and lowers seizure threshold; haloperidol and other QT drugs add risk.",
+   "action": "Avoid QT combinations; screen psychiatric history.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "quinine-warfarin-digoxin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "quinine"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Quinine increases warfarin effect and digoxin levels, and causes hypoglycaemia.",
+   "action": "Monitor INR, digoxin level and glucose.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "fluoropyrimidine-brivudine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "fluoropyrimidine"
+    },
+    {
+     "kind": "generic",
+     "value": "brivudine"
+    }
+   ],
+   "mechanism": "Brivudine/sorivudine irreversibly inhibit DPD, causing fatal fluoropyrimidine toxicity.",
+   "action": "Do not combine; observe 4-week washout.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "irinotecan-cyp3a4",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "irinotecan"
+    },
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise irinotecan/SN-38 exposure; St John's wort lowers it.",
+   "action": "Avoid strong inhibitors/inducers around irinotecan.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "tamoxifen-ssri-cyp2d6",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "tamoxifen"
+    },
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors block tamoxifen activation to endoxifen.",
+   "action": "Choose a weak CYP2D6 antidepressant with oncology advice.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "imatinib-warfarin-paracetamol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "imatinib"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Imatinib inhibits CYP2C9/3A4 and increases warfarin effect; paracetamol hepatotoxicity risk also rises.",
+   "action": "Use LMWH/DOAC pathway per oncology advice; limit paracetamol.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "cisplatin-aminoglycoside-loop",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "cisplatin"
+    },
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    }
+   ],
+   "mechanism": "Cisplatin plus aminoglycosides/loop diuretics compounds nephrotoxicity and ototoxicity.",
+   "action": "Hydration protocol; avoid other nephro/ototoxics.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-breastfeeding-codeine-tramadol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "codeine"
+    },
+    {
+     "kind": "context",
+     "value": "breastfeeding"
+    }
+   ],
+   "mechanism": "Codeine/tramadol in breastfeeding can cause infant opioid toxicity, especially in CYP2D6 ultra-rapid metabolisers.",
+   "action": "Avoid codeine/tramadol in breastfeeding.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-heart-failure-nsaid-thiazolidinedione",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "nsaid"
+    },
+    {
+     "kind": "context",
+     "value": "heart_failure"
+    }
+   ],
+   "mechanism": "NSAIDs, thiazolidinediones, verapamil/diltiazem and saxagliptin worsen heart failure.",
+   "action": "Avoid NSAIDs in heart failure; specialist review for other agents.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-asthma-beta-blocker-nsaid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "nonselective_beta_blocker"
+    },
+    {
+     "kind": "context",
+     "value": "asthma_copd"
+    }
+   ],
+   "mechanism": "Non-selective beta blockers and NSAIDs (aspirin-exacerbated respiratory disease) can provoke bronchospasm.",
+   "action": "Prefer cardioselective beta blocker; avoid NSAIDs if AERD.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-alcohol-sedative-hepatotoxic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cns_depressant"
+    },
+    {
+     "kind": "context",
+     "value": "alcohol_use"
+    }
+   ],
+   "mechanism": "Alcohol adds sedation/respiratory depression to opioids, benzodiazepines, Z-drugs and gabapentinoids, and liver injury to paracetamol/methotrexate/isoniazid.",
+   "action": "Counsel abstinence; taper sedatives; cap paracetamol.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-renal-contrast-metformin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "iodinated_contrast"
+    },
+    {
+     "kind": "context",
+     "value": "severe_renal_impairment"
+    }
+   ],
+   "mechanism": "Iodinated contrast in severe renal impairment risks contrast-associated AKI, especially with metformin, RAAS blockers, diuretics and NSAIDs.",
+   "action": "Hydration, hold nephrotoxics/metformin per protocol, recheck creatinine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-hepatic-sedative-statin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "benzodiazepine"
+    },
+    {
+     "kind": "context",
+     "value": "severe_hepatic_impairment"
+    }
+   ],
+   "mechanism": "Benzodiazepines, opioids, statins, valproate, methotrexate and isoniazid accumulate or injure liver in severe hepatic impairment.",
+   "action": "Avoid or specialist-dose; lorazepam/oxazepam preferred if benzodiazepine essential.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-elderly-opioid-antipsychotic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "opioid"
+    },
+    {
+     "kind": "context",
+     "value": "elderly"
+    }
+   ],
+   "mechanism": "Opioids, antipsychotics, tricyclics and sedating antihistamines in older adults increase falls, delirium and constipation.",
+   "action": "Lowest dose, bowel regimen, falls review.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-paediatric-codeine-tramadol",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "codeine"
+    },
+    {
+     "kind": "context",
+     "value": "paediatric"
+    }
+   ],
+   "mechanism": "Codeine and tramadol are contraindicated under 12 years and after tonsillectomy/adenoidectomy in adolescents.",
+   "action": "Do not use; choose alternative analgesia.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "ctx-g6pd-rasburicase-primaquine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "rasburicase"
+    },
+    {
+     "kind": "context",
+     "value": "g6pd_deficiency"
+    }
+   ],
+   "mechanism": "Rasburicase, primaquine, tafenoquine, methylene blue and dapsone cause haemolysis/methaemoglobinaemia in G6PD deficiency.",
+   "action": "Test G6PD before use where label requires; avoid in deficiency.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "dup-immunosuppressant",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "immunosuppressant"
+    }
+   ],
+   "mechanism": "Multiple immunosuppressants/biologics add infection and malignancy risk; combinations must be protocol-directed.",
+   "action": "Confirm transplant/rheumatology protocol; vaccinate, screen TB/hepatitis.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "dup-anticoagulant-antiplatelet-noise",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "anticoagulant"
+    }
+   ],
+   "mechanism": "Two anticoagulants (including LMWH plus DOAC/warfarin overlap beyond bridging) markedly increase bleeding.",
+   "action": "Confirm bridging stop date; use one anticoagulant.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4strong-nondhp-ccb",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "non_dihydropyridine_ccb"
+    }
+   ],
+   "mechanism": "A strong CYP3A4 inhibitor raises exposure to verapamil and diltiazem, which are CYP3A4 substrates that also slow AV-nodal conduction.",
+   "action": "Reduce the calcium-channel-blocker dose and monitor; consider an alternative to the inhibitor or the CCB.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-lithium-thiazide",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "lithium"
+    },
+    {
+     "kind": "class",
+     "value": "thiazide_diuretic"
+    }
+   ],
+   "mechanism": "Thiazide diuretics cause sodium loss, which increases proximal renal reabsorption of lithium and reduces its clearance.",
+   "action": "Avoid where possible; if combined, reduce the lithium dose and monitor levels closely when starting, changing, or stopping the diuretic.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-lithium-loop",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "lithium"
+    },
+    {
+     "kind": "class",
+     "value": "loop_diuretic"
+    }
+   ],
+   "mechanism": "Loop diuretics can reduce renal lithium clearance, particularly where they cause volume depletion.",
+   "action": "Monitor lithium levels closely and adjust the lithium dose when starting, changing, or stopping the diuretic; maintain hydration and sodium intake.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-potassium-sparing-supplement",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "potassium_sparing_diuretic"
+    },
+    {
+     "kind": "class",
+     "value": "potassium_supplement"
+    }
+   ],
+   "mechanism": "Potassium-sparing diuretics reduce renal potassium excretion; adding a potassium supplement (or salt substitute) delivers an additional potassium load.",
+   "action": "Avoid routine potassium supplements with a potassium-sparing diuretic unless a documented deficit needs correction; if combined, use the lowest dose and recheck early.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-xanthineoxidase-azathioprine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "xanthine_oxidase_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "azathioprine"
+    }
+   ],
+   "mechanism": "Azathioprine is metabolised to 6-mercaptopurine, which is inactivated by xanthine oxidase. Allopurinol inhibits xanthine oxidase, diverting metabolism toward toxic thioguanine nucleotides and markedly raising active-drug levels.",
+   "action": "Avoid the combination if possible. If allopurinol is essential, the azathioprine dose must be reduced to about 25% of the usual dose under specialist supervision (the same caution applies to febuxostat).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-digoxin-pgp",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "digoxin"
+    },
+    {
+     "kind": "class",
+     "value": "pgp_inhibitor"
+    }
+   ],
+   "mechanism": "P-glycoprotein inhibitors (amiodarone, verapamil, clarithromycin, cyclosporine and similar) inhibit P-gp-mediated renal and biliary elimination of digoxin, raising serum digoxin concentrations; some (amiodarone, verapamil) also slow AV-nodal conduction.",
+   "action": "Anticipate a rise in digoxin level when starting the P-gp inhibitor; reduce the digoxin dose (commonly by about half) and re-titrate to level and clinical response.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-doac-pgp",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "doac"
+    },
+    {
+     "kind": "class",
+     "value": "pgp_inhibitor"
+    }
+   ],
+   "mechanism": "P-glycoprotein inhibitors (and, for apixaban/rivaroxaban, concomitant strong CYP3A4 inhibition) reduce clearance of direct oral anticoagulants, raising drug exposure.",
+   "action": "Review the specific combination against the DOAC label: avoid or dose-reduce where the label advises, or select an alternative anticoagulant or interacting drug.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-amiodarone-statin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "amiodarone"
+    },
+    {
+     "kind": "class",
+     "value": "statin"
+    }
+   ],
+   "mechanism": "Amiodarone inhibits CYP3A4 and P-glycoprotein, reducing metabolism of CYP3A4-dependent statins and raising statin exposure; this is additive to amiodarone's own myopathy signal.",
+   "action": "Cap simvastatin at 20 mg/day and lovastatin at 40 mg/day with amiodarone, or switch to a statin not dependent on CYP3A4 (pravastatin, rosuvastatin, or pitavastatin), which are unaffected and preferred.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-carbamazepine-cyp3a4",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "carbamazepine"
+    },
+    {
+     "kind": "class",
+     "value": "cyp3a4_inhibitor"
+    }
+   ],
+   "mechanism": "Carbamazepine is a CYP3A4 substrate; a CYP3A4 inhibitor (e.g. macrolides, azole antifungals) reduces its clearance and raises serum levels.",
+   "action": "Avoid the combination where possible; if unavoidable, reduce the carbamazepine dose and monitor levels closely, or choose a non-interacting antimicrobial (e.g. azithromycin instead of clarithromycin).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-phenytoin-cyp2c9",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "phenytoin"
+    },
+    {
+     "kind": "class",
+     "value": "cyp2c9_inhibitor"
+    }
+   ],
+   "mechanism": "Phenytoin is metabolised mainly by CYP2C9; a CYP2C9 inhibitor reduces its clearance, and because phenytoin has saturable kinetics small changes cause large level swings.",
+   "action": "Reduce the phenytoin dose and monitor levels closely when starting or stopping the inhibitor; interpret with albumin/free phenytoin where relevant.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-phenytoin-azole",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "phenytoin"
+    },
+    {
+     "kind": "class",
+     "value": "azole_antifungal"
+    }
+   ],
+   "mechanism": "Azole antifungals (notably fluconazole and miconazole) inhibit CYP2C9/CYP2C19-mediated phenytoin metabolism.",
+   "action": "Reduce the phenytoin dose and monitor levels closely when starting or stopping the azole; phenytoin can also lower azole levels, so watch antifungal efficacy.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-theophylline-cyp1a2",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "theophylline"
+    },
+    {
+     "kind": "class",
+     "value": "cyp1a2_inhibitor"
+    }
+   ],
+   "mechanism": "Theophylline is a CYP1A2 substrate; a CYP1A2 inhibitor (e.g. ciprofloxacin, fluvoxamine) reduces its clearance and raises serum levels.",
+   "action": "Reduce the theophylline dose (commonly by about a third to half) and monitor levels when starting the inhibitor, or choose a non-interacting agent (e.g. a non-fluoroquinolone antibiotic).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-corticosteroid-nsaid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "systemic_corticosteroid"
+    },
+    {
+     "kind": "class",
+     "value": "nsaid"
+    }
+   ],
+   "mechanism": "Systemic corticosteroids and NSAIDs both injure the gastrointestinal mucosa and impair its defence; the effects are additive.",
+   "action": "Avoid the combination where possible; if both are needed, use the lowest doses for the shortest time and add gastroprotection (a proton-pump inhibitor).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-loop-aminoglycoside",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "loop_diuretic"
+    },
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    }
+   ],
+   "mechanism": "Loop diuretics and aminoglycosides are independently ototoxic and nephrotoxic; combined use and diuretic-induced volume depletion increase aminoglycoside exposure to the inner ear and kidney.",
+   "action": "Avoid the combination where possible; if both are needed, maintain hydration, use the shortest aminoglycoside course, and dose the aminoglycoside by levels.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-anticoagulant-antiplatelet",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "anticoagulant"
+    },
+    {
+     "kind": "class",
+     "value": "antiplatelet"
+    }
+   ],
+   "mechanism": "Additive impairment of haemostasis: the anticoagulant reduces clot formation while the antiplatelet irreversibly blocks platelet aggregation (and, for aspirin, injures gastric mucosa).",
+   "action": "Use together only for a clear evidence-based indication (e.g. recent ACS or PCI, or certain mechanical valves) on specialist advice. Otherwise avoid; add gastroprotection and use the shortest necessary duration when combined.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-warfarin-cyp2c9",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    },
+    {
+     "kind": "class",
+     "value": "cyp2c9_inhibitor"
+    }
+   ],
+   "mechanism": "These agents inhibit CYP2C9, the main enzyme clearing S-warfarin (metronidazole, co-trimoxazole/sulfonamides and amiodarone are potent CYP2C9 inhibitors); some also displace warfarin from protein binding or disturb vitamin-K-producing gut flora.",
+   "action": "Choose a lower-interaction agent where feasible; if unavoidable, anticipate the INR rise and consider a pre-emptive warfarin dose reduction.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-warfarin-fluoroquinolone",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    },
+    {
+     "kind": "class",
+     "value": "fluoroquinolone"
+    }
+   ],
+   "mechanism": "Fluoroquinolones potentiate warfarin through CYP inhibition and disruption of vitamin-K-producing gut flora.",
+   "action": "Anticipate an INR rise; choose a lower-interaction antibiotic where feasible.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-colchicine-cyp3a4strong",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "colchicine"
+    },
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors (clarithromycin, azole antifungals such as ketoconazole/itraconazole, ritonavir and similar) block colchicine metabolism.",
+   "action": "Reduce colchicine dose per label with strong CYP3A4/P-gp inhibitors; do not combine if renal or hepatic impairment is present.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-colchicine-pgp",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "colchicine"
+    },
+    {
+     "kind": "class",
+     "value": "pgp_inhibitor"
+    }
+   ],
+   "mechanism": "P-glycoprotein inhibitors (ciclosporin/cyclosporine, verapamil, amiodarone and similar) block colchicine efflux and elimination. Cyclosporine + colchicine is an explicit on-label contraindication.",
+   "action": "Reduce colchicine dose per label with P-gp inhibitors; do not combine if renal or hepatic impairment is present.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-doac",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "doac"
+    }
+   ],
+   "mechanism": "Strong CYP3A4/P-gp inducers (rifampin, carbamazepine, phenytoin, St John's wort) markedly lower apixaban, rivaroxaban and edoxaban exposure.",
+   "action": "Avoid the combination. Use an anticoagulant not dependent on CYP3A4/P-gp (for example warfarin with INR monitoring or parenteral therapy) per label.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-warfarin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Enzyme inducers increase warfarin clearance and reduce INR.",
+   "action": "Avoid if possible. If unavoidable, increase INR monitoring and adjust warfarin dose; recheck closely for 2-4 weeks after stopping the inducer.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-contraceptive",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "hormonal_contraceptive"
+    }
+   ],
+   "mechanism": "Enzyme inducers lower contraceptive hormone exposure.",
+   "action": "Use a non-hormonal or intrauterine method, or a method not affected by induction, during treatment and for 28 days after stopping the inducer (label-specific).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-calcineurin-mtor",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "calcineurin_inhibitor"
+    }
+   ],
+   "mechanism": "Strong inducers markedly lower tacrolimus/ciclosporin exposure.",
+   "action": "Avoid. If unavoidable, specialist management with frequent trough levels and large dose adjustments.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-mtor",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "mtor_inhibitor"
+    }
+   ],
+   "mechanism": "Strong inducers markedly lower sirolimus/everolimus exposure.",
+   "action": "Avoid the combination per label.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-azole",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "azole_antifungal"
+    }
+   ],
+   "mechanism": "Rifampin and other strong inducers markedly lower itraconazole, voriconazole and posaconazole exposure.",
+   "action": "Avoid; choose an antifungal not dependent on CYP3A4 (for example an echinocandin or amphotericin) with specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-antiretroviral",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "class",
+     "value": "antiretroviral"
+    }
+   ],
+   "mechanism": "Strong inducers lower protease inhibitor and integrase inhibitor exposure.",
+   "action": "Avoid or use label-specified dose adjustments with HIV specialist advice (rifampin with dolutegravir requires twice-daily dosing; many protease inhibitors are contraindicated).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-ticagrelor-ivabradine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "ticagrelor"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inducers lower ticagrelor and its active metabolite exposure.",
+   "action": "Avoid; use an alternative antiplatelet strategy per cardiology advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inducer-methadone",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "methadone"
+    }
+   ],
+   "mechanism": "Inducers (rifampin, carbamazepine, phenytoin) increase methadone clearance.",
+   "action": "Avoid or titrate methadone with specialist advice; watch for oversedation when the inducer stops.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-pgp-inducer-dabigatran-digoxin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "pgp_inducer"
+    },
+    {
+     "kind": "generic",
+     "value": "dabigatran"
+    }
+   ],
+   "mechanism": "P-gp inducers (rifampin, carbamazepine, phenytoin, St John's wort) lower dabigatran exposure.",
+   "action": "Avoid the combination per label.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4strong-benzo",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "benzodiazepine_cyp3a4"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase midazolam, triazolam and alprazolam exposure. Oral midazolam/triazolam with strong inhibitors is contraindicated in US labels.",
+   "action": "Avoid oral midazolam/triazolam. For IV midazolam or alprazolam, reduce dose substantially and monitor in a supervised setting.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4strong-ticagrelor",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "ticagrelor"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase ticagrelor exposure.",
+   "action": "Do not combine. Use an alternative antiplatelet or antifungal/antibiotic strategy.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4moderate-ticagrelor",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_moderate_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "ticagrelor"
+    }
+   ],
+   "mechanism": "Moderate CYP3A4 inhibitors (diltiazem, verapamil, fluconazole) increase ticagrelor exposure.",
+   "action": "Avoid if possible; if unavoidable, monitor closely for bleeding.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4strong-ivabradine-ranolazine-lurasidone",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "ivabradine"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase ivabradine exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4-ergot",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "ergot_alkaloid"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors markedly increase ergot alkaloid exposure.",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4moderate-calcineurin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_moderate_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "calcineurin_inhibitor"
+    }
+   ],
+   "mechanism": "Moderate CYP3A4 inhibitors (fluconazole, diltiazem, verapamil, erythromycin) raise tacrolimus/ciclosporin levels.",
+   "action": "Reduce calcineurin dose pre-emptively per protocol and monitor troughs closely when starting or stopping the inhibitor.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4-mtor",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "mtor_inhibitor"
+    }
+   ],
+   "mechanism": "CYP3A4 inhibitors raise sirolimus/everolimus exposure; strong inhibitors are contraindicated with sirolimus in US labels.",
+   "action": "Avoid strong inhibitors; reduce mTOR dose and monitor levels with moderate inhibitors per label.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp3a4-venetoclax-ibrutinib",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "venetoclax"
+    }
+   ],
+   "mechanism": "CYP3A4 inhibitors increase venetoclax exposure.",
+   "action": "Apply label dose reductions (strong inhibitor: at least 75% reduction; avoid during ramp-up in CLL) with specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-inhaled-steroid-ritonavir",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "fluticasone"
+    }
+   ],
+   "mechanism": "Ritonavir/cobicistat and other strong CYP3A4 inhibitors markedly increase systemic fluticasone (and budesonide) exposure even by inhaled/intranasal routes.",
+   "action": "Avoid; use beclomethasone or another steroid not dependent on CYP3A4, with specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-simvastatin-nondhp",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "simvastatin"
+    },
+    {
+     "kind": "class",
+     "value": "non_dihydropyridine_ccb"
+    }
+   ],
+   "mechanism": "Diltiazem/verapamil increase simvastatin exposure; US label caps simvastatin at 10 mg daily with these agents.",
+   "action": "Keep simvastatin at or below 10 mg daily, or switch statin/CCB.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-rosuvastatin-ciclosporin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "rosuvastatin"
+    },
+    {
+     "kind": "class",
+     "value": "calcineurin_inhibitor"
+    }
+   ],
+   "mechanism": "Ciclosporin markedly increases rosuvastatin exposure via OATP inhibition; label caps rosuvastatin at 5 mg daily.",
+   "action": "Cap rosuvastatin at 5 mg daily with ciclosporin or choose an alternative.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-pitavastatin-erythromycin-ciclosporin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "pitavastatin"
+    },
+    {
+     "kind": "generic",
+     "value": "erythromycin"
+    }
+   ],
+   "mechanism": "Erythromycin increases pitavastatin exposure; label caps pitavastatin at 1 mg daily. Ciclosporin with pitavastatin is contraindicated.",
+   "action": "Cap pitavastatin at 1 mg daily with erythromycin; never combine with ciclosporin.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-statin-gemfibrozil",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "statin"
+    },
+    {
+     "kind": "generic",
+     "value": "gemfibrozil"
+    }
+   ],
+   "mechanism": "Gemfibrozil inhibits statin glucuronidation/OATP and markedly raises statin exposure; simvastatin with gemfibrozil is contraindicated, rosuvastatin is capped at 10 mg.",
+   "action": "Avoid gemfibrozil with statins; fenofibrate is the safer fibrate if combination therapy is essential.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-fluoroquinolone-cation",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "fluoroquinolone"
+    },
+    {
+     "kind": "class",
+     "value": "cation"
+    }
+   ],
+   "mechanism": "Di/tri-valent cations chelate fluoroquinolones and can reduce absorption by over half.",
+   "action": "Give the fluoroquinolone at least 2 hours before or 4-6 hours after cations/antacids (label-specific).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-bisphosphonate-cation",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "oral_bisphosphonate"
+    },
+    {
+     "kind": "class",
+     "value": "cation"
+    }
+   ],
+   "mechanism": "Calcium, iron, magnesium and antacids abolish oral bisphosphonate absorption.",
+   "action": "Take the bisphosphonate alone with plain water; wait at least 30-60 minutes (label-specific) before cations, food or other medicines.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-azole-acid-suppression",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "ketoconazole"
+    },
+    {
+     "kind": "class",
+     "value": "ppi"
+    }
+   ],
+   "mechanism": "Ketoconazole and itraconazole capsules need gastric acid for absorption; PPIs/H2 blockers markedly reduce levels.",
+   "action": "Avoid acid suppression or use itraconazole solution/posaconazole/voriconazole per specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-atazanavir-rilpivirine-ppi",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "atazanavir"
+    },
+    {
+     "kind": "class",
+     "value": "ppi"
+    }
+   ],
+   "mechanism": "PPIs markedly reduce atazanavir absorption; rilpivirine with a PPI is contraindicated.",
+   "action": "Avoid PPIs; if acid suppression is essential, follow label timing/dose limits with HIV specialist advice. Never combine rilpivirine with a PPI.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp2d6-tamoxifen",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "tamoxifen"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors (fluoxetine, paroxetine, bupropion, quinidine) block conversion of tamoxifen to endoxifen.",
+   "action": "Avoid strong CYP2D6 inhibitors during tamoxifen therapy; choose an antidepressant with weak CYP2D6 effect (for example venlafaxine or citalopram) with oncology advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp2d6-codeine-tramadol",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "codeine"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors block conversion of codeine (and partly tramadol) to active opioid metabolites.",
+   "action": "Use an analgesic not dependent on CYP2D6 activation.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-valproate-carbapenem",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "valproic acid"
+    },
+    {
+     "kind": "class",
+     "value": "carbapenem"
+    }
+   ],
+   "mechanism": "Carbapenems (meropenem, imipenem, ertapenem) rapidly lower valproate levels by 60-90%.",
+   "action": "Avoid the combination. If a carbapenem is essential, add alternative seizure cover and monitor valproate levels closely.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-valproate-phenytoin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "valproic acid"
+    },
+    {
+     "kind": "generic",
+     "value": "phenytoin"
+    }
+   ],
+   "mechanism": "Valproate displaces phenytoin from protein binding and inhibits its metabolism; total phenytoin may fall while free phenytoin rises.",
+   "action": "Measure free phenytoin and monitor clinically when combining or changing doses.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-phenytoin-isoniazid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "phenytoin"
+    },
+    {
+     "kind": "generic",
+     "value": "isoniazid"
+    }
+   ],
+   "mechanism": "Isoniazid inhibits phenytoin metabolism.",
+   "action": "Monitor phenytoin levels and reduce dose as needed during TB therapy.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-valproate-lamotrigine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "valproic acid"
+    },
+    {
+     "kind": "generic",
+     "value": "lamotrigine"
+    }
+   ],
+   "mechanism": "Valproate inhibits lamotrigine glucuronidation, doubling its half-life.",
+   "action": "Use the valproate-specific lamotrigine titration (about half dose, slower escalation).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-estrogen-lamotrigine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "hormonal_contraceptive"
+    },
+    {
+     "kind": "generic",
+     "value": "lamotrigine"
+    }
+   ],
+   "mechanism": "Ethinyl estradiol induces lamotrigine clearance; levels rebound in the pill-free week.",
+   "action": "Monitor lamotrigine levels/symptoms across the cycle; consider non-estrogen contraception.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-phenytoin-warfarin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "phenytoin"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Phenytoin and warfarin interact bidirectionally: early INR rise, later enzyme induction lowers INR; warfarin raises phenytoin levels.",
+   "action": "Monitor INR and phenytoin closely for several weeks after any change.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-levodopa-antipsychotic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "levodopa"
+    },
+    {
+     "kind": "class",
+     "value": "antipsychotic"
+    }
+   ],
+   "mechanism": "Dopamine antagonists oppose levodopa and worsen parkinsonism; levodopa can worsen psychosis.",
+   "action": "Use quetiapine/clozapine/pimavanserin pathways with neurology/psychiatry advice; avoid typical antipsychotics and metoclopramide.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "combo-serotonin-high",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "serotonergic_high"
+    },
+    {
+     "kind": "class",
+     "value": "serotonergic"
+    }
+   ],
+   "mechanism": "A high-risk serotonergic agent (tramadol, meperidine/pethidine, dextromethorphan, linezolid, methylene blue, MAOI) combined with another serotonergic drug.",
+   "action": "Avoid the combination; observe label washout periods (for example 14 days after an MAOI, 5 weeks after fluoxetine).",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "combo-qt-known-known",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "qt_known"
+    },
+    {
+     "kind": "class",
+     "value": "qt_known"
+    }
+   ],
+   "mechanism": "Two drugs with known QT-prolongation/torsades risk in FDA labels.",
+   "action": "Avoid the combination or obtain ECG and correct electrolytes first; choose a non-QT alternative where possible.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-domperidone-azole-macrolide",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "domperidone"
+    },
+    {
+     "kind": "class",
+     "value": "cyp3a4_strong_inhibitor"
+    }
+   ],
+   "mechanism": "Strong CYP3A4 inhibitors raise domperidone levels; domperidone itself prolongs QT (labels contraindicate several such combinations).",
+   "action": "Do not combine domperidone with strong CYP3A4 inhibitors or other known QT drugs; use the lowest dose for the shortest duration.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-ondansetron-apomorphine",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "ondansetron"
+    },
+    {
+     "kind": "generic",
+     "value": "apomorphine"
+    }
+   ],
+   "mechanism": "Ondansetron with apomorphine causes profound hypotension and loss of consciousness (label contraindication).",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-anticoagulant-nsaid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "anticoagulant"
+    },
+    {
+     "kind": "class",
+     "value": "nsaid"
+    }
+   ],
+   "mechanism": "Anticoagulant plus NSAID (including LMWH plus ketorolac) impairs clotting, platelet function and gastric protection.",
+   "action": "Avoid NSAIDs; use paracetamol or other analgesia. If unavoidable, shortest course plus PPI gastroprotection.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-trimethoprim-raas",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "trimethoprim"
+    },
+    {
+     "kind": "class",
+     "value": "raas"
+    }
+   ],
+   "mechanism": "Trimethoprim blocks epithelial sodium channels (amiloride-like) and raises potassium and creatinine, additive with ACE inhibitors/ARBs.",
+   "action": "Check potassium and creatinine within 3-5 days; avoid in hyperkalaemia or advanced CKD where possible.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-trimethoprim-potassium-sparing",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "trimethoprim"
+    },
+    {
+     "kind": "class",
+     "value": "potassium_sparing_diuretic"
+    }
+   ],
+   "mechanism": "Trimethoprim plus spironolactone/eplerenone/amiloride markedly raises potassium.",
+   "action": "Avoid the combination; if unavoidable, check potassium within 48-72 hours.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-ace-sacubitril",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "ace_inhibitor"
+    },
+    {
+     "kind": "generic",
+     "value": "sacubitril"
+    }
+   ],
+   "mechanism": "ACE inhibitor plus sacubitril/valsartan markedly increases angioedema risk; labels require a 36-hour washout in either direction.",
+   "action": "Do not combine. Observe the 36-hour washout when switching.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-ace-arb-aliskiren",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "ace_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "arb"
+    }
+   ],
+   "mechanism": "Dual RAAS blockade (ACE inhibitor plus ARB, or aliskiren with ACE inhibitor/ARB in diabetes/CKD) increases hyperkalaemia, hypotension and renal failure without outcome benefit.",
+   "action": "Avoid dual RAAS blockade; aliskiren with ACE inhibitor/ARB is contraindicated in diabetes and eGFR under 60.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-vancomycin-aminoglycoside",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "vancomycin"
+    },
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    }
+   ],
+   "mechanism": "Additive nephrotoxicity and ototoxicity.",
+   "action": "Avoid if possible; if essential, monitor levels, renal function and duration closely.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-amphotericin-nephrotoxic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "amphotericin b"
+    },
+    {
+     "kind": "class",
+     "value": "nephrotoxic"
+    }
+   ],
+   "mechanism": "Amphotericin B plus aminoglycosides, vancomycin, ciclosporin or NSAIDs compounds nephrotoxicity and electrolyte wasting.",
+   "action": "Avoid other nephrotoxics; pre-hydrate and replace potassium/magnesium per protocol; prefer liposomal formulation in renal risk.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-nsaid-aminoglycoside",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "nsaid"
+    },
+    {
+     "kind": "class",
+     "value": "aminoglycoside"
+    }
+   ],
+   "mechanism": "NSAIDs reduce renal perfusion and aminoglycoside clearance.",
+   "action": "Avoid NSAIDs during aminoglycoside therapy.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-gabapentinoid-opioid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "gabapentinoid"
+    },
+    {
+     "kind": "class",
+     "value": "opioid"
+    }
+   ],
+   "mechanism": "Gabapentin/pregabalin plus opioids additively depress respiration (FDA warning).",
+   "action": "Use lowest doses, taper one agent where possible, counsel on sedation, consider naloxone co-prescription in high risk.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-zdrug-opioid-benzo",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "z_drug"
+    },
+    {
+     "kind": "class",
+     "value": "opioid"
+    }
+   ],
+   "mechanism": "Z-drugs (zolpidem, zopiclone, eszopiclone) plus opioids or benzodiazepines additively depress respiration and cause complex sleep behaviours.",
+   "action": "Avoid combining sedative-hypnotics; shortest duration at lowest dose.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-tizanidine-cyp1a2",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "tizanidine"
+    },
+    {
+     "kind": "class",
+     "value": "cyp1a2_inhibitor"
+    }
+   ],
+   "mechanism": "Fluvoxamine and ciprofloxacin markedly increase tizanidine exposure (label contraindication).",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-clozapine-cyp1a2",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "clozapine"
+    },
+    {
+     "kind": "class",
+     "value": "cyp1a2_inhibitor"
+    }
+   ],
+   "mechanism": "Fluvoxamine/ciprofloxacin raise clozapine levels (fluvoxamine several-fold); smoking cessation also raises levels.",
+   "action": "Reduce clozapine dose per label (to about one-third with strong CYP1A2 inhibitors) and monitor levels.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-digoxin-macrolide",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "digoxin"
+    },
+    {
+     "kind": "class",
+     "value": "macrolide"
+    }
+   ],
+   "mechanism": "Macrolides raise digoxin levels via P-gp inhibition and gut flora changes.",
+   "action": "Check digoxin level, potassium and renal function; reduce digoxin dose if needed.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-clonidine-betablocker",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "clonidine"
+    },
+    {
+     "kind": "class",
+     "value": "beta_blocker"
+    }
+   ],
+   "mechanism": "Beta blockade during clonidine withdrawal leaves alpha vasoconstriction unopposed.",
+   "action": "Do not stop clonidine abruptly; taper clonidine first and monitor BP when withdrawing either drug.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-riociguat-pde5-nitrate",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "riociguat"
+    },
+    {
+     "kind": "class",
+     "value": "pde5_inhibitor"
+    }
+   ],
+   "mechanism": "Riociguat plus PDE5 inhibitors or nitrates causes profound hypotension (label contraindication).",
+   "action": "Do not combine.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-metronidazole-warfarin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "metronidazole"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Metronidazole (and co-trimoxazole, fluconazole, chloramphenicol) inhibit warfarin metabolism.",
+   "action": "Check INR within 3-5 days and adjust warfarin dose.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-cotrimoxazole-warfarin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "sulfamethoxazole"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Sulfamethoxazole inhibits CYP2C9 and displaces warfarin from protein binding.",
+   "action": "Check INR within 3-5 days; consider dose reduction.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-capecitabine-warfarin",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "fluoropyrimidine"
+    },
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    }
+   ],
+   "mechanism": "Capecitabine/fluorouracil markedly increase warfarin effect.",
+   "action": "Monitor INR frequently or switch anticoagulant with oncology advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-methotrexate-ppi",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "methotrexate"
+    },
+    {
+     "kind": "class",
+     "value": "ppi"
+    }
+   ],
+   "mechanism": "PPIs reduce methotrexate clearance, important at high dose and reported with low-dose weekly therapy.",
+   "action": "Avoid PPIs around high-dose methotrexate; with low-dose therapy monitor counts and consider H2 blocker timing.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "pair-xanthine-thiopurine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "xanthine_oxidase_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "thiopurine"
+    }
+   ],
+   "mechanism": "Allopurinol/febuxostat block thiopurine metabolism (azathioprine, mercaptopurine). Febuxostat with azathioprine/mercaptopurine is contraindicated.",
+   "action": "Reduce azathioprine/mercaptopurine to about one-quarter to one-third dose with allopurinol; never combine with febuxostat.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "dup-zdrug",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "z_drug"
+    }
+   ],
+   "mechanism": "Two Z-drugs, or a Z-drug duplicated across products, additively depress respiration and cognition.",
+   "action": "Use a single hypnotic at the lowest dose for the shortest time.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-raas-pregnancy",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "raas"
+    },
+    {
+     "kind": "context",
+     "value": "pregnancy"
+    }
+   ],
+   "mechanism": "ACE inhibitors, ARBs and aliskiren are fetotoxic (renal dysgenesis, oligohydramnios).",
+   "action": "Stop RAAS blockers in pregnancy and switch to a pregnancy-safe antihypertensive with specialist advice.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-valproate-pregnancy",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "valproic acid"
+    },
+    {
+     "kind": "context",
+     "value": "pregnancy"
+    }
+   ],
+   "mechanism": "Valproate is a major teratogen and neurodevelopmental toxicant.",
+   "action": "Avoid in pregnancy and in people who could become pregnant without a pregnancy-prevention programme and specialist review.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-methotrexate-isotretinoin-pregnancy",
+   "severity": "contraindicated",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "teratogen"
+    },
+    {
+     "kind": "context",
+     "value": "pregnancy"
+    }
+   ],
+   "mechanism": "Methotrexate, isotretinoin/acitretin, thalidomide and lenalidomide/pomalidomide are potent teratogens.",
+   "action": "Do not use in pregnancy; follow the label pregnancy-prevention programme.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-warfarin-pregnancy",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "warfarin"
+    },
+    {
+     "kind": "context",
+     "value": "pregnancy"
+    }
+   ],
+   "mechanism": "Warfarin crosses the placenta and is teratogenic, especially in the first trimester, and risks fetal bleeding.",
+   "action": "Use heparin/LMWH in pregnancy except specific mechanical-valve pathways with specialist care.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-nsaid-pregnancy",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "nsaid"
+    },
+    {
+     "kind": "context",
+     "value": "pregnancy"
+    }
+   ],
+   "mechanism": "NSAIDs in later pregnancy close the fetal ductus arteriosus and reduce amniotic fluid; labels advise avoidance from 20 weeks and contraindication in the third trimester.",
+   "action": "Avoid NSAIDs in pregnancy unless specialist-directed; use paracetamol first line.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-tetracycline-fq-pregnancy",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "tetracycline"
+    },
+    {
+     "kind": "context",
+     "value": "pregnancy"
+    }
+   ],
+   "mechanism": "Tetracyclines affect fetal bone/teeth; fluoroquinolones are generally avoided in pregnancy.",
+   "action": "Choose a pregnancy-safe antibiotic where possible.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-metformin-renal",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "metformin"
+    },
+    {
+     "kind": "context",
+     "value": "severe_renal_impairment"
+    }
+   ],
+   "mechanism": "Metformin accumulates when eGFR is under 30 and during acute illness/AKI.",
+   "action": "Stop metformin if eGFR is under 30 or during acute illness with AKI risk; follow label eGFR bands and sick-day rules.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-gabapentinoid-renal",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "gabapentinoid"
+    },
+    {
+     "kind": "context",
+     "value": "renal_impairment"
+    }
+   ],
+   "mechanism": "Gabapentin/pregabalin are renally cleared; standard doses accumulate in CKD.",
+   "action": "Apply label renal dose bands by creatinine clearance.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-digoxin-renal-electrolyte",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "digoxin"
+    },
+    {
+     "kind": "context",
+     "value": "renal_impairment"
+    }
+   ],
+   "mechanism": "Digoxin clearance falls in renal impairment; hypokalaemia/hypomagnesaemia sensitise the heart.",
+   "action": "Reduce dose, monitor level, potassium, magnesium and renal function.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-lithium-renal",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "lithium"
+    },
+    {
+     "kind": "context",
+     "value": "renal_impairment"
+    }
+   ],
+   "mechanism": "Lithium is renally cleared with a narrow therapeutic index.",
+   "action": "Monitor lithium, creatinine/eGFR, calcium and thyroid function; apply sick-day rules.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-qt-electrolyte",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "qt_known"
+    },
+    {
+     "kind": "context",
+     "value": "hypokalaemia"
+    }
+   ],
+   "mechanism": "Hypokalaemia or hypomagnesaemia markedly increases torsades risk with known QT-prolonging drugs.",
+   "action": "Correct potassium (aim above 4 mmol/L) and magnesium before/while using the QT drug; obtain ECG.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-elderly-sedative",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "benzodiazepine"
+    },
+    {
+     "kind": "context",
+     "value": "elderly"
+    }
+   ],
+   "mechanism": "Benzodiazepines and Z-drugs in older adults increase falls, fractures, delirium and cognitive impairment (Beers criteria).",
+   "action": "Avoid or taper; use non-drug sleep/anxiety measures first.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-elderly-nsaid-su",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "nsaid"
+    },
+    {
+     "kind": "context",
+     "value": "elderly"
+    }
+   ],
+   "mechanism": "NSAIDs in older adults carry high GI bleed, renal and cardiovascular risk, especially with anticoagulants, steroids or CKD.",
+   "action": "Avoid chronic NSAIDs; if essential, lowest dose, shortest course, PPI cover and renal monitoring.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-paediatric-aspirin-codeine",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "aspirin"
+    },
+    {
+     "kind": "context",
+     "value": "paediatric"
+    }
+   ],
+   "mechanism": "Aspirin in children/adolescents with viral illness is associated with Reye syndrome; codeine/tramadol are contraindicated under 12 years.",
+   "action": "Avoid aspirin under 16 years unless specialist-directed (for example Kawasaki disease); never use codeine/tramadol under 12.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-hepatic-paracetamol-mtx",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "methotrexate"
+    },
+    {
+     "kind": "context",
+     "value": "severe_hepatic_impairment"
+    }
+   ],
+   "mechanism": "Methotrexate, isoniazid, valproate and high-dose paracetamol are hepatotoxic; severe liver disease raises toxicity risk.",
+   "action": "Avoid or specialist-manage hepatotoxic drugs in severe hepatic impairment; cap paracetamol dose in liver disease/alcohol use.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "ctx-hyperkalaemia-raas-trimethoprim",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "hyperkalaemia_risk"
+    },
+    {
+     "kind": "context",
+     "value": "hyperkalaemia"
+    }
+   ],
+   "mechanism": "Trimethoprim, RAAS blockers and potassium-sparing diuretics raise potassium further when it is already high.",
+   "action": "Do not start until potassium is controlled; recheck within 48-72 hours if used.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "mech-cyp2d6-tricyclic",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "class",
+     "value": "cyp2d6_strong_inhibitor"
+    },
+    {
+     "kind": "class",
+     "value": "tricyclic"
+    }
+   ],
+   "mechanism": "Strong CYP2D6 inhibitors (fluoxetine, paroxetine, bupropion, quinidine) markedly raise tricyclic antidepressant levels.",
+   "action": "Reduce substrate dose per label and monitor ECG/BP when starting or stopping the inhibitor.",
+   "status": "pending-owner-signoff",
+   "added": "pre-2027-01-02"
+  },
+  {
+   "ruleId": "methotrexate-probenecid",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "methotrexate"
+    },
+    {
+     "kind": "generic",
+     "value": "probenecid"
+    }
+   ],
+   "mechanism": "Probenecid reduces methotrexate renal secretion.",
+   "action": "Avoid around high-dose methotrexate; monitor counts/creatinine.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "hyperk-finerenone-potassium-sparing",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "finerenone"
+    },
+    {
+     "kind": "class",
+     "value": "potassium_sparing_diuretic"
+    }
+   ],
+   "mechanism": "Finerenone plus potassium-sparing diuretics additively raise potassium.",
+   "action": "Check potassium/eGFR within a week; avoid combination in advanced CKD.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  },
+  {
+   "ruleId": "hypoglycaemia-quinine-sulfonylurea",
+   "severity": "major",
+   "subjects": [
+    {
+     "kind": "generic",
+     "value": "quinine"
+    },
+    {
+     "kind": "class",
+     "value": "sulfonylurea"
+    }
+   ],
+   "mechanism": "Quinine stimulates insulin release and potentiates sulfonylurea hypoglycaemia.",
+   "action": "Monitor glucose closely during quinine therapy.",
+   "status": "pending-owner-signoff",
+   "added": "2027-01-02"
+  }
+ ]
 }

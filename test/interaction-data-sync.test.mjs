@@ -56,7 +56,7 @@ test("the same drug under a salt name is classed the same way (sarecycline is no
 test("new major / contraindicated curated rules are in the sign-off manifest", () => {
   // As validate.py gates it: shipped rules only (build_rules.py collapses a mechanism rule into a
   // grandfathered legacy rule with the same subjects, e.g. mech-betablocker-nondhp-ccb).
-  const signed = new Set(read(CUR + "signoff.json").signed.map((s) => s.id));
+  const _so = read(CUR + "signoff.json"); const signed = new Set([..._so.signed.filter((s) => s.status === "signed").map((s) => s.id), ...(_so.pending || []).map((s) => s.ruleId)]);
   const shipped = new Set(APP.rules.map((r) => r.id));
   for (const r of mech.rules) {
     if (shipped.has(r.id) && ["major", "contraindicated"].includes(r.severity)) assert.ok(signed.has(r.id), `${r.id} has no sign-off entry`);

@@ -43,7 +43,17 @@
     pregnancy: ["pregnancy", "pregnant"],
     elderly: ["elderly"],
     paediatric: ["paediatric", "pediatric"],
-    severe_hepatic_impairment: ["severe_hepatic_impairment", "severeHepaticImpairment"]
+    severe_hepatic_impairment: ["severe_hepatic_impairment", "severeHepaticImpairment"],
+    hypomagnesaemia: ["hypomagnesaemia", "hypomagnesemia"],
+    hypocalcaemia: ["hypocalcaemia", "hypocalcemia"],
+    bradycardia: ["bradycardia"],
+    congenital_long_qt: ["congenital_long_qt", "congenitalLongQt", "longQtSyndrome"],
+    heart_failure: ["heart_failure", "heartFailure"],
+    alcohol_use: ["alcohol_use", "alcoholUse", "alcohol"],
+    breastfeeding: ["breastfeeding", "lactation"],
+    asthma_copd: ["asthma_copd", "asthmaCopd", "asthma", "copd"],
+    smoking_cessation: ["smoking_cessation", "smokingCessation", "recentSmokingCessation"],
+    g6pd_deficiency: ["g6pd_deficiency", "g6pdDeficiency"]
   };
 
   // Derive context flags from measured values (dose-gate fields) so callers can
@@ -65,9 +75,19 @@
     if (age != null && age < 18) c.paediatric = true;
     if (c.pregnancy === "yes" || c.pregnancy === true) c.pregnancy = true;
     if (c.hepatic === "severe") c.severe_hepatic_impairment = true;
+    var cal = num(c.calcium), hr = num(c.heartRate != null ? c.heartRate : c.heart_rate);
+    if (mag != null && mag < 0.7) c.hypomagnesaemia = true;
+    if (cal != null && cal < 2.1) c.hypocalcaemia = true;
+    if (hr != null && hr < 60) c.bradycardia = true;
+    ["heart_failure","alcohol_use","breastfeeding","asthma_copd","smoking_cessation","g6pd_deficiency","congenital_long_qt"].forEach(function (f) {
+      if (c[f] === "yes") c[f] = true;
+    });
     c._assessed = { age: age != null, egfr: egfr != null, potassium: pot != null,
+      magnesium: mag != null, calcium: cal != null, heartRate: hr != null,
       qtc: qtc != null, pregnancy: c.pregnancy === true || c.pregnancy === "no",
-      hepatic: !!c.hepatic };
+      hepatic: !!c.hepatic, heartFailure: c.heart_failure != null,
+      alcoholUse: c.alcohol_use != null, breastfeeding: c.breastfeeding != null,
+      asthmaCopd: c.asthma_copd != null, smokingCessation: c.smoking_cessation != null };
     return c;
   }
 
@@ -137,10 +157,14 @@
       valerate:1, dipropionate:1, propionate:1, furoate:1, pamoate:1, oxalate:1, citrate:1,
       tosylate:1, etexilate:1, hyclate:1, trihydrate:1, monohydrate:1, hemihydrate:1,
       decanoate:1, enanthate:1, cypionate:1, undecanoate:1, bromide:1, chloride:1,
-      bisulfate:1, bisulphate:1, orotate:1, arginine:1, lysine:1, tromethamine:1, meglumine:1, edisylate:1 };
+      bisulfate:1, bisulphate:1, orotate:1, arginine:1, lysine:1, tromethamine:1, meglumine:1, edisylate:1,
+      anhydrous:1, dihydrate:1, pentahydrate:1, sesquihydrate:1, hemifumarate:1, dimaleate:1, pivoxil:1, proxetil:1, axetil:1 };
     var genericsSet = normalizeMed._generics || {};
     var saltOriginals = {};
     ingredients = ingredients.map(function (x) {
+      // Biosimilar suffix: adalimumab-aaty -> adalimumab when base is known.
+      var hy = x.match(/^([a-z]+)-[a-z]{4}$/);
+      if (hy && (drugClasses[hy[1]] || genericsSet[hy[1]])) { saltOriginals[hy[1]] = x; return hy[1]; }
       var words = x.split(" ");
       while (words.length > 1 && SALTS[words[words.length - 1]]) {
         words.pop();
@@ -412,6 +436,26 @@
       // One card per drug pair per mechanism family, across severity buckets:
       // keep the highest severity, merge rule ids/sources into it.
       var pairKey = finding.drugs.slice().sort().join("|");
+      // Combination rules match every subset (bleeding triad fires 3x on a
+      // 4-drug list). Keep only the largest drug set per rule.
+      if (rule.type === "combination") {
+        var allBuckets = ["critical","major","moderate","minor","monitor"];
+        for (var cb = 0; cb < allBuckets.length; cb++) {
+          var sameRule = result[allBuckets[cb]].filter(function (f) { return f.ruleId === finding.ruleId; });
+          for (var si = 0; si < sameRule.length; si++) {
+            var ex = sameRule[si];
+            var exSet = ex.drugs, newSet = finding.drugs;
+            var exInNew = exSet.every(function (d) { return newSet.indexOf(d) !== -1; });
+            var newInEx = newSet.every(function (d) { return exSet.indexOf(d) !== -1; });
+            if (newInEx) return; // subset of an existing card
+            if (exInNew) {
+              result[allBuckets[cb]].splice(result[allBuckets[cb]].indexOf(ex), 1);
+              var ci = result.combinations.indexOf(ex);
+              if (ci !== -1) result.combinations.splice(ci, 1);
+            }
+          }
+        }
+      }
       var buckets = ["critical","major","moderate","minor","monitor"];
       for (var b = 0; b < buckets.length; b++) {
         var existing = result[buckets[b]].filter(function (f) {
