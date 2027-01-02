@@ -113,7 +113,7 @@
   }
   // Clozapine blood count steps by region: [until day (exclusive) since the first dose, step in days, words]. The last row has no end.
   var CLZ = {
-    india: [[126, 7, "weekly"], [856, 28, "monthly"], [Infinity, 365, "yearly"]],               // IPS 2025: 18 weeks, then the next 2 years, then yearly
+    india: [[126, 7, "weekly"], [Infinity, 28, "w4"]],                                          // Indian product label (Lozapin, April 2022)
     eu: [[126, 7, "weekly"], [364, 28, "monthly"], [728, 84, "w12"], [Infinity, 365, "yearly"]], // EMA September 2025
     uk: [[126, 7, "weekly"], [364, 14, "w2"], [Infinity, 28, "w4"]],                             // UK product information, February 2026
     us: [[182, 7, "weekly"], [365, 14, "w2"], [Infinity, 28, "monthly"]]                         // US label 2026
@@ -126,8 +126,8 @@
       if (ben) return anc >= 1000 ? "ok" : anc >= 500 ? "usBenLow" : "usStop";
       return anc >= 1500 ? "ok" : anc >= 1000 ? "usMild" : anc >= 500 ? "usModerate" : "usStop";
     }
-    if (region === "uk") return anc >= 2000 ? "ok" : anc >= 1500 ? "ukAmber" : "ukStop";
-    if (ben) return anc >= 1000 ? "ok" : anc >= 500 ? "euMild" : "euStop"; // eu, and india until an Indian threshold is published
+    if (region === "uk" || region === "india") return anc >= 2000 ? "ok" : anc >= 1500 ? "ukAmber" : "ukStop";
+    if (ben) return anc >= 1000 ? "ok" : anc >= 500 ? "euMild" : "euStop"; // eu
     return anc >= 1500 ? "ok" : anc >= 1000 ? "euMild" : "euStop";
   }
   // Missed clozapine doses. hours since the last dose.
@@ -141,7 +141,7 @@
   function liLevel(v, older) {
     v = +v; if (!(v >= 0 && v < 20)) return null;
     if (v >= 1.5) return "toxic"; if (v > 1.2) return "high";
-    if (older) return v < 0.4 ? "low" : v <= 0.8 ? "in" : "above";
+    if (older) return v < 0.4 ? "low" : v <= 0.8 ? "inOld" : "above";
     return v < 0.6 ? "low" : "in";
   }
   var DEPOT = { // days between injections, [shortest, longest], IPS 2025 table 8

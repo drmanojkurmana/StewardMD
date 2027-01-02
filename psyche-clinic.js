@@ -59,9 +59,9 @@
   var F = {}, ben = false;
   F.clozapine = function (back, f) {
     var r = region(), R = dat.clz.regions[r];
-    P.screen({ view: "psy-clz", keep: true, title: S("clz"), again: function (g) { F.clozapine(back, g); }, back: back, focus: f, html: regions(r) + P.field("cAnc", STR.anc, { mode: "numeric", ph: STR.ancPh, value: F._anc }) + '<p class="sp-small">' + H("units") + "</p>" + (r === "uk" ? "" : '<div class="psy-chips">' + P.chip("cben", "1", en(dat.clz.ben), ben) + "</div>") + '<div id="cAns" aria-live="polite"></div>' +
-      '<h2 class="sp-h2">' + H("sched") + "</h2>" + facts(R.rows) + '<p class="sp-small">' + en(R.note) + "</p>" + P.plain(dat.clz.watch) + P.links([["clinic", "missed", "Missed clozapine doses"], ["call", "clozapine", "On clozapine and unwell"]]) + P.refList(dat.refs, R.refs.concat(r === "india" ? ["emaclz"] : [], dat.clz.watchRefs)) });
-    live("cAnc", function (v) { F._anc = v; if (!v) return ""; if (+v > 0 && +v < 30) return answer(["care", S("unitQ", { n: Math.round(v * 1000) }), ""]); var b = C.clzAnc(r, v, ben && r !== "uk"); return b ? answer(dat.clz.bands[b]) : ""; });
+    P.screen({ view: "psy-clz", keep: true, title: S("clz"), again: function (g) { F.clozapine(back, g); }, back: back, focus: f, html: regions(r) + P.field("cAnc", STR.anc, { mode: "numeric", ph: STR.ancPh, value: F._anc }) + '<p class="sp-small">' + H("units") + "</p>" + (r === "uk" || r === "india" ? "" : '<div class="psy-chips">' + P.chip("cben", "1", en(dat.clz.ben), ben) + "</div>") + '<div id="cAns" aria-live="polite"></div>' +
+      '<h2 class="sp-h2">' + H("sched") + "</h2>" + facts(R.rows) + '<p class="sp-small">' + en(R.note) + "</p>" + P.plain(dat.clz.watch) + P.links([["clinic", "missed", "Missed clozapine doses"], ["call", "clozapine", "On clozapine and unwell"]]) + P.refList(dat.refs, R.refs.concat(dat.clz.watchRefs)) });
+    live("cAnc", function (v) { F._anc = v; if (!v) return ""; if (+v > 0 && +v < 30) return answer(["care", S("unitQ", { n: Math.round(v * 1000) }), ""]); var b = C.clzAnc(r, v, ben && r !== "uk" && r !== "india"); return b ? answer(dat.clz.bands[b]) : ""; });
     A.creg = function (b) { I.setPref("clz", b.getAttribute("data-v")); if (st.again) st.again('[data-act=creg][data-v="' + b.getAttribute("data-v") + '"]'); };
     A.cben = function () { ben = !ben; F.clozapine(back, "[data-act=cben]"); };
   };

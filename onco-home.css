@@ -70,6 +70,8 @@ body.dark .ctc-grow, body.dark .stg-trow, body.dark .stg-grow, body.dark .rec-ou
 /* Backgrounded: ONCQIS stays mounted BELOW a sub-view overlay (calc 870 / drugs 872 / staging etc.)
    instead of closing, so dismissing the sub-view returns here rather than to the app home. */
 .oh-overlay.oh-bg { z-index: 865; }
+/* clip, not hidden: a tap that scrolls a button into view must not drag the whole screen sideways over the glow */
+@supports (overflow: clip) { .oh-overlay { overflow: clip; } }
 .oh-overlay.on { display: flex; animation: ohIn .28s cubic-bezier(.2,.7,.2,1); }
 /* QA BUG-017: Staging opens from inside the pathway navigator (.ot-overlay, z-index 14000). At the
    shared 875 it rendered BEHIND the navigator, so the Staging tab looked dead. Staging is a leaf
@@ -85,7 +87,7 @@ body.oh-lock { overflow: hidden; }
 .oh-title { flex: 1; text-align: center; font: 800 17px var(--rds-font, var(--sans)); color: var(--rds-ink, var(--ink, #0d1b24)); letter-spacing: -.01em; }
 .oh-title span { color: var(--teal, #0e6e63); }
 
-.oh-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; max-width: 920px; margin: 0 auto; width: 100%; box-sizing: border-box; padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+.oh-body { flex: 1; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; max-width: 920px; margin: 0 auto; width: 100%; box-sizing: border-box; padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
 
 /* ===== Hero (ONCQIS landing) — teal gradient card, masked logo, one strong search ========= */
 /* Landing heading: plain title + the safety line. Was a gradient card with an eyebrow label and a

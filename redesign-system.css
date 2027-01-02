@@ -545,7 +545,7 @@ html body.rds-on .icu-tour {
 html body.rds-on #icuRoot .icu-chip { min-height: 44px; }
 
 /* --- Board 2d: Interaction-checker results + med-list builder (flag-gated) ---
-   Restyles THIS surface's own classes (medlist.js .ml-*/.mlr-*) onto the design
+   Restyles THIS surface's own classes (medlist.js .ml-* / .mlr-*) onto the design
    system. CSS only; severity semantics preserved (critical=red, major=urgent/
    orange, monitor=info/blue, duplicate=warning/amber). */
 html body.rds-on .mlr-summary-panel { border-radius: var(--rds-r); border-color: var(--rds-line); box-shadow: var(--rds-el-card); }
@@ -1078,6 +1078,8 @@ html body.rds-on #csOverlay, html body.rds-on #eceOverlay, html body.rds-on #abg
   padding: 2px 5px; border-radius: 999px; color: #7a4a00; background: #ffd27a; border: 1px solid rgba(0,0,0,.08);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* A tile that is both new and not validated: the amber chip moves to the foot of the circle, or the two print over each other. */
+#homeV2.rnav .rnav-tile-new ~ .rnav-tile-beta { top: 50px; right: auto; left: 50%; transform: translateX(-50%); }
 
 /* ── APP SHELL FEEL (owner, 2026-09-24: "gives me html vibes, not an app feel") ──────────────────
    The tells of a web page inside a native shell, removed globally:
@@ -1491,3 +1493,30 @@ body.dark #homeV2.rnav::after {
   visibility: visible !important;
   position: static !important;
 }
+
+/* Dark mode: --rds-primary-2 is a deep green meant for fills. As the label of a selected chip it sat on --rds-primary-soft, a
+   green just as dark, so the selected tab in Search ICD and Scheme Search read as blank (1.4:1). Labels take a light green. */
+html body:is(.dark, .v3-dark) .rds-chip.is-selected,
+html body.rds-on:is(.dark, .v3-dark) :is(.dx-chip.on, .dx-chip.sel, .dx-chip[aria-pressed="true"]),
+html body.rds-on:is(.dark, .v3-dark) :is(.icd-sys.on, .gs-tab.on, .icd-card-sys, .gs-pill) { color: #7fd6c6; }
+/* My Cases: its two buttons and the sync line were dim green on black. */
+body:is(.dark, .v3-dark) #mcpBody :is(#smdFindCaseBtn, #smdRecentCasesBtn) { color: #5fd3bd !important; }
+
+/* Clock cover: on these screens the page itself scrolls under the phone's clock and camera island, and the words ran through the
+   time. A blurred strip the height of the status bar; over the plain ground at the top of the page it cannot be seen. Phones with
+   no blur keep the page as it was. */
+#homeV2.rnav .rnav-stack::before, #dbOverlay::after, #insulinRoot::after, #clinixRoot::after, #surgxRoot::after, #verifyGate::after {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); z-index: 5; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+}
+html.smd-noblur :is(#homeV2.rnav .rnav-stack::before, #dbOverlay::after) { content: none; }
+
+/* My Cases and the menu wait off screen at the sides, and the glass shadow of their bars reached back in as a dark smear at the
+   top corner of Search and the Knowledge Base. Closed panels cast no shadow. */
+html body #myCasesPanel:not(.open):not(#_):not(#_) .mcp-header { box-shadow: none !important; }
+/* "RadioAnatome" was cut on a small phone. */
+@media (max-width: 380px) { #homeV2#homeV2.rnav .rnav-grid .rnav-tile .rnav-tile-tt { font-size: 12.5px; letter-spacing: -.02em; } }
+
+/* Ophthalmos wordmark: ophthalmos.css is a byte copy of the module repo, and its font line there ("..., inherit") is dropped by browsers. */
+.oph-mark { font-family: 'Bricolage Grotesque', var(--sans, system-ui), sans-serif; }

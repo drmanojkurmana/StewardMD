@@ -295,7 +295,8 @@ body.dark #smdOpdEmr .kit { --primary: #3fc7b3; --on-primary: #04322c; }
 /* Tap targets: the field mic stays 36 px to sit inside the text box, with a 44 px hit area; source links
    get a full-height row instead of a 15 px line of text. */
 .kit .kit-mic::after { content: ""; position: absolute; inset: -4px; }
-.kit .kit-src a { display: inline-block; padding: 13px 0 12px; }
+/* block, not inline-block: the list number sits on the first line of the title, not the last */
+.kit .kit-src a { display: block; padding: 13px 0 12px; }
 /* Sticky parts must not cover the field that has focus (WCAG 2.4.11): leave room for the kit bar and a tool title. */
 :is(#smdKit, #smdKitHost) .kit-sheet-body, #smdOpdEmr .oe-canvas:has(.kit), #smdOpdEmr .oe-toolsheet-b { scroll-padding: 120px 0 80px; }
 @media (prefers-reduced-motion: reduce) { :is(#smdKit, #smdKitHost) .kit-sheet-body, #smdOpdEmr .oe-canvas { scroll-behavior: auto; } }

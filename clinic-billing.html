@@ -15,7 +15,7 @@
 <script>try{ firebase.initializeApp({ apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I", authDomain:"stewardmd-498ec.firebaseapp.com", projectId:"stewardmd-498ec", appId:"1:911280405587:web:d09038e15e98d69dc79aa6" }); }catch(e){}</script>
 <script src="/pglog-qr.js?v=pgqr1"></script>
 <script src="/barcode128.js?v=bc128-1"></script>
-<script src="/smd-nfc.js?v=nfc3-ios1"></script>
+<script src="/smd-nfc.js?v=nfc3-ios1-uifix1"></script>
 <script src="/steward-identity-resolver.js?v=sir-1"></script>
 <script src="/smd-identity-scanner.js?v=sis-1"></script>
 <style>
@@ -34,6 +34,13 @@
   .hd .mk{ width:24px; height:24px; background:var(--teal); -webkit-mask:url(/logo.png) center/contain no-repeat; mask:url(/logo.png) center/contain no-repeat; }
   .hd h1{ font:800 19px 'Inter Variable',Inter; margin:0; letter-spacing:-.01em; } .hd h1 span{ color:var(--teal); }
   .hd .tag{ margin-left:auto; font:700 11px 'Inter Variable',Inter; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); background:var(--teal-soft); padding:5px 10px; border-radius:999px; }
+  /* Phone: the name and station on one line, the three buttons on a second one (they ran off the right edge). */
+  @media (max-width:600px){
+    .hd{ flex-wrap:wrap; gap:8px; padding-left:16px; padding-right:16px; }
+    .hd .mk{ flex:none; } .hd h1{ flex:1 1 0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hd::after{ content:""; order:2; flex:0 0 100%; height:0; margin-top:-8px; }
+    .hd .btn{ order:3; flex:1 1 0; min-height:44px; margin-left:0 !important; margin-right:0 !important; white-space:nowrap; }
+  }
   main{ max-width:640px; margin:0 auto; padding:20px; display:flex; flex-direction:column; gap:16px; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--sh); padding:18px; animation:rise .4s var(--ease) both; }
   h2{ font:700 15px 'Inter Variable',Inter; margin:0 0 12px; display:flex; align-items:center; gap:8px; } h2 .ms{ color:var(--teal); font-size:20px; }

@@ -210,6 +210,7 @@
       ".smdt-rp-x{width:40px;height:40px;border:0;border-radius:11px;background:#f1f5f9;color:#334155;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
       ".smdt-rp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px calc(40px + env(safe-area-inset-bottom))}",
       ".smdt-rp-h{font:600 26px/1.15 var(--sans,'Inter',system-ui,sans-serif);color:#0f172a;letter-spacing:-.3px}",
+      ".smdt-rp-list + .smdt-rp-h{margin-top:32px}",
       ".smdt-rp-p{font:500 14px/1.55 var(--sans,'Inter',system-ui,sans-serif);color:#64748b;margin:8px 0 20px}",
       ".smdt-rp-list{display:flex;flex-direction:column;gap:11px}",
       ".smdt-rp-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #eaeef2;border-radius:16px;padding:16px;text-align:left}",
@@ -222,10 +223,10 @@
       "body.dark .smdt-card,body.v3-dark .smdt-card{background:#111b2e;color:#e7edf5;border-color:rgba(45,212,191,.3)}",
       "body.dark .smdt-text,body.v3-dark .smdt-text{color:#8fa3ba}",
       "body.dark .smdt-b.gho,body.v3-dark .smdt-b.gho{color:#8fa3ba;border-color:#2a3a52}",
-      "body.dark .smdt-replay,body.v3-dark .smdt-replay{background:#0b1220}",
-      "body.dark .smdt-rp-head,body.dark .smdt-rp-card,body.v3-dark .smdt-rp-head,body.v3-dark .smdt-rp-card{background:#111b2e;border-color:#22314a}",
+      "body.dark .smdt-replay,body.v3-dark .smdt-replay{background:#000}",
+      "body.dark .smdt-rp-head,body.dark .smdt-rp-card,body.v3-dark .smdt-rp-head,body.v3-dark .smdt-rp-card{background:#111214;border-color:rgba(255,255,255,.1)}body:is(.dark,.v3-dark) .smdt-rp-go{color:#5fd3bd;border-color:rgba(95,211,189,.45)}body:is(.dark,.v3-dark) :is(.smdt-rp-p,.smdt-rp-card .s){color:#a7b0b6}",
       "body.dark .smdt-rp-head h2,body.dark .smdt-rp-h,body.dark .smdt-rp-card .n,body.v3-dark .smdt-rp-head h2,body.v3-dark .smdt-rp-h,body.v3-dark .smdt-rp-card .n{color:#e7edf5}",
-      "body.dark .smdt-rp-x,body.v3-dark .smdt-rp-x{background:#1a2740;color:#c7d2da}",
+      "body.dark .smdt-rp-x,body.v3-dark .smdt-rp-x{background:#1f2124;color:#e7edf5}",
       "@media (prefers-reduced-motion:reduce){.smdt-spot{transition:none;animation:none}.smdt-tap.anim .h{animation:none}}"
     ].join("");
     (document.head || document.documentElement).appendChild(st);

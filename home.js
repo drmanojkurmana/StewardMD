@@ -1727,6 +1727,8 @@
          of bios nobody scrolls — the "it looks too big" report. Now it is an accordion built from
          the same data: one line per person, bio only on tap, one open at a time. */
       ".smd-ack{--ak-line:var(--hbd,#dde4e8);--ak-mut:var(--hmut,#5a7184);text-align:left}",
+      // In About the Home colours are not set, so dark mode drew white outlines on navy cards with dim grey text.
+      "body:is(.dark,.v3-dark) .smd-ack{--ak-line:rgba(255,255,255,.12);--ak-mut:#a7b0b6}body:is(.dark,.v3-dark) .smd-ack .smd-ack-list{background:rgba(255,255,255,.05)}body:is(.dark,.v3-dark) .smd-ack .smd-ack-hit:active{background:rgba(255,255,255,.08)}body:is(.dark,.v3-dark) .smd-ack .smd-ack-lnk{color:#5fd3bd}",
       ".smd-ack-h{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font:700 11px var(--hfont,var(--sans));text-transform:uppercase;letter-spacing:.07em;color:var(--ak-mut)}",
       ".smd-ack-h:first-child{margin-top:4px}",
       ".smd-ack-n{margin-left:auto;font-weight:700;font-size:11px;color:var(--ak-mut);background:var(--hbg,#f1f5f5);border-radius:999px;padding:2px 8px;letter-spacing:0}",

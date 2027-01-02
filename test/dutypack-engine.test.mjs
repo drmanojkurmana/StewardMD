@@ -138,7 +138,7 @@ function makeHappyFixtures() {
     ["/kb/dist/kb.clinical.js?v=gold364-dsh1", { body: "window.KB_CLIN=1;", ct: "application/javascript" }],
     ["/kb/dist/kb.expanded.js?v=gold364-dsh1", { body: "window.KB_EXP=1;", ct: "application/javascript" }],
     ["/kb/dist/kb.rag.js?v=gold118-dsh1-dose1", { body: "window.KB_RAG=1;", ct: "application/javascript" }],
-    ["/kb/dist/enrich/manifest.json?v=gold412-dsh1-s1", { body: JSON.stringify({ meta: { version: 1 }, files: ["c00.json"] }), ct: "application/json" }],
+    ["/kb/dist/enrich/manifest.json?v=gold413-dsh1-s1", { body: JSON.stringify({ meta: { version: 1 }, files: ["c00.json"] }), ct: "application/json" }],
     ["/kb/dist/enrich/c00.json", { body: JSON.stringify({ sepsis: { name: "Sepsis" } }), ct: "application/json" }],
     ["/kb/clinical-protocols/index.json?v=bd81955dcc91", { body: JSON.stringify({ protocols: [{ id: "sepsis-adult", title: "Sepsis" }] }), ct: "application/json" }],
     ["/kb/clinical-protocols/sepsis-adult.json?v=bd81955dcc91", { body: JSON.stringify({ id: "sepsis-adult", steps: [] }), ct: "application/json" }],
@@ -157,7 +157,7 @@ function makeHappyFixtures() {
 
   for (let b = 0; b < 64; b++) {
     const pad = (b < 10 ? "0" : "") + b;
-    routes.set(`/kb/dist/v2/b${pad}.json?v=kbv25-dose1-asth1-stroke26-refw1-gap1`, { body: JSON.stringify({}), ct: "application/json" });
+    routes.set(`/kb/dist/v2/b${pad}.json?v=kbv25-dose1-asth1-stroke26-refw1-gap2`, { body: JSON.stringify({}), ct: "application/json" });
     routes.set(`/kb/dist/handouts/b${pad}.json?v=kbh1`, { body: JSON.stringify({}), ct: "application/json" });
   }
   return routes;

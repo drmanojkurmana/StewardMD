@@ -739,7 +739,7 @@
     // ---- Dynamic manifest discovery ----
     function resolveDynamicManifests(fetchMissing, signal, persisted) {
       var opts = CORE ? CORE.DEFAULTS : {};
-      var kbEnrichUrl = "/kb/dist/enrich/manifest.json?v=" + (opts.kbEnrichManifestVer || "gold412-dsh1-s1");
+      var kbEnrichUrl = "/kb/dist/enrich/manifest.json?v=" + (opts.kbEnrichManifestVer || "gold413-dsh1-s1");
       var protoIndexUrl = "/kb/clinical-protocols/index.json?v=" + encodeURIComponent(opts.protocolsVer || "bd81955dcc91");
       var kbEnc = getKbEncrypted();
       var manifestErrors = {};
