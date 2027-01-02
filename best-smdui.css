@@ -5036,3 +5036,97 @@ body.dark #dbOverlay#dbOverlay:not(#_), body.dark #dbOverlay#dbOverlay .db-body{
 html body #dbOverlay#dbOverlay .db-lively-h{ font-family:var(--sans,system-ui); font-style:normal; font-weight:700; font-size:28px; line-height:34px; }
 html body #dbOverlay#dbOverlay .db-stats{ align-items:start; }
 html body #dbOverlay#dbOverlay:not(#_) .db-back{ width:48px !important; height:48px !important; min-width:48px; min-height:48px; }
+/* ============================================================================
+   AUDIT-HOME 2027-01-02 (batch2-home): Home/nav, Ask MaiK, Search, Settings,
+   More/Admin sheets, Kits. Scoped section, loads last. Premium bar: flat
+   solid, hairlines, one teal, dark pure black, 48px targets, radius 24 sheet.
+   Kept untouched: Home rich premium/gradient, capsule icons-only, appearance
+   options (frosted/liquid/tinted sheets, MaiK background picker, Settings
+   Apple look + tint picker per owner 2026-12-17), ResearchMD.
+   ============================================================================ */
+
+/* P1 dark Ask MaiK illegible + not pure black: black base, readable muted ink.
+   Card surfaces go solid near-black so subtitles stay readable over any
+   user-picked MaiK background. Light peach/lavender kept. */
+body.dark #maikSheet, body.v3-dark #maikSheet{
+  --mk-bg:#000; --mk-soft:#0a0a0a; --mk-field:#0a0a0a; --mk-bd:#262626;
+  --mk-mut:#c7d2d8; --mk-faint:#9fb0ba; background:#000;
+}
+body.dark #maikSheet .maik-card, body.v3-dark #maikSheet .maik-card{background:#0a0a0a;border-color:#262626}
+body.dark #maikSheet .maik-card-sb, body.v3-dark #maikSheet .maik-card-sb{color:#c7d2d8}
+body.dark #maikSheet .maik-cmp button, body.v3-dark #maikSheet .maik-cmp button{color:#e9f4ef}
+/* Duplicate MaiK logo: header logo stays, hero logo in the empty state goes. */
+#maikSheet .maik-hero-logo{display:none}
+/* MaiK header buttons: flat, 48px hit area (visual circle unchanged via padding box). */
+#maikSheet .maik-hd-btn{box-shadow:none;min-width:48px;min-height:48px}
+
+/* P2 dark Home not pure black (#071318 + teal header). */
+body.dark #homeV2.rnav, body.v3-dark #homeV2.rnav,
+body.dark #homeV2.rnav .rnav-main, body.v3-dark #homeV2.rnav .rnav-main{background:#000 !important;--rds-bg:#000;--hrf-page:#000}
+body.dark #homeV2.rnav .hrf-tabbar, body.v3-dark #homeV2.rnav .hrf-tabbar{background:#000 !important;border-top:1px solid #1e3a32}
+
+/* P2 More/Admin sheets: default frosted blur(28px) radius 38 -> flat solid
+   hairline radius 24. Appearance options (html[data-appearance]) keep their
+   frosted/liquid/tinted material: this block only styles the default. */
+html:not([data-appearance]) body .hv-sheet#hvSheet{
+  background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  border-top:1px solid rgba(16,24,29,.12);border-radius:24px 24px 0 0 !important;
+  box-shadow:0 -8px 32px rgba(4,20,24,.18) !important;
+}
+html:not([data-appearance]) body.dark .hv-sheet#hvSheet,
+html:not([data-appearance]) body.v3-dark .hv-sheet#hvSheet{background:#0a0a0a !important;border-top-color:rgba(255,255,255,.14)}
+/* Compact rows (were ~110px) + visible close (home.js adds [data-hv-close]). */
+.hv-sheet .hv-mi{min-height:56px;padding:12px 4px}
+.hv-sheet-wrap{position:relative}
+.hv-sh-x{position:absolute;top:0;right:8px;width:48px;height:48px;min-width:48px;min-height:48px;
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,24,29,.12);
+  border-radius:50%;background:transparent;color:inherit;cursor:pointer;z-index:2}
+body.dark .hv-sh-x, body.v3-dark .hv-sh-x{border-color:rgba(255,255,255,.18)}
+.hv-sh-x .smd-ico{width:20px;height:20px}
+@media (min-width:600px){.hv-sheet-wrap{max-width:640px}}
+@media (min-width:840px){
+  html body .hv-sheet#hvSheet{left:0;right:0;width:640px;max-width:calc(100vw - 48px);
+    margin-inline:auto;border-radius:24px 24px 0 0 !important}
+}
+
+/* P2 small targets 18px -> 48px hit area, visual unchanged. */
+#homeV2 .hrf-date, #homeV2 [data-act="today"]{min-height:48px;display:flex;align-items:center}
+#homeV2 .v3-devfoot a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px}
+.smdea-link, .smdea-ghost{min-height:48px;display:inline-flex;align-items:center;padding:0 8px}
+body.dark .smdea-card, body.v3-dark .smdea-card{background:#0a0a0a;color:#f5f7f8;border:1px solid rgba(255,255,255,.14)}
+
+/* P2 floating capsule overlaps last tile row: scroll padding clears it. */
+#homeV2 .rnav-main{scroll-padding-bottom:112px;padding-bottom:112px;box-sizing:border-box}
+
+/* P2 iPad landscape Home stretched full 1180: cap content column at 1040,
+   centred, 24px margins >=600. Portrait already recomposes. */
+@media (min-width:600px){#homeV2.rnav .rnav-main{padding-left:24px;padding-right:24px}}
+@media (min-width:840px){
+  #homeV2.rnav .rnav-main > *{max-width:1040px;margin-left:auto;margin-right:auto}
+  #homeV2.rnav .rnav-head, #homeV2.rnav .hrf-head{padding-left:24px;padding-right:24px}
+}
+
+/* P2 Search: legacy panel shadow smudge; 48px clear/back; iPad two-column
+   browse; Ask MaiK mark layered over spark fallback (search.js). */
+#smdSearchPanel{box-shadow:none !important}
+.us-panel .us-clear, .us-panel .us-back{min-width:48px;min-height:48px}
+.us-panel .us-row[data-cat="ask"] .us-row-ico{position:relative}
+.us-panel .us-row[data-cat="ask"] .us-ask-mark{position:absolute;inset:0;margin:auto}
+@media (min-width:840px){.us-panel .us-browse{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+
+/* Settings: dark pure black base only. Apple look, multicolour tiles, green
+   switches and the blue/graphite/navy tint picker are the owner's explicit
+   2026-12-17 design ("remove teal", "ditto same to same") and stay. */
+body.dark #sbrSettings, body.v3-dark #sbrSettings{background:#000}
+
+/* Onboarding: disabled Continue contrast; iPad centred column. */
+.ob2-btn[disabled]{color:#5f6b73 !important;background:rgba(127,140,148,.18) !important}
+@media (min-width:600px){#ob2Root .ob2-body{max-width:640px;margin-left:auto;margin-right:auto}}
+
+/* Kits failure state: message over Retry, pill never squeezed (flex row). */
+.kit .kit-empty{flex-direction:column;text-align:center}
+.kit .kit-empty .kit-pill{min-height:48px;padding:0 20px;white-space:nowrap}
+/* Dark MaiK: atmosphere mesh dimmed over the pure-black base (picker kept). */
+body.dark #maikSheet .mk-atmo, body.v3-dark #maikSheet .mk-atmo{opacity:.3}
+/* Search smudge: legacy panel fully out of layout while universal search runs. */
+html.us-on #smdSearchPanel{display:none !important}

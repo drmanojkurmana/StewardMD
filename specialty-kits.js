@@ -535,7 +535,7 @@
   }
 
   /* ===================================== state + data ===================================== */
-  var BUNDLE = null, GROWTH = null, pendKits = null, pendGrowth = null, KS = {};
+  var BUNDLE = null, GROWTH = null, pendKits = null, pendGrowth = null, KS = {}, kitsFailed = false, growthFailed = false;
   function kitList() { return (BUNDLE && BUNDLE.kits) || []; }
   function kitById(id) { var k = kitList().filter(function (x) { return x.id === id; })[0]; return k || null; }
   function loadKits() {
@@ -798,7 +798,12 @@
           weight: t.weight, lenhei: t.lenhei, measured: /Standing/.test(t.measured || "") ? "h" : /Lying/.test(t.measured || "") ? "l" : "", hc: t.hc, muac: t.muac, oedema: t.oedema });
       },
       out: function (t) {
-        if (!GROWTH) { loadGrowth().then(refreshAllTools, function () { toast("Growth tables could not be loaded."); }); return '<p class="kit-muted">Loading WHO growth tables…</p>'; }
+        if (!GROWTH) {
+          if (growthFailed) return '<p class="kit-muted">Check your connection. WHO growth tables could not be loaded.</p>' +
+            '<div class="kit-row"><button type="button" class="kit-pill" data-kit-act="retrygrowth">Retry</button></div>';
+          loadGrowth().then(refreshAllTools, function () { growthFailed = true; refreshAllTools(); });
+          return '<p class="kit-muted">Loading WHO growth tables…</p>';
+        }
         var r = TOOLS["growth-who"].compute(t);
         if (!r || !r.rows.length) return notes((r && r.notes) || []) || '<p class="kit-muted">Enter sex, date of birth and at least one measurement.</p>';
         return '<p class="kit-muted">' + esc(r.reference) + ", age " + esc(ageText(r.months)) + (r.bmi ? ", BMI " + esc(r.bmi) : "") + ".</p>" +
@@ -1291,8 +1296,14 @@
   function kitBody(ctx) {
     var host = ctx.host, k = ks(ctx.key);
     if (!BUNDLE) {
-      loadKits().then(function () { host.repaint(); }, function () { host.repaint(); });
-      return '<div class="kit-empty">' + ms("hourglass_top") + "Loading specialty kits…</div>";
+      // Failure must be remembered: repainting on failure with BUNDLE still null re-entered
+      // loadKits() forever ("Loading specialty kits…" loop, no error, no retry). Show a plain
+      // message + Retry instead; the root wrapper lets the retry tap resolve this host.
+      var rootOpen = '<div class="kit" data-kit-root data-kit-key="' + esc(ctx.key) + '" data-kit-host="' + host.kind + '">';
+      if (kitsFailed) return rootOpen + '<div class="kit-empty">Check your connection. Specialty kits could not be loaded.' +
+        '<div><button type="button" class="kit-pill" data-kit-act="retrykits">Retry</button></div></div></div>';
+      loadKits().then(function () { host.repaint(); }, function () { kitsFailed = true; host.repaint(); });
+      return rootOpen + '<div class="kit-empty">' + ms("hourglass_top") + "Loading specialty kits…</div></div>";
     }
     var list = kitList();
     if (!k.kitId) k.kitId = (kitById(ctx.defaultKit) && ctx.defaultKit) || (kitById(mySpecialty()) && mySpecialty()) || (list[0] && list[0].id) || "";
@@ -1599,6 +1610,8 @@
     }
     var key = keyOf(btn); if (!key) return;
     var host = hostFor(btn), k = ks(key), kit = kitById(k.kitId);
+    if (cmd === "retrykits") { kitsFailed = false; host.repaint(); return; }
+    if (cmd === "retrygrowth") { growthFailed = false; host.repaint(); return; }
     if (cmd === "kit") { k.kitId = arg; k.picker = false; k.pickerQ = ""; k.invSel = {}; pushRecent(arg); var kk = kitById(arg); if (kk && kk.scribe && host.setScribe) host.setScribe(kk.scribe); host.repaint(); return; }
     if (cmd === "mic") { micStart(btn, arg, host); return; }
     if (cmd === "docs") { if (G.SMD_DOCS) G.SMD_DOCS.open({ ctx: host.patient && host.kind === "opd" && host.consult ? host.consult() : null, kitId: kit.id, kitSummary: host.kind === "opd" ? kitSummary(kit, k) : "" }); return; }
