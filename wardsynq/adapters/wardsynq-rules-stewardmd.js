@@ -166,7 +166,8 @@ function buildRulePack(raw, allergySeed, opts) {
     aliases: { ...brandAliases, ...firstWord },
     combinations: buildCombinations(raw, brandMap, firstWord),
     drugClasses: raw.drugClasses || {},
-    interactions: withoutGroupingDuplicates(raw.rules || [], raw.drugClasses || {}).map(mapInteractionRule),
+    interactions: withoutGroupingDuplicates(withWardDuplicateClasses(raw.rules || [], raw.drugClasses || {}), raw.drugClasses || {})
+      .map(mapInteractionRule),
     allergyClasses: withSpellingVariants(allergySeed.allergyClasses || {}, raw),
     crossReactivity: allergySeed.crossReactivity || [],
     doseLimits: opts.doseLimits || (includeSeeds ? DOSE_LIMITS_SEED : {}),
@@ -419,6 +420,96 @@ function withoutGroupingDuplicates(rules, drugClasses) {
 /** The rule's own words, less the em dash the generator writes into them (no em dash in app text). */
 const noDash = (s) => (typeof s === "string" ? s.replace(/\s*—\s*/g, ": ") : s);
 
+/* Same-class duplicate checks for the wards (two penicillins, two macrolides, two fluoroquinolones).
+ *
+ * The shared data carried one generated rule per class until 2027-01-02, when they were removed as dead
+ * because the app's own checker never reads an "epc:" class. WardSynq does read them, so an order for a
+ * second penicillin stopped being flagged. The class tags are still in the data, so the same 257 rules are
+ * built here, for WardSynq alone, and the app's data and its rule count stay as they are. */
+const WARD_DUPLICATE_CLASSES = (
+  "5-alpha Reductase Inhibitor|Acetylcholine Release Inhibitor|Adrenocorticotropic Hormone|Alkaloid|Alkylating Drug|" +
+  "Allylamine Antifungal|alpha-Adrenergic Agonist|alpha-Glucosidase Inhibitor|Aminosalicylate|Androgen|Androgen Receptor Inhibitor|" +
+  "Anthelmintic|Anthracycline Topoisomerase Inhibitor|Anti-coagulant|Anti-epileptic Agent|Anti-infective|Antibacterial|Antidiarrheal|" +
+  "Antidote|Antiemetic|Antifibrinolytic Agent|Antifungal|Antihypoglycemic Agent|Antimalarial|Antimetabolite|Antimicrobial|" +
+  "Antimycobacterial|Antiparasitic|Antiprotozoal|Antirheumatic Agent|Antisense Oligonucleotide|Antiseptic|Antivenin|" +
+  "Aromatase Inhibitor|Arteriolar Vasodilator|Asparagine-specific Enzyme|Autologous Cellular Immunotherapy|beta2-Adrenergic Agonist|" +
+  "beta3-Adrenergic Agonist|beta-Adrenergic Agonist|beta Lactamase Inhibitor|Bile Acid|Bile Acid Sequestrant|Bismuth|" +
+  "Bispecific CD20-directed CD3 T Cell Engager|Bisphosphonate|Blood Coagulation Factor|Blood Glucose Regulator|" +
+  "Calcitonin Gene-related Peptide Receptor Antagonist|Calcium Channel Agent|Calcium-sensing Receptor Agonist|Cannabinoid|" +
+  "Carbonic Anhydrase Inhibitor|Cardiovascular Agent|Catechol-O-Methyltransferase Inhibitor|CD19-directed Chimeric Antigen Receptor|" +
+  "Central Nervous System Depressant|Central Nervous System Stimulant|Cephalosporin Antibacterial|Chemical Structure|" +
+  "Chemokine Receptor Type 4 Interaction|Cholinergic Muscarinic Agonist|Cholinergic Muscarinic Antagonist|" +
+  "Cholinergic Nicotinic Agonist|Cholinergic Receptor Agonist|Cholinesterase Inhibitor|Classical Complement Pathway Inhibitor|" +
+  "Collagen-specific Enzyme|Complement Inhibitor|Cortisol Synthesis Inhibitor|" +
+  "Cystic Fibrosis Transmembrane Conductance Regulator Potentiator|Cytochrome P450 3A Inhibitor|" +
+  "Cytomegalovirus Nucleoside Analog DNA Polymerase Inhibitor|Cytoprotective Agent|Cytotoxin|Diuretic|Dopamine-2 Receptor Antagonist|" +
+  "Echinocandin Antifungal|Endoglycosidase|Endothelin Receptor Antagonist|Enzyme|Enzyme Activator|Enzyme Inhibitor|" +
+  "Enzyme Interaction|Epidermal Growth Factor Receptor Antagonist|Ergot Derivative|Ergotamine Derivative|" +
+  "Erythropoiesis-stimulating Agent|Established Pharmacologic Classes|Estrogen|Estrogen Agonist/Antagonist|" +
+  "Estrogen Receptor Antagonist|Fluoroquinolone Antibacterial|Folate Analog|Folate Analog Metabolic Inhibitor|" +
+  "gamma-Aminobutyric Acid A Receptor Agonist|gamma-Aminobutyric Acid-ergic Agonist|Gastrointestinal Agent|" +
+  "Genetically-modified Autologous T Cells|Glinide|GLP-1 Receptor Agonist|Glucosylceramide Synthase Inhibitor|Gonadotropin|" +
+  "Gonadotropin Releasing Hormone Receptor Agonist|Gonadotropin Releasing Hormone Receptor Antagonist|Growth Factor|" +
+  "Guanylate Cyclase-C Agonist|Hedgehog Pathway Inhibitor|Hematology Agent|" +
+  "Hepatitis B Virus Nucleoside Analog Reverse Transcriptase Inhibitor|Hepatitis C Virus NS3/4A Protease Inhibitor|" +
+  "Hepatitis C Virus NS5A Inhibitor|HER2/neu Receptor Antagonist|Herpes Simplex Virus Nucleoside Analog DNA Polymerase Inhibitor|" +
+  "Herpes Zoster Virus Nucleoside Analog DNA Polymerase Inhibitor|Herpesvirus Nucleoside Analog DNA Polymerase Inhibitor|" +
+  "Histamine-1 Receptor Inhibitor|Histamine-2 Receptor Antagonist|Histone Deacetylase Inhibitor|Hormone|Human Antihemophilic Factor|" +
+  "Human Blood Coagulation Factor|Human Immunodeficiency Virus 1 Non-Nucleoside Analog Reverse Transcriptase Inhibitor|" +
+  "Human Immunodeficiency Virus Integrase Strand Transfer Inhibitor|" +
+  "Human Immunodeficiency Virus Nucleoside Analog Reverse Transcriptase Inhibitor|Human Immunoglobulin|Human Immunoglobulin G|" +
+  "Hydrolytic Lysosomal Glucocerebroside-specific Enzyme|Hydrolytic Lysosomal Glycogen-specific Enzyme|" +
+  "Hydrolytic Lysosomal Glycosaminoglycan-specific Enzyme|Hydrolytic Lysosomal Neutral Glycosphingolipid-specific Enzyme|" +
+  "Hypoxia-inducible Factor Inhibitor|Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitor|Ileal Bile Acid Transporter Inhibitor|" +
+  "Immunoglobulin G|Immunologic Agent|Immunotherapy|Influenza A M2 Protein Inhibitor|Integrin Receptor Antagonist|Interferon alpha|" +
+  "Interferon beta|Interleukin-12 Antagonist|Interleukin-13 Antagonist|Interleukin-17A Antagonist|Interleukin-1 Receptor Antagonist|" +
+  "Interleukin-23 Antagonist|Interleukin-5 Antagonist|Interleukin-6 Receptor Antagonist|Interleukin Agent|Ion Channel or Pump Agent|" +
+  "Iron Chelator|Isocitrate Dehydrogenase 1 Inhibitor|Isocitrate Dehydrogenase 2 Inhibitor|Janus Kinase Inhibitor|Lead Chelator|" +
+  "Leukocyte Growth Factor|Leukotriene Receptor Antagonist|Lipid Emulsion|Lipoglycopeptide Antibacterial|Macrolide|" +
+  "Mast Cell Stabilizer|Melanocortin Receptor Agonist|Melatonin Receptor Agonist|Metal Chelator|Methylating Agent|" +
+  "Microtubule Inhibitor|Monoamine Oxidase Type B Inhibitor|Mood Stabilizer|Muscle Relaxant|Neonatal Fc Receptor Blocker|" +
+  "Nervous System Agent|Neuraminidase Inhibitor|Neuroactive Steroid Gamma-Aminobutyric Acid A Receptor Positive Modulator|" +
+  "Neuromuscular Blocker|Nitrofuran Antibacterial|Nitrogen Binding Agent|Nondepolarizing Neuromuscular Blocker|" +
+  "Nonergot Dopamine Agonist|Norepinephrine Reuptake Inhibitor|Nucleic Acid Related Agent|Nucleic Acid Synthesis Inhibitor|" +
+  "Nucleoside Analog Antiviral|Nucleoside Metabolic Inhibitor|Opioid Agonist/Antagonist|Opioid Antagonist|Orexin Receptor Antagonist|" +
+  "Parenteral Iron Replacement|PCSK9 Inhibitor|Pediculicide|Penem Antibacterial|Penicillin-class Antibacterial|" +
+  "Peroxisome Proliferator-activated Receptor Agonist|Peroxisome Proliferator-activated Receptor alpha Agonist|" +
+  "Peroxisome Proliferator-activated Receptor gamma Agonist|Phosphate Binder|Phosphodiesterase 3 Inhibitor|" +
+  "Phosphodiesterase 4 Inhibitor|Photoactivated Radical Generator|Photoenhancer|Physical or Chemical Agent|" +
+  "Plasma Kallikrein Inhibitor|Plasma Volume Expander|Platinum-based Drug|Pleuromutilin Antibacterial|" +
+  "Poly(ADP-Ribose) Polymerase Inhibitor|Polyene Antifungal|Porphyrin Precursor|Potassium Channel Blocker|Potassium-sparing Diuretic|" +
+  "Progestin|Programmed Death Ligand-1 Blocker|Prostacycline|Prostacycline Vasodilator|Prostaglandin Analog|Protease Inhibitor|" +
+  "Proteasome Inhibitor|Purine Antimetabolite|Receptor Agonist|Receptor Antagonist|Receptor Interaction|" +
+  "Recombinant Human Growth Hormone|Respiratory Agent|Retinoid|Rifamycin Antibacterial|Rifamycin Antimycobacterial|Sclerosing Agent|" +
+  "Serotonin-4 Receptor Agonist|Skin Test Antigen|Small Interfering RNA|Soluble Guanylate Cyclase Stimulator|Somatostatin Analog|" +
+  "Sphingosine 1-phosphate Receptor Modulator|Steroid|Stimulant Laxative|Substance P/Neurokinin-1 Receptor Antagonist|" +
+  "Sulfonamide Antimicrobial|Surfactant|Survival Motor Neuron-2-directed RNA Interaction|Sympathomimetic Agent|" +
+  "Sympathomimetic Amine Anorectic|Tetracycline-class Antibacterial|Tetracycline-class Antimicrobial|Tetracycline-class Drug|" +
+  "Thalidomide Analog|Thiazolidinedione|Thrombopoietin Receptor Agonist|Thyroid Hormone Synthesis Inhibitor|Topoisomerase Inhibitor|" +
+  "Transthyretin-directed RNA Interaction|Tubulin Agent|Tumor Necrosis Factor Blocker|Uric Acid-specific Enzyme|" +
+  "Vascular Endothelial Growth Factor Inhibitor|Vasoconstrictor|Vasodilator|Vesicular Monoamine Transporter 2 Inhibitor|" +
+  "Vinca Alkaloid"
+).split("|");
+
+function withWardDuplicateClasses(rules, drugClasses) {
+  const count = new Map();
+  for (const tags of Object.values(drugClasses)) for (const t of new Set(tags || [])) count.set(t, (count.get(t) || 0) + 1);
+  const have = new Set(rules.filter((r) => r && r.type === "duplicate_class" && (r.subjects || []).length === 1).map((r) => r.subjects[0].value));
+  const added = [];
+  for (const name of WARD_DUPLICATE_CLASSES) {
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    if (have.has("epc:" + slug) || (count.get("epc:" + slug) || 0) < 2) continue;
+    added.push({
+      id: "dup-" + slug, type: "duplicate_class", subjects: [{ kind: "class", value: "epc:" + slug }], severity: "monitor",
+      mechanism: `Two or more medicines from the same pharmacologic class (${name}).`,
+      effect: "Possible therapeutic duplication: additive effect and adverse-effect risk without added benefit.",
+      action: "Confirm the overlap is intended (e.g. cross-titration); otherwise consolidate to a single agent.",
+      monitoring: "Review the indication for each same-class medicine.",
+    });
+  }
+  return added.length ? rules.concat(added) : rules;
+}
+
 /* WardSynq order-entry policy on top of the shared interaction data (owner, 2026-10-02, R1). The data
  * and the app's alert text stay as they are; only how WardSynq gates an order differs.
  *  - Colchicine + P-gp / strong CYP3A4 inhibitor stays CONTRAINDICATED but is overridable with a
@@ -426,11 +517,13 @@ const noDash = (s) => (typeof s === "string" ? s.replace(/\s*—\s*/g, ": ") : s
  *    ticagrelor, and low-dose colchicine with ticagrelor after MI is accepted practice.
  *  - Aspirin never fills the NSAID slot of the anticoagulant + antiplatelet + NSAID triad: heparin or
  *    enoxaparin + aspirin + clopidogrel is standard ACS treatment, and was a hard stop. The pairwise
- *    anticoagulant + antiplatelet alert (major) still fires for it. */
+ *    anticoagulant + antiplatelet alert (major) still fires for it.
+ *  - With a real NSAID the triad is still a hard stop on the wards. The app lowered it from
+ *    contraindicated to major on 2027-01-02, which without this line made it a reason-only alert here. */
 const WARDSYNQ_RULE_POLICY = {
   "pair-colchicine-cyp3a4strong": { disposition: "overridable" },
   "pair-colchicine-pgp": { disposition: "overridable" },
-  "combo-bleeding-triad": { except: { nsaid: ["aspirin"] } },
+  "combo-bleeding-triad": { disposition: "block", except: { nsaid: ["aspirin"] } },
 };
 
 function mapInteractionRule(rule) {
