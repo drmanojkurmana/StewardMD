@@ -1348,9 +1348,6 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && root && root.classList.contains("on")) {
-      if (document.getElementById("drgGate") || document.querySelector(".rd-scrim") ||
-          (document.getElementById("doseCalc") && !document.getElementById("doseCalc").hidden) ||
-          document.querySelector("#miOverlay.on")) return;   // a child sheet is topmost; its Escape wins
       var m = root.querySelector("#dbSortMenu");
       if (m && !m.hidden) { closeSortMenu(); var sb = root.querySelector("#dbSortBtn"); if (sb) try { sb.focus(); } catch (x) {} return; }
       if (dwOpen) { closeDrawer(); return; }
