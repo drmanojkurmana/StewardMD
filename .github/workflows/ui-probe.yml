@@ -29,7 +29,7 @@ jobs:
         with: { path: app, ref: "${{ matrix.r.ref }}" }
       - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
       - run: |
-          cd h; for m in ${{ join(fromJSON(needs.plan.outputs.cfg).modes, ' ') }}; do timeout 600 env ${{ fromJSON(needs.plan.outputs.cfg).env }} DPR=2 PROBE=$PWD/crawl/${{ fromJSON(needs.plan.outputs.cfg).probe }} ACTS=home APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.r.tag }}/$m MODE=$m node crawl/crawl.mjs & while [ $(jobs -r | wc -l) -ge 3 ]; do sleep 1; done; done; wait
+          cd h; for m in ${{ join(fromJSON(needs.plan.outputs.cfg).modes, ' ') }}; do timeout 1300 env ${{ fromJSON(needs.plan.outputs.cfg).env }} DPR=2 PROBE=$PWD/crawl/${{ fromJSON(needs.plan.outputs.cfg).probe }} ACTS=home APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.r.tag }}/$m MODE=$m node crawl/crawl.mjs & while [ $(jobs -r | wc -l) -ge 3 ]; do sleep 1; done; done; wait
       - name: Put the pictures on their own branch (not app code)
         if: always()
         env: { URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", B: "${{ fromJSON(needs.plan.outputs.cfg).out }}" }
