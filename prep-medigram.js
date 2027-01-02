@@ -393,6 +393,8 @@
     S.fs = on ? card : null;
     if (card) card.classList.toggle("pn-mg-fs", !!on);
     if (box) { box.classList.toggle("pn-mg-fsbox", !!on); var body = box.closest(".pn-body"); if (body) body.classList.toggle("pn-mg-fsbody", !!on); }
+    // While full screen the card is out of the reel, which then rests on the next card: come back to this one, still playing.
+    if (!on && box && card && box.contains(card)) box.scrollTop = S.top = card.offsetTop - box.offsetTop;
     if (MEDIA && MEDIA.fit) { MEDIA.fit(); G.setTimeout(MEDIA.fit, 50); }   // the box changed size: resize the player to match
     var b = card && card.querySelector("[data-act=mg-fs]");
     if (b) { b.innerHTML = vi(on ? "exit" : "fs"); b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen"); }

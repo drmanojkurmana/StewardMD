@@ -34,7 +34,7 @@
 .pn-root .pn-mg-vid.pn-mg-fs { position: fixed; inset: 0; z-index: 5000; margin: 0; max-width: none; background: #000; justify-content: flex-start; gap: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 /* Sized from the fixed layer, not dvh: the iPad layout zooms the page (smd-refined, zoom 1.15) and dvh ignores it. */
 .pn-root .pn-mg-vid.pn-mg-fs .pn-mg-frame { border-radius: 0; align-self: stretch; flex: 1 1 auto; width: auto; height: auto; min-height: 0; aspect-ratio: auto; margin-bottom: 88px; }
-.pn-root .pn-mg-fs > .pn-mg-tag, .pn-root .pn-mg-fs > .vf-stem, .pn-root .pn-mg-fs > .pn-mut { display: none; }
+.pn-root .pn-mg-vid.pn-mg-fs > :is(.pn-mg-tag, .pn-mg-from, .vf-stem, .pn-mut, .pn-mg-acts2, .pn-mg-share) { display: none; }
 .pn-root .pn-mg-fs .pn-mg-vctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 .pn-root .pn-mg-row { display: flex; gap: 8px; }
 .pn-root .pn-mg-row .pn-btn { flex: 1 1 0; }

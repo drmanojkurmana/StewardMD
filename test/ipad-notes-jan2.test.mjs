@@ -56,3 +56,11 @@ test("the library opened before the diseases load says so, and draws itself agai
   assert.match(s, /Loading the disease library\./);
   assert.match(s, /SMD_KB_READY\.then\(function \(\) \{\s*_libWaiting = false;/);
 });
+
+test("a PrepReels video fits its card, and full screen shows only the video and comes back to the same card", () => {
+  const css = r("prep-medigram.css", "utf8"), js = r("prep-medigram.js", "utf8");
+  assert.match(css, /\.pn-mg-vid \.pn-mg-frame \{ width: min\(100%, [^}]*--mgh/);
+  assert.match(js, /setProperty\("--mgh"/);
+  assert.match(css, /\.pn-mg-vid\.pn-mg-fs > :is\([^)]*\.pn-mg-tag[^)]*\.pn-mg-acts2/);
+  assert.match(js, /if \(!on && box && card && box\.contains\(card\)\) box\.scrollTop = S\.top = card\.offsetTop - box\.offsetTop;/);
+});
