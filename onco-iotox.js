@@ -119,7 +119,7 @@
   function principlesHtml(catalog) {
     return '<div class="oh-sec">' +
       '<div class="oh-sec-h" style="display:flex;align-items:center;gap:6px;">' + ms("rule") + ' 4 Pillars of irAE Management</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:10px;margin-top:8px;">' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(max(240px, 34%), 1fr));gap:10px;margin-top:8px;">' +
         '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;">' +
           '<div style="font-weight:700;font-size:13px;color:var(--teal);margin-bottom:4px;">1. Grade-Based Action</div>' +
           '<div style="font-size:12px;opacity:0.85;line-height:1.4;">Grade 1: Continue ICI + close monitoring.<br/>Grade 2: Withhold ICI + oral steroids.<br/>Grade 3: Withhold/discontinue + high-dose IV steroids.<br/>Grade 4: Permanently discontinue + hospitalize / ICU.</div>' +
