@@ -26,6 +26,7 @@
     abgVer: "cf3668260f3d",
     kbCoreVer: "gold364-dsh1",
     kbEnrichVer: "gold413-dsh1",
+    kbOtherVer: "oth1",
     kbEnrichManifestVer: "gold413-dsh1-s1",
     kbRagVer: "gold118-dsh1-dose1",
     kbV2Ver: "kbv25-dose1-asth1-stroke26-refw1-gap2",
@@ -164,6 +165,7 @@
     var abgVer = opts.abgVer || DEFAULTS.abgVer;
     var kbCoreVer = opts.kbCoreVer || DEFAULTS.kbCoreVer;
     var kbEnrichVer = opts.kbEnrichVer || DEFAULTS.kbEnrichVer;
+    var kbOtherVer = opts.kbOtherVer || DEFAULTS.kbOtherVer;
     var kbEnrichManVer = opts.kbEnrichManifestVer || DEFAULTS.kbEnrichManifestVer;
     var kbRagVer = opts.kbRagVer || DEFAULTS.kbRagVer;
     var kbV2Ver = opts.kbV2Ver || DEFAULTS.kbV2Ver;
@@ -272,6 +274,7 @@
       : [
           "/kb/dist/kb.core.js?v=" + kbCoreVer,
           "/kb/dist/kb.clinical.js?v=" + kbCoreVer,
+          "/kb/dist/kb.othernames.js?v=" + kbOtherVer,
           "/kb/dist/kb.enrichment.js?v=" + kbEnrichVer,
           "/kb/dist/kb.enrichment.2.js?v=" + kbEnrichVer,
           "/kb/dist/kb.expanded.js?v=" + kbCoreVer

@@ -136,6 +136,7 @@ function makeHappyFixtures() {
     ["/icd/icd10.min.json", { body: JSON.stringify([["A00", "Cholera"]]), ct: "application/json" }],
     ["/kb/dist/kb.core.js?v=gold364-dsh1", { body: "window.KB={};", ct: "application/javascript" }],
     ["/kb/dist/kb.clinical.js?v=gold364-dsh1", { body: "window.KB_CLIN=1;", ct: "application/javascript" }],
+    ["/kb/dist/kb.othernames.js?v=oth1", { body: "window.SMD_KB_OTHER={byId:{}};", ct: "application/javascript" }],
     ["/kb/dist/kb.expanded.js?v=gold364-dsh1", { body: "window.KB_EXP=1;", ct: "application/javascript" }],
     ["/kb/dist/kb.rag.js?v=gold118-dsh1-dose1", { body: "window.KB_RAG=1;", ct: "application/javascript" }],
     ["/kb/dist/enrich/manifest.json?v=gold413-dsh1-s1", { body: JSON.stringify({ meta: { version: 1 }, files: ["c00.json"] }), ct: "application/json" }],

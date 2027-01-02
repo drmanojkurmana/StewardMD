@@ -23,6 +23,7 @@
   function init(m) {
     try { importScripts(m.ks); KS = self.SMD_KBSEARCH; } catch (e) { return fail("kb-search " + e); }
     if (!KS || !KS.buildIndex) return fail("no kb-search");
+    try { if (m.other) importScripts(m.other); } catch (e2) {}   // other names (SMD_KB_OTHER); search still works without them
     dir = m.dir; buckets = m.buckets;
     if (!m.lite || !m.lite.length || !buckets || !buckets.length) return fail("no lite files");
     Promise.all(m.lite.map(getText)).then(function (texts) {

@@ -202,7 +202,7 @@ fi
 # Loaded by index.html + steward-ai.browser.js; the 13 MB kb.index.json and all
 # source/dev dirs (diseases, reference, validation, tools, schema, manifest…) are
 # NOT fetched at runtime and are deliberately excluded.
-for f in kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.enrichment.js \
+for f in kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.othernames.js kb/dist/kb.enrichment.js \
          kb/dist/kb.enrichment.2.js kb/dist/kb.expanded.js kb/dist/kb.rag.js; do
   [ -f "$f" ] && cp "$f" "$WWW/kb/dist/"
 done
@@ -514,7 +514,7 @@ fi
 # and flip window.SMD_KB_ENC=1 so kb-loader.js takes the licensed path. Default (unset) = plaintext, unchanged.
 if [ "${KB_ENCRYPT:-}" = "1" ]; then
   [ -n "${KB_KEY:-}" ] || { echo "  KB_ENCRYPT=1 requires env KB_KEY (base64 32-byte key = the APP_KB_KEY Pages secret)"; exit 1; }
-  KBENC="kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.enrichment.js kb/dist/kb.enrichment.2.js kb/dist/kb.expanded.js"
+  KBENC="kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.othernames.js kb/dist/kb.enrichment.js kb/dist/kb.enrichment.2.js kb/dist/kb.expanded.js"
   # read the SANITIZED copies in www/ (not the repo sources), so the encrypted KB carries no citations
   ( cd "$WWW" && node "$ROOT/scripts/encrypt-kb.mjs" --out "$WWW" $KBENC >/dev/null ) || { echo "  KB encrypt FAILED"; exit 1; }
   for f in $KBENC; do rm -f "$WWW/$f"; done   # ship ONLY the .enc; the plaintext KB never reaches the bundle
