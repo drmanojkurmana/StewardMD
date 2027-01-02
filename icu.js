@@ -1693,6 +1693,7 @@
       '#icuRoot.icu-v2 .icu-v2-empty-t{font:600 17px var(--font);color:var(--ink);margin:14px 0 7px}' +
       '#icuRoot.icu-v2 .icu-v2-empty-p{font:400 13px var(--font);color:var(--muted);line-height:1.65;max-width:320px;margin:0 auto 4px}' +
       '#icuRoot.icu-v2 .icu-v2-empty-cta{width:auto!important;display:inline-block;margin-top:14px;padding:13px 24px}' +
+      '#icuRoot.icu-v2 .icu-v2-empty-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}#icuRoot.icu-v2 .icu-v2-empty-row .icu-v2-empty-cta{margin:0!important}' +
       '#icuRoot.icu-v2 .icu-v2-empty2{font:600 13px var(--font);color:var(--muted);text-align:center;padding:24px 0}' +
       // screen header (alerts / team)
       '#icuRoot.icu-v2 .icu-v2-shead{position:sticky;top:0;z-index:6;background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}' +
@@ -3659,7 +3660,7 @@
       "</div></div>";
   }
 
-  // The ACTUAL loaded build (read from icu.js?v=goldNNN on the <script> tag) — shown in More so a
+  // The ACTUAL loaded build (read from icu.js?v=goldNNN-uifix3 on the <script> tag) — shown in More so a
   // stale native bundle is obvious at a glance (incremental Xcode builds have shipped old public/).
   function icuBuildVer() {
     try { var s = document.querySelector('script[src*="icu.js?v="]'); var m = s && String(s.src).match(/[?&]v=([A-Za-z0-9]+)/); return m ? m[1] : ""; } catch (e) { return ""; }
@@ -6073,8 +6074,8 @@
         : '<div class="icu-v2-empty"><div class="icu-v2-empty-ic">' + ico("users", "👥") + '</div>' +
           '<div class="icu-v2-empty-t">Work your ICU as a team</div>' +
           '<p class="icu-v2-empty-p">Open or create a shared unit so your consultants and residents see the same patients, instructions and timeline: live, with a full audit trail.</p>' +
-          '<button class="icu-btn icu-v2-empty-cta" data-icu-act="grppick">' + ico("folder", "📋") + ' Open a unit</button>' +
-          '<button class="icu-btn ghost" data-icu-act="grpnew" style="margin-top:10px">' + ico("plus", "＋") + ' Create a unit</button></div>';
+          '<div class="icu-v2-empty-row"><button class="icu-btn icu-v2-empty-cta" data-icu-act="grppick">' + ico("folder", "📋") + ' Open a unit</button>' +
+          '<button class="icu-btn ghost icu-v2-empty-cta" data-icu-act="grpnew">' + ico("plus", "＋") + ' Create a unit</button></div></div>';
       return '<div class="icu-scroll icu-v2-scroll">' + uhead + '<div class="icu-v2-board">' + offBar + body + '</div></div>';
     }
     // Live unit board — calm skeleton while the first snapshot has not returned.

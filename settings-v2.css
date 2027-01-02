@@ -169,6 +169,7 @@ html body #sbrSettings.sv2 #otaProg:not([hidden]){margin:0 0 28px}
    sidebar on the left and shows the chosen page on the right; a tap swaps the right pane, nothing slides or dims.
    Phones and narrow Split View never get the class, so they keep the drill-down above. */
 html body #sbrSettings.sv2.sv2-split{--sv2-side:340px;--sv2-sel:var(--v2-acc)}
+@media (max-width:767.98px){html body #sbrSettings.sv2.sv2-split{--sv2-side:300px}}
 @media (min-width:1000px){html body #sbrSettings.sv2.sv2-split{--sv2-side:375px}}
 /* dark: the bright dark-mode teal is too light under white text, so the selected row uses the deep teal */
 html body:is(.dark,.v3-dark) #sbrSettings.sv2.sv2-split{--sv2-sel:#0e6e63}

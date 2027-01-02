@@ -193,3 +193,10 @@
   html.smd-tablet.us-on body .us-panel .us-chips { padding: 2px; margin-left: max(24px, env(safe-area-inset-left, 0px), calc(50% - 480px)); margin-right: max(24px, env(safe-area-inset-right, 0px), calc(50% - 480px)); }
   html.smd-tablet.us-on body .us-panel .us-chip { flex: 1 0 auto; }
 }
+
+/* ---- Disease list, scrolled: the search field stays in view in the left column only, and the other columns ran past it up to the
+   title bar, so names were cut beside the field. The strip behind the field is as wide as the page. */
+@media (min-width: 700px) {
+  html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-searchbox::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -50vw; width: 200vw; background: var(--kl-sticky, var(--paper, #f5f5f7)); pointer-events: none; opacity: 0; }
+  html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-searchbox.kblib-over::before { opacity: 1; }
+}

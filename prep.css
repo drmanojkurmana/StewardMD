@@ -1224,11 +1224,12 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
 .pn-root .pn-newtag { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: var(--pn-r-xs); background: var(--pn-why-on, #16383E); color: var(--pn-why-accent, #42CDB5); font-size: 12px; font-weight: 700; letter-spacing: .02em; line-height: 18px; white-space: nowrap; vertical-align: 1px; }
 .pn-root .pn-lsn-mod { display: flex; flex-direction: column; gap: 8px; }
 
-/* Browse screens widen to 1040 px; the module list goes two a row. */
+/* Browse screens fill the iPad (a 1040 px column sat against the left edge on iPad Pro, with a strip left over on the right); the module
+   list goes two a row. */
 @media (min-width: 900px) {
-  .pn-root .pn-body.pn-home > :not(.pn-brand-banner), .pn-root #pnSub > *, .pn-root .pn-body:has(> .pn-lvb) > * { max-width: 1040px; }
-  .pn-root:has(> .pn-body.pn-home) > .pn-tabs { max-width: 1040px; }
-  .pn-root:has(> #pnSub) > .pn-filters { max-width: 1072px; }
+  .pn-root .pn-body.pn-home > :not(.pn-brand-banner), .pn-root #pnSub > *, .pn-root .pn-body:has(> .pn-lvb) > * { max-width: 1180px; }
+  .pn-root:has(> .pn-body.pn-home) > .pn-tabs { max-width: 1180px; }
+  .pn-root:has(> #pnSub) > .pn-filters { max-width: 1212px; }
   .pn-root #pnSub .pn-mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pn-root #pnSub .pn-mods > li { min-width: 0; display: flex; }
   .pn-root #pnSub .pn-mods .pn-mod { flex: 1 1 auto; }

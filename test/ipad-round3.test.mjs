@@ -28,3 +28,12 @@ test("every list that sits beside an open item has a layout for the iPad turned 
   for (const c of [".sgx-split-list", ".pgl-split-list", ".fc-split-list", ".w-ipad-rail", ".rv-split", ".icd-split", ".gs-split"]) { assert.ok(all.includes(c), c + " is drawn"); assert.ok(css.includes(c), c + " has an upright layout"); }
   assert.match(r("index.html", "utf8"), /ipad-care\.css[^>]*>.*\/ipad-turn\.css\?v=/);
 });
+
+test("a lesson is found by any words of its name or its unit, accents aside", () => {
+  const F = require("../lesson-find.js");
+  assert.ok(F.hit("placenta", "The placenta, cord and liquor", "Physiology of pregnancy"));
+  assert.ok(F.hit("liquor pregnancy", "The placenta, cord and liquor", "Physiology of pregnancy"));
+  assert.ok(F.hit("sjogren", "Sjögren and the dry eye", "Lids"));
+  assert.ok(!F.hit("ctg", "The placenta, cord and liquor", "Physiology of pregnancy"));
+  assert.match(r("index.html", "utf8"), /<script src="\/lesson-find\.js\?v=/);
+});

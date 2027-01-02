@@ -10,7 +10,7 @@
     "abgOverlay", "mcOverlay", "dbOverlay", "sbrefOverlay", "researchMD", "smdQueue", "icuRoot", "cblRoot", "ghisPanel",
     // Owner 2027-01-02 ("boxes that open behind another page"): every other full screen tool, so none can open behind one.
     "abxWizard", "dxOverlay", "miOverlay", "doseCalc", "adultRef", "neoHub", "insulinRoot", "eceOverlay", "icdOverlay", "gsOverlay", "smdKit", "smdDocs", "smdReview", "smdShare",
-    "amRoot", "smdPsyche", "smdOsteon", "smdOncoHome", "smdOncoTree", "smdOncoStaging", "thorexRoot", "sknxRoot", "fundxRoot", "cmeRoot", "pglogRoot", "smdAcc"];
+    "amRoot", "smdPsyche", "smdOsteon", "smdOncoHome", "smdOncoTree", "smdOncoStaging", "thorexRoot", "sknxRoot", "fundxRoot", "cmeRoot", "pglogRoot", "smdAcc", "smdRecentOv"];
   var KEEP = { cblRoot: 1 };
   var ROUTE = { prep: "smdPrep", ophthalmos: "smdOphthalmos", tokos: "smdTokos", narke: "smdNarke", neuron: "smdNeuron", otos: "smdOtos", endolab: "smdEndolab", atlas: "smdAtlas", clinix: "clinixRoot",
     kxlearn: "kardioxRoot", surgx: "surgxRoot", antibiogram: "abgOverlay", calculators: "mcOverlay", drugs: "dbOverlay", drugmenu: "dbOverlay", guidelines: "sbrefOverlay", research: "researchMD", queue: "smdQueue", icu: "icuRoot", codeblue: "cblRoot", ward: "ghisPanel",

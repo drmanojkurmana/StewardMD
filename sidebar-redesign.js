@@ -16,7 +16,7 @@
    any error the previously-rendered menu is left as-is.
 
    INSTALL: added once, after home.js, in index.html:
-       <script defer src="/sidebar-redesign.js?v=..."></script>
+       <script defer src="/sidebar-redesign.js?v=...-uifix3"></script>
 */
 (function () {
   "use strict";
@@ -1853,10 +1853,10 @@
     if (inp) inp.addEventListener("blur", function () { setTimeout(upd, 0); });
   }
   /* iPad (owner 2026-12-16: "settings should be optimised for ipad"): the iPadOS Settings split view. On a tablet at
-     768 px and wider the list stays on the left and the chosen page fills the pane on the right; tapping another row
+     740 px and wider the list stays on the left and the chosen page fills the pane on the right; tapping another row
      swaps the pane instead of stacking pages. Narrow Split View and phones keep the drill-down. Kill switch:
      localStorage smd_settings_split = "0". */
-  var SV2_SPLIT_MIN = 768;
+  var SV2_SPLIT_MIN = 740;   // an iPad mini upright is 744: below this, turning it dropped the page that was open beside the list
   function v2splitOn() {
     try { return document.documentElement.classList.contains("smd-tablet") && window.innerWidth >= SV2_SPLIT_MIN && localStorage.getItem("smd_settings_split") !== "0"; } catch (e) { return false; }
   }

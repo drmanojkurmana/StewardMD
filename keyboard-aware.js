@@ -137,11 +137,17 @@
     fitT = setTimeout(function () {
       fitT = 0;
       var f = document.activeElement; if (!f || !f.matches || !f.matches(EDIT)) return;
-      var r = f.getBoundingClientRect(); if (!r.width || inView(r, window.innerHeight, clipOf(f))) return;
-      try { f.scrollIntoView({ block: "center", inline: "nearest", behavior: reduced() ? "auto" : "smooth" }); } catch (e) { f.scrollIntoView(); }
-      setTimeout(unslip, 420, f);
+      var r = f.getBoundingClientRect(); if (!r.width || (inView(r, window.innerHeight, clipOf(f)) && !under(f, r))) return;
+      try { f.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) { f.scrollIntoView(); }   // at once: the keyboard is already moving
+      unslip(f);
     }, 260);
   });
+  // Is a bar that stays at the top or bottom lying over the field?
+  function under(f, r) {
+    var h = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height, 60) / 2);
+    if (!h || f.contains(h) || h.contains(f) || (f.parentElement && f.parentElement.contains(h))) return false;
+    return !(h.closest && h.closest("label") && h.closest("label").contains(f));
+  }
   // Scrolling a field into view can also shove a full-screen page that is only clipped, which takes its title bar off the top.
   function unslip(f) {
     for (var n = f.parentElement; n && n !== document.documentElement; n = n.parentElement) {

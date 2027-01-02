@@ -1876,7 +1876,7 @@
     var rowHtml = function (e) {
       return '<button type="button" class="kx-lib-row" data-act="kxnav:lesson" data-id="' + esc(e.id) + '">' +
           thumb(e) +
-          '<span class="kx-lib-row-main"><b class="kx-lib-row-t">' + esc(e.title) + '</b><span class="kx-lib-row-s">' + esc(subLabel(e)) + '</span></span>' +
+          '<span class="kx-lib-row-main"><b class="kx-lib-row-t">' + esc(String(e.title || "").replace(/^\[ecg\]\s*/i, "")) + '</b><span class="kx-lib-row-s">' + esc(subLabel(e)) + '</span></span>' +
           affordance(e) +
         '</button>';
     };
