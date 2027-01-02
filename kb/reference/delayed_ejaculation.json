@@ -1,0 +1,201 @@
+{
+  "id": "delayed_ejaculation",
+  "name": "Delayed ejaculation",
+  "hyTerms": [
+    "Sexual, medical, surgical and medicine history",
+    "Genital, hormonal and nerve examination",
+    "Glucose and hormone tests",
+    "Urine or semen culture",
+    "Erectile dysfunction",
+    "Retrograde ejaculation",
+    "Lower the dose or change the medicine",
+    "Sex therapy or cognitive behavioural therapy",
+    "Treat anxiety, depression or relationship problems",
+    "Medicines such as bupropion or buspirone"
+  ],
+  "aliases": [
+    "retarded ejaculation",
+    "inhibited ejaculation",
+    "difficulty ejaculating"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Psychiatry",
+  "specialty": "Urology / Sexual Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jiann BP. The office management of ejaculatory disorders. Translational Andrology and Urology, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Marked delay or failure to ejaculate in spite of enough stimulation and desire, causing distress",
+      "About three quarters of cases start after a period of normal function",
+      "Antidepressants of the SSRI type are a reversible cause",
+      "Nerve damage from spinal injury, surgery at the back of the abdomen, or diabetes must be looked for",
+      "No medicine is approved for it"
+    ],
+    "pathophysiology": "Ejaculation needs intact nerves, hormones and arousal. Nerve disease, serotonin-raising drugs or anxiety can block it.",
+    "additionalDifferentials": [
+      "Erectile dysfunction: Difficulty is with erection",
+      "Retrograde ejaculation"
+    ],
+    "additionalInvestigations": [
+      "Sexual, medical, surgical and medicine history: Finds most causes",
+      "Genital, hormonal and nerve examination: Every man",
+      "Glucose and hormone tests: When suggested by the history",
+      "Urine or semen culture: If infection is suspected"
+    ],
+    "redFlags": [
+      "Signs of nerve disease",
+      "Depression or marked distress"
+    ],
+    "prognosis": "Depends on the cause. Medicine-related cases may reverse when the dose is lowered or the medicine is changed.",
+    "pitfalls": [
+      "Not asking about medicines",
+      "Assuming that it is all psychological"
+    ],
+    "management": [
+      "Lower the dose or change the medicine: If a medicine is the cause, with the prescriber",
+      "Sex therapy or cognitive behavioural therapy: No physical cause, or alongside other treatment",
+      "Treat anxiety, depression or relationship problems: If present",
+      "Medicines such as bupropion or buspirone: Used outside licence for SSRI-related cases, by a specialist"
+    ],
+    "references": [
+      "Jiann BP. The office management of ejaculatory disorders. Translational Andrology and Urology, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5001990"
+    ],
+    "crossLinks": [
+      "erectile_dysfunction",
+      "premature_ejaculation"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jiann BP. The office management of ejaculatory disorders. Translational Andrology and Urology, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5001990"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "delayed_ejaculation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Sexual, medical, surgical and medicine history",
+          "cells": [
+            {
+              "text": "Finds most causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genital, hormonal and nerve examination",
+          "cells": [
+            {
+              "text": "Every man"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose and hormone tests",
+          "cells": [
+            {
+              "text": "When suggested by the history"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine or semen culture",
+          "cells": [
+            {
+              "text": "If infection is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "delayed_ejaculation-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Erectile dysfunction",
+          "cells": [
+            {
+              "text": "Difficulty is with erection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "delayed_ejaculation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lower the dose or change the medicine",
+          "cells": [
+            {
+              "text": "If a medicine is the cause, with the prescriber"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sex therapy or cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "No physical cause, or alongside other treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat anxiety, depression or relationship problems",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicines such as bupropion or buspirone",
+          "cells": [
+            {
+              "text": "Used outside licence for SSRI-related cases, by a specialist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "basilar_invagination",
+  "name": "Basilar invagination",
+  "hyTerms": [
+    "CT of the skull base and upper neck",
+    "MRI",
+    "Neurological examination",
+    "Look for the cause",
+    "Chiari malformation alone",
+    "Platybasia without invagination",
+    "Neurosurgical referral",
+    "Fix the joint between the first two neck bones",
+    "Make more room at the back of the skull",
+    "Front approach through mouth or nose",
+    "Treat the bone disease"
+  ],
+  "aliases": [
+    "basilar impression",
+    "platybasia",
+    "craniovertebral junction anomaly"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Orthopaedics",
+  "specialty": "Neurosurgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Brito JNPO, et al. Basilar invagination associated with Chiari malformation type I: a literature review. Clinics, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The top of the neck spine pushes up into the base of the skull and presses on the brainstem",
+      "Pain at the back of the head or neck in 60 to 80 percent",
+      "Short neck, twisted neck and stiff movement are clues",
+      "Often comes with Chiari malformation and a fluid cavity in the spinal cord",
+      "Headache may be the only symptom at first"
+    ],
+    "pathophysiology": "Mostly a birth defect of the skull base or upper neck. Softened bone in Paget disease, osteomalacia, rickets or osteogenesis imperfecta can also cause it.",
+    "additionalDifferentials": [
+      "Chiari malformation alone",
+      "Platybasia without invagination"
+    ],
+    "additionalInvestigations": [
+      "CT of the skull base and upper neck: Tip of the dens more than 5 mm above Chamberlain's line",
+      "MRI: Pressure on the brainstem, Chiari malformation and fluid cavity",
+      "Neurological examination: Swallowing, speech, balance, limb power and feeling",
+      "Look for the cause: Bone disease if acquired"
+    ],
+    "redFlags": [
+      "Trouble swallowing or nasal speech",
+      "Unsteady walk, or weakness of the legs or arms",
+      "Sudden worsening after a minor injury"
+    ],
+    "prognosis": "Untreated pressure can worsen slowly or suddenly. It can be treated well with surgery.",
+    "pitfalls": [
+      "Putting lasting pain at the back of the head down to tension",
+      "Judging how bad it is from the depth on the scan alone"
+    ],
+    "management": [
+      "Neurosurgical referral: Everyone with symptoms",
+      "Fix the joint between the first two neck bones: Unstable joint; now the favoured operation",
+      "Make more room at the back of the skull: No instability, often with Chiari malformation",
+      "Front approach through mouth or nose: Pressure from the front that cannot be reduced",
+      "Treat the bone disease: Acquired cases"
+    ],
+    "references": [
+      "Brito JNPO, et al. Basilar invagination associated with Chiari malformation type I: a literature review. Clinics, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6448527",
+      "Shah A, Serchi E. Management of basilar invagination: a historical perspective. Journal of Craniovertebral Junction and Spine, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4872570",
+      "Pinter NK, McVige J, Mechtler L. Basilar invagination, basilar impression, and platybasia (abstract). Current Pain and Headache Reports, 2016. https://link.springer.com/article/10.1007/s11916-016-0580-x"
+    ],
+    "crossLinks": [
+      "chiari_malformation",
+      "klippel_feil_syndrome",
+      "syringomyelia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Brito JNPO, et al. Basilar invagination associated with Chiari malformation type I: a literature review. Clinics, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6448527"
+    },
+    {
+      "id": "c2",
+      "label": "Shah A, Serchi E. Management of basilar invagination: a historical perspective. Journal of Craniovertebral Junction and Spine, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4872570"
+    },
+    {
+      "id": "c3",
+      "label": "Pinter NK, McVige J, Mechtler L. Basilar invagination, basilar impression, and platybasia (abstract). Current Pain and Headache Reports, 2016",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s11916-016-0580-x"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "basilar_invagination-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of the skull base and upper neck",
+          "cells": [
+            {
+              "text": "Tip of the dens more than 5 mm above Chamberlain's line"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Pressure on the brainstem, Chiari malformation and fluid cavity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Swallowing, speech, balance, limb power and feeling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for the cause",
+          "cells": [
+            {
+              "text": "Bone disease if acquired"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "basilar_invagination-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Neurosurgical referral",
+          "cells": [
+            {
+              "text": "Everyone with symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fix the joint between the first two neck bones",
+          "cells": [
+            {
+              "text": "Unstable joint; now the favoured operation"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Make more room at the back of the skull",
+          "cells": [
+            {
+              "text": "No instability, often with Chiari malformation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Front approach through mouth or nose",
+          "cells": [
+            {
+              "text": "Pressure from the front that cannot be reduced"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the bone disease",
+          "cells": [
+            {
+              "text": "Acquired cases"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

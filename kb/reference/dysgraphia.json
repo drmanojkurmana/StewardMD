@@ -1,0 +1,196 @@
+{
+  "id": "dysgraphia",
+  "name": "Dysgraphia (disorder of written expression)",
+  "hyTerms": [
+    "Writing samples and standard handwriting tests",
+    "Neurological examination",
+    "Vision and hearing",
+    "Screen for reading, attention, movement and mood problems",
+    "Intellectual disability",
+    "Cerebral palsy or other nerve disease",
+    "Vision or hearing problem",
+    "Poor teaching",
+    "Extra time, typing, voice-to-text and other aids",
+    "Shorter tasks, marked on one skill at a time",
+    "Hand and letter training",
+    "Teaching how to plan and revise writing",
+    "Treat linked conditions"
+  ],
+  "aliases": [
+    "writing disorder",
+    "disorder of written expression",
+    "poor handwriting disorder"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Neurodevelopmental",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chung PJ, Patel DR, Nizami I. Disorder of written expression and dysgraphia. Translational Pediatrics, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Writing is slow, hard to read or poorly organised in spite of good teaching and ability",
+      "It may affect letter shape, spacing, spelling, grammar or putting ideas on paper",
+      "Often mistaken for carelessness or laziness",
+      "Commonly overlaps with dyslexia, ADHD, autism and clumsiness",
+      "Keep teaching handwriting even when typing is allowed"
+    ],
+    "pathophysiology": "Writing needs language, memory, planning and fine hand control together. Weakness in any of them can cause it.",
+    "additionalDifferentials": [
+      "Intellectual disability",
+      "Cerebral palsy or other nerve disease",
+      "Vision or hearing problem",
+      "Poor teaching"
+    ],
+    "additionalInvestigations": [
+      "Writing samples and standard handwriting tests: By a school or therapy team",
+      "Neurological examination: Exclude brain or nerve disease",
+      "Vision and hearing: Exclude a problem",
+      "Screen for reading, attention, movement and mood problems: Common partners"
+    ],
+    "redFlags": [
+      "Writing that gets worse after being normal: brain disease",
+      "Low mood"
+    ],
+    "prognosis": "Better with early help. Difficulties can go on into adult life.",
+    "pitfalls": [
+      "Treating only the reading problem",
+      "Allowing a computer and stopping there"
+    ],
+    "management": [
+      "Extra time, typing, voice-to-text and other aids: Access to school work",
+      "Shorter tasks, marked on one skill at a time: Adjusted work",
+      "Hand and letter training: Young children",
+      "Teaching how to plan and revise writing: Older children",
+      "Treat linked conditions: If present"
+    ],
+    "references": [
+      "Chung PJ, Patel DR, Nizami I. Disorder of written expression and dysgraphia. Translational Pediatrics, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7082241"
+    ],
+    "crossLinks": [
+      "dyslexia",
+      "dyscalculia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chung PJ, Patel DR, Nizami I. Disorder of written expression and dysgraphia. Translational Pediatrics, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082241"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dysgraphia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Writing samples and standard handwriting tests",
+          "cells": [
+            {
+              "text": "By a school or therapy team"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Exclude brain or nerve disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vision and hearing",
+          "cells": [
+            {
+              "text": "Exclude a problem"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for reading, attention, movement and mood problems",
+          "cells": [
+            {
+              "text": "Common partners"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dysgraphia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Extra time, typing, voice-to-text and other aids",
+          "cells": [
+            {
+              "text": "Access to school work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Shorter tasks, marked on one skill at a time",
+          "cells": [
+            {
+              "text": "Adjusted work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand and letter training",
+          "cells": [
+            {
+              "text": "Young children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Teaching how to plan and revise writing",
+          "cells": [
+            {
+              "text": "Older children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat linked conditions",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

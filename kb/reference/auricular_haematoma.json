@@ -1,0 +1,191 @@
+{
+  "id": "auricular_haematoma",
+  "name": "Auricular haematoma (cauliflower ear)",
+  "hyTerms": [
+    "Clinical examination",
+    "Look for cuts and exposed cartilage",
+    "Ask about bleeding disorders",
+    "Simple bruise of the ear",
+    "Infection of the ear cartilage",
+    "Cellulitis of the ear",
+    "Drain through a cut in the skin",
+    "Firm dressing stitched or packed to the shape of the ear",
+    "Antibiotic that covers staphylococci",
+    "Look again the day after the dressing is removed",
+    "Leave the ear alone for a month"
+  ],
+  "aliases": [
+    "cauliflower ear",
+    "wrestler's ear",
+    "pinna haematoma",
+    "auricular hematoma"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat / Trauma",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Most SP. External ear trauma. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tender swelling of the outer ear after a blow, common in wrestlers, boxers and rugby players",
+      "Blood collects between cartilage and its covering and cuts off the cartilage's blood supply",
+      "Drain it within 7 days of the injury",
+      "A firm dressing for about a week stops it refilling",
+      "Left alone, it leaves a permanently deformed ear"
+    ],
+    "pathophysiology": "Ear cartilage is fed by its covering layer. Blood under that layer starves the cartilage, which dies and is replaced by scar.",
+    "additionalDifferentials": [
+      "Simple bruise of the ear",
+      "Infection of the ear cartilage",
+      "Cellulitis of the ear"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Reddish-purple, shapeless swelling",
+      "Look for cuts and exposed cartilage: Repair these first",
+      "Ask about bleeding disorders: Before drainage"
+    ],
+    "redFlags": [
+      "More than 7 days old, or comes back: ENT review",
+      "Infection near the swelling",
+      "Increasing pain or headache under the dressing: too tight"
+    ],
+    "prognosis": "Good if drained early. Late drainage risks infection of the cartilage and a cauliflower ear.",
+    "pitfalls": [
+      "Draining without a firm dressing",
+      "No check 24 hours after the dressing comes off"
+    ],
+    "management": [
+      "Drain through a cut in the skin: Within 7 days",
+      "Firm dressing stitched or packed to the shape of the ear: About 1 week; keep dry",
+      "Antibiotic that covers staphylococci: Often given for a week",
+      "Look again the day after the dressing is removed: For refilling",
+      "Leave the ear alone for a month: After the dressing comes off"
+    ],
+    "references": [
+      "Most SP. External ear trauma. Merck Manual Professional, 2026. https://merckmanuals.com/professional/injuries-poisoning/facial-trauma/external-ear-trauma",
+      "Dinces EA. How to drain an auricular hematoma. Merck Manual Professional, 2025. https://merckmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-ear-procedures/how-to-drain-an-auricular-hematoma"
+    ],
+    "crossLinks": [
+      "diseases_of_the_external_ear"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Most SP. External ear trauma. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://merckmanuals.com/professional/injuries-poisoning/facial-trauma/external-ear-trauma"
+    },
+    {
+      "id": "c2",
+      "label": "Dinces EA. How to drain an auricular hematoma. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://merckmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-ear-procedures/how-to-drain-an-auricular-hematoma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "auricular_haematoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Reddish-purple, shapeless swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for cuts and exposed cartilage",
+          "cells": [
+            {
+              "text": "Repair these first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about bleeding disorders",
+          "cells": [
+            {
+              "text": "Before drainage"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "auricular_haematoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Drain through a cut in the skin",
+          "cells": [
+            {
+              "text": "Within 7 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Firm dressing stitched or packed to the shape of the ear",
+          "cells": [
+            {
+              "text": "About 1 week; keep dry"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Antibiotic that covers staphylococci",
+          "cells": [
+            {
+              "text": "Often given for a week"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Look again the day after the dressing is removed",
+          "cells": [
+            {
+              "text": "For refilling"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Leave the ear alone for a month",
+          "cells": [
+            {
+              "text": "After the dressing comes off"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}
