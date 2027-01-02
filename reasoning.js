@@ -6414,6 +6414,24 @@
     }
   }
   window.SMD_kbHeadApply = kbHeadApply;
+  // Opened before the diseases had loaded, the library stayed at "0 disease entries" until it was opened again:
+  // draw it once more when they arrive, keeping what was typed and the cursor.
+  var _libWaiting = false;
+  function kbLibraryWhenReady() {
+    if (_libWaiting || !(window.SMD_KB_READY && window.SMD_KB_READY.then)) return;
+    _libWaiting = true;
+    window.SMD_KB_READY.then(function () {
+      _libWaiting = false;
+      var q = document.getElementById("kblibQ"), sec = document.querySelector("#sbrefBody .sbref-sec.kblib-discover");
+      if (!q || !sec || !sec.querySelector("#kblibDiscovery") || !kbBuildIndex().length) return;
+      var typing = document.activeElement === q, top = document.getElementById("sbrefBody").scrollTop;
+      if (q.value) _libState.q = q.value.trim();
+      kbRenderLibrary();
+      document.getElementById("sbrefBody").scrollTop = top;
+      q = document.getElementById("kblibQ");
+      if (typing && q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} }
+    }, function () { _libWaiting = false; });
+  }
   function kbRenderLibrary() {
     kbBindViewport();
     var body = document.getElementById("sbrefBody"); if (!body) return;
@@ -6428,17 +6446,18 @@
     var branches = [], seen = {}, entries = kbBuildIndex();
     entries.forEach(function (d) { if (!seen[d.branch]) { seen[d.branch] = 0; branches.push(d.branch); } seen[d.branch]++; });
     branches.sort();
+    if (!entries.length) kbLibraryWhenReady();
     var f = function (on, attr, val, label) { return '<button type="button" aria-pressed="' + on + '" class="kblib-f' + (on ? " on" : "") + '" data-' + attr + '="' + esc(val) + '">' + label + '</button>'; };
     var featured = ["Cardiology", "Neurology", "Respiratory", "GI / Hepatology"].filter(function (b) { return !!seen[b]; });
     var tile = function (b) { return f(_libState.branch === b, "br", b, '<span class="kblib-tile-icon" aria-hidden="true">' + rIco("book") + '</span><span>' + esc(b) + '</span><small>' + seen[b].toLocaleString() + ' entries</small>'); };
     sec.innerHTML =
-      '<header class="kblib-intro">' + kbBannerHTML() + '<h1>Find any disease</h1><p><strong>' + (entries.length >= 4800 ? '4,800+ diseases' : entries.length.toLocaleString() + ' disease entries') + '</strong> across ' + branches.length + ' medical branches.</p></header>' +
+      '<header class="kblib-intro">' + kbBannerHTML() + '<h1>Find any disease</h1><p>' + (entries.length ? '<strong>' + (entries.length >= 4800 ? '4,800+ diseases' : entries.length.toLocaleString() + ' disease entries') + '</strong> across ' + branches.length + ' medical branches.' : 'Loading the disease library.') + '</p></header>' +
       kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease or symptom", _libState.q) +
       '<div class="kblib-try" id="kblibTry"' + (_libState.q ? ' hidden' : '') + '><span>Try</span>' + ["Meningitis", "Sepsis", "Dengue", "DKA", "Heart failure"].map(function (q) { return '<button type="button" data-kbtry="' + q + '">' + q + '</button>'; }).join("") + '</div>' +
       kbPersonalHTML(entries) +
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
       '<div class="kblib-discovery" id="kblibDiscovery">' +
-      '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
+      '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + (branches.length ? branches.length + ' branches' : '') + '</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
       '<details class="kblib-all-branches"' + (/\bsmd-tablet\b/.test(document.documentElement.className) ? ' open' : '') + '><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
       '<details class="kblib-refine"><summary>Refine by type, collection or branch</summary><div class="kblib-filters">' +
@@ -6450,7 +6469,7 @@
         f(_libState.branch === "all", "br", "all", "All") +
         branches.map(function (b) { return f(_libState.branch === b, "br", b, esc(b)); }).join("") + '</div></details>' +
       '<div class="kblib-count" id="kblibCount" role="status"></div><div class="kblib-grid" id="kblibGrid"></div><button type="button" id="kblibMore" class="kblib-more">Show more diseases</button>';
-    try { kbHeadApply(entries.length >= 4800 ? "4,800+" : entries.length.toLocaleString()); } catch (e) {}
+    try { kbHeadApply(!entries.length ? "" : entries.length >= 4800 ? "4,800+" : entries.length.toLocaleString()); } catch (e) {}
     kbWireLibrary();   // ensure the (delegated) handlers exist
     var _iglBtn = document.getElementById("kblibImgLib");
     if (_iglBtn) _iglBtn.addEventListener("click", function () { try { if (window.SMD_IMGLIB) window.SMD_IMGLIB.open({}); } catch (e) {} });

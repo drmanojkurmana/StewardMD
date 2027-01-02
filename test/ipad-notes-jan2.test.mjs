@@ -49,3 +49,10 @@ test("an antibiotic without figures is offered and never given one", () => {
   assert.match(s, /No figures here: by mouth/);
   assert.match(s, /reg = reg\.filter\(function \(d\) \{ return has\[d\]; \}\)/);
 });
+
+test("the library opened before the diseases load says so, and draws itself again when they arrive", () => {
+  const s = r("reasoning.js", "utf8");
+  assert.match(s, /if \(!entries\.length\) kbLibraryWhenReady\(\);/);
+  assert.match(s, /Loading the disease library\./);
+  assert.match(s, /SMD_KB_READY\.then\(function \(\) \{\s*_libWaiting = false;/);
+});
