@@ -234,16 +234,38 @@
   // "grew from blood specimens", "grew from any specimen": the phrase for a specimen key.
   var SPEC_PHRASE = { all: "any specimen", nonurine: "any specimen except urine and stool", other: "specimens other than blood or urine", pus: "pus, wound and body fluid specimens", deep: "deep specimens (tissue, aspirates)", sterile: "sterile body fluids", csf: "CSF", stool: "stool" };
   function specPhrase(spec) { return SPEC_PHRASE[spec] || lc(R().SPECIMENS[spec].label) + " specimens"; }
+  // Antibiotics with a form taken by mouth (owner note on the iPad, 2027-01-01: "Add all drugs other than IV").
+  var ORAL = " penicillin ampicillin amoxicillin amoxiclav cloxacillin cephalexin cefuroxime cefixime cefpodoxime ciprofloxacin levofloxacin ofloxacin norfloxacin moxifloxacin cotrimoxazole trimethoprim nitrofurantoin fosfomycin tetracycline doxycycline minocycline chloramphenicol erythromycin azithromycin clarithromycin clindamycin linezolid tedizolid rifampicin fusidic_acid metronidazole ";
+  function isOral(d) { return ORAL.indexOf(" " + d + " ") >= 0; }
+  // Laboratory screens and skin products: not a treatment to choose here unless the reference itself has them.
+  var NOT_A_REGIMEN = { gentamicin_hl: 1, streptomycin_hl: 1, mupirocin: 1, nalidixic_acid: 1, cefoxitin: 1, oxacillin: 1 };
   function wiscaHtml(t) {
     var drugs = t.drugs.filter(function (d) { return !R().DRUGS[d].kind && t.orgs.some(function (o) { var c = o.cells[d]; return c && (c.act === "keep"); }); });
     if (!drugs.length) return "";
-    var opt = function (sel) { return '<option value="">' + (sel === "B" ? "None" : "Choose an antibiotic") + "</option>" + drugs.map(function (d) { var v = sel === "A" ? st.drugA : st.drugB; return '<option value="' + d + '"' + (v === d ? " selected" : "") + ">" + esc(R().drugLabel(d)) + " (" + (R().aware(d) || "") + ")</option>"; }).join(""); };
+    var has = {}; drugs.forEach(function (d) { has[d] = 1; });
+    // Every other antibiotic the app knows is listed too, and says that this reference has no figures for it.
+    var none = Object.keys(R().DRUGS).filter(function (d) { return !has[d] && !R().DRUGS[d].kind && !NOT_A_REGIMEN[d]; })
+      .sort(function (a, b) { return isOral(b) - isOral(a) || (R().drugLabel(a) < R().drugLabel(b) ? -1 : 1); });
+    var opt = function (sel) {
+      var v = sel === "A" ? st.drugA : st.drugB;
+      var grp = function (label, list) {
+        return list.length ? '<optgroup label="' + label + '">' + list.map(function (d) { return '<option value="' + d + '"' + (v === d ? " selected" : "") + ">" + esc(R().drugLabel(d)) + (R().aware(d) ? " (" + R().aware(d) + ")" : "") + "</option>"; }).join("") + "</optgroup>" : "";
+      };
+      return '<option value="">' + (sel === "B" ? "None" : "Choose an antibiotic") + "</option>" +
+        grp("Can be given by mouth", drugs.filter(isOral)) + grp("Injection only", drugs.filter(function (d) { return !isOral(d); })) +
+        grp("No figures here: by mouth", none.filter(isOral)) + grp("No figures here: injection only", none.filter(function (d) { return !isOral(d); }));
+    };
     var h = '<section class="v2-wis" aria-label="Estimated empiric coverage"><h3>Estimated empiric coverage</h3>' +
       '<p class="v2-mut">The share of isolates a regimen would have covered, weighted by how often each organism grew (weighted-incidence method). Bacteria that grew from ' + esc(specPhrase(st.spec)) + " (" + lc(esc(R().SETTINGS[st.set].label)) + ") in this reference.</p>" +
       '<div class="v2-wrow"><label class="v2-wl"><span>Antibiotic</span><select class="v2-sel" id="v2DrugA" aria-label="First antibiotic">' + opt("A") + '</select></label><label class="v2-wl"><span>With a second antibiotic (optional)</span><select class="v2-sel" id="v2DrugB" aria-label="Second antibiotic (optional)">' + opt("B") + "</select></label></div>" +
       (st.spec === "blood" ? '<label class="v2-chk"><input type="checkbox" id="v2Cons"' + (st.cons ? " checked" : "") + "> Count coagulase-negative staphylococci (often contaminants)</label>" : "");
     if (st.drugA) {
       var reg = [st.drugA].concat(st.drugB && st.drugB !== st.drugA ? [st.drugB] : []);
+      var blank = reg.filter(function (d) { return !has[d]; });
+      reg = reg.filter(function (d) { return has[d]; });
+      var names = blank.map(function (d) { return esc(R().drugLabel(d)); }).join(" and ");
+      if (blank.length) h += '<div class="v2-wres" role="status"><b>No figures for ' + names + ".</b> This reference did not report how many isolates were susceptible to " + (blank.length > 1 ? "them" : "it") + (reg.length ? ", so the estimate below is for " + esc(R().drugLabel(reg[0])) + " alone." : ", so coverage cannot be estimated here.") + "</div>";
+      if (reg.length) {
       var w = S().wisca(st.scope, st.spec, st.set, reg, { excludeCoNS: !st.cons });
       if (w.coverage == null) h += '<div class="v2-wres">Not enough data to estimate coverage for this regimen here.</div>';
       else {
@@ -251,6 +273,7 @@
           '<div>estimated coverage of ' + fmtN(w.known) + " isolates with data (" + num(w.knownPct) + "% of the " + fmtN(w.total) + " isolates" + (w.noData ? "; the rest grew organisms with no susceptibility data" : "") + ")." +
           (reg.length > 1 ? " A cumulative antibiogram cannot say which isolates are covered by both drugs, so a two-drug regimen is shown as a range." : "") + "</div>" +
           '<table class="v2-wtab"><thead><tr><th scope="col">Organism</th><th scope="col">Isolates</th><th scope="col">Covered</th></tr></thead><tbody>' + w.detail.map(function (x) { return "<tr><td><i>" + esc(R().orgShort(x.org)) + "</i></td><td>" + fmtN(x.n) + "</td><td>" + (x.s == null ? '<span class="v2-mut">no data</span>' : num(x.s) + "%") + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      }
       }
     }
     var rk = S().rank(st.scope, st.spec, st.set, { noReserve: st.noReserve, excludeCoNS: !st.cons });

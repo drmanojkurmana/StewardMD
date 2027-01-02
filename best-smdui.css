@@ -4986,6 +4986,10 @@ html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-r
   border-radius:0 !important; outline:0 !important;
 }
 html body #miOverlay#miOverlay .ml-rows{ border-top:1px solid var(--ddi-line) !important; }
+/* Search Drug Index: flat rows on a solid sheet, no glass blur or heavy shadow (owner screenshot, iPad 2027-01-01). */
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) .ml-sheet .ml-index-results > *{
+  background:var(--panel,#fff) !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
 
 /* =====================================================================
    VARIANTS KEEP THEIR OWN SPACING (owner 2027-01-02: "Many places ui is broken")

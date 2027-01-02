@@ -4478,6 +4478,8 @@
     function close() { if (ro) ro.disconnect(); window.removeEventListener("resize", layout); document.removeEventListener("keydown", key); if (o.parentNode) o.parentNode.removeChild(o); document.documentElement.classList.remove("ppv-open"); }
     function key(e) { if (e.key === "Escape") close(); }
     f.addEventListener("load", function () {
+      // iOS text enlargement grew the letters but not the px line heights, so lines overlapped (iPad, 2027-01-01).
+      try { f.contentDocument.documentElement.style.webkitTextSizeAdjust = "100%"; f.contentDocument.body.style.webkitTextSizeAdjust = "100%"; } catch (_) {}
       layout();
       try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); if (f.contentDocument.body) ro.observe(f.contentDocument.body); } } catch (_) {}
     });
@@ -6437,7 +6439,7 @@
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
       '<div class="kblib-discovery" id="kblibDiscovery">' +
       '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
-      '<details class="kblib-all-branches"><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
+      '<details class="kblib-all-branches"' + (/\bsmd-tablet\b/.test(document.documentElement.className) ? ' open' : '') + '><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
       '<details class="kblib-refine"><summary>Refine by type, collection or branch</summary><div class="kblib-filters">' +
         '<div class="kblib-grp"><span class="kblib-lbl">Type</span>' +

@@ -198,6 +198,96 @@
     return [].concat(d.clinicalPearls || [], d.pathophysiology || [], d.additionalDifferentials || [],
       d.redFlags || [], d.pitfalls || [], d.prognosis || []).join(" ");
   }
+  /* ---- other names ----------------------------------------------------------------------- */
+  /* The bedside entries carry no "aliases" in the library data (only the reference articles do), so "typhoid", "gout" or
+   * "fits" found them by luck or not at all (owner note "Other names search", iPad 2027-01-01). Names only, one string per
+   * entry, "|" between names; spelling variants need not be listed twice. The last two are the sign named on that note, for
+   * the entries whose own table or flowchart lists it. */
+  var OTHER_NAMES = {
+    ACUTE_BRONCHITIS: "chest cold", AMOEBIC_LIVER_ABSCESS: "amebic liver abscess|hepatic amoebiasis|entamoeba histolytica abscess",
+    ASPIRATION_PNEUMONIA: "anaerobic pneumonia|inhalation pneumonia", BRAIN_ABSCESS: "cerebral abscess|intracranial abscess",
+    BRONCHIECTASIS_EXACERBATION: "infective exacerbation of bronchiectasis", CAP: "pneumonia|lobar pneumonia|pneumococcal pneumonia",
+    CA_UTI: "cauti|catheter uti|catheter associated urinary infection", CELLULITIS: "skin infection|soft tissue infection",
+    CHIKUNGUNYA: "chikungunya fever|chikv", CHOLANGITIS: "ascending cholangitis|biliary sepsis|charcot triad",
+    CHOLECYSTITIS: "gallbladder infection|gall bladder inflammation", CNS_TB: "tubercular meningitis|tuberculous meningitis|tbm|tuberculoma",
+    COMPLICATED_UTI: "cuti|complicated urinary infection", COPD_EXACERBATION: "aecopd|infective exacerbation of copd",
+    CYSTITIS: "uti|urinary tract infection|bladder infection|lower uti",
+    C_DIFF: "cdi|clostridium difficile|pseudomembranous colitis|antibiotic associated colitis",
+    DENGUE: "break bone fever|dengue haemorrhagic fever|dhf|dengue shock syndrome",
+    DEVICE_INFECTION: "clabsi|crbsi|line sepsis|central line infection|pacemaker infection",
+    DIABETIC_FOOT: "dfi|diabetic foot ulcer|dfu|diabetic gangrene", DISSEMINATED_TB: "miliary tb|miliary tuberculosis|disseminated tuberculosis",
+    DYSENTERY: "bloody diarrhoea|shigellosis|bacillary dysentery",
+    ENCEPHALITIS: "brain fever|aes|acute encephalitis syndrome|viral encephalitis|herpes encephalitis|hsv encephalitis",
+    ENTERIC_FEVER: "typhoid|typhoid fever|paratyphoid|salmonella typhi", ERYSIPELAS: "st anthonys fire",
+    FEBRILE_NEUTROPENIA: "neutropenic fever|neutropenic sepsis|fever in chemotherapy",
+    GASTROENTERITIS: "loose motions|acute diarrhoea|food poisoning|stomach flu", HAP: "nosocomial pneumonia|hospital acquired pneumonia",
+    IE: "bacterial endocarditis|sbe|valve infection", LEPTOSPIROSIS: "weil disease|weils disease|leptospira",
+    LIVER_ABSCESS: "pyogenic liver abscess|hepatic abscess", LUNG_ABSCESS: "pulmonary abscess|necrotising pneumonia",
+    MALARIA: "plasmodium|ague|falciparum|vivax|cerebral malaria",
+    MENINGITIS: "bacterial meningitis|pyogenic meningitis|meningococcal meningitis|pneumococcal meningitis", MIXED_MALARIA: "falciparum and vivax",
+    NECROTIZING_FASCIITIS: "nec fasc|nsti|flesh eating disease|fournier gangrene|fourniers gangrene",
+    PHARYNGITIS: "sore throat|tonsillitis|strep throat|throat infection", PROSTATITIS: "prostate infection",
+    PULMONARY_TB: "ptb|tb|tuberculosis|lung tb|kochs disease|consumption", PUO: "fuo|fever of unknown origin|fever without source",
+    PYELONEPHRITIS: "kidney infection|upper uti|renal infection", RICKETTSIAL_FEVER: "indian tick typhus|rickettsia|tick fever|spotted fever",
+    SBP: "infected ascites|primary peritonitis", SCRUB_TYPHUS: "orientia tsutsugamushi|tsutsugamushi fever|mite typhus",
+    SEPSIS: "septicaemia|blood poisoning|blood stream infection|bacteraemia", SEPTIC_SHOCK: "warm shock|vasodilatory shock",
+    SEVERE_CAP: "severe pneumonia", SINUSITIS: "rhinosinusitis|sinus infection", URTI: "common cold|coryza|upper respiratory infection|uri",
+    VAP: "ventilator pneumonia", VIRAL_HEPATITIS: "jaundice|hepatitis a|hepatitis e|infective hepatitis",
+    VIRAL_MENINGITIS: "aseptic meningitis|enteroviral meningitis", aaa: "ruptured aaa|abdominal aortic aneurysm|ruptured aneurysm",
+    acs: "myocardial infarction|heart attack|unstable angina|stemi|nstemi|coronary thrombosis",
+    acute_leukemia: "aml|all|blood cancer|acute myeloid leukaemia|acute lymphoblastic leukaemia",
+    adrenal_crisis: "addisonian crisis|acute adrenal insufficiency|addisons crisis", aki: "acute renal failure|arf|acute tubular necrosis|atn",
+    anaphylaxis: "anaphylactic shock|severe allergic reaction", anemia_sympt: "anaemia|low haemoglobin|low hb",
+    angioedema_acei: "quincke oedema|hereditary angioedema|hae|ace inhibitor angioedema", aortic_dissection: "dissecting aneurysm|aortic tear",
+    aortic_stenosis: "as|calcific aortic stenosis", asthma_exac: "acute asthma|asthma attack|status asthmaticus|bronchial asthma",
+    atrial_fib: "af|afib|palpitations", biliary_colic: "gallstones|gall stones|cholelithiasis",
+    bowel_obstruction: "intestinal obstruction|small bowel obstruction|sbo|ileus",
+    brain_tumour: "brain tumor|space occupying lesion|sol|glioma|glioblastoma", cardiogenic_shock: "pump failure",
+    ckd: "chronic renal failure|crf|end stage renal disease|esrd", copd_exac_ni: "aecopd|emphysema|chronic bronchitis",
+    cord_compression: "metastatic cord compression|mscc|compressive myelopathy",
+    crystal_arthritis: "gout|pseudogout|podagra|cppd|calcium pyrophosphate disease",
+    decomp_cirrhosis: "chronic liver disease|cld|dcld|liver failure|cirrhosis", dic: "consumptive coagulopathy|defibrination syndrome",
+    dka: "diabetic coma|ketoacidosis", drug_intox: "overdose|poisoning|toxidrome", dvt: "deep venous thrombosis|leg clot|venous thrombosis",
+    gbs: "guillain barre|aidp|acute inflammatory demyelinating polyneuropathy|landry paralysis|ascending paralysis",
+    gerd_chest: "acid reflux|heartburn|reflux oesophagitis|gord",
+    glomerulonephritis: "agn|nephritic syndrome|acute nephritic syndrome|psgn|post streptococcal glomerulonephritis",
+    heart_failure: "chf|ccf|congestive cardiac failure|lvf|left ventricular failure|pulmonary oedema|adhf",
+    hepatic_enceph: "portosystemic encephalopathy|hepatic coma", hhs: "honk|hyperosmolar non ketotic coma|hyperosmolar coma",
+    htn_emergency: "malignant hypertension|hypertensive crisis|accelerated hypertension|hypertensive encephalopathy",
+    hypercalcemia: "high calcium|malignant hypercalcaemia", hyperkalemia: "high potassium|raised potassium",
+    hyperthyroidism: "graves disease|overactive thyroid|toxic goitre", hypoglycemia: "low blood sugar|low sugar", hyponatremia: "low sodium|siadh",
+    hypovolemic_shock: "haemorrhagic shock|blood loss shock", ibd_flare: "ulcerative colitis|crohns disease|crohn disease|uc",
+    ibs: "spastic colon|functional bowel disorder", ich: "brain haemorrhage|intracranial haemorrhage|haemorrhagic stroke|cerebral haemorrhage",
+    iih: "pseudotumour cerebri|benign intracranial hypertension",
+    ild: "pulmonary fibrosis|ipf|idiopathic pulmonary fibrosis|diffuse parenchymal lung disease|dpld",
+    ischemic_stroke: "cva|cerebrovascular accident|stroke|paralysis|cerebral infarct",
+    itp: "idiopathic thrombocytopenic purpura|immune thrombocytopenic purpura", lung_cancer: "bronchogenic carcinoma|carcinoma lung|nsclc|sclc",
+    malignancy_b: "lymphoma|b symptoms|occult malignancy", mesenteric_ischemia: "gut ischaemia|intestinal gangrene|bowel ischaemia",
+    metabolic_enceph: "toxic metabolic encephalopathy|uraemic encephalopathy", migraine: "hemicrania|vascular headache",
+    ms: "disseminated sclerosis|demyelinating disease", myasthenic_crisis: "myasthenia gravis|mg", myeloma: "plasma cell myeloma|kahler disease|mm",
+    myxedema: "hypothyroid coma|severe hypothyroidism", nephrotic: "nephrosis|minimal change disease|heavy proteinuria",
+    opioid_od: "morphine overdose|heroin overdose|opiate poisoning",
+    organophosphate: "op poisoning|opc poisoning|insecticide poisoning|pesticide poisoning|cholinergic crisis",
+    pancreatitis: "acute necrotising pancreatitis", panic: "panic disorder|anxiety attack|hyperventilation", pe: "pulmonary thromboembolism|pte|lung clot",
+    peptic_ulcer: "pud|gastric ulcer|duodenal ulcer|stomach ulcer|haematemesis|melaena", pericarditis: "dressler syndrome",
+    pheo: "pheochromocytoma|phaeochromocytoma", pleural_effusion: "hydrothorax|fluid in the chest|water on the lung",
+    pmr: "rhizomelic pseudopolyarthritis", pneumothorax: "collapsed lung|tension pneumothorax",
+    renal_colic: "kidney stone|renal calculus|urolithiasis|nephrolithiasis|ureteric stone", rhabdo: "crush syndrome|myoglobinuria|muscle breakdown",
+    rheumatoid: "ra|rheumatoid disease", sah: "ruptured berry aneurysm|thunderclap headache", salicylate_tox: "aspirin overdose|aspirin poisoning",
+    sarcoidosis: "boeck sarcoid|besnier boeck schaumann disease|lofgren syndrome", seizure_epilepsy: "fits|convulsions|status epilepticus",
+    serotonin_nms: "serotonin toxicity|neuroleptic malignant syndrome", sjs_ten: "toxic epidermal necrolysis|lyell syndrome",
+    sle_flare: "lupus|systemic lupus erythematosus|lupus nephritis", subdural: "sdh|subdural hemorrhage", svc_obstruction: "svc syndrome|svco",
+    tamponade: "pericardial tamponade|beck triad|pericardial effusion", temporal_arteritis: "gca|cranial arteritis|horton disease",
+    tension_ha: "muscle contraction headache|stress headache", thyroid_storm: "thyrotoxic crisis", tia: "mini stroke",
+    toxic_hepatitis: "dili|drug induced liver injury|paracetamol toxicity",
+    ttp_hus: "thrombotic thrombocytopenic purpura|haemolytic uraemic syndrome|moschcowitz disease|tma",
+    variceal_bleed: "oesophageal varices|esophageal varices|bleeding varices",
+    vasculitis: "anca vasculitis|gpa|wegener granulomatosis|polyarteritis nodosa|microscopic polyangiitis",
+    vasovagal_syncope: "faint|fainting|blackout|postural hypotension|neurocardiogenic syncope",
+    wernicke: "wernicke korsakoff syndrome|thiamine deficiency|beriberi",
+    bicuspid_aortic_valve: "ejection click", pulmonic_valve_disease: "ejection click"
+  };
+
   function branchOf(fn, sys) { return fn ? fn(sys) : ""; }
   // H = KB_ENRICHMENT.byId. opts.branch = kbBranch function. Returns an array (sorted by name) with
   // helper maps hung on it. Safe to build once and keep.
@@ -215,6 +305,7 @@
       var aliasN = [], aliasSet = {}, aliasToks = [], nameToks = tokens(baseN.length ? baseN : nameN), k;
       var fullToks = tokens(nameN);
       var al = d.aliases || [];
+      if (Object.prototype.hasOwnProperty.call(OTHER_NAMES, id)) al = al.concat(OTHER_NAMES[id].split("|"));
       for (k = 0; k < al.length; k++) {
         var a = norm(al[k]); if (!a || aliasSet[a]) continue;
         aliasSet[a] = 1; aliasN.push(a);
@@ -473,7 +564,7 @@
   }
 
   var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, buildIndexAsync: buildIndexAsync, warm: warm, warmStep: warmStep, search: search, related: related, ddxGraph: ddxGraph,
-    expansions: expansions, ABBR: ABBR, initialism: initialism };
+    expansions: expansions, ABBR: ABBR, OTHER_NAMES: OTHER_NAMES, initialism: initialism };
   try { if (typeof module !== "undefined" && module.exports) module.exports = API; } catch (e) {}
   try { root.SMD_KBSEARCH = API; } catch (e2) {}
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));

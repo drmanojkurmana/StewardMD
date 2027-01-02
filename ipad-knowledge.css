@@ -24,13 +24,13 @@
     /* Discover (Syndromes): "Your library" and the Image Library card sit side by side; everything else spans. */
     /* Owner sketch 2026-12-01: search, Try chips, "Find any disease" and Your library in a left column; the Image Library
        card and the Specialties tiles in a right column beside them; the whole disease index full width underneath. */
-    html.smd-tablet #sbrefOverlay #sbrefBody .sbref-sec.kblib-discover { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+    html.smd-tablet #sbrefOverlay #sbrefBody .sbref-sec.kblib-discover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }   /* same two columns as the index under it (owner note 2027-01-01) */
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > * { grid-column: 1 / -1; min-width: 0; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-search-label { grid-column: 1; grid-row: 1; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-searchbox { grid-column: 1; grid-row: 2; }
     /* Owner 2026-12-05 (iPad screenshot, arrow up): the right column starts level with the search, not below the
        Try chips; Try stays in the left column so nothing pushes the right one down. */
-    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-try { grid-column: 1; grid-row: 3; margin-bottom: 0; }
+    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-try { grid-column: 1; grid-row: 3; margin: 12px 0 0; padding: 0; flex-wrap: wrap; overflow: visible; }   /* all five show; none cut at the edge */
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-intro { grid-column: 1; grid-row: 4; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-personal { grid-column: 1; grid-row: 5; margin: 0; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-imglib { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 0; min-height: 84px; border-radius: 18px; }

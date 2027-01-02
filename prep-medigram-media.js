@@ -32,6 +32,8 @@
   // The shim reports { smdYt, v, state, muted } (YouTube states: 1 playing, 2 paused, 3 buffering, 0 ended).
   try { G.addEventListener("message", function (e) {
     var d = e && e.data;
+    // First word from the shim ({ clinixYt, v, shim: "loaded" }): the page is there, so the frame may be shown.
+    if (live && d && d.clinixYt === true && d.v === live.videoId && e.source === live.iframe.contentWindow) arrived();
     if (!live || !d || d.smdYt !== true || d.v !== live.videoId || e.source !== live.iframe.contentWindow) return;
     live.state = d.state; live.muted = !!d.muted;
     if (onState) try { onState(live); } catch (x) {}
@@ -40,8 +42,21 @@
     if (!live || !live.iframe.contentWindow) return false;
     try { live.iframe.contentWindow.postMessage({ smdCmd: cmd, by: by || 0 }, "https://stewardmd.in"); return true; } catch (e) { return false; }
   }
+  /* Until the shim reports in, the frame stays invisible over its poster: an empty frame paints solid white on a dark
+     screen (owner screenshot, iPad 2027-01-01). No report in 12 s: say so, and a tap tries again. */
+  function arrived() { G.clearTimeout(live.wait); live.holder.classList.remove("wait"); }
+  function failed() {
+    if (!live) return;
+    var h = live.holder, n = G.document.createElement("span");
+    release();
+    n.className = "pn-mg-fail"; n.setAttribute("role", "status");
+    n.textContent = "The video did not load. Check your connection, then tap to try again.";
+    h.appendChild(n);
+  }
   function release() {
     if (!live) return;
+    G.clearTimeout(live.wait);
+    try { live.holder.classList.remove("wait"); } catch (e) {}
     try { if (live.iframe.parentNode) live.iframe.parentNode.removeChild(live.iframe); } catch (e) {}
     try { live.holder.classList.remove("on"); } catch (e) {}
     live = null;
@@ -74,9 +89,11 @@
     f.title = title || "Teaching video";
     f.setAttribute("allow", "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen");
     f.setAttribute("allowfullscreen", "");
+    var old = holder.querySelector && holder.querySelector(".pn-mg-fail");
+    if (old) holder.removeChild(old);
+    holder.classList.add("on"); holder.classList.add("wait");
+    live = { holder: holder, iframe: f, videoId: videoId, state: -1, muted: false, wait: G.setTimeout(failed, 12000) };
     holder.appendChild(f);
-    holder.classList.add("on");
-    live = { holder: holder, iframe: f, videoId: videoId, state: -1, muted: false };
     fit();
   }
   try {

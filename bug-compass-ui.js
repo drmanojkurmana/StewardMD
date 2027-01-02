@@ -1561,12 +1561,48 @@
     return null;
   }
 
+  /* Most Wanted search (owner note on the iPad, 2027-01-01): other names a doctor may type for each bug. Names only. */
+  var BUG_ALIAS = {
+    mrsa: "staphylococcus aureus staph methicillin resistant gram positive cocci", mssa: "staphylococcus aureus staph methicillin susceptible sensitive gram positive cocci",
+    strep: "streptococcus pneumoniae pneumococcus pyogenes group a group b viridans", efaecalis: "enterococcus faecalis", efaecium: "enterococcus faecium vre vse vancomycin resistant",
+    listeria: "listeria monocytogenes", ecoli: "escherichia coli", kleb: "klebsiella pneumoniae oxytoca", pmir: "proteus mirabilis",
+    escappm: "ampc enterobacter citrobacter serratia morganella providencia escappm", esbl: "extended spectrum beta lactamase", cre: "carbapenem resistant enterobacterales kpc oxa 48 ndm mbl vim metallo",
+    pseud: "pseudomonas aeruginosa", acineto: "acinetobacter baumannii", steno: "stenotrophomonas maltophilia", hflu: "haemophilus influenzae", morax: "moraxella catarrhalis",
+    ngon: "neisseria gonorrhoeae gonococcus gonorrhoea", nmen: "neisseria meningitidis meningococcus", bfrag: "bacteroides fragilis anaerobe", oralana: "oral anaerobes peptostreptococcus fusobacterium prevotella",
+    atyp: "mycoplasma chlamydia chlamydophila atypical", legio: "legionella pneumophila atypical"
+  };
+  function searchNorm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^ | $/g, ""); }
+  function bugMatches(q, col, label) {
+    q = searchNorm(q);
+    if (!q) return true;
+    var hay = " " + searchNorm([col.label, label, BUG_ALIAS[col.id] || ""].join(" "));
+    return q.split(" ").every(function (w) { return hay.indexOf(" " + w) !== -1; });
+  }
+  /* Filters the posters in place, so the field keeps its focus and the keyboard stays up. */
+  function applyWantedFilter(doc) {
+    var box = doc && doc.querySelector(".bc-wanted"); if (!box) return;
+    var total = 0;
+    [].forEach.call(box.querySelectorAll(".bc-poster-grid"), function (g) {
+      var n = 0;
+      [].forEach.call(g.children, function (p) { var ok = bugMatches(state.wantedSearch, { id: p.getAttribute("data-col"), label: p.getAttribute("data-lab") }, p.textContent); p.hidden = !ok; if (ok) n++; });
+      g.hidden = !n; if (g.previousElementSibling) g.previousElementSibling.hidden = !n;
+      total += n;
+    });
+    var e = box.querySelector(".bc-wanted-none"); if (e) e.hidden = !!total;
+    var c = box.querySelector("#bcWantedClr"); if (c) c.hidden = !String(state.wantedSearch || "").trim();
+  }
   function renderWanted(ctx) {
     var data = abgData();
     var groups = data.GROUPS || [];
     var art = Art();
 
-    var h = '<div class="bc-wanted">';
+    var wq = state.wantedSearch || "", hits = 0;
+    var h = '<div class="bc-wanted">' +
+      '<div class="bc-search-wrap">' +
+        '<span class="bc-search-ic">' + ICONS.search + '</span>' +
+        '<input type="search" id="bcWantedSearch" class="bc-search-in" placeholder="Search bugs" value="' + esc(wq) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search bugs" />' +
+        '<button type="button" id="bcWantedClr" class="bc-search-clr" data-bc="clear-wanted-search" aria-label="Clear search"' + (String(wq).trim() ? '' : ' hidden') + '>' + ICONS.close + '</button>' +
+      '</div>';
 
     if (!state.wanted.length) {
       h += '<div class="bc-wanted-hint">Tap the bugs you suspect (one or many) to get a ranked team of antibiotics.</div>';
@@ -1612,7 +1648,8 @@
     var posterCount = 0;
     for (var gi = 0; gi < groups.length; gi++) {
       var g = groups[gi];
-      h += '<div class="bc-cls-head">' + esc(g.name) + '</div><div class="bc-poster-grid">';
+      var anyHit = g.cols.some(function (c) { return bugMatches(wq, c, plainBugLabel(c.id, c.label)); });
+      h += '<div class="bc-cls-head"' + (anyHit ? "" : " hidden") + '>' + esc(g.name) + '</div><div class="bc-poster-grid"' + (anyHit ? "" : " hidden") + '>';
       for (var ci = 0; ci < g.cols.length; ci++) {
         var col = g.cols[ci];
         var effId = col.id === "cre" ? (crePicked || "cre") : col.id === "efaecium" ? (efPicked || "efaecium") : col.id;
@@ -1622,7 +1659,9 @@
         var dispLabel = plainBugLabel(effId, picked && effId !== col.id ? info.label : col.label);
         posterCount++;
 
-        h += '<div class="bc-poster' + (picked ? " on" : "") + '">' +
+        var hit = bugMatches(wq, col, dispLabel);
+        if (hit) hits++;
+        h += '<div class="bc-poster' + (picked ? " on" : "") + '" data-col="' + esc(col.id) + '" data-lab="' + esc(col.label) + '"' + (hit ? "" : " hidden") + '>' +
           '<button type="button" class="bc-poster-main" data-bc="toggle-wanted" data-org="' + esc(effId) + '" data-base="' + esc(col.id) + '" aria-pressed="' + (picked ? "true" : "false") + '">' +
             '<span class="bc-poster-art">' + art.bug3d(effId, "idle", { size: 88, lazy: posterCount > 8, decorative: true, breathe: posterCount <= 24, phase: posterCount % 6 }) + '</span>' +
             '<span class="bc-poster-name">' + esc(dispLabel) + '</span>' +
@@ -1636,6 +1675,7 @@
       }
       h += '</div>';
     }
+    h += '<div class="bc-empty bc-wanted-none"' + (hits ? " hidden" : "") + '><b>No bug by that name</b><p>Try the full name or a short one, such as E. coli or MRSA.</p></div>';
 
     h += '</div>';
     return h;
@@ -2982,6 +3022,14 @@
       return true;
     }
 
+    if (act === "clear-wanted-search") {
+      state.wantedSearch = "";
+      var wIn = doc && doc.getElementById && doc.getElementById("bcWantedSearch");
+      if (wIn) { wIn.value = ""; wIn.focus(); }
+      applyWantedFilter(doc);
+      return true;
+    }
+
     if (act === "open-drug") {
       var agent = b.getAttribute("data-agent");
       closeAllDialogs();
@@ -3416,6 +3464,11 @@
     var id = e.target && e.target.id;
     var doc = root.document;
     var ctx = currentCtx();
+    if (id === "bcWantedSearch") {
+      state.wantedSearch = e.target.value || "";
+      applyWantedFilter((api && api.root && api.root.ownerDocument) || doc);
+      return true;
+    }
     if (id === "bcSearch") {
       state.search = e.target.value || "";
       var clr = (api && api.root && api.root.querySelector("#bcSearchClr")) || (doc && doc.getElementById && doc.getElementById("bcSearchClr"));
@@ -4080,6 +4133,13 @@
     ".bc-desktop-only{display:none}",
     "@media (max-width:819px){.bc-split.bc-army-screen .bc-split-left{display:none}}",
     "@media (min-width:820px){.bc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.bc-desktop-only{display:block;position:sticky;top:12px;max-height:calc(100vh - 180px);overflow:auto}.bc-cart-dock{display:none}}",
+
+    /* A list inside half a screen counts its columns from the half, not from the whole screen: two fixed columns were wider
+       than the pane, which then sat scrolled sideways with its left edge cut off (iPad, 2027-01-01). */
+    ".bc-poster[hidden],.bc-poster-grid[hidden],.bc-cls-head[hidden],.bc-wanted-none[hidden]{display:none}",
+    ".bc-split-left,.bc-split-right{min-width:0}.bc-split-right.bc-desktop-only{overflow:hidden auto;touch-action:pan-y;overscroll-behavior:contain}",
+    "@media (min-width:700px){.bc-split-right .bc-bug-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.bc-split-right .bc-army-list{grid-template-columns:minmax(0,1fr)}.bc-split-right .bc-bug-list>*,.bc-split-right .bc-army-list>*{min-width:0}}",
+    "@media (min-width:820px){.bc-split-left .bc-poster-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}",
 
     /* Reduced motion */
     "@media (prefers-reduced-motion:reduce){.bc-stage,.bc-breathe .bc-art-img,.bc-arena.bc-anim-play .bc-arena-w,.bc-arena.bc-anim-play .bc-hero-card::after,.bc-arena.bc-anim-play .bc-meter-fill,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-taunt,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-var .bc-art-img,.bc-army.bc-army-anim .bc-wcard,.bc-army.bc-army-anim .bc-wcard.hero .bc-crown,.bc-cart-bar.bc-cart-bump,.bc-cart-av.bc-av-bump,.bc-intro-slide.on .bc-intro-copy,dialog.bc-dlg-sheet{animation:none!important}.bc-seg-btn,.bc-view-toggle,.bc-cart-row-rm,.bc-banner-act,.bc-banner-more,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main,.bc-lane-chev,.bc-intro-dot span,.bc-sheet-close,.bc-set-row,.bc-row-chk{transition:none!important}.bc-intro-track{scroll-behavior:auto!important}.bc-arena.bc-anim-play,dialog.bc-dlg{animation:bcFade 150ms ease both}}",
