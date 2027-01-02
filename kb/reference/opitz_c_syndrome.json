@@ -1,0 +1,138 @@
+{
+  "id": "opitz_c_syndrome",
+  "name": "C syndrome",
+  "hyTerms": [
+    "CT of the skull",
+    "Echocardiogram and kidney ultrasound",
+    "Exome test and chromosome microarray",
+    "Bohring-Opitz syndrome",
+    "Isolated metopic craniosynostosis",
+    "Jacobsen syndrome",
+    "Skull surgery",
+    "Heart surgery",
+    "Speech therapy and rehabilitation",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Opitz trigonocephaly syndrome",
+    "Opitz C syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "C Syndrome. NORD, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Triangular forehead with a narrow point, from early fusion of the front skull seam",
+      "Short nose, broad nose bridge, deeply grooved palate, loose skin and fixed or dislocated joints",
+      "Learning disability is common; heart, kidney or lung defects in some"
+    ],
+    "pathophysiology": "Several genes can cause it, such as MAGEL2, FOXP1, IFT140 and ASXL3. Most changes are new.",
+    "additionalDifferentials": [
+      "Bohring-Opitz syndrome",
+      "Isolated metopic craniosynostosis",
+      "Jacobsen syndrome"
+    ],
+    "additionalInvestigations": [
+      "CT of the skull: Early fusion of the front seam",
+      "Echocardiogram and kidney ultrasound",
+      "Exome test and chromosome microarray: Find a cause in some"
+    ],
+    "redFlags": [
+      "Raised pressure signs: vomiting, drowsiness, swollen optic discs",
+      "Blue spells or poor feeding"
+    ],
+    "prognosis": "About 60 people are reported. The reference does not describe the course.",
+    "pitfalls": [
+      "Treating the skull and missing the heart"
+    ],
+    "management": [
+      "Skull surgery: Severe cases",
+      "Heart surgery: As needed",
+      "Speech therapy and rehabilitation",
+      "Genetic counselling"
+    ],
+    "references": [
+      "C Syndrome. NORD, 2020. https://rarediseases.org/rare-diseases/c-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "C Syndrome. NORD, 2020",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/c-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "opitz_c_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT of the skull",
+          "cells": [
+            {
+              "text": "Early fusion of the front seam"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exome test and chromosome microarray",
+          "cells": [
+            {
+              "text": "Find a cause in some"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "opitz_c_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Skull surgery",
+          "cells": [
+            {
+              "text": "Severe cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart surgery",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "fountain_syndrome",
+  "name": "Fountain syndrome",
+  "hyTerms": [
+    "Hearing test and CT of the inner ear",
+    "Skeletal X-rays",
+    "EEG",
+    "Exome test",
+    "Melkersson-Rosenthal syndrome",
+    "Mucopolysaccharidosis",
+    "Coffin-Lowry syndrome",
+    "Hypothyroidism",
+    "Hearing support and signing",
+    "Spine bracing or physiotherapy",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "deafness-skeletal dysplasia-coarse face with full lips"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fountain Syndrome. NORD, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child born deaf with swelling of cheeks and lips that thickens the face",
+      "Learning disability, broad short hands, curved spine and thick skull"
+    ],
+    "pathophysiology": "Cause unknown. Autosomal recessive inheritance is likely.",
+    "additionalDifferentials": [
+      "Melkersson-Rosenthal syndrome",
+      "Mucopolysaccharidosis",
+      "Coffin-Lowry syndrome",
+      "Hypothyroidism"
+    ],
+    "additionalInvestigations": [
+      "Hearing test and CT of the inner ear: Cochlear malformation",
+      "Skeletal X-rays: Thick skull, short hand bones",
+      "EEG: If seizures occur",
+      "Exome test"
+    ],
+    "redFlags": [
+      "Swelling that affects breathing"
+    ],
+    "prognosis": "Few people are reported.",
+    "pitfalls": [
+      "Treating lip swelling as allergy"
+    ],
+    "management": [
+      "Hearing support and signing",
+      "Spine bracing or physiotherapy",
+      "Seizure medicine: If needed",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Fountain Syndrome. NORD, 2017. https://rarediseases.org/rare-diseases/fountain-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fountain Syndrome. NORD, 2017",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/fountain-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fountain_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test and CT of the inner ear",
+          "cells": [
+            {
+              "text": "Cochlear malformation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skeletal X-rays",
+          "cells": [
+            {
+              "text": "Thick skull, short hand bones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fountain_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

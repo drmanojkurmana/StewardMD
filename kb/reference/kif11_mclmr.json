@@ -1,0 +1,145 @@
+{
+  "id": "kif11_mclmr",
+  "name": "KIF11-related microcephaly with chorioretinopathy",
+  "hyTerms": [
+    "Retinal examination and OCT",
+    "Electroretinogram",
+    "KIF11 gene test",
+    "Toxoplasma, CMV and Zika tests",
+    "Congenital infection",
+    "Familial exudative vitreoretinopathy",
+    "Turner syndrome",
+    "TUBGCP6 retinopathy",
+    "Regular retinal checks for life",
+    "Laser or retinal surgery",
+    "Low-vision and school support",
+    "Compression for leg swelling",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "MCLMR",
+    "microcephaly with or without chorioretinopathy, lymphoedema or intellectual disability",
+    "microcephaly-lymphoedema-chorioretinal dysplasia"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology / Genetics",
+  "specialty": "Ophthalmology / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Novel KIF11 Mutation Associated with Microcephaly, Chorioretinopathy and Impaired Intellectual Development. Children, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small head with patches of missing retina and poor sight",
+      "Swollen feet from birth in some",
+      "Learning ranges from normal to disabled, and a parent may carry it with no signs"
+    ],
+    "pathophysiology": "KIF11 change, dominant. Up to 40% are new.",
+    "additionalDifferentials": [
+      "Congenital infection",
+      "Familial exudative vitreoretinopathy",
+      "Turner syndrome",
+      "TUBGCP6 retinopathy"
+    ],
+    "additionalInvestigations": [
+      "Retinal examination and OCT: Scarred patches, folds or poor vessels",
+      "Electroretinogram",
+      "KIF11 gene test: Confirms",
+      "Toxoplasma, CMV and Zika tests: Look-alikes"
+    ],
+    "redFlags": [
+      "New floaters, flashes or a shadow: retinal detachment"
+    ],
+    "prognosis": "Sight can worsen when the retina detaches.",
+    "pitfalls": [
+      "Blaming an old infection without tests",
+      "No eye check of the parents"
+    ],
+    "management": [
+      "Regular retinal checks for life",
+      "Laser or retinal surgery: Detachment or leaking vessels",
+      "Low-vision and school support",
+      "Compression for leg swelling",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Novel KIF11 Mutation Associated with Microcephaly, Chorioretinopathy and Impaired Intellectual Development. Children, 2025. https://www.mdpi.com/2227-9067/12/5/560"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Novel KIF11 Mutation Associated with Microcephaly, Chorioretinopathy and Impaired Intellectual Development. Children, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2227-9067/12/5/560"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kif11_mclmr-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Retinal examination and OCT",
+          "cells": [
+            {
+              "text": "Scarred patches, folds or poor vessels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "KIF11 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Toxoplasma, CMV and Zika tests",
+          "cells": [
+            {
+              "text": "Look-alikes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kif11_mclmr-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Laser or retinal surgery",
+          "cells": [
+            {
+              "text": "Detachment or leaking vessels"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

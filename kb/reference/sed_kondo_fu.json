@@ -1,0 +1,129 @@
+{
+  "id": "sed_kondo_fu",
+  "name": "Spondyloepiphyseal dysplasia, Kondo-Fu type",
+  "hyTerms": [
+    "Skeletal X-rays",
+    "Plasma lysosomal enzymes",
+    "MBTPS1 or genome test",
+    "Eye examination",
+    "Mucolipidosis II and III",
+    "Spondyloepiphyseal dysplasia congenita",
+    "Silver-Russell syndrome",
+    "Cataract and hernia surgery",
+    "Spine follow-up",
+    "Feeding support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "SEDKF",
+    "MBTPS1-related skeletal dysplasia"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Spondyloepiphyseal Dysplasia, Kondo-Fu Type. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short child with curved spine, pigeon chest, early cataracts and groin hernias on both sides",
+      "Small at birth; thinking is mostly normal",
+      "Lysosomal enzymes are high in blood"
+    ],
+    "pathophysiology": "Autosomal recessive MBTPS1 change. Enzymes are sent out of the cell in place of its recycling sacs.",
+    "additionalDifferentials": [
+      "Mucolipidosis II and III",
+      "Spondyloepiphyseal dysplasia congenita",
+      "Silver-Russell syndrome"
+    ],
+    "additionalInvestigations": [
+      "Skeletal X-rays: Flat vertebrae and late bone ends",
+      "Plasma lysosomal enzymes: Raised",
+      "MBTPS1 or genome test: Confirms",
+      "Eye examination: Cataract"
+    ],
+    "redFlags": [
+      "Falling sight",
+      "Painful fixed hernia"
+    ],
+    "prognosis": "Thirteen people are known.",
+    "pitfalls": [
+      "Stopping at raised enzymes and calling it mucolipidosis"
+    ],
+    "management": [
+      "Cataract and hernia surgery",
+      "Spine follow-up",
+      "Feeding support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Spondyloepiphyseal Dysplasia, Kondo-Fu Type. NORD, 2025. https://rarediseases.org/rare-diseases/spondyloepiphyseal-dysplasia-kondo-fu-type/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Spondyloepiphyseal Dysplasia, Kondo-Fu Type. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/spondyloepiphyseal-dysplasia-kondo-fu-type/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "sed_kondo_fu-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skeletal X-rays",
+          "cells": [
+            {
+              "text": "Flat vertebrae and late bone ends"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plasma lysosomal enzymes",
+          "cells": [
+            {
+              "text": "Raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MBTPS1 or genome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Cataract"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

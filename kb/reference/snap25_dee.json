@@ -1,0 +1,123 @@
+{
+  "id": "snap25_dee",
+  "name": "SNAP25-related epileptic encephalopathy",
+  "hyTerms": [
+    "Epilepsy gene panel or exome",
+    "EEG",
+    "Repeat examination for tremor, dystonia and unsteadiness",
+    "STXBP1 disorder",
+    "VAMP2 or STX1B disorder",
+    "Tuberous sclerosis",
+    "Rett syndrome",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "SNAP25-DEE",
+    "developmental and epileptic encephalopathy 117"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "SNAP25 Developmental and Epileptic Encephalopathy. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Early seizures with delay, low tone and a movement disorder",
+      "Attacks range from many a day to a few a year"
+    ],
+    "pathophysiology": "New SNAP25 change. Nerve endings cannot release their signals normally.",
+    "additionalDifferentials": [
+      "STXBP1 disorder",
+      "VAMP2 or STX1B disorder",
+      "Tuberous sclerosis",
+      "Rett syndrome"
+    ],
+    "additionalInvestigations": [
+      "Epilepsy gene panel or exome: Confirms",
+      "EEG",
+      "Repeat examination for tremor, dystonia and unsteadiness"
+    ],
+    "redFlags": [
+      "Long seizures",
+      "Loss of skills"
+    ],
+    "prognosis": "Ranges widely.",
+    "pitfalls": [
+      "Missing a treatable metabolic cause before the gene result"
+    ],
+    "management": [
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "SNAP25 Developmental and Epileptic Encephalopathy. NORD, 2025. https://rarediseases.org/rare-diseases/snap25-developmental-and-epileptic-encephalopathy-snap25-dee/"
+    ],
+    "crossLinks": [
+      "stxbp1_encephalopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "SNAP25 Developmental and Epileptic Encephalopathy. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/snap25-developmental-and-epileptic-encephalopathy-snap25-dee/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "snap25_dee-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Epilepsy gene panel or exome",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "snap25_dee-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

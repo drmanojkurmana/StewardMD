@@ -1,0 +1,107 @@
+{
+  "id": "tlk2_disorder",
+  "name": "TLK2-related neurodevelopmental disorder",
+  "hyTerms": [
+    "Exome or gene panel",
+    "Growth, spine and eye check",
+    "EEG",
+    "Other dominant learning disability genes",
+    "Fragile X syndrome",
+    "Autism",
+    "Bowel and feeding care",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "TLK2 syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "TLK2-Related Neurodevelopmental Disorder. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Delay with speech most affected, autism traits and temper outbursts",
+      "Bowel trouble such as constipation, squint and small head",
+      "Mostly mild to moderate"
+    ],
+    "pathophysiology": "One TLK2 copy is changed, mostly new.",
+    "additionalDifferentials": [
+      "Other dominant learning disability genes",
+      "Fragile X syndrome",
+      "Autism"
+    ],
+    "additionalInvestigations": [
+      "Exome or gene panel: Needed; signs alone are not enough",
+      "Growth, spine and eye check",
+      "EEG: If attacks occur"
+    ],
+    "redFlags": [
+      "Seizures"
+    ],
+    "prognosis": "Lifelong support. The reference gives no life span.",
+    "pitfalls": [
+      "Missing constipation as a cause of bad behaviour"
+    ],
+    "management": [
+      "Bowel and feeding care",
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "TLK2-Related Neurodevelopmental Disorder. NORD, 2024. https://rarediseases.org/rare-diseases/tlk2-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "TLK2-Related Neurodevelopmental Disorder. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/tlk2-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tlk2_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome or gene panel",
+          "cells": [
+            {
+              "text": "Needed; signs alone are not enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

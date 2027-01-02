@@ -1,0 +1,135 @@
+{
+  "id": "syncrip_disorder",
+  "name": "SYNCRIP-related neurodevelopmental disorder",
+  "hyTerms": [
+    "Exome test",
+    "MRI brain",
+    "EEG",
+    "HNRNPU disorder",
+    "HNRNPH2 disorder",
+    "6q deletion",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "HNRNPQ-related disorder"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "SYNCRIP-Related Neurodevelopmental Disorder. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mild delay with late speech, autism in six of ten, and seizures in a third",
+      "Walks at about 17 months, first words near two"
+    ],
+    "pathophysiology": "One SYNCRIP copy is lost, mostly new.",
+    "additionalDifferentials": [
+      "HNRNPU disorder",
+      "HNRNPH2 disorder",
+      "6q deletion"
+    ],
+    "additionalInvestigations": [
+      "Exome test: Confirms",
+      "MRI brain: Changes in about 40%",
+      "EEG: If attacks occur"
+    ],
+    "redFlags": [
+      "Seizures"
+    ],
+    "prognosis": "Learning disability is usually mild or borderline.",
+    "pitfalls": [
+      "Calling it autism with no gene test"
+    ],
+    "management": [
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "SYNCRIP-Related Neurodevelopmental Disorder. NORD, 2024. https://rarediseases.org/rare-diseases/syncrip-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "SYNCRIP-Related Neurodevelopmental Disorder. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/syncrip-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "syncrip_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Changes in about 40%"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "syncrip_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

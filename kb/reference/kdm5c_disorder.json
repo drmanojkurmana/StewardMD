@@ -1,0 +1,142 @@
+{
+  "id": "kdm5c_disorder",
+  "name": "KDM5C-related neurodevelopmental disorder",
+  "hyTerms": [
+    "KDM5C or X-linked gene panel",
+    "EEG",
+    "Gait examination",
+    "Fragile X syndrome",
+    "Hereditary spastic paraplegia",
+    "Rett or Angelman syndrome",
+    "Cerebral palsy",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Claes-Jensen syndrome",
+    "X-linked intellectual disability, Claes-Jensen type"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "KDM5C-Related Neurodevelopmental Disorder. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Boy with moderate to severe learning disability, short stature and aggression",
+      "Legs may slowly stiffen",
+      "Mothers and sisters can have milder learning trouble"
+    ],
+    "pathophysiology": "X-linked KDM5C change alters how other genes are switched on.",
+    "additionalDifferentials": [
+      "Fragile X syndrome",
+      "Hereditary spastic paraplegia",
+      "Rett or Angelman syndrome",
+      "Cerebral palsy"
+    ],
+    "additionalInvestigations": [
+      "KDM5C or X-linked gene panel: Confirms",
+      "EEG: Seizures",
+      "Gait examination: Each year"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Worse walking"
+    ],
+    "prognosis": "Lifelong support. The reference gives no life span.",
+    "pitfalls": [
+      "Calling it cerebral palsy when several boys in a family are affected"
+    ],
+    "management": [
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "KDM5C-Related Neurodevelopmental Disorder. NORD, 2025. https://rarediseases.org/rare-diseases/kdm5c-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": [
+      "fragile_x_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "KDM5C-Related Neurodevelopmental Disorder. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/kdm5c-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kdm5c_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "KDM5C or X-linked gene panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gait examination",
+          "cells": [
+            {
+              "text": "Each year"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kdm5c_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

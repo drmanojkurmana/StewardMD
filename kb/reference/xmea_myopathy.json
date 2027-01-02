@@ -1,0 +1,132 @@
+{
+  "id": "xmea_myopathy",
+  "name": "X-linked myopathy with excessive autophagy",
+  "hyTerms": [
+    "CK",
+    "EMG",
+    "VMA21 gene test",
+    "Muscle biopsy",
+    "Danon disease",
+    "Pompe disease",
+    "Becker or limb-girdle muscular dystrophy",
+    "Emery-Dreifuss muscular dystrophy",
+    "Physiotherapy and regular exercise",
+    "Walking aids when needed",
+    "Stretching for tight joints",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "XMEA",
+    "VMA21-related myopathy"
+  ],
+  "class": "non_infective",
+  "system": "Neuromuscular",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "X-Linked Myopathy with Excessive Autophagy. NORD, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Boy of 5 to 10 with slow weakness of thighs and hips",
+      "Walks for decades; wheelchair in the 50s or 60s",
+      "Heart, brain and breathing are spared"
+    ],
+    "pathophysiology": "X-linked VMA21 change. The cell's waste bags stay too alkaline to work and pile up in muscle.",
+    "additionalDifferentials": [
+      "Danon disease",
+      "Pompe disease",
+      "Becker or limb-girdle muscular dystrophy",
+      "Emery-Dreifuss muscular dystrophy"
+    ],
+    "additionalInvestigations": [
+      "CK: Often raised",
+      "EMG: Abnormal",
+      "VMA21 gene test: Confirms",
+      "Muscle biopsy: Waste vacuoles with lined walls"
+    ],
+    "redFlags": [
+      "Heart symptoms: think of Danon disease instead"
+    ],
+    "prognosis": "Life span is usually normal.",
+    "pitfalls": [
+      "Missing Pompe disease, which has treatment"
+    ],
+    "management": [
+      "Physiotherapy and regular exercise",
+      "Walking aids when needed",
+      "Stretching for tight joints",
+      "Genetic counselling"
+    ],
+    "references": [
+      "X-Linked Myopathy with Excessive Autophagy. NORD, 2021. https://rarediseases.org/rare-diseases/x-linked-myopathy-with-excessive-autophagy/"
+    ],
+    "crossLinks": [
+      "danon_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "X-Linked Myopathy with Excessive Autophagy. NORD, 2021",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/x-linked-myopathy-with-excessive-autophagy/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "xmea_myopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CK",
+          "cells": [
+            {
+              "text": "Often raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EMG",
+          "cells": [
+            {
+              "text": "Abnormal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "VMA21 gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Muscle biopsy",
+          "cells": [
+            {
+              "text": "Waste vacuoles with lined walls"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

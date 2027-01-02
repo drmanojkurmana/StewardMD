@@ -1,0 +1,161 @@
+{
+  "id": "blue_diaper_syndrome",
+  "name": "Blue diaper syndrome",
+  "hyTerms": [
+    "Indican in fresh urine",
+    "Calcium and kidney function",
+    "Kidney ultrasound",
+    "Stool culture",
+    "Eye examination",
+    "Pseudomonas in the gut",
+    "Hartnup disease",
+    "Williams syndrome with high calcium",
+    "Blue dye or medicine",
+    "Low calcium diet with little vitamin D, under a dietitian",
+    "Limit protein and tryptophan",
+    "Antibiotic for gut bacteria",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "tryptophan malabsorption with indicanuria",
+    "Drummond syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Metabolic / Paediatrics",
+  "specialty": "Metabolic Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Blue Diaper Syndrome. NORD, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Baby with blue stains in the nappy",
+      "Irritable, constipated, vomiting and not growing",
+      "High calcium and calcium in the kidneys"
+    ],
+    "pathophysiology": "Tryptophan is poorly absorbed. Gut bacteria turn it to indican, which goes blue in air.",
+    "additionalDifferentials": [
+      "Pseudomonas in the gut",
+      "Hartnup disease",
+      "Williams syndrome with high calcium",
+      "Blue dye or medicine"
+    ],
+    "additionalInvestigations": [
+      "Indican in fresh urine: Confirms",
+      "Calcium and kidney function: High calcium",
+      "Kidney ultrasound: Calcium deposits",
+      "Stool culture: Pseudomonas can stain blue",
+      "Eye examination"
+    ],
+    "redFlags": [
+      "Vomiting, floppiness or dehydration from high calcium"
+    ],
+    "prognosis": "Kidney damage decides the outlook.",
+    "pitfalls": [
+      "Laughing off the stain and not checking calcium"
+    ],
+    "management": [
+      "Low calcium diet with little vitamin D, under a dietitian",
+      "Limit protein and tryptophan: Specialist only",
+      "Antibiotic for gut bacteria: Selected",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Blue Diaper Syndrome. NORD, 2009. https://rarediseases.org/rare-diseases/blue-diaper-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Blue Diaper Syndrome. NORD, 2009",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/blue-diaper-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "blue_diaper_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Indican in fresh urine",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and kidney function",
+          "cells": [
+            {
+              "text": "High calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney ultrasound",
+          "cells": [
+            {
+              "text": "Calcium deposits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool culture",
+          "cells": [
+            {
+              "text": "Pseudomonas can stain blue"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "blue_diaper_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Limit protein and tryptophan",
+          "cells": [
+            {
+              "text": "Specialist only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic for gut bacteria",
+          "cells": [
+            {
+              "text": "Selected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

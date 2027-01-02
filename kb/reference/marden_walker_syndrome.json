@@ -1,0 +1,123 @@
+{
+  "id": "marden_walker_syndrome",
+  "name": "Marden-Walker syndrome",
+  "hyTerms": [
+    "Exome test",
+    "Echocardiogram and kidney ultrasound",
+    "Upper gut X-ray",
+    "Brain MRI",
+    "Distal arthrogryposis",
+    "Schwartz-Jampel syndrome",
+    "Van den Ende-Gupta syndrome",
+    "Congenital myopathy",
+    "Physiotherapy and splints",
+    "Airway and feeding support",
+    "Palate, spine and joint surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "blepharophimosis, joint contractures and muscular hypotonia"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Marden-Walker Syndrome. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mask-like face with droopy narrow eyes, small jaw and cleft or high palate",
+      "Stiff joints from birth, curved spine and little muscle",
+      "More boys than girls"
+    ],
+    "pathophysiology": "Autosomal recessive in reports. No single gene explains it.",
+    "additionalDifferentials": [
+      "Distal arthrogryposis",
+      "Schwartz-Jampel syndrome",
+      "Van den Ende-Gupta syndrome",
+      "Congenital myopathy"
+    ],
+    "additionalInvestigations": [
+      "Exome test",
+      "Echocardiogram and kidney ultrasound",
+      "Upper gut X-ray: Vomiting: bands or pyloric stenosis",
+      "Brain MRI"
+    ],
+    "redFlags": [
+      "Green vomit",
+      "Breathing trouble from a small jaw"
+    ],
+    "prognosis": "About twenty people are reported. The reference does not describe life span.",
+    "pitfalls": [
+      "Stopping at 'arthrogryposis'"
+    ],
+    "management": [
+      "Physiotherapy and splints",
+      "Airway and feeding support",
+      "Palate, spine and joint surgery: As needed",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Marden-Walker Syndrome. NORD, 2008. https://rarediseases.org/rare-diseases/marden-walker-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Marden-Walker Syndrome. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/marden-walker-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "marden_walker_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Upper gut X-ray",
+          "cells": [
+            {
+              "text": "Vomiting: bands or pyloric stenosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "marden_walker_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Palate, spine and joint surgery",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

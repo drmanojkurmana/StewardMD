@@ -1,0 +1,134 @@
+{
+  "id": "zttk_syndrome",
+  "name": "ZTTK syndrome",
+  "hyTerms": [
+    "SON or exome test",
+    "Echocardiogram and kidney ultrasound",
+    "Immunoglobulins",
+    "MRI brain and EEG",
+    "Coffin-Siris syndrome",
+    "Kabuki syndrome",
+    "Cornelia de Lange syndrome",
+    "Heart, kidney, eye and dental care",
+    "Infection care",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Zhu-Tokita-Takenouchi-Kim syndrome",
+    "SON-related disorder"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "ZTTK Syndrome. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Delay, short stature, seizures and low tone with defects in many organs",
+      "Heart, kidney, eye, tooth and bone changes, and repeated infections"
+    ],
+    "pathophysiology": "One SON copy is lost, mostly new. SON helps to splice many other genes.",
+    "additionalDifferentials": [
+      "Coffin-Siris syndrome",
+      "Kabuki syndrome",
+      "Cornelia de Lange syndrome"
+    ],
+    "additionalInvestigations": [
+      "SON or exome test: Confirms",
+      "Echocardiogram and kidney ultrasound",
+      "Immunoglobulins: Repeated infections",
+      "MRI brain and EEG"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Loss of skills"
+    ],
+    "prognosis": "Lifelong support. The reference gives no life span.",
+    "pitfalls": [
+      "No heart and kidney scan after the gene result"
+    ],
+    "management": [
+      "Heart, kidney, eye and dental care",
+      "Infection care",
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "ZTTK Syndrome. NORD, 2024. https://rarediseases.org/rare-diseases/zttk-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "ZTTK Syndrome. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/zttk-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "zttk_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "SON or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunoglobulins",
+          "cells": [
+            {
+              "text": "Repeated infections"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "zttk_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

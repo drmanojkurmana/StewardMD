@@ -1,0 +1,118 @@
+{
+  "id": "filippi_syndrome",
+  "name": "Filippi syndrome",
+  "hyTerms": [
+    "Hand and foot X-rays",
+    "Exome test",
+    "Look for cleft palate and undescended testes",
+    "KBG syndrome",
+    "Scott craniodigital syndrome",
+    "Blepharonasofacial syndrome",
+    "Smith-Lemli-Opitz syndrome",
+    "Hand surgery",
+    "Early schooling, physical and speech therapy",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "syndactyly type 1 with microcephaly and intellectual disability"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Filippi Syndrome. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small head, small size from before birth and webbed fingers or toes",
+      "Curved little fingers and short digits",
+      "Mild to severe learning disability with little speech"
+    ],
+    "pathophysiology": "Autosomal recessive.",
+    "additionalDifferentials": [
+      "KBG syndrome",
+      "Scott craniodigital syndrome",
+      "Blepharonasofacial syndrome",
+      "Smith-Lemli-Opitz syndrome"
+    ],
+    "additionalInvestigations": [
+      "Hand and foot X-rays: Webbing and short bones; bone age may lag",
+      "Exome test",
+      "Look for cleft palate and undescended testes"
+    ],
+    "redFlags": [
+      "Poor weight gain"
+    ],
+    "prognosis": "Few people are reported. The reference does not describe life span.",
+    "pitfalls": [
+      "Repairing webbing with no search for a syndrome"
+    ],
+    "management": [
+      "Hand surgery: If function needs it",
+      "Early schooling, physical and speech therapy",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Filippi Syndrome. NORD, 2008. https://rarediseases.org/rare-diseases/filippi-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Filippi Syndrome. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/filippi-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "filippi_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand and foot X-rays",
+          "cells": [
+            {
+              "text": "Webbing and short bones; bone age may lag"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "filippi_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand surgery",
+          "cells": [
+            {
+              "text": "If function needs it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

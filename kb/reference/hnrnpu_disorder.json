@@ -1,0 +1,130 @@
+{
+  "id": "hnrnpu_disorder",
+  "name": "HNRNPU-related disorder",
+  "hyTerms": [
+    "Exome test and microarray",
+    "EEG",
+    "MRI brain",
+    "Dravet syndrome",
+    "HNRNPK or HNRNPH2 disorder",
+    "1q44 deletion",
+    "Valproate or levetiracetam",
+    "Rescue medicine at home",
+    "Feeding tube",
+    "Therapies",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "HNRNPU syndrome",
+    "developmental and epileptic encephalopathy 54"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "HNRNPU-Related Disorder. NORD, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Seizures in 95%, mostly before age 2, and often set off by fever",
+      "Floppy newborn, feeding trouble and moderate to severe delay",
+      "Most seizures respond to valproate or levetiracetam"
+    ],
+    "pathophysiology": "One HNRNPU copy is changed, or lost in a 1q44 deletion.",
+    "additionalDifferentials": [
+      "Dravet syndrome",
+      "HNRNPK or HNRNPH2 disorder",
+      "1q44 deletion"
+    ],
+    "additionalInvestigations": [
+      "Exome test and microarray: Confirms",
+      "EEG",
+      "MRI brain: Wide ventricles, thin corpus callosum in about 61%"
+    ],
+    "redFlags": [
+      "Long seizures"
+    ],
+    "prognosis": "Low tone and feeding often improve.",
+    "pitfalls": [
+      "Valproate in a girl or woman without pregnancy planning"
+    ],
+    "management": [
+      "Valproate or levetiracetam",
+      "Rescue medicine at home",
+      "Feeding tube: If needed",
+      "Therapies",
+      "Genetic counselling"
+    ],
+    "references": [
+      "HNRNPU-Related Disorder. NORD, 2023. https://rarediseases.org/rare-diseases/hnrnpu-related-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "HNRNPU-Related Disorder. NORD, 2023",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/hnrnpu-related-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hnrnpu_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome test and microarray",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Wide ventricles, thin corpus callosum in about 61%"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hnrnpu_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Feeding tube",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

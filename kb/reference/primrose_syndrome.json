@@ -1,0 +1,125 @@
+{
+  "id": "primrose_syndrome",
+  "name": "Primrose syndrome",
+  "hyTerms": [
+    "ZBTB20 or exome test",
+    "Hearing test",
+    "Glucose or HbA1c",
+    "Skull or ear X-ray",
+    "MRI brain",
+    "Sotos syndrome",
+    "Fragile X syndrome",
+    "Simpson-Golabi-Behmel syndrome",
+    "3q13.31 deletion",
+    "Hearing aids",
+    "Diabetes care",
+    "Physiotherapy for life",
+    "School and behaviour support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "ZBTB20-related disorder"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Primrose Syndrome. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Large head, learning disability and hard calcified ear cartilage",
+      "Hearing loss, sparse body hair and trouble with blood glucose",
+      "Leg muscles waste in the teens or adult life"
+    ],
+    "pathophysiology": "ZBTB20 change, mostly new and dominant.",
+    "additionalDifferentials": [
+      "Sotos syndrome",
+      "Fragile X syndrome",
+      "Simpson-Golabi-Behmel syndrome",
+      "3q13.31 deletion"
+    ],
+    "additionalInvestigations": [
+      "ZBTB20 or exome test: Confirms",
+      "Hearing test",
+      "Glucose or HbA1c: Yearly",
+      "Skull or ear X-ray: Calcified ear cartilage",
+      "MRI brain"
+    ],
+    "redFlags": [
+      "Thirst and weight loss",
+      "New weakness or stiff joints"
+    ],
+    "prognosis": "Muscle and joint trouble can grow in adult life.",
+    "pitfalls": [
+      "Missing diabetes"
+    ],
+    "management": [
+      "Hearing aids",
+      "Diabetes care",
+      "Physiotherapy for life",
+      "School and behaviour support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Primrose Syndrome. NORD, 2024. https://rarediseases.org/rare-diseases/primrose-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Primrose Syndrome. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/primrose-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "primrose_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ZBTB20 or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose or HbA1c",
+          "cells": [
+            {
+              "text": "Yearly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skull or ear X-ray",
+          "cells": [
+            {
+              "text": "Calcified ear cartilage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

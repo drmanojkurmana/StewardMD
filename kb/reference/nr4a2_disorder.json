@@ -1,0 +1,135 @@
+{
+  "id": "nr4a2_disorder",
+  "name": "NR4A2-related neurodevelopmental disorder",
+  "hyTerms": [
+    "NR4A2 or exome test",
+    "Regular movement examination",
+    "EEG",
+    "Dopa-responsive dystonia",
+    "Autism",
+    "Young-onset Parkinson disease",
+    "Trial of levodopa",
+    "Avoid dopamine-blocking medicines",
+    "Seizure and behaviour care",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "NR4A2 haploinsufficiency"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "NR4A2-Related Neurodevelopmental Disorder. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Delay, poor speech, overactivity and seizures in childhood",
+      "Dystonia with parkinsonism can start in the 20s or early 30s and responds to levodopa"
+    ],
+    "pathophysiology": "One NR4A2 copy is lost. The gene builds and keeps dopamine cells.",
+    "additionalDifferentials": [
+      "Dopa-responsive dystonia",
+      "Autism",
+      "Young-onset Parkinson disease"
+    ],
+    "additionalInvestigations": [
+      "NR4A2 or exome test: Confirms",
+      "Regular movement examination: New stiffness or slowness",
+      "EEG: If attacks occur"
+    ],
+    "redFlags": [
+      "New falls, stiffness or slowness in a young adult"
+    ],
+    "prognosis": "Ranges widely.",
+    "pitfalls": [
+      "Blaming slowness on behaviour or antipsychotics"
+    ],
+    "management": [
+      "Trial of levodopa: Dystonia or parkinsonism",
+      "Avoid dopamine-blocking medicines",
+      "Seizure and behaviour care",
+      "Genetic counselling"
+    ],
+    "references": [
+      "NR4A2-Related Neurodevelopmental Disorder. NORD, 2024. https://rarediseases.org/rare-diseases/nr4a2-related-neurodevelopmental-disorder/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "NR4A2-Related Neurodevelopmental Disorder. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/nr4a2-related-neurodevelopmental-disorder/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nr4a2_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "NR4A2 or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular movement examination",
+          "cells": [
+            {
+              "text": "New stiffness or slowness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nr4a2_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Trial of levodopa",
+          "cells": [
+            {
+              "text": "Dystonia or parkinsonism"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "setleis_syndrome",
+  "name": "Setleis syndrome",
+  "hyTerms": [
+    "TWIST2 test and microarray",
+    "Skin biopsy",
+    "Eye examination",
+    "Birth injury from forceps",
+    "Aplasia cutis",
+    "Focal dermal hypoplasia",
+    "Adams-Oliver syndrome",
+    "Explain and support",
+    "Plastic and eyelid surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "focal facial dermal dysplasia type III",
+    "bitemporal forceps marks syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Genetics",
+  "specialty": "Dermatology / Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Setleis Syndrome. NORD, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Scar-like dents on both temples that look like forceps marks",
+      "Wrinkled puffy eyelids, odd or double lashes, slanting brows and thick lips",
+      "Thinking is usually normal"
+    ],
+    "pathophysiology": "TWIST2 change or an extra copy of part of 1p36. Mostly autosomal recessive.",
+    "additionalDifferentials": [
+      "Birth injury from forceps",
+      "Aplasia cutis",
+      "Focal dermal hypoplasia",
+      "Adams-Oliver syndrome"
+    ],
+    "additionalInvestigations": [
+      "TWIST2 test and microarray: Explain many",
+      "Skin biopsy: Helps if unsure",
+      "Eye examination"
+    ],
+    "redFlags": [
+      "Lashes rubbing the eye"
+    ],
+    "prognosis": "Usually normal growth and health.",
+    "pitfalls": [
+      "Blaming the delivery"
+    ],
+    "management": [
+      "Explain and support",
+      "Plastic and eyelid surgery: If wanted or if the eye is at risk",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Setleis Syndrome. NORD, 2025. https://rarediseases.org/rare-diseases/setleis-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Setleis Syndrome. NORD, 2025",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/setleis-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "setleis_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "TWIST2 test and microarray",
+          "cells": [
+            {
+              "text": "Explain many"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Helps if unsure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "setleis_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Plastic and eyelid surgery",
+          "cells": [
+            {
+              "text": "If wanted or if the eye is at risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

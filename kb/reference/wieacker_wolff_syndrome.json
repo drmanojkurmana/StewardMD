@@ -1,0 +1,113 @@
+{
+  "id": "wieacker_wolff_syndrome",
+  "name": "Wieacker-Wolff syndrome",
+  "hyTerms": [
+    "ZC4H2 or exome test",
+    "X-inactivation study",
+    "EMG and nerve conduction",
+    "Brain MRI and spine X-ray",
+    "Amyoplasia",
+    "Congenital myasthenic syndrome",
+    "Spinal muscular atrophy",
+    "Escobar syndrome",
+    "Early stretching, splints and physiotherapy",
+    "Feeding and breathing support",
+    "Communication aids",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "ZC4H2-associated rare disorder",
+    "ZARD",
+    "ZC4H2 deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics / Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Loss of Protein Function Causing Severe Phenotypes of Female-Restricted Wieacker Wolff Syndrome. Genes, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Stiff joints at birth with weak muscles, feeding trouble and poor speech",
+      "Severe in most boys; girls with a new change can be just as affected",
+      "Carrier mothers often have no signs"
+    ],
+    "pathophysiology": "X-linked ZC4H2 change harms nerve growth and nerve-muscle links.",
+    "additionalDifferentials": [
+      "Amyoplasia",
+      "Congenital myasthenic syndrome",
+      "Spinal muscular atrophy",
+      "Escobar syndrome"
+    ],
+    "additionalInvestigations": [
+      "ZC4H2 or exome test: Confirms",
+      "X-inactivation study: Girls and carriers",
+      "EMG and nerve conduction",
+      "Brain MRI and spine X-ray"
+    ],
+    "redFlags": [
+      "Weak breathing or choking"
+    ],
+    "prognosis": "Severe forms can be fatal early. Milder people live with disability.",
+    "pitfalls": [
+      "Testing boys only"
+    ],
+    "management": [
+      "Early stretching, splints and physiotherapy",
+      "Feeding and breathing support",
+      "Communication aids",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Loss of Protein Function Causing Severe Phenotypes of Female-Restricted Wieacker Wolff Syndrome. Genes, 2022. https://www.mdpi.com/2073-4425/13/9/1558"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Loss of Protein Function Causing Severe Phenotypes of Female-Restricted Wieacker Wolff Syndrome. Genes, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2073-4425/13/9/1558"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "wieacker_wolff_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ZC4H2 or exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-inactivation study",
+          "cells": [
+            {
+              "text": "Girls and carriers"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

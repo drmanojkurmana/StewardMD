@@ -1,0 +1,122 @@
+{
+  "id": "valinaemia",
+  "name": "Valinaemia",
+  "hyTerms": [
+    "Plasma and urine amino acids",
+    "Blood gas, ammonia, glucose and ketones",
+    "BCAT2 gene test",
+    "Maple syrup urine disease",
+    "Propionic or methylmalonic acidaemia",
+    "Multiple carboxylase deficiency",
+    "Sepsis",
+    "Stop protein and give glucose",
+    "Low-valine diet, closely measured",
+    "Sick-day plan",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "hypervalinaemia",
+    "valine transaminase deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Metabolic",
+  "specialty": "Metabolic Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Valinemia. NORD, 2007",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn who vomits, feeds poorly and gets drowsy after milk feeds",
+      "Poor growth, low tone and acid blood"
+    ],
+    "pathophysiology": "Autosomal recessive. Valine is not broken down and builds up.",
+    "additionalDifferentials": [
+      "Maple syrup urine disease",
+      "Propionic or methylmalonic acidaemia",
+      "Multiple carboxylase deficiency",
+      "Sepsis"
+    ],
+    "additionalInvestigations": [
+      "Plasma and urine amino acids: Valine alone is high",
+      "Blood gas, ammonia, glucose and ketones",
+      "BCAT2 gene test"
+    ],
+    "redFlags": [
+      "Drowsy or unconscious baby"
+    ],
+    "prognosis": "Low-valine diet usually improves symptoms.",
+    "pitfalls": [
+      "Cutting all protein for long"
+    ],
+    "management": [
+      "Stop protein and give glucose: Attack",
+      "Low-valine diet, closely measured",
+      "Sick-day plan",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Valinemia. NORD, 2007. https://rarediseases.org/rare-diseases/valinemia/"
+    ],
+    "crossLinks": [
+      "maple_syrup_urine_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Valinemia. NORD, 2007",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/valinemia/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "valinaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Plasma and urine amino acids",
+          "cells": [
+            {
+              "text": "Valine alone is high"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "valinaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop protein and give glucose",
+          "cells": [
+            {
+              "text": "Attack"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

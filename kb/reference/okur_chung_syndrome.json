@@ -1,0 +1,149 @@
+{
+  "id": "okur_chung_syndrome",
+  "name": "Okur-Chung neurodevelopmental syndrome",
+  "hyTerms": [
+    "Exome or genome test",
+    "EEG",
+    "Growth hormone test",
+    "Eye and hearing tests",
+    "CSNK2B disorder",
+    "Other dominant learning disability genes",
+    "Angelman syndrome",
+    "Growth hormone",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "OCNDS",
+    "CSNK2A1-related disorder"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Okur-Chung Neurodevelopmental Syndrome. NORD, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mild to moderate learning disability with poor speech, low tone and poor sleep",
+      "Short stature, feeding and vision trouble"
+    ],
+    "pathophysiology": "CSNK2A1 change, mostly new and dominant.",
+    "additionalDifferentials": [
+      "CSNK2B disorder",
+      "Other dominant learning disability genes",
+      "Angelman syndrome"
+    ],
+    "additionalInvestigations": [
+      "Exome or genome test: Needed",
+      "EEG: If attacks occur",
+      "Growth hormone test: Short child",
+      "Eye and hearing tests"
+    ],
+    "redFlags": [
+      "Seizures"
+    ],
+    "prognosis": "Life span is not known.",
+    "pitfalls": [
+      "Growth hormone when levels are normal"
+    ],
+    "management": [
+      "Growth hormone: Only if deficient",
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Okur-Chung Neurodevelopmental Syndrome. NORD, 2023. https://rarediseases.org/rare-diseases/okur-chung-neurodevelopmental-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Okur-Chung Neurodevelopmental Syndrome. NORD, 2023",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/okur-chung-neurodevelopmental-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "okur_chung_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome or genome test",
+          "cells": [
+            {
+              "text": "Needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If attacks occur"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Growth hormone test",
+          "cells": [
+            {
+              "text": "Short child"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "okur_chung_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Growth hormone",
+          "cells": [
+            {
+              "text": "Only if deficient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

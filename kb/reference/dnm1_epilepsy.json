@@ -1,0 +1,153 @@
+{
+  "id": "dnm1_epilepsy",
+  "name": "DNM1-related epilepsy",
+  "hyTerms": [
+    "DNM1 or epilepsy gene panel",
+    "EEG",
+    "MRI brain",
+    "STXBP1 disorder",
+    "Tuberous sclerosis",
+    "Rett syndrome",
+    "Angelman syndrome",
+    "Clobazam, steroids, topiramate or zonisamide",
+    "Ketogenic diet",
+    "Vagus nerve stimulator",
+    "Therapy and vision support",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "DNM1 encephalopathy",
+    "developmental and epileptic encephalopathy 31"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DNM1-Related Epilepsy and Neurodevelopmental Disorder. NORD, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Seizures from about 7 months, often spasms and hard to control",
+      "Floppy, severe delay and poor vision from the brain",
+      "Milder people have few or no seizures"
+    ],
+    "pathophysiology": "DNM1 change stops nerve endings recycling their sacs. Mostly new and dominant; rarely recessive.",
+    "additionalDifferentials": [
+      "STXBP1 disorder",
+      "Tuberous sclerosis",
+      "Rett syndrome",
+      "Angelman syndrome"
+    ],
+    "additionalInvestigations": [
+      "DNM1 or epilepsy gene panel: Confirms",
+      "EEG",
+      "MRI brain: Changes in about half"
+    ],
+    "redFlags": [
+      "Long or repeated seizures",
+      "Loss of skills"
+    ],
+    "prognosis": "Life span is not known.",
+    "pitfalls": [
+      "Adding medicines without checking whether each one helps: levetiracetam or a ketogenic diet can worsen some"
+    ],
+    "management": [
+      "Clobazam, steroids, topiramate or zonisamide: Helped some",
+      "Ketogenic diet: Helps some, worsens others",
+      "Vagus nerve stimulator: Resistant seizures",
+      "Therapy and vision support",
+      "Genetic counselling"
+    ],
+    "references": [
+      "DNM1-Related Epilepsy and Neurodevelopmental Disorder. NORD, 2024. https://rarediseases.org/rare-diseases/271477/"
+    ],
+    "crossLinks": [
+      "stxbp1_encephalopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DNM1-Related Epilepsy and Neurodevelopmental Disorder. NORD, 2024",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/271477/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dnm1_epilepsy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "DNM1 or epilepsy gene panel",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Changes in about half"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dnm1_epilepsy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Clobazam, steroids, topiramate or zonisamide",
+          "cells": [
+            {
+              "text": "Helped some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ketogenic diet",
+          "cells": [
+            {
+              "text": "Helps some, worsens others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vagus nerve stimulator",
+          "cells": [
+            {
+              "text": "Resistant seizures"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

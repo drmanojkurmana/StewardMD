@@ -1,0 +1,116 @@
+{
+  "id": "de_sanctis_cacchione",
+  "name": "De Sanctis-Cacchione syndrome",
+  "hyTerms": [
+    "DNA repair test on skin cells",
+    "Xeroderma pigmentosum gene panel",
+    "Eye examination",
+    "Hearing, nerve and brain review",
+    "Cockayne syndrome",
+    "Trichothiodystrophy",
+    "Porphyria",
+    "Total sun protection: clothes, hood, window film, sunscreen",
+    "Skin check every few months and early removal of cancers",
+    "Eye, hearing and movement care",
+    "No smoking near the person",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "xeroderma pigmentosum with neurological disease",
+    "xerodermic idiocy"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Neurology",
+  "specialty": "Dermatology / Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "De Sanctis-Cacchione Syndrome. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Baby who burns and blisters with little sun, then freckles and early skin cancers",
+      "Small head, unsteadiness, stiff limbs, weak reflexes and learning disability",
+      "Short stature and delayed puberty"
+    ],
+    "pathophysiology": "Autosomal recessive. Cells cannot repair DNA damaged by ultraviolet light.",
+    "additionalDifferentials": [
+      "Cockayne syndrome",
+      "Trichothiodystrophy",
+      "Porphyria"
+    ],
+    "additionalInvestigations": [
+      "DNA repair test on skin cells: Very low repair",
+      "Xeroderma pigmentosum gene panel",
+      "Eye examination: Light hurts, keratitis",
+      "Hearing, nerve and brain review"
+    ],
+    "redFlags": [
+      "Any growing, bleeding or crusted spot",
+      "Red painful eye"
+    ],
+    "prognosis": "Serious. Nerve disease tends to progress.",
+    "pitfalls": [
+      "Calling severe sunburn in a baby neglect",
+      "Forgetting vitamin D"
+    ],
+    "management": [
+      "Total sun protection: clothes, hood, window film, sunscreen",
+      "Skin check every few months and early removal of cancers",
+      "Eye, hearing and movement care",
+      "No smoking near the person",
+      "Genetic counselling"
+    ],
+    "references": [
+      "De Sanctis-Cacchione Syndrome. NORD, 2008. https://rarediseases.org/rare-diseases/de-sanctis-cacchione-syndrome/"
+    ],
+    "crossLinks": [
+      "xeroderma_pigmentosum"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "De Sanctis-Cacchione Syndrome. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/de-sanctis-cacchione-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "de_sanctis_cacchione-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "DNA repair test on skin cells",
+          "cells": [
+            {
+              "text": "Very low repair"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Light hurts, keratitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

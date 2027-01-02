@@ -1,0 +1,151 @@
+{
+  "id": "hao_fountain_syndrome",
+  "name": "Hao-Fountain syndrome",
+  "hyTerms": [
+    "Exome test",
+    "Prader-Willi methylation test",
+    "MRI brain",
+    "EEG and hormone tests",
+    "Prader-Willi syndrome",
+    "Schaaf-Yang syndrome",
+    "Angelman syndrome",
+    "Hormone treatment",
+    "Speech, occupational and physical therapy",
+    "Feeding, sleep and behaviour support",
+    "Seizure medicine",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "USP7-related disease"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Genetics",
+  "specialty": "Medical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "USP7-Related Diseases. NORD, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Floppy newborn who feeds badly, like Prader-Willi syndrome",
+      "Every child has speech trouble, and some never speak",
+      "Small genitals, autism, seizures and eye trouble in about half"
+    ],
+    "pathophysiology": "USP7 change or 16p13.2 deletion, mostly new.",
+    "additionalDifferentials": [
+      "Prader-Willi syndrome",
+      "Schaaf-Yang syndrome",
+      "Angelman syndrome"
+    ],
+    "additionalInvestigations": [
+      "Exome test: Confirms",
+      "Prader-Willi methylation test: Normal",
+      "MRI brain: Abnormal in about 90%",
+      "EEG and hormone tests"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Choking"
+    ],
+    "prognosis": "Lifelong support. The reference gives no life span.",
+    "pitfalls": [
+      "Stopping at a normal Prader-Willi test",
+      "Relying on a microarray, which shows deletions only"
+    ],
+    "management": [
+      "Hormone treatment: Low sex hormones or growth hormone",
+      "Speech, occupational and physical therapy",
+      "Feeding, sleep and behaviour support",
+      "Seizure medicine: If seizures occur",
+      "Genetic counselling"
+    ],
+    "references": [
+      "USP7-Related Diseases. NORD, 2018. https://rarediseases.org/mondo-disease/hao-fountain-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "USP7-Related Diseases. NORD, 2018",
+      "kind": "web",
+      "url": "https://rarediseases.org/mondo-disease/hao-fountain-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hao_fountain_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Exome test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prader-Willi methylation test",
+          "cells": [
+            {
+              "text": "Normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Abnormal in about 90%"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hao_fountain_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hormone treatment",
+          "cells": [
+            {
+              "text": "Low sex hormones or growth hormone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Seizure medicine",
+          "cells": [
+            {
+              "text": "If seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
