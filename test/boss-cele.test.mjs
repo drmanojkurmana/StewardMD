@@ -48,11 +48,13 @@ test("PrepNucleus: only a boss win plays the clip; 100% on 5+ questions gets the
   assert.match(P, /if \(n < 5 \|\| r\.perfectDone\) return;/);
 });
 
-test("gender is asked at sign-up (Male preselected), editable in Profile, and saved by the server", () => {
+test("gender is asked at sign-up (nothing preselected, unset counts as Male), editable in Profile, and saved by the server", () => {
   const PS = R("profile-setup.js");
   assert.match(PS, /key: "gender", label: "Gender", kind: "seg"/);
-  assert.match(PS, /var gv = v === "female" \? "female" : "male";/);
-  assert.match(PS, /gender: draft\.gender === "female" \? "female" : "male"/);
+  // 2027-01-02: the form shows no gender as chosen and saves none until the doctor taps one (SMD_GENDER reads unset as Male).
+  assert.match(PS, /function genderOf\(d\) \{[^\n]*g === "female" \|\| g === "male" \? g : "";/);
+  assert.match(PS, /if \(genderOf\(draft\)\) out\.gender = genderOf\(draft\);/);
+  assert.match(PS, /gender: genderOf\(d\)/);
   assert.match(R("home.js"), /row\("Gender", "gender"/);
   assert.match(R("functions/api/auth/[[path]].js"), /if \(body\.gender === "male" \|\| body\.gender === "female"\) patch\.gender = body\.gender;/);
 });

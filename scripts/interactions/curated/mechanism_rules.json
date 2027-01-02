@@ -23,7 +23,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": true,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-pde5i-dhp-ccb",
@@ -47,7 +51,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-cyp3a4strong-simvastatin",
@@ -71,7 +79,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=simvastatin",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-cyp3a4strong-lovastatin",
@@ -95,7 +107,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lovastatin",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-cyp3a4strong-atorvastatin",
@@ -119,7 +135,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=atorvastatin",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-cyp3a4strong-pde5i",
@@ -143,7 +163,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "cyp3a4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-cyp3a4strong-calcineurin",
@@ -167,7 +191,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "cyp3a4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-cyp3a4strong-dhp-ccb",
@@ -191,55 +219,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "mech-betablocker-nondhp-ccb",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "class",
-          "value": "beta_blocker"
-        },
-        {
-          "kind": "class",
-          "value": "non_dihydropyridine_ccb"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Additive negative chronotropic and inotropic effects: beta-blockers and verapamil/diltiazem both slow AV-nodal conduction and depress cardiac contractility.",
-      "effect": "Risk of severe bradycardia, AV block, and hypotension / heart failure.",
-      "action": "Avoid combining a beta-blocker with verapamil or diltiazem, especially IV. If both are needed, use with specialist oversight, low doses, and close monitoring.",
-      "monitoring": "Heart rate, ECG (PR interval/AV block), blood pressure, signs of heart failure.",
-      "sourceId": "onc-nlm-hpddi",
-      "evidence": "established",
-      "reviewDate": "2026-07-10",
-      "doseTimingSeparation": false,
-      "specialistReview": true
-    },
-    {
-      "id": "mech-statin-fibrate",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "class",
-          "value": "statin"
-        },
-        {
-          "kind": "class",
-          "value": "fibrate"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Additive skeletal-muscle toxicity; gemfibrozil also impairs statin glucuronidation, raising statin levels.",
-      "effect": "Increased risk of myopathy and rhabdomyolysis.",
-      "action": "Avoid statin + gemfibrozil. If a fibrate is required, prefer fenofibrate, use the lowest effective statin dose, and counsel on muscle symptoms.",
-      "monitoring": "Muscle pain/weakness, creatine kinase, renal function.",
-      "sourceId": "onc-nlm-hpddi",
-      "evidence": "established",
-      "reviewDate": "2026-07-10",
-      "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "cyp3a4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-sympathomimetic-maoi",
@@ -263,7 +247,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": true,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "mech-sympathomimetic-maoi",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-lithium-nsaid",
@@ -287,7 +275,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "lithium",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lithium",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "mech-lithium-raas-diuretic",
@@ -311,7 +303,11 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "lithium",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lithium",
+      "signoffStatus": "signed",
+      "signedBy": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine"
     },
     {
       "id": "dup-anticholinergic",
@@ -331,7 +327,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticholinergic",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
       "id": "dup-nephrotoxic",
@@ -351,7 +350,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "nephrotoxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
       "id": "dup-hypoglycemic",
@@ -362,16 +364,19 @@
           "value": "hypoglycemic"
         }
       ],
-      "severity": "moderate",
-      "mechanism": "Additive glucose-lowering effect when two or more insulin/insulin-secretagogue agents are combined.",
-      "effect": "Increased risk of hypoglycaemia.",
-      "action": "Review the regimen; when combining a sulfonylurea/meglitinide with insulin, reduce doses and counsel on hypoglycaemia.",
+      "severity": "monitor",
+      "mechanism": "More than one glucose-lowering medicine. Combination therapy (for example insulin plus a sulfonylurea, or metformin plus another agent) is often intended.",
+      "effect": "Hypoglycaemia risk depends on the agents: highest with insulin and sulfonylureas, low with metformin/DPP-4/SGLT2/GLP-1 agents alone.",
+      "action": "Confirm the combination is intended and hypoglycaemia counselling/monitoring is in place. Do not stop intended therapy on this alert alone.",
       "monitoring": "Blood glucose; hypoglycaemia symptoms.",
       "sourceId": "openfda-labeling",
       "evidence": "established",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypoglycaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
       "id": "mech-multi-vasodilator-hypotension",
@@ -399,7 +404,10 @@
       "evidence": "theoretical",
       "reviewDate": "2026-07-10",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
       "id": "mech-tirzepatide-glp1",
@@ -425,7 +433,8 @@
       "reviewDate": "2026-09-25",
       "doseTimingSeparation": false,
       "specialistReview": false,
-      "clinicalGroup": "glp1-coadministration"
+      "clinicalGroup": "glp1-coadministration",
+      "signoffStatus": "not_required"
     },
     {
       "id": "mech-semaglutide-glp1",
@@ -451,7 +460,8 @@
       "reviewDate": "2026-09-25",
       "doseTimingSeparation": false,
       "specialistReview": false,
-      "clinicalGroup": "glp1-coadministration"
+      "clinicalGroup": "glp1-coadministration",
+      "signoffStatus": "not_required"
     },
     {
       "id": "mech-semaglutide-insulin-secretagogue",
@@ -476,7 +486,9 @@
       "evidence": "Wegovy prescribing information: Hypoglycemia warning and concomitant insulin/insulin-secretagogue interaction.",
       "reviewDate": "2026-09-25",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "glp1",
+      "signoffStatus": "not_required"
     },
     {
       "id": "mech-tirzepatide-insulin-secretagogue",
@@ -501,7 +513,9 @@
       "evidence": "Zepbound prescribing information: Hypoglycemia warning and concomitant insulin/insulin-secretagogue interaction.",
       "reviewDate": "2026-09-25",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "glp1",
+      "signoffStatus": "not_required"
     },
     {
       "id": "mech-cyp3a4strong-nondhp-ccb",
@@ -525,7 +539,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "cyp3a4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
       "id": "mech-pde5i-nondhp-ccb",
@@ -549,7 +566,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
       "id": "pair-lithium-thiazide",
@@ -573,7 +593,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "lithium",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lithium",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-lithium-loop",
@@ -597,7 +620,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "lithium",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lithium",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-potassium-sparing-supplement",
@@ -621,7 +647,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-xanthineoxidase-azathioprine",
@@ -645,7 +674,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "myelosuppression",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=azathioprine",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-digoxin-pgp",
@@ -669,7 +701,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "digoxin-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=digoxin",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-doac-pgp",
@@ -693,7 +728,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "pair-doac-pgp",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-amiodarone-statin",
@@ -717,7 +755,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=amiodarone",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-carbamazepine-cyp3a4",
@@ -741,7 +782,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=carbamazepine",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-phenytoin-cyp2c9",
@@ -765,7 +809,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=phenytoin",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-phenytoin-azole",
@@ -789,7 +836,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=phenytoin",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-theophylline-cyp1a2",
@@ -813,7 +863,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "theophylline-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=theophylline",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-corticosteroid-nsaid",
@@ -837,7 +890,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-loop-aminoglycoside",
@@ -861,7 +917,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-anticoagulant-antiplatelet",
@@ -885,7 +944,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-warfarin-cyp2c9",
@@ -909,7 +971,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-warfarin-fluoroquinolone",
@@ -933,7 +998,10 @@
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-colchicine-cyp3a4strong",
@@ -948,16 +1016,26 @@
           "value": "cyp3a4_strong_inhibitor"
         }
       ],
-      "severity": "contraindicated",
+      "severity": "major",
       "mechanism": "Strong CYP3A4 inhibitors (clarithromycin, azole antifungals such as ketoconazole/itraconazole, ritonavir and similar) block colchicine metabolism.",
-      "effect": "Colchicine accumulation causing potentially fatal toxicity (pancytopenia, neuromyopathy, multi-organ failure), especially in renal or hepatic impairment.",
-      "action": "Avoid the combination. If a strong CYP3A4 inhibitor is essential, colchicine must be interrupted or substantially dose-reduced per label; the combination is contraindicated in renal or hepatic impairment.",
+      "effect": "Colchicine toxicity (myelosuppression, myopathy, GI upset); fatal toxicity is reported, and the combination is contraindicated when renal or hepatic impairment is present.",
+      "action": "Reduce colchicine dose per label with strong CYP3A4/P-gp inhibitors; do not combine if renal or hepatic impairment is present.",
       "monitoring": "If unavoidable, monitor full blood count and for GI/neuromuscular toxicity, and involve a specialist.",
       "sourceId": "openfda-labeling",
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "escalateIfContext": {
+        "flags": [
+          "renal_impairment",
+          "severe_hepatic_impairment"
+        ],
+        "severity": "contraindicated"
+      },
+      "clinicalGroup": "cyp3a4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=colchicine",
+      "signoffStatus": "pending"
     },
     {
       "id": "pair-colchicine-pgp",
@@ -972,44 +1050,2433 @@
           "value": "pgp_inhibitor"
         }
       ],
-      "severity": "contraindicated",
+      "severity": "major",
       "mechanism": "P-glycoprotein inhibitors (ciclosporin/cyclosporine, verapamil, amiodarone and similar) block colchicine efflux and elimination. Cyclosporine + colchicine is an explicit on-label contraindication.",
-      "effect": "Colchicine accumulation causing potentially fatal toxicity (pancytopenia, neuromyopathy, multi-organ failure), especially in renal or hepatic impairment.",
-      "action": "Avoid the combination. If a P-gp inhibitor is essential, colchicine must be interrupted or substantially dose-reduced per label; the combination is contraindicated in renal or hepatic impairment.",
+      "effect": "Colchicine toxicity; contraindicated with renal or hepatic impairment.",
+      "action": "Reduce colchicine dose per label with P-gp inhibitors; do not combine if renal or hepatic impairment is present.",
       "monitoring": "If unavoidable, monitor full blood count and for GI/neuromuscular toxicity, and involve a specialist.",
       "sourceId": "openfda-labeling",
       "evidence": "established",
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "escalateIfContext": {
+        "flags": [
+          "renal_impairment",
+          "severe_hepatic_impairment"
+        ],
+        "severity": "contraindicated"
+      },
+      "clinicalGroup": "pair-colchicine-pgp",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=colchicine",
+      "signoffStatus": "pending"
     },
     {
-      "id": "pair-sacubitril-acei",
+      "id": "mech-inducer-doac",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "doac"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4/P-gp inducers (rifampin, carbamazepine, phenytoin, St John's wort) markedly lower apixaban, rivaroxaban and edoxaban exposure.",
+      "effect": "Loss of anticoagulation: stroke or recurrent venous thromboembolism.",
+      "action": "Avoid the combination. Use an anticoagulant not dependent on CYP3A4/P-gp (for example warfarin with INR monitoring or parenteral therapy) per label.",
+      "monitoring": "Monitor for thrombotic symptoms; effect persists about 2 weeks after the inducer stops.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-anticoagulant",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-warfarin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "generic",
+          "value": "warfarin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Enzyme inducers increase warfarin clearance and reduce INR.",
+      "effect": "Subtherapeutic anticoagulation and thrombosis; INR rebounds when the inducer stops.",
+      "action": "Avoid if possible. If unavoidable, increase INR monitoring and adjust warfarin dose; recheck closely for 2-4 weeks after stopping the inducer.",
+      "monitoring": "INR at least weekly during induction changes.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-anticoagulant",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-contraceptive",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "hormonal_contraceptive"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Enzyme inducers lower contraceptive hormone exposure.",
+      "effect": "Contraceptive failure and unintended pregnancy.",
+      "action": "Use a non-hormonal or intrauterine method, or a method not affected by induction, during treatment and for 28 days after stopping the inducer (label-specific).",
+      "monitoring": "Counsel explicitly; do not rely on the hormonal method alone.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-contraceptive",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-calcineurin-mtor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "calcineurin_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong inducers markedly lower tacrolimus/ciclosporin exposure.",
+      "effect": "Acute transplant rejection.",
+      "action": "Avoid. If unavoidable, specialist management with frequent trough levels and large dose adjustments.",
+      "monitoring": "Calcineurin troughs, renal function, rejection signs.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-immunosuppressant",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-mtor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "mtor_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong inducers markedly lower sirolimus/everolimus exposure.",
+      "effect": "Loss of immunosuppression or anticancer effect.",
+      "action": "Avoid the combination per label.",
+      "monitoring": "Drug levels where available.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-immunosuppressant",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-azole",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "azole_antifungal"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampin and other strong inducers markedly lower itraconazole, voriconazole and posaconazole exposure.",
+      "effect": "Antifungal treatment failure.",
+      "action": "Avoid; choose an antifungal not dependent on CYP3A4 (for example an echinocandin or amphotericin) with specialist advice.",
+      "monitoring": "Clinical/microbiological response; azole levels if used.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-antifungal",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-antiretroviral",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "antiretroviral"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong inducers lower protease inhibitor and integrase inhibitor exposure.",
+      "effect": "Virological failure and resistance.",
+      "action": "Avoid or use label-specified dose adjustments with HIV specialist advice (rifampin with dolutegravir requires twice-daily dosing; many protease inhibitors are contraindicated).",
+      "monitoring": "HIV viral load.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-antiretroviral",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-ticagrelor-ivabradine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "generic",
+          "value": "ticagrelor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4 inducers lower ticagrelor and its active metabolite exposure.",
+      "effect": "Loss of antiplatelet effect and stent thrombosis risk.",
+      "action": "Avoid; use an alternative antiplatelet strategy per cardiology advice.",
+      "monitoring": "Ischaemic symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-antiplatelet",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ticagrelor",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-methadone",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_inducer"
+        },
+        {
+          "kind": "generic",
+          "value": "methadone"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Inducers (rifampin, carbamazepine, phenytoin) increase methadone clearance.",
+      "effect": "Opioid withdrawal and loss of analgesia.",
+      "action": "Avoid or titrate methadone with specialist advice; watch for oversedation when the inducer stops.",
+      "monitoring": "Withdrawal and sedation scores.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-opioid",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=methadone",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inducer-ccb-statin-benzo",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "dihydropyridine_ccb"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Strong inducers lower dihydropyridine calcium-channel blocker exposure.",
+      "effect": "Loss of blood-pressure or angina control.",
+      "action": "Monitor response and adjust dose or choose an alternative agent.",
+      "monitoring": "Blood pressure and symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "induction-ccb",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-inducer-corticosteroid",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_inducer"
+        },
+        {
+          "kind": "class",
+          "value": "systemic_corticosteroid"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Inducers increase corticosteroid clearance.",
+      "effect": "Loss of disease control or adrenal insufficiency on replacement therapy.",
+      "action": "Monitor response; increase corticosteroid dose if needed and taper back when the inducer stops.",
+      "monitoring": "Disease activity, adrenal symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "induction-steroid",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-inducer-levothyroxine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_inducer"
+        },
+        {
+          "kind": "generic",
+          "value": "levothyroxine"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Rifampin and some antiepileptics increase levothyroxine clearance/requirements.",
+      "effect": "Hypothyroidism despite a previously stable dose.",
+      "action": "Recheck TSH 4-6 weeks after starting or stopping the inducer and adjust dose.",
+      "monitoring": "TSH and free T4.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "induction-thyroid",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levothyroxine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-pgp-inducer-dabigatran-digoxin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "pgp_inducer"
+        },
+        {
+          "kind": "generic",
+          "value": "dabigatran"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "P-gp inducers (rifampin, carbamazepine, phenytoin, St John's wort) lower dabigatran exposure.",
+      "effect": "Loss of anticoagulation.",
+      "action": "Avoid the combination per label.",
+      "monitoring": "Thrombotic symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "induction-anticoagulant",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=dabigatran",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4strong-benzo",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "benzodiazepine_cyp3a4"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4 inhibitors markedly increase midazolam, triazolam and alprazolam exposure. Oral midazolam/triazolam with strong inhibitors is contraindicated in US labels.",
+      "effect": "Prolonged sedation, respiratory depression.",
+      "action": "Avoid oral midazolam/triazolam. For IV midazolam or alprazolam, reduce dose substantially and monitor in a supervised setting.",
+      "monitoring": "Sedation and respiratory rate; flumazenil availability where appropriate.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cns-sedation",
+      "routeEscalate": {
+        "routes": [
+          "po",
+          "oral",
+          ""
+        ],
+        "severity": "contraindicated"
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4moderate-benzo",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_moderate_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "benzodiazepine_cyp3a4"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Moderate CYP3A4 inhibitors (diltiazem, verapamil, fluconazole, erythromycin) increase exposure of CYP3A4-metabolised benzodiazepines.",
+      "effect": "Excess sedation.",
+      "action": "Reduce benzodiazepine dose and monitor; prefer lorazepam/oxazepam/temazepam which avoid CYP3A4.",
+      "monitoring": "Sedation score.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "cns-sedation",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-cyp3a4strong-ticagrelor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "ticagrelor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors markedly increase ticagrelor exposure.",
+      "effect": "Major bleeding.",
+      "action": "Do not combine. Use an alternative antiplatelet or antifungal/antibiotic strategy.",
+      "monitoring": "Bleeding signs, haemoglobin.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ticagrelor",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4moderate-ticagrelor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_moderate_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "ticagrelor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Moderate CYP3A4 inhibitors (diltiazem, verapamil, fluconazole) increase ticagrelor exposure.",
+      "effect": "Increased bleeding risk.",
+      "action": "Avoid if possible; if unavoidable, monitor closely for bleeding.",
+      "monitoring": "Bleeding signs, haemoglobin.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ticagrelor",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4strong-ivabradine-ranolazine-lurasidone",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "ivabradine"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors markedly increase ivabradine exposure.",
+      "effect": "Bradycardia and QT prolongation.",
+      "action": "Do not combine.",
+      "monitoring": "Heart rate and ECG.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "bradycardia-qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ivabradine",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4-ergot",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "ergot_alkaloid"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors markedly increase ergot alkaloid exposure.",
+      "effect": "Ergotism: vasospasm, ischaemia.",
+      "action": "Do not combine.",
+      "monitoring": "Peripheral perfusion symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "ergotism",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4moderate-calcineurin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_moderate_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "calcineurin_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Moderate CYP3A4 inhibitors (fluconazole, diltiazem, verapamil, erythromycin) raise tacrolimus/ciclosporin levels.",
+      "effect": "Nephrotoxicity, tremor, hyperkalaemia.",
+      "action": "Reduce calcineurin dose pre-emptively per protocol and monitor troughs closely when starting or stopping the inhibitor.",
+      "monitoring": "Trough levels, creatinine, potassium.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "immunosuppressant-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4-mtor",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "mtor_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "CYP3A4 inhibitors raise sirolimus/everolimus exposure; strong inhibitors are contraindicated with sirolimus in US labels.",
+      "effect": "Myelosuppression, mucositis, nephrotoxicity.",
+      "action": "Avoid strong inhibitors; reduce mTOR dose and monitor levels with moderate inhibitors per label.",
+      "monitoring": "Drug levels, blood counts, renal function.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "immunosuppressant-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp3a4-venetoclax-ibrutinib",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "venetoclax"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "CYP3A4 inhibitors increase venetoclax exposure.",
+      "effect": "Tumour lysis syndrome and myelosuppression.",
+      "action": "Apply label dose reductions (strong inhibitor: at least 75% reduction; avoid during ramp-up in CLL) with specialist advice.",
+      "monitoring": "TLS labs, blood counts.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "oncology-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=venetoclax",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-inhaled-steroid-ritonavir",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "fluticasone"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ritonavir/cobicistat and other strong CYP3A4 inhibitors markedly increase systemic fluticasone (and budesonide) exposure even by inhaled/intranasal routes.",
+      "effect": "Iatrogenic Cushing syndrome and adrenal suppression.",
+      "action": "Avoid; use beclomethasone or another steroid not dependent on CYP3A4, with specialist advice.",
+      "monitoring": "Cushing features, cortisol if suspected.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "steroid-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=fluticasone",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-simvastatin-amlodipine",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "sacubitril"
+          "value": "simvastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "amlodipine"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Amlodipine increases simvastatin exposure; US label caps simvastatin at 20 mg daily with amlodipine.",
+      "effect": "Myopathy/rhabdomyolysis if the cap is exceeded.",
+      "action": "Keep simvastatin at or below 20 mg daily, or switch statin.",
+      "monitoring": "Muscle pain, CK if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "simvastatin",
+        "maxMg": 20
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=simvastatin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-simvastatin-nondhp",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "simvastatin"
         },
         {
           "kind": "class",
-          "value": "ace_inhibitor"
+          "value": "non_dihydropyridine_ccb"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Diltiazem/verapamil increase simvastatin exposure; US label caps simvastatin at 10 mg daily with these agents.",
+      "effect": "Myopathy/rhabdomyolysis.",
+      "action": "Keep simvastatin at or below 10 mg daily, or switch statin/CCB.",
+      "monitoring": "Muscle pain, CK if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "simvastatin",
+        "maxMg": 10
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=simvastatin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-lovastatin-nondhp-amlodipine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "lovastatin"
+        },
+        {
+          "kind": "class",
+          "value": "calcium_channel_blocker"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Verapamil/diltiazem cap lovastatin at 20 mg daily; amlodipine and other agents also raise lovastatin exposure.",
+      "effect": "Myopathy/rhabdomyolysis.",
+      "action": "Apply the label cap for the specific CCB or switch statin.",
+      "monitoring": "Muscle symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "lovastatin",
+        "maxMg": 20
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lovastatin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-rosuvastatin-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "rosuvastatin"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Rosuvastatin is not a major CYP3A4 substrate; strong inhibitors raise exposure modestly, mainly via transporters.",
+      "effect": "Myopathy risk, lower than simvastatin/lovastatin.",
+      "action": "No absolute contraindication; use the lowest effective rosuvastatin dose and monitor muscle symptoms. Apply specific caps (ciclosporin 5 mg, gemfibrozil 10 mg).",
+      "monitoring": "Muscle pain, CK if symptomatic.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=rosuvastatin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-rosuvastatin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "rosuvastatin"
+        },
+        {
+          "kind": "class",
+          "value": "calcineurin_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ciclosporin markedly increases rosuvastatin exposure via OATP inhibition; label caps rosuvastatin at 5 mg daily.",
+      "effect": "Myopathy/rhabdomyolysis.",
+      "action": "Cap rosuvastatin at 5 mg daily with ciclosporin or choose an alternative.",
+      "monitoring": "Muscle symptoms, CK.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "rosuvastatin",
+        "maxMg": 5
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=rosuvastatin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-pitavastatin-erythromycin-ciclosporin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "pitavastatin"
+        },
+        {
+          "kind": "generic",
+          "value": "erythromycin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Erythromycin increases pitavastatin exposure; label caps pitavastatin at 1 mg daily. Ciclosporin with pitavastatin is contraindicated.",
+      "effect": "Myopathy/rhabdomyolysis.",
+      "action": "Cap pitavastatin at 1 mg daily with erythromycin; never combine with ciclosporin.",
+      "monitoring": "Muscle symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "doseCap": {
+        "generic": "pitavastatin",
+        "maxMg": 1
+      },
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=pitavastatin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-statin-gemfibrozil",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "statin"
+        },
+        {
+          "kind": "generic",
+          "value": "gemfibrozil"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Gemfibrozil inhibits statin glucuronidation/OATP and markedly raises statin exposure; simvastatin with gemfibrozil is contraindicated, rosuvastatin is capped at 10 mg.",
+      "effect": "Myopathy/rhabdomyolysis and acute kidney injury.",
+      "action": "Avoid gemfibrozil with statins; fenofibrate is the safer fibrate if combination therapy is essential.",
+      "monitoring": "Muscle pain, CK, creatinine.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=gemfibrozil",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-statin-fenofibrate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "statin"
+        },
+        {
+          "kind": "generic",
+          "value": "fenofibrate"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Fenofibrate adds myopathy risk to statins, less than gemfibrozil.",
+      "effect": "Myopathy, reversible creatinine rise.",
+      "action": "Use only if benefit outweighs risk; monitor muscle symptoms and renal function.",
+      "monitoring": "CK if symptomatic, creatinine.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=fenofibrate",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-levothyroxine-cation",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "levothyroxine"
+        },
+        {
+          "kind": "class",
+          "value": "cation"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Iron, calcium, magnesium and aluminium bind levothyroxine in the gut.",
+      "effect": "Hypothyroidism from malabsorption.",
+      "action": "Separate levothyroxine from cations by at least 4 hours.",
+      "monitoring": "TSH 4-6 weeks after any change.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levothyroxine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-fluoroquinolone-cation",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "fluoroquinolone"
+        },
+        {
+          "kind": "class",
+          "value": "cation"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Di/tri-valent cations chelate fluoroquinolones and can reduce absorption by over half.",
+      "effect": "Antibiotic treatment failure.",
+      "action": "Give the fluoroquinolone at least 2 hours before or 4-6 hours after cations/antacids (label-specific).",
+      "monitoring": "Clinical/microbiological response.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": true,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-tetracycline-cation",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "tetracycline"
+        },
+        {
+          "kind": "class",
+          "value": "cation"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Cations chelate tetracyclines (doxycycline less affected, still separate).",
+      "effect": "Antibiotic treatment failure.",
+      "action": "Separate administration by 2-3 hours.",
+      "monitoring": "Clinical response.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-bisphosphonate-cation",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "oral_bisphosphonate"
+        },
+        {
+          "kind": "class",
+          "value": "cation"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Calcium, iron, magnesium and antacids abolish oral bisphosphonate absorption.",
+      "effect": "Loss of antifracture effect.",
+      "action": "Take the bisphosphonate alone with plain water; wait at least 30-60 minutes (label-specific) before cations, food or other medicines.",
+      "monitoring": "Adherence review; DXA per protocol.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": true,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-levodopa-iron",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "levodopa"
+        },
+        {
+          "kind": "class",
+          "value": "iron_salt"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Iron chelates levodopa/carbidopa and reduces absorption.",
+      "effect": "Worsening parkinsonism.",
+      "action": "Separate by at least 2 hours.",
+      "monitoring": "Motor symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levodopa",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-integrase-cation",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "integrase_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "cation"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Polyvalent cations chelate dolutegravir/bictegravir.",
+      "effect": "Virological failure.",
+      "action": "Separate per label (dolutegravir 2 hours before or 6 hours after cations; calcium/iron may be taken together with food for dolutegravir).",
+      "monitoring": "HIV viral load.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-levothyroxine-ppi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "levothyroxine"
+        },
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Raised gastric pH from PPIs reduces levothyroxine absorption.",
+      "effect": "Hypothyroidism.",
+      "action": "Recheck TSH after starting/stopping a PPI and adjust levothyroxine dose.",
+      "monitoring": "TSH.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levothyroxine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-azole-acid-suppression",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ketoconazole"
+        },
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ketoconazole and itraconazole capsules need gastric acid for absorption; PPIs/H2 blockers markedly reduce levels.",
+      "effect": "Antifungal failure.",
+      "action": "Avoid acid suppression or use itraconazole solution/posaconazole/voriconazole per specialist advice.",
+      "monitoring": "Clinical response, azole levels.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ketoconazole",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-atazanavir-rilpivirine-ppi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "atazanavir"
+        },
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "PPIs markedly reduce atazanavir absorption; rilpivirine with a PPI is contraindicated.",
+      "effect": "Virological failure and resistance.",
+      "action": "Avoid PPIs; if acid suppression is essential, follow label timing/dose limits with HIV specialist advice. Never combine rilpivirine with a PPI.",
+      "monitoring": "HIV viral load.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=atazanavir",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-tki-ppi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "tyrosine_kinase_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Raised gastric pH reduces absorption of dasatinib, erlotinib, gefitinib, nilotinib and several other TKIs.",
+      "effect": "Loss of anticancer effect.",
+      "action": "Avoid PPIs with pH-dependent TKIs; use label-specified antacid/H2 timing if unavoidable.",
+      "monitoring": "Disease response.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-iron-ppi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "iron_salt"
+        },
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Acid suppression modestly reduces oral iron absorption.",
+      "effect": "Slower correction of iron deficiency.",
+      "action": "Separate timing where practical; consider IV iron if response is poor.",
+      "monitoring": "Haemoglobin, ferritin.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-sequestrant-binding",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "bile_acid_sequestrant"
+        },
+        {
+          "kind": "generic",
+          "value": "levothyroxine"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Bile-acid sequestrants bind levothyroxine, warfarin, statins and fat-soluble vitamins in the gut.",
+      "effect": "Loss of effect of the bound drug.",
+      "action": "Give other medicines at least 1 hour before or 4-6 hours after the sequestrant.",
+      "monitoring": "TSH/INR as relevant.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levothyroxine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-sucralfate-binding",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "sucralfate"
+        },
+        {
+          "kind": "class",
+          "value": "fluoroquinolone"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Sucralfate binds fluoroquinolones, phenytoin, digoxin and levothyroxine.",
+      "effect": "Loss of effect of the bound drug.",
+      "action": "Separate administration by at least 2 hours.",
+      "monitoring": "Clinical response.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": true,
+      "specialistReview": false,
+      "clinicalGroup": "absorption",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=sucralfate",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "mech-cyp2d6-tamoxifen",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp2d6_strong_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "tamoxifen"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP2D6 inhibitors (fluoxetine, paroxetine, bupropion, quinidine) block conversion of tamoxifen to endoxifen.",
+      "effect": "Reduced breast-cancer efficacy.",
+      "action": "Avoid strong CYP2D6 inhibitors during tamoxifen therapy; choose an antidepressant with weak CYP2D6 effect (for example venlafaxine or citalopram) with oncology advice.",
+      "monitoring": "Oncology follow-up.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cyp2d6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=tamoxifen",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-codeine-tramadol",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp2d6_strong_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "codeine"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP2D6 inhibitors block conversion of codeine (and partly tramadol) to active opioid metabolites.",
+      "effect": "Loss of analgesia; tramadol parent drug accumulation adds seizure/serotonin risk.",
+      "action": "Use an analgesic not dependent on CYP2D6 activation.",
+      "monitoring": "Pain control.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cyp2d6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=codeine",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-metoprolol-atomoxetine-tca",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp2d6_strong_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "cyp2d6_substrate"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Strong CYP2D6 inhibitors raise tricyclic, atomoxetine, metoprolol/nebivolol, flecainide/propafenone and several antipsychotic levels.",
+      "effect": "Cardiotoxicity, hypotension/bradycardia, anticholinergic toxicity.",
+      "action": "Reduce substrate dose per label and monitor ECG/BP when starting or stopping the inhibitor.",
+      "monitoring": "ECG, BP, heart rate.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cyp2d6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-antipsychotic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp2d6_strong_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "antipsychotic"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Strong CYP2D6 inhibitors raise risperidone, aripiprazole, haloperidol and iloperidone exposure; labels specify dose reductions for several agents.",
+      "effect": "EPS, sedation, QT prolongation.",
+      "action": "Apply label dose reduction for the specific antipsychotic.",
+      "monitoring": "EPS, sedation, ECG if indicated.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "cyp2d6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-valproate-carbapenem",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        },
+        {
+          "kind": "class",
+          "value": "carbapenem"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Carbapenems (meropenem, imipenem, ertapenem) rapidly lower valproate levels by 60-90%.",
+      "effect": "Breakthrough seizures/status epilepticus.",
+      "action": "Avoid the combination. If a carbapenem is essential, add alternative seizure cover and monitor valproate levels closely.",
+      "monitoring": "Valproate level, seizure frequency.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=valproic+acid",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-valproate-phenytoin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        },
+        {
+          "kind": "generic",
+          "value": "phenytoin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Valproate displaces phenytoin from protein binding and inhibits its metabolism; total phenytoin may fall while free phenytoin rises.",
+      "effect": "Phenytoin toxicity despite a 'normal' total level.",
+      "action": "Measure free phenytoin and monitor clinically when combining or changing doses.",
+      "monitoring": "Free phenytoin, nystagmus/ataxia.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=valproic+acid",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-phenytoin-isoniazid",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "phenytoin"
+        },
+        {
+          "kind": "generic",
+          "value": "isoniazid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Isoniazid inhibits phenytoin metabolism.",
+      "effect": "Phenytoin toxicity: nystagmus, ataxia, encephalopathy.",
+      "action": "Monitor phenytoin levels and reduce dose as needed during TB therapy.",
+      "monitoring": "Phenytoin level, cerebellar signs.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=phenytoin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-carbamazepine-lamotrigine-valproate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "carbamazepine"
+        },
+        {
+          "kind": "generic",
+          "value": "lamotrigine"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Carbamazepine (and phenytoin) induce lamotrigine clearance; valproate inhibits it and roughly doubles lamotrigine half-life.",
+      "effect": "Seizures on induction; rash/toxicity with valproate if lamotrigine dose is not halved.",
+      "action": "Apply label lamotrigine titration for inducer vs valproate co-therapy.",
+      "monitoring": "Seizure frequency, rash.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=carbamazepine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-valproate-lamotrigine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        },
+        {
+          "kind": "generic",
+          "value": "lamotrigine"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Valproate inhibits lamotrigine glucuronidation, doubling its half-life.",
+      "effect": "Serious rash (Stevens-Johnson) and lamotrigine toxicity.",
+      "action": "Use the valproate-specific lamotrigine titration (about half dose, slower escalation).",
+      "monitoring": "Rash, dizziness, diplopia.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=valproic+acid",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-estrogen-lamotrigine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "hormonal_contraceptive"
+        },
+        {
+          "kind": "generic",
+          "value": "lamotrigine"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Ethinyl estradiol induces lamotrigine clearance; levels rebound in the pill-free week.",
+      "effect": "Seizures during active pills, toxicity in the pill-free week.",
+      "action": "Monitor lamotrigine levels/symptoms across the cycle; consider non-estrogen contraception.",
+      "monitoring": "Lamotrigine level, seizures.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lamotrigine",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-topiramate-valproate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "topiramate"
+        },
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Topiramate plus valproate can cause hyperammonaemic encephalopathy even with normal liver tests.",
+      "effect": "Confusion, lethargy, vomiting.",
+      "action": "Check ammonia if encephalopathy develops and stop one agent.",
+      "monitoring": "Ammonia, mental state.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "neuro-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=topiramate",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-phenytoin-warfarin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "phenytoin"
+        },
+        {
+          "kind": "generic",
+          "value": "warfarin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Phenytoin and warfarin interact bidirectionally: early INR rise, later enzyme induction lowers INR; warfarin raises phenytoin levels.",
+      "effect": "Bleeding or thrombosis; phenytoin toxicity.",
+      "action": "Monitor INR and phenytoin closely for several weeks after any change.",
+      "monitoring": "INR, phenytoin level.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=phenytoin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-levodopa-antipsychotic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "levodopa"
+        },
+        {
+          "kind": "class",
+          "value": "antipsychotic"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Dopamine antagonists oppose levodopa and worsen parkinsonism; levodopa can worsen psychosis.",
+      "effect": "Motor deterioration or psychosis relapse.",
+      "action": "Use quetiapine/clozapine/pimavanserin pathways with neurology/psychiatry advice; avoid typical antipsychotics and metoclopramide.",
+      "monitoring": "Motor and psychiatric review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "dopamine-opposition",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levodopa",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-metoclopramide-antipsychotic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "metoclopramide"
+        },
+        {
+          "kind": "class",
+          "value": "antipsychotic"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Additive dopamine blockade increases extrapyramidal effects.",
+      "effect": "Dystonia, akathisia, tardive dyskinesia.",
+      "action": "Avoid combining where possible; use the lowest dose for the shortest time.",
+      "monitoring": "EPS review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "dopamine-opposition",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metoclopramide",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "combo-serotonin-high",
+      "type": "combination",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "serotonergic_high"
+        },
+        {
+          "kind": "class",
+          "value": "serotonergic"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "A high-risk serotonergic agent (tramadol, meperidine/pethidine, dextromethorphan, linezolid, methylene blue, MAOI) combined with another serotonergic drug.",
+      "effect": "Serotonin syndrome: hyperthermia, clonus, rigidity.",
+      "action": "Avoid the combination; observe label washout periods (for example 14 days after an MAOI, 5 weeks after fluoxetine).",
+      "monitoring": "Temperature, clonus, mental state.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "serotonin",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "combo-serotonin-standard",
+      "type": "combination",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "serotonergic"
+        },
+        {
+          "kind": "class",
+          "value": "serotonergic"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Two standard serotonergic agents (SSRI/SNRI, triptan, trazodone, mirtazapine, tapentadol) have additive serotonergic effect.",
+      "effect": "Serotonin syndrome, uncommon at usual doses but risk rises with dose and number of agents.",
+      "action": "Use the lowest effective doses, counsel on symptoms, and avoid adding further serotonergic agents.",
+      "monitoring": "Agitation, tremor, clonus, fever.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "serotonin",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "combo-qt-known-known",
+      "type": "combination",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "qt_known"
+        },
+        {
+          "kind": "class",
+          "value": "qt_known"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Two drugs with known QT-prolongation/torsades risk in FDA labels.",
+      "effect": "Torsades de pointes, especially with hypokalaemia, hypomagnesaemia, bradycardia or congenital long QT.",
+      "action": "Avoid the combination or obtain ECG and correct electrolytes first; choose a non-QT alternative where possible.",
+      "monitoring": "ECG QTc, potassium, magnesium.",
+      "sourceId": "fda-qt-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "combo-qt-known-possible",
+      "type": "combination",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "qt_known"
+        },
+        {
+          "kind": "class",
+          "value": "qt_possible"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "A known-risk QT drug plus a possible-risk QT drug.",
+      "effect": "Additive QT prolongation.",
+      "action": "Correct potassium/magnesium, review dose and other QT factors; ECG if additional risk factors exist.",
+      "monitoring": "ECG QTc if indicated, electrolytes.",
+      "sourceId": "fda-qt-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "combo-qt-possible-possible",
+      "type": "combination",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "qt_possible"
+        },
+        {
+          "kind": "class",
+          "value": "qt_possible"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Two possible-risk QT drugs at usual doses.",
+      "effect": "Small additive QT effect; torsades is uncommon without other risk factors.",
+      "action": "No routine action if electrolytes and QTc are normal; reassess if dose rises or risk factors appear.",
+      "monitoring": "Electrolytes if clinically indicated.",
+      "sourceId": "fda-qt-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-domperidone-azole-macrolide",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "domperidone"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4 inhibitors raise domperidone levels; domperidone itself prolongs QT (labels contraindicate several such combinations).",
+      "effect": "QT prolongation and sudden cardiac death.",
+      "action": "Do not combine domperidone with strong CYP3A4 inhibitors or other known QT drugs; use the lowest dose for the shortest duration.",
+      "monitoring": "ECG QTc, electrolytes.",
+      "sourceId": "fda-qt-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=domperidone",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-ondansetron-apomorphine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ondansetron"
+        },
+        {
+          "kind": "generic",
+          "value": "apomorphine"
         }
       ],
       "severity": "contraindicated",
-      "mechanism": "Both sacubitril (a neprilysin inhibitor) and ACE inhibitors slow the breakdown of bradykinin.",
-      "effect": "High risk of angioedema, which can close the airway.",
-      "action": "Do NOT co-administer. Stop the ACE inhibitor and wait 36 hours before starting sacubitril/valsartan, and wait 36 hours when switching back.",
-      "monitoring": "Swelling of the face, lips, tongue or throat; breathing difficulty.",
+      "mechanism": "Ondansetron with apomorphine causes profound hypotension and loss of consciousness (label contraindication).",
+      "effect": "Severe hypotension, syncope.",
+      "action": "Do not combine.",
+      "monitoring": "Blood pressure.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": true,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ondansetron",
+      "signoffStatus": "pending"
     },
     {
-      "id": "pair-riociguat-pde5i",
+      "id": "pair-ondansetron-tramadol",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ondansetron"
+        },
+        {
+          "kind": "generic",
+          "value": "tramadol"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Ondansetron may reduce tramadol analgesia (5-HT3 antagonism/CYP2D6) and adds QT effect.",
+      "effect": "Poor pain control, QT prolongation.",
+      "action": "Consider an alternative antiemetic or analgesic if pain control is poor.",
+      "monitoring": "Pain score, ECG if indicated.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "analgesia-qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ondansetron",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-anticoagulant-nsaid",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "anticoagulant"
+        },
+        {
+          "kind": "class",
+          "value": "nsaid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Anticoagulant plus NSAID (including LMWH plus ketorolac) impairs clotting, platelet function and gastric protection.",
+      "effect": "Major and gastrointestinal bleeding.",
+      "action": "Avoid NSAIDs; use paracetamol or other analgesia. If unavoidable, shortest course plus PPI gastroprotection.",
+      "monitoring": "Haemoglobin, bleeding signs, renal function.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-antiplatelet-nsaid",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "antiplatelet"
+        },
+        {
+          "kind": "class",
+          "value": "nsaid"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Antiplatelet plus NSAID increases GI bleeding; ibuprofen can also block aspirin's antiplatelet effect if timed wrongly.",
+      "effect": "GI bleeding; reduced aspirin efficacy.",
+      "action": "Avoid NSAIDs where possible; add PPI if combined. Separate ibuprofen from immediate-release aspirin per label timing.",
+      "monitoring": "Bleeding signs, haemoglobin.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-ssri-antiplatelet",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "ssri"
+        },
+        {
+          "kind": "class",
+          "value": "antiplatelet"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "SSRIs deplete platelet serotonin and impair platelet aggregation, additive with antiplatelets/anticoagulants.",
+      "effect": "GI and perioperative bleeding.",
+      "action": "Add PPI gastroprotection in high GI-risk patients; do not stop the SSRI abruptly.",
+      "monitoring": "Bleeding signs.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-corticosteroid-anticoagulant",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "systemic_corticosteroid"
+        },
+        {
+          "kind": "class",
+          "value": "anticoagulant"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Corticosteroids increase GI bleeding risk and can destabilise INR.",
+      "effect": "GI bleeding, INR swings.",
+      "action": "PPI gastroprotection; monitor INR after steroid changes.",
+      "monitoring": "INR, haemoglobin.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-trimethoprim-raas",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "trimethoprim"
+        },
+        {
+          "kind": "class",
+          "value": "raas"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Trimethoprim blocks epithelial sodium channels (amiloride-like) and raises potassium and creatinine, additive with ACE inhibitors/ARBs.",
+      "effect": "Hyperkalaemia and acute kidney injury, especially in older patients and CKD.",
+      "action": "Check potassium and creatinine within 3-5 days; avoid in hyperkalaemia or advanced CKD where possible.",
+      "monitoring": "Potassium, creatinine.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=trimethoprim",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-trimethoprim-potassium-sparing",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "trimethoprim"
+        },
+        {
+          "kind": "class",
+          "value": "potassium_sparing_diuretic"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Trimethoprim plus spironolactone/eplerenone/amiloride markedly raises potassium.",
+      "effect": "Life-threatening hyperkalaemia.",
+      "action": "Avoid the combination; if unavoidable, check potassium within 48-72 hours.",
+      "monitoring": "Potassium, ECG if high.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=trimethoprim",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-ace-sacubitril",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "ace_inhibitor"
+        },
+        {
+          "kind": "generic",
+          "value": "sacubitril"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "ACE inhibitor plus sacubitril/valsartan markedly increases angioedema risk; labels require a 36-hour washout in either direction.",
+      "effect": "Angioedema, potentially fatal.",
+      "action": "Do not combine. Observe the 36-hour washout when switching.",
+      "monitoring": "Airway symptoms.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "angioedema",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=sacubitril",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-ace-arb-aliskiren",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "ace_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "arb"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Dual RAAS blockade (ACE inhibitor plus ARB, or aliskiren with ACE inhibitor/ARB in diabetes/CKD) increases hyperkalaemia, hypotension and renal failure without outcome benefit.",
+      "effect": "Hyperkalaemia, AKI, hypotension.",
+      "action": "Avoid dual RAAS blockade; aliskiren with ACE inhibitor/ARB is contraindicated in diabetes and eGFR under 60.",
+      "monitoring": "Potassium, creatinine, BP.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-vancomycin-aminoglycoside",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "vancomycin"
+        },
+        {
+          "kind": "class",
+          "value": "aminoglycoside"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Additive nephrotoxicity and ototoxicity.",
+      "effect": "Acute kidney injury, hearing loss.",
+      "action": "Avoid if possible; if essential, monitor levels, renal function and duration closely.",
+      "monitoring": "Creatinine, drug levels, hearing.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "nephrotoxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=vancomycin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-vancomycin-piptaz",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "vancomycin"
+        },
+        {
+          "kind": "generic",
+          "value": "piperacillin"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Vancomycin plus piperacillin-tazobactam is associated with higher AKI rates than vancomycin plus cefepime/meropenem in observational data.",
+      "effect": "Acute kidney injury.",
+      "action": "Monitor creatinine closely; consider cefepime/meropenem backbone in high renal-risk patients per local protocol.",
+      "monitoring": "Creatinine, vancomycin AUC/level.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "nephrotoxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=vancomycin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-amphotericin-nephrotoxic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "amphotericin b"
+        },
+        {
+          "kind": "class",
+          "value": "nephrotoxic"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Amphotericin B plus aminoglycosides, vancomycin, ciclosporin or NSAIDs compounds nephrotoxicity and electrolyte wasting.",
+      "effect": "AKI, hypokalaemia, hypomagnesaemia.",
+      "action": "Avoid other nephrotoxics; pre-hydrate and replace potassium/magnesium per protocol; prefer liposomal formulation in renal risk.",
+      "monitoring": "Creatinine, potassium, magnesium.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "nephrotoxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=amphotericin+b",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-nsaid-aminoglycoside",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "nsaid"
+        },
+        {
+          "kind": "class",
+          "value": "aminoglycoside"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "NSAIDs reduce renal perfusion and aminoglycoside clearance.",
+      "effect": "AKI and aminoglycoside toxicity.",
+      "action": "Avoid NSAIDs during aminoglycoside therapy.",
+      "monitoring": "Creatinine, aminoglycoside levels.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "nephrotoxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-gabapentinoid-opioid",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "gabapentinoid"
+        },
+        {
+          "kind": "class",
+          "value": "opioid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Gabapentin/pregabalin plus opioids additively depress respiration (FDA warning).",
+      "effect": "Respiratory depression, sedation, death, especially with COPD, sleep apnoea or renal impairment.",
+      "action": "Use lowest doses, taper one agent where possible, counsel on sedation, consider naloxone co-prescription in high risk.",
+      "monitoring": "Sedation, respiratory rate.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cns-sedation",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-gabapentinoid-benzo-zdrug",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "gabapentinoid"
+        },
+        {
+          "kind": "class",
+          "value": "benzodiazepine"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Gabapentinoids plus benzodiazepines/Z-drugs additively cause sedation and falls.",
+      "effect": "Falls, fractures, cognitive impairment.",
+      "action": "Taper to the lowest effective combination, especially in older patients.",
+      "monitoring": "Sedation, falls review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "cns-sedation",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-zdrug-opioid-benzo",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "z_drug"
+        },
+        {
+          "kind": "class",
+          "value": "opioid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Z-drugs (zolpidem, zopiclone, eszopiclone) plus opioids or benzodiazepines additively depress respiration and cause complex sleep behaviours.",
+      "effect": "Respiratory depression, falls, sleep-driving.",
+      "action": "Avoid combining sedative-hypnotics; shortest duration at lowest dose.",
+      "monitoring": "Sedation, falls.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cns-sedation",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-tizanidine-cyp1a2",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "tizanidine"
+        },
+        {
+          "kind": "class",
+          "value": "cyp1a2_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Fluvoxamine and ciprofloxacin markedly increase tizanidine exposure (label contraindication).",
+      "effect": "Severe hypotension and sedation.",
+      "action": "Do not combine.",
+      "monitoring": "Blood pressure, sedation.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=tizanidine",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-clozapine-cyp1a2",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "clozapine"
+        },
+        {
+          "kind": "class",
+          "value": "cyp1a2_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Fluvoxamine/ciprofloxacin raise clozapine levels (fluvoxamine several-fold); smoking cessation also raises levels.",
+      "effect": "Seizures, sedation, ileus, agranulocytosis risk management complicated.",
+      "action": "Reduce clozapine dose per label (to about one-third with strong CYP1A2 inhibitors) and monitor levels.",
+      "monitoring": "Clozapine level, ANC per protocol, bowel function.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "clozapine-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clozapine",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-clozapine-inducer-smoking",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "clozapine"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_inducer"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Carbamazepine and other inducers lower clozapine levels; carbamazepine also adds agranulocytosis risk and is generally avoided with clozapine.",
+      "effect": "Psychosis relapse; bone-marrow suppression with carbamazepine.",
+      "action": "Avoid carbamazepine with clozapine. Monitor levels when inducers or smoking status change.",
+      "monitoring": "Clozapine level, ANC.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "clozapine-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clozapine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-digoxin-macrolide",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "digoxin"
+        },
+        {
+          "kind": "class",
+          "value": "macrolide"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Macrolides raise digoxin levels via P-gp inhibition and gut flora changes.",
+      "effect": "Digoxin toxicity: arrhythmia, nausea, visual disturbance.",
+      "action": "Check digoxin level, potassium and renal function; reduce digoxin dose if needed.",
+      "monitoring": "Digoxin level, ECG, potassium.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "digoxin-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=digoxin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-digoxin-diuretic-hypokalaemia",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "digoxin"
+        },
+        {
+          "kind": "class",
+          "value": "loop_diuretic"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Loop/thiazide diuretics cause hypokalaemia and hypomagnesaemia, sensitising the myocardium to digoxin.",
+      "effect": "Digoxin-toxic arrhythmia at 'therapeutic' levels.",
+      "action": "Keep potassium above 4 mmol/L and magnesium replete; monitor renal function.",
+      "monitoring": "Potassium, magnesium, creatinine, ECG.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "digoxin-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=digoxin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-digoxin-spironolactone",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "digoxin"
+        },
+        {
+          "kind": "generic",
+          "value": "spironolactone"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Spironolactone reduces digoxin clearance and interferes with some digoxin assays.",
+      "effect": "Digoxin toxicity.",
+      "action": "Monitor digoxin level and clinical signs after starting/stopping spironolactone.",
+      "monitoring": "Digoxin level, ECG.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "digoxin-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=digoxin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-clonidine-betablocker",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "clonidine"
+        },
+        {
+          "kind": "class",
+          "value": "beta_blocker"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Beta blockade during clonidine withdrawal leaves alpha vasoconstriction unopposed.",
+      "effect": "Rebound hypertensive crisis.",
+      "action": "Do not stop clonidine abruptly; taper clonidine first and monitor BP when withdrawing either drug.",
+      "monitoring": "Blood pressure.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hypertension-rebound",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clonidine",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-riociguat-pde5-nitrate",
       "type": "pair",
       "subjects": [
         {
@@ -1022,594 +3489,264 @@
         }
       ],
       "severity": "contraindicated",
-      "mechanism": "Both raise cyclic GMP and widen blood vessels.",
-      "effect": "Severe hypotension.",
-      "action": "Do NOT co-administer.",
-      "monitoring": "Blood pressure; syncope.",
+      "mechanism": "Riociguat plus PDE5 inhibitors or nitrates causes profound hypotension (label contraindication).",
+      "effect": "Syncope, hypotension.",
+      "action": "Do not combine.",
+      "monitoring": "Blood pressure.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": true,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=riociguat",
+      "signoffStatus": "pending"
     },
     {
-      "id": "pair-riociguat-nitrate",
+      "id": "pair-alpha-blocker-pde5",
       "type": "pair",
       "subjects": [
         {
-          "kind": "generic",
-          "value": "riociguat"
+          "kind": "class",
+          "value": "alpha_blocker"
         },
         {
           "kind": "class",
-          "value": "nitrate"
+          "value": "pde5_inhibitor"
         }
       ],
-      "severity": "contraindicated",
-      "mechanism": "Both act on the nitric oxide and cyclic GMP pathway.",
-      "effect": "Severe hypotension and syncope.",
-      "action": "Do NOT co-administer riociguat with a nitrate in any form.",
-      "monitoring": "Blood pressure; syncope.",
+      "severity": "moderate",
+      "mechanism": "Additive vasodilation.",
+      "effect": "Postural hypotension, syncope.",
+      "action": "Stabilise on the alpha blocker first; start PDE5 inhibitor at the lowest dose and separate timing per label.",
+      "monitoring": "Postural BP.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypotension",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
-      "id": "pair-pethidine-maoi",
+      "id": "pair-beta-blocker-hypoglycaemic",
       "type": "pair",
       "subjects": [
         {
-          "kind": "generic",
-          "value": "meperidine"
+          "kind": "class",
+          "value": "beta_blocker"
         },
         {
           "kind": "class",
-          "value": "mao_inhibitor"
+          "value": "hypoglycemic"
         }
       ],
-      "severity": "contraindicated",
-      "mechanism": "Pethidine (meperidine) blocks serotonin reuptake while the MAO inhibitor blocks its breakdown.",
-      "effect": "Serotonin syndrome or severe respiratory depression, coma and death.",
-      "action": "Do NOT give pethidine with an MAO inhibitor or within 14 days of stopping one. Use another opioid with care.",
-      "monitoring": "Temperature, rigidity, clonus, agitation, breathing.",
+      "severity": "moderate",
+      "mechanism": "Beta blockers mask adrenergic warning signs of hypoglycaemia (tremor, palpitations) and can prolong episodes.",
+      "effect": "Unrecognised hypoglycaemia.",
+      "action": "Counsel patients on insulin/sulfonylureas; cardioselective agents preferred where appropriate.",
+      "monitoring": "Glucose monitoring review.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15bc51a8-1e24-4d33-9a2f-05a41c29acf0",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypoglycaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
     },
     {
-      "id": "pair-methyleneblue-serotonergic",
+      "id": "pair-fluoroquinolone-hypoglycaemic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "fluoroquinolone"
+        },
+        {
+          "kind": "class",
+          "value": "hypoglycemic"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Fluoroquinolones can cause dysglycaemia, especially with sulfonylureas/insulin and in older patients or CKD.",
+      "effect": "Severe hypoglycaemia or hyperglycaemia.",
+      "action": "Monitor glucose closely during fluoroquinolone therapy in diabetes.",
+      "monitoring": "Capillary glucose.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "hypoglycaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-metronidazole-warfarin",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "methylene blue"
+          "value": "metronidazole"
         },
         {
-          "kind": "class",
-          "value": "serotonergic"
+          "kind": "generic",
+          "value": "warfarin"
         }
       ],
       "severity": "major",
-      "mechanism": "Methylene blue is a potent MAO-A inhibitor.",
-      "effect": "Serious or fatal serotonin syndrome.",
-      "action": "Avoid with SSRIs, SNRIs, MAO inhibitors and other serotonergic drugs. In a life-threatening emergency with no alternative, stop the serotonergic drug and observe closely.",
-      "monitoring": "Temperature, clonus, rigidity, agitation for at least 4 hours after the last dose.",
+      "mechanism": "Metronidazole (and co-trimoxazole, fluconazole, chloramphenicol) inhibit warfarin metabolism.",
+      "effect": "INR rise and bleeding.",
+      "action": "Check INR within 3-5 days and adjust warfarin dose.",
+      "monitoring": "INR.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2566ce72-9d19-42e5-80f9-8fc4612b1eff",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": true,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metronidazole",
+      "signoffStatus": "pending"
     },
     {
-      "id": "pair-mercaptopurine-xoi",
+      "id": "pair-cotrimoxazole-warfarin",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "mercaptopurine"
+          "value": "sulfamethoxazole"
         },
+        {
+          "kind": "generic",
+          "value": "warfarin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Sulfamethoxazole inhibits CYP2C9 and displaces warfarin from protein binding.",
+      "effect": "INR rise and bleeding.",
+      "action": "Check INR within 3-5 days; consider dose reduction.",
+      "monitoring": "INR.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=sulfamethoxazole",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-capecitabine-warfarin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "fluoropyrimidine"
+        },
+        {
+          "kind": "generic",
+          "value": "warfarin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Capecitabine/fluorouracil markedly increase warfarin effect.",
+      "effect": "Major bleeding.",
+      "action": "Monitor INR frequently or switch anticoagulant with oncology advice.",
+      "monitoring": "INR, bleeding signs.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-methotrexate-ppi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "methotrexate"
+        },
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "PPIs reduce methotrexate clearance, important at high dose and reported with low-dose weekly therapy.",
+      "effect": "Myelosuppression, mucositis, hepatotoxicity.",
+      "action": "Avoid PPIs around high-dose methotrexate; with low-dose therapy monitor counts and consider H2 blocker timing.",
+      "monitoring": "Blood counts, LFTs, methotrexate level if high-dose.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "methotrexate-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=methotrexate",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-xanthine-thiopurine",
+      "type": "pair",
+      "subjects": [
         {
           "kind": "class",
           "value": "xanthine_oxidase_inhibitor"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Xanthine oxidase inhibitors block the breakdown of mercaptopurine.",
-      "effect": "Severe, possibly fatal bone marrow suppression.",
-      "action": "With allopurinol, reduce mercaptopurine to one third to one quarter of the dose. Avoid febuxostat with mercaptopurine.",
-      "monitoring": "Full blood count, frequently after any change.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a366cf3-91f0-4aa4-8f34-a7a27cad8f15",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ergotamine-cyp3a4strong",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ergotamine"
         },
         {
           "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
-        }
-      ],
-      "severity": "contraindicated",
-      "mechanism": "Strong CYP3A4 inhibitors raise ergot levels sharply.",
-      "effect": "Ergotism: vasospasm with ischaemia of the brain or limbs; amputation has followed.",
-      "action": "Do NOT co-administer with clarithromycin, azole antifungals or protease inhibitors.",
-      "monitoring": "Cold, painful or pale limbs; pulses; neurological signs.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a31ad0c-7bdd-544b-f5df-a99d04cf541c",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ergotamine-triptan",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ergotamine"
-        },
-        {
-          "kind": "class",
-          "value": "triptan"
-        }
-      ],
-      "severity": "contraindicated",
-      "mechanism": "Both constrict blood vessels.",
-      "effect": "Prolonged coronary or peripheral vasospasm.",
-      "action": "Do NOT give within 24 hours of each other.",
-      "monitoring": "Chest pain; limb ischaemia.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01293e09-d49a-411d-9647-6f23318ac201",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-dihydroergotamine-cyp3a4strong",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "dihydroergotamine"
-        },
-        {
-          "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
-        }
-      ],
-      "severity": "contraindicated",
-      "mechanism": "Strong CYP3A4 inhibitors raise ergot levels sharply.",
-      "effect": "Ergotism: vasospasm with ischaemia of the brain or limbs; amputation has followed.",
-      "action": "Do NOT co-administer with clarithromycin, azole antifungals or protease inhibitors.",
-      "monitoring": "Cold, painful or pale limbs; pulses; neurological signs.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07a9112c-8c04-4849-8cb3-9463f58731d2",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-dihydroergotamine-triptan",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "dihydroergotamine"
-        },
-        {
-          "kind": "class",
-          "value": "triptan"
-        }
-      ],
-      "severity": "contraindicated",
-      "mechanism": "Both constrict blood vessels.",
-      "effect": "Prolonged coronary or peripheral vasospasm.",
-      "action": "Do NOT give within 24 hours of each other.",
-      "monitoring": "Chest pain; limb ischaemia.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01293e09-d49a-411d-9647-6f23318ac201",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ivabradine-cyp3a4strong",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ivabradine"
-        },
-        {
-          "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
-        }
-      ],
-      "severity": "contraindicated",
-      "mechanism": "Strong CYP3A4 inhibitors raise ivabradine levels.",
-      "effect": "Severe bradycardia and conduction block.",
-      "action": "Do NOT co-administer.",
-      "monitoring": "Heart rate; ECG.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=236cc914-7eef-600c-e063-6394a90a4bd1",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ivabradine-nondhp-ccb",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ivabradine"
-        },
-        {
-          "kind": "class",
-          "value": "non_dihydropyridine_ccb"
+          "value": "thiopurine"
         }
       ],
       "severity": "major",
-      "mechanism": "Diltiazem and verapamil raise ivabradine levels and also slow the heart.",
-      "effect": "Marked bradycardia and conduction disturbance.",
-      "action": "Avoid the combination.",
-      "monitoring": "Heart rate; ECG.",
+      "mechanism": "Allopurinol/febuxostat block thiopurine metabolism (azathioprine, mercaptopurine). Febuxostat with azathioprine/mercaptopurine is contraindicated.",
+      "effect": "Life-threatening myelosuppression.",
+      "action": "Reduce azathioprine/mercaptopurine to about one-quarter to one-third dose with allopurinol; never combine with febuxostat.",
+      "monitoring": "Blood counts.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=236cc914-7eef-600c-e063-6394a90a4bd1",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": true,
+      "clinicalGroup": "myelosuppression",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
-      "id": "pair-meropenem-valproate",
+      "id": "pair-azathioprine-warfarin",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "meropenem"
+          "value": "azathioprine"
         },
         {
           "kind": "generic",
-          "value": "valproic acid"
+          "value": "warfarin"
         }
       ],
-      "severity": "major",
-      "mechanism": "Carbapenems lower valproate levels quickly and deeply.",
-      "effect": "Loss of seizure control. Raising the valproate dose does not reliably correct it.",
-      "action": "Avoid the combination. Use another antibiotic, or add another antiseizure medicine while the carbapenem is needed.",
-      "monitoring": "Seizures; valproate level.",
+      "severity": "moderate",
+      "mechanism": "Azathioprine/mercaptopurine reduce warfarin effect.",
+      "effect": "Subtherapeutic INR and thrombosis.",
+      "action": "Monitor INR after starting/stopping thiopurines.",
+      "monitoring": "INR.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06d84c55-94ff-46e5-8477-b8881c12eb0a",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=azathioprine",
+      "signoffStatus": "not_required"
     },
     {
-      "id": "pair-imipenem-valproate",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "imipenem"
-        },
-        {
-          "kind": "generic",
-          "value": "valproic acid"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Carbapenems lower valproate levels quickly and deeply.",
-      "effect": "Loss of seizure control. Raising the valproate dose does not reliably correct it.",
-      "action": "Avoid the combination. Use another antibiotic, or add another antiseizure medicine while the carbapenem is needed.",
-      "monitoring": "Seizures; valproate level.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a1dd9b9-ada1-4bff-9dcb-18961254e9e8",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ertapenem-valproate",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ertapenem"
-        },
-        {
-          "kind": "generic",
-          "value": "valproic acid"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Carbapenems lower valproate levels quickly and deeply.",
-      "effect": "Loss of seizure control. Raising the valproate dose does not reliably correct it.",
-      "action": "Avoid the combination. Use another antibiotic, or add another antiseizure medicine while the carbapenem is needed.",
-      "monitoring": "Seizures; valproate level.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=124775ed-1271-4581-be52-b7a08c91283d",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-apixaban-rifampicin",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "apixaban"
-        },
-        {
-          "kind": "generic",
-          "value": "rifampin"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Rifampicin (rifampin) lowers apixaban levels.",
-      "effect": "Loss of anticoagulant effect: stroke or thrombosis.",
-      "action": "Avoid the combination. Choose an anticoagulant that can be monitored, such as warfarin with frequent INR checks, or heparin.",
-      "monitoring": "Signs of stroke or thrombosis.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=095a08ac-cf0e-497e-a682-ddef38d6b29c",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-rivaroxaban-rifampicin",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "rivaroxaban"
-        },
-        {
-          "kind": "generic",
-          "value": "rifampin"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Rifampicin (rifampin) lowers rivaroxaban levels.",
-      "effect": "Loss of anticoagulant effect: stroke or thrombosis.",
-      "action": "Avoid the combination. Choose an anticoagulant that can be monitored, such as warfarin with frequent INR checks, or heparin.",
-      "monitoring": "Signs of stroke or thrombosis.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-dabigatran-rifampicin",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "dabigatran"
-        },
-        {
-          "kind": "generic",
-          "value": "rifampin"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Rifampicin (rifampin) lowers dabigatran levels.",
-      "effect": "Loss of anticoagulant effect: stroke or thrombosis.",
-      "action": "Avoid the combination. Choose an anticoagulant that can be monitored, such as warfarin with frequent INR checks, or heparin.",
-      "monitoring": "Signs of stroke or thrombosis.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13649035-a498-4e31-a7ea-8b18cedceca7",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-midazolam-cyp3a4strong",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "midazolam"
-        },
-        {
-          "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Strong CYP3A4 inhibitors slow midazolam breakdown.",
-      "effect": "Deep, prolonged sedation and respiratory depression.",
-      "action": "Avoid oral midazolam. If IV midazolam is needed, use a much lower dose with monitoring.",
-      "monitoring": "Sedation, breathing rate, SpO2.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06e4f754-72df-4eb4-aaed-b538524f5277",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-fentanyl-cyp3a4strong",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "fentanyl"
-        },
-        {
-          "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Strong CYP3A4 inhibitors raise fentanyl levels.",
-      "effect": "Fatal respiratory depression.",
-      "action": "Avoid if possible. If used, reduce the fentanyl dose and monitor closely, also after the inhibitor is stopped.",
-      "monitoring": "Sedation, breathing rate, SpO2.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c10e465-4117-48ba-a454-23ccb7a3fcc7",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ethinylestradiol-rifampicin",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ethinyl estradiol"
-        },
-        {
-          "kind": "generic",
-          "value": "rifampin"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Rifampicin (rifampin) speeds the breakdown of the contraceptive hormones.",
-      "effect": "Contraceptive failure and unplanned pregnancy.",
-      "action": "Do not rely on the pill, patch or ring. Use a method that is not affected, such as a copper IUD, during treatment and for 28 days after.",
-      "monitoring": "Pregnancy test if bleeding is missed.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0beef9d3-8326-48cf-b89a-fa794902c6c1",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-bedaquiline-rifampicin",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "bedaquiline"
-        },
-        {
-          "kind": "generic",
-          "value": "rifampin"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Rifampicin (rifampin) lowers bedaquiline levels.",
-      "effect": "Treatment failure and resistance.",
-      "action": "Avoid the combination.",
-      "monitoring": "Treatment response.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1534c9ae-4948-4cf4-9f66-222a99db6d0e",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-ticagrelor-cyp3a4strong",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "ticagrelor"
-        },
-        {
-          "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Strong CYP3A4 inhibitors raise ticagrelor levels.",
-      "effect": "Bleeding and breathlessness.",
-      "action": "Avoid the combination.",
-      "monitoring": "Bleeding; haemoglobin.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1225fd45-9b56-1671-ee77-cd0c9f2174a5",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-voriconazole-rifampicin",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "voriconazole"
-        },
-        {
-          "kind": "generic",
-          "value": "rifampin"
-        }
-      ],
-      "severity": "contraindicated",
-      "mechanism": "Rifampicin (rifampin) lowers voriconazole to levels that do not work.",
-      "effect": "Failure of antifungal treatment.",
-      "action": "Do NOT co-administer.",
-      "monitoring": "Choose another antifungal.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08d08721-1f4c-478a-8abf-d9c402d50553",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-clozapine-carbamazepine",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "generic",
-          "value": "clozapine"
-        },
-        {
-          "kind": "generic",
-          "value": "carbamazepine"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Carbamazepine lowers clozapine levels and both can suppress the bone marrow.",
-      "effect": "Relapse of psychosis; neutropenia.",
-      "action": "Avoid the combination.",
-      "monitoring": "Absolute neutrophil count; mental state.",
-      "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09231d80-6343-4a34-bd5b-100c547fd3c9",
-      "evidence": "established",
-      "reviewDate": "2026-12-25",
-      "doseTimingSeparation": false,
-      "specialistReview": false
-    },
-    {
-      "id": "pair-disulfiram-metronidazole",
+      "id": "pair-disulfiram-warfarin-phenytoin",
       "type": "pair",
       "subjects": [
         {
@@ -1618,95 +3755,843 @@
         },
         {
           "kind": "generic",
-          "value": "metronidazole"
+          "value": "warfarin"
         }
       ],
-      "severity": "contraindicated",
-      "mechanism": "Mechanism not fully known.",
-      "effect": "Acute psychosis and confusion.",
-      "action": "Do NOT give disulfiram with metronidazole or within 2 weeks of it.",
-      "monitoring": "Mental state.",
+      "severity": "moderate",
+      "mechanism": "Disulfiram inhibits warfarin and phenytoin metabolism.",
+      "effect": "Bleeding or phenytoin toxicity.",
+      "action": "Monitor INR/phenytoin and adjust doses.",
+      "monitoring": "INR, phenytoin level.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07abe950-3565-418c-8086-b804406a8c87",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=disulfiram",
+      "signoffStatus": "not_required"
     },
     {
-      "id": "pair-bupropion-maoi",
+      "id": "pair-metronidazole-alcohol",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "bupropion"
+          "value": "metronidazole"
+        },
+        {
+          "kind": "generic",
+          "value": "alcohol"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Metronidazole/tinidazole with alcohol can cause a disulfiram-like reaction (label warning).",
+      "effect": "Flushing, vomiting, hypotension.",
+      "action": "Avoid alcohol during therapy and for at least 48-72 hours after (label-specific).",
+      "monitoring": "Counsel patient.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "disulfiram-reaction",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metronidazole",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-allopurinol-ace",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "allopurinol"
         },
         {
           "kind": "class",
-          "value": "mao_inhibitor"
+          "value": "ace_inhibitor"
         }
       ],
-      "severity": "contraindicated",
-      "mechanism": "Both raise noradrenaline and dopamine.",
-      "effect": "Hypertensive reactions.",
-      "action": "Do NOT co-administer or give within 14 days of an MAO inhibitor.",
-      "monitoring": "Blood pressure.",
+      "severity": "moderate",
+      "mechanism": "Allopurinol plus ACE inhibitors increase hypersensitivity reaction risk, especially in renal impairment.",
+      "effect": "Severe cutaneous adverse reaction.",
+      "action": "Counsel on rash; stop and seek urgent review if rash/fever develops.",
+      "monitoring": "Skin review, renal function.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=004d8121-59d4-46c4-acb8-b2dd097bf556",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hypersensitivity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=allopurinol",
+      "signoffStatus": "not_required"
     },
     {
-      "id": "pair-nevirapine-rifampicin",
+      "id": "pair-lithium-caffeine",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "nevirapine"
+          "value": "lithium"
         },
         {
           "kind": "generic",
-          "value": "rifampin"
+          "value": "caffeine"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Caffeine increases lithium clearance; abrupt caffeine withdrawal raises lithium levels.",
+      "effect": "Lithium toxicity after caffeine cessation.",
+      "action": "Keep caffeine intake stable; recheck lithium if intake changes markedly.",
+      "monitoring": "Lithium level.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "lithium-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lithium",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-phenytoin-folate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "phenytoin"
+        },
+        {
+          "kind": "generic",
+          "value": "folic acid"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Folic acid supplementation can lower phenytoin levels.",
+      "effect": "Breakthrough seizures.",
+      "action": "Monitor phenytoin after starting folate.",
+      "monitoring": "Phenytoin level.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "antiepileptic-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=phenytoin",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-cimetidine-metformin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "cimetidine"
+        },
+        {
+          "kind": "generic",
+          "value": "metformin"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Cimetidine (and dolutegravir, ranolazine) reduce metformin renal clearance via OCT2.",
+      "effect": "Lactic acidosis risk, mainly in renal impairment.",
+      "action": "Cap metformin dose per label with dolutegravir (500 mg twice daily); monitor renal function.",
+      "monitoring": "Creatinine/eGFR, lactate if unwell.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "lactic-acidosis",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=cimetidine",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-dolutegravir-metformin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "dolutegravir"
+        },
+        {
+          "kind": "generic",
+          "value": "metformin"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Dolutegravir inhibits OCT2 and raises metformin exposure.",
+      "effect": "Lactic acidosis risk.",
+      "action": "Limit metformin to 500 mg twice daily with dolutegravir per label.",
+      "monitoring": "Renal function, lactate if unwell.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "lactic-acidosis",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=dolutegravir",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "pair-bleeding-supplement",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "bleeding_risk_supplement"
+        },
+        {
+          "kind": "class",
+          "value": "anticoagulant"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Ginkgo, high-dose fish oil and vitamin E may add bleeding risk with anticoagulants/antiplatelets.",
+      "effect": "Bruising/bleeding, usually minor.",
+      "action": "Ask about supplements before surgery; stop non-essential supplements perioperatively per protocol.",
+      "monitoring": "Bleeding signs.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "dup-ppi-minor",
+      "type": "duplicate_class",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "ppi"
+        }
+      ],
+      "severity": "minor",
+      "mechanism": "Two proton-pump inhibitors provide no added benefit.",
+      "effect": "Unnecessary cost and long-term PPI adverse effects.",
+      "action": "Use a single PPI at the intended dose.",
+      "monitoring": "Medication reconciliation.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "dup-zdrug",
+      "type": "duplicate_class",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "z_drug"
         }
       ],
       "severity": "major",
-      "mechanism": "Rifampicin (rifampin) lowers nevirapine levels.",
-      "effect": "Loss of HIV control and resistance.",
-      "action": "Avoid the combination.",
-      "monitoring": "Viral load.",
+      "mechanism": "Two Z-drugs, or a Z-drug duplicated across products, additively depress respiration and cognition.",
+      "effect": "Falls, complex sleep behaviours.",
+      "action": "Use a single hypnotic at the lowest dose for the shortest time.",
+      "monitoring": "Sedation, falls.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2620b114-f53f-44f1-8708-697e86343090",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": true,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
     },
     {
-      "id": "pair-eplerenone-cyp3a4strong",
+      "id": "dup-gabapentinoid",
+      "type": "duplicate_class",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "gabapentinoid"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Gabapentin plus pregabalin is duplicate therapy with additive sedation.",
+      "effect": "Sedation, ataxia, falls.",
+      "action": "Use one gabapentinoid at the intended total dose, adjusted for renal function.",
+      "monitoring": "Sedation, renal function.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "dup-antiepileptic-inducer",
+      "type": "duplicate_class",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inducer"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Multiple enzyme inducers compound induction of co-medication metabolism.",
+      "effect": "Loss of effect of CYP3A4/P-gp substrates.",
+      "action": "Review whether each inducer is essential; monitor substrate drug levels/effects.",
+      "monitoring": "Substrate levels, clinical response.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "ctx-raas-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "raas"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "ACE inhibitors, ARBs and aliskiren are fetotoxic (renal dysgenesis, oligohydramnios).",
+      "effect": "Fetal renal failure and death.",
+      "action": "Stop RAAS blockers in pregnancy and switch to a pregnancy-safe antihypertensive with specialist advice.",
+      "monitoring": "Obstetric review, fetal ultrasound.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-valproate-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Valproate is a major teratogen and neurodevelopmental toxicant.",
+      "effect": "Neural tube defects, reduced IQ, autism spectrum outcomes.",
+      "action": "Avoid in pregnancy and in people who could become pregnant without a pregnancy-prevention programme and specialist review.",
+      "monitoring": "Specialist review, folate status.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=valproic+acid",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-methotrexate-isotretinoin-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "teratogen"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Methotrexate, isotretinoin/acitretin, thalidomide and lenalidomide/pomalidomide are potent teratogens.",
+      "effect": "Severe congenital malformations.",
+      "action": "Do not use in pregnancy; follow the label pregnancy-prevention programme.",
+      "monitoring": "Pregnancy testing per programme.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-warfarin-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "warfarin"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Warfarin crosses the placenta and is teratogenic, especially in the first trimester, and risks fetal bleeding.",
+      "effect": "Warfarin embryopathy, fetal haemorrhage.",
+      "action": "Use heparin/LMWH in pregnancy except specific mechanical-valve pathways with specialist care.",
+      "monitoring": "Specialist anticoagulation review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-nsaid-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "nsaid"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "NSAIDs in later pregnancy close the fetal ductus arteriosus and reduce amniotic fluid; labels advise avoidance from 20 weeks and contraindication in the third trimester.",
+      "effect": "Oligohydramnios, ductal closure, neonatal renal failure.",
+      "action": "Avoid NSAIDs in pregnancy unless specialist-directed; use paracetamol first line.",
+      "monitoring": "Obstetric review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-tetracycline-fq-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "tetracycline"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Tetracyclines affect fetal bone/teeth; fluoroquinolones are generally avoided in pregnancy.",
+      "effect": "Fetal bone growth and dental effects.",
+      "action": "Choose a pregnancy-safe antibiotic where possible.",
+      "monitoring": "Obstetric/microbiology advice.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-statin-pregnancy",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "statin"
+        },
+        {
+          "kind": "context",
+          "value": "pregnancy"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Statins are usually stopped in pregnancy (labels advise discontinuation when pregnancy is recognised for most patients).",
+      "effect": "Potential fetal risk; maternal cardiovascular risk if stopped in very high-risk patients.",
+      "action": "Stop statin in pregnancy unless specialist advice says otherwise (for example homozygous familial hypercholesterolaemia).",
+      "monitoring": "Lipid/specialist review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "pregnancy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "ctx-metformin-renal",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "metformin"
+        },
+        {
+          "kind": "context",
+          "value": "severe_renal_impairment"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Metformin accumulates when eGFR is under 30 and during acute illness/AKI.",
+      "effect": "Lactic acidosis.",
+      "action": "Stop metformin if eGFR is under 30 or during acute illness with AKI risk; follow label eGFR bands and sick-day rules.",
+      "monitoring": "eGFR, lactate if unwell.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "renal",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metformin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-gabapentinoid-renal",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "gabapentinoid"
+        },
+        {
+          "kind": "context",
+          "value": "renal_impairment"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Gabapentin/pregabalin are renally cleared; standard doses accumulate in CKD.",
+      "effect": "Sedation, ataxia, respiratory depression.",
+      "action": "Apply label renal dose bands by creatinine clearance.",
+      "monitoring": "Sedation, creatinine clearance.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "renal",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-digoxin-renal-electrolyte",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "digoxin"
+        },
+        {
+          "kind": "context",
+          "value": "renal_impairment"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Digoxin clearance falls in renal impairment; hypokalaemia/hypomagnesaemia sensitise the heart.",
+      "effect": "Digoxin-toxic arrhythmia.",
+      "action": "Reduce dose, monitor level, potassium, magnesium and renal function.",
+      "monitoring": "Digoxin level, ECG, electrolytes.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "renal",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=digoxin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-lithium-renal",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "lithium"
+        },
+        {
+          "kind": "context",
+          "value": "renal_impairment"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Lithium is renally cleared with a narrow therapeutic index.",
+      "effect": "Lithium toxicity and chronic kidney disease progression.",
+      "action": "Monitor lithium, creatinine/eGFR, calcium and thyroid function; apply sick-day rules.",
+      "monitoring": "Lithium level, eGFR.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "renal",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=lithium",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-qt-electrolyte",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "qt_known"
+        },
+        {
+          "kind": "context",
+          "value": "hypokalaemia"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Hypokalaemia or hypomagnesaemia markedly increases torsades risk with known QT-prolonging drugs.",
+      "effect": "Torsades de pointes.",
+      "action": "Correct potassium (aim above 4 mmol/L) and magnesium before/while using the QT drug; obtain ECG.",
+      "monitoring": "ECG QTc, potassium, magnesium.",
+      "sourceId": "fda-qt-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-elderly-sedative",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "benzodiazepine"
+        },
+        {
+          "kind": "context",
+          "value": "elderly"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Benzodiazepines and Z-drugs in older adults increase falls, fractures, delirium and cognitive impairment (Beers criteria).",
+      "effect": "Falls, hip fracture, delirium.",
+      "action": "Avoid or taper; use non-drug sleep/anxiety measures first.",
+      "monitoring": "Falls and cognition review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "elderly",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-elderly-anticholinergic",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "anticholinergic"
+        },
+        {
+          "kind": "context",
+          "value": "elderly"
+        }
+      ],
+      "severity": "moderate",
+      "mechanism": "Anticholinergic burden in older adults causes delirium, urinary retention, constipation and falls.",
+      "effect": "Delirium, retention, falls.",
+      "action": "Deprescribe or substitute; review total anticholinergic burden.",
+      "monitoring": "Cognition, bladder/bowel review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": false,
+      "clinicalGroup": "elderly",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "not_required"
+    },
+    {
+      "id": "ctx-elderly-nsaid-su",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "nsaid"
+        },
+        {
+          "kind": "context",
+          "value": "elderly"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "NSAIDs in older adults carry high GI bleed, renal and cardiovascular risk, especially with anticoagulants, steroids or CKD.",
+      "effect": "GI haemorrhage, AKI, heart failure.",
+      "action": "Avoid chronic NSAIDs; if essential, lowest dose, shortest course, PPI cover and renal monitoring.",
+      "monitoring": "Haemoglobin, creatinine, BP.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "elderly",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-paediatric-aspirin-codeine",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "aspirin"
+        },
+        {
+          "kind": "context",
+          "value": "paediatric"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Aspirin in children/adolescents with viral illness is associated with Reye syndrome; codeine/tramadol are contraindicated under 12 years.",
+      "effect": "Reye syndrome; opioid respiratory depression.",
+      "action": "Avoid aspirin under 16 years unless specialist-directed (for example Kawasaki disease); never use codeine/tramadol under 12.",
+      "monitoring": "Specialist review.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "paediatric",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=aspirin",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-hepatic-paracetamol-mtx",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "methotrexate"
+        },
+        {
+          "kind": "context",
+          "value": "severe_hepatic_impairment"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Methotrexate, isoniazid, valproate and high-dose paracetamol are hepatotoxic; severe liver disease raises toxicity risk.",
+      "effect": "Drug-induced liver injury.",
+      "action": "Avoid or specialist-manage hepatotoxic drugs in severe hepatic impairment; cap paracetamol dose in liver disease/alcohol use.",
+      "monitoring": "LFTs, INR, albumin.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hepatic",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=methotrexate",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "ctx-hyperkalaemia-raas-trimethoprim",
+      "type": "context",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "hyperkalaemia_risk"
+        },
+        {
+          "kind": "context",
+          "value": "hyperkalaemia"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Trimethoprim, RAAS blockers and potassium-sparing diuretics raise potassium further when it is already high.",
+      "effect": "Cardiac arrest from hyperkalaemia.",
+      "action": "Do not start until potassium is controlled; recheck within 48-72 hours if used.",
+      "monitoring": "Potassium, ECG.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-tricyclic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "class",
+          "value": "cyp2d6_strong_inhibitor"
+        },
+        {
+          "kind": "class",
+          "value": "tricyclic"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP2D6 inhibitors (fluoxetine, paroxetine, bupropion, quinidine) markedly raise tricyclic antidepressant levels.",
+      "effect": "Cardiotoxicity, hypotension/bradycardia, anticholinergic toxicity.",
+      "action": "Reduce substrate dose per label and monitor ECG/BP when starting or stopping the inhibitor.",
+      "monitoring": "ECG, BP, heart rate.",
+      "sourceId": "openfda-labeling",
+      "evidence": "established",
+      "reviewDate": "2027-01-02",
+      "doseTimingSeparation": false,
+      "specialistReview": true,
+      "clinicalGroup": "cyp2d6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "pending"
+    },
+    {
+      "id": "pair-theophylline-macrolide",
       "type": "pair",
       "subjects": [
         {
           "kind": "generic",
-          "value": "eplerenone"
+          "value": "theophylline"
         },
         {
           "kind": "class",
-          "value": "cyp3a4_strong_inhibitor"
+          "value": "macrolide"
         }
       ],
-      "severity": "contraindicated",
-      "mechanism": "Strong CYP3A4 inhibitors raise eplerenone levels.",
-      "effect": "Dangerous hyperkalaemia.",
-      "action": "Do NOT co-administer.",
-      "monitoring": "Potassium; ECG.",
+      "severity": "moderate",
+      "mechanism": "Macrolides (erythromycin, clarithromycin) reduce theophylline clearance.",
+      "effect": "Theophylline toxicity (nausea, tachyarrhythmia, agitation, seizures); narrow therapeutic index.",
+      "action": "Reduce the theophylline dose (commonly by about a third to half) and monitor levels when starting the inhibitor, or choose a non-interacting agent (e.g. a non-fluoroquinolone antibiotic).",
+      "monitoring": "Serum theophylline level, heart rate/rhythm, and toxicity symptoms.",
       "sourceId": "openfda-labeling",
-      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a52bedc-8e2c-4116-a296-a87770676b4a",
       "evidence": "established",
-      "reviewDate": "2026-12-25",
+      "reviewDate": "2027-01-02",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "theophylline-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=theophylline",
+      "signoffStatus": "not_required"
     }
   ]
 }
