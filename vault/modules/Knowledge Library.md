@@ -260,3 +260,22 @@ Owner screenshot (Android, AITL page): "Fix UI looks ugly. And Scroll horizontal
 - The two enrichment bundles are 23.0 and 21.7 MB against a 25 MiB limit, about 1,300 more pages of this size.
   A third part, or on-demand loading, is needed before then.
 - `kb.disease-docs.json` and `kb.disease-vectors.ndjson` (MaiK meaning search) were not rebuilt; they need the embedding service.
+
+## Other names under every disease (2027-01-02)
+
+Each disease shows its other names (synonyms, eponyms, abbreviations) as a quiet subtitle: under the name in the index
+(two lines at most), in search results, recently viewed and related topics, and in full as "Also known as" under the title
+of the disease page. A disease with none has no line at all.
+
+- Source of truth: `kb/other-names.json` (`names` by disease id, plus `none`: reviewed, has no other name). Build and check
+  with `node kb/tools/build-other-names.mjs` (writes `kb/dist/kb.othernames.js`, about 320 KB, loaded by `kb-loader.js`
+  before the enrichment). The script prints disease pages nobody has reviewed yet; they show nothing until someone does.
+- A page's `aliases` are search words. They mix in subtypes, genes, treatments and topic headings, so they are never shown.
+- Rule for a name: it means the same disease. No subtypes, broader groups, genes, organisms, treatments or title repeats.
+- Every stored alias was read page by page against MONDO, HPO and Disease Ontology; common infections and emergencies also
+  against MedlinePlus, CDC and the MSD Manual. No clinician has reviewed the list.
+- The names are searchable on the main thread and in the worker (`kb-search.js` `buildEntry`, worker `init.other`). An alias
+  that starts with the query no longer ranks an entry below its own name.
+- Kill switch: `?kbother=0` or `localStorage smd_kb_other = "0"`. Bump `?v=othN` in `kb-loader.js` and `kbOtherVer` in
+  `dutypack-core.js` together when the names change.
+- Tests: `test/kb-other-names.test.mjs`, `test/run-kb-othernames-ui.mjs` (built bundle).

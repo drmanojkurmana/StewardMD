@@ -90,6 +90,7 @@ test("buildManifest: builds all 7 packs (no PrepNucleus) with real loader URLs a
   assert.ok(kbUrls.includes("/kb/dist/kb.clinical.js?v=gold364-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold413-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold413-dsh1"));
+  assert.ok(kbUrls.some((u) => /^\/kb\/dist\/kb\.othernames\.js\?v=/.test(u)), "other names are in the offline pack");
   assert.ok(kbUrls.includes("/kb/dist/kb.expanded.js?v=gold364-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1"));
   assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv25-dose1-asth1-stroke26-refw1-gap2"));

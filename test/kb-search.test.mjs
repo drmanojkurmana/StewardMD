@@ -10,7 +10,7 @@ import { join, dirname } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis;
-for (const f of ["kb/dist/kb.enrichment.js", "kb/dist/kb.enrichment.2.js"]) (0, eval)(readFileSync(join(ROOT, f), "utf8"));
+for (const f of ["kb/dist/kb.othernames.js", "kb/dist/kb.enrichment.js", "kb/dist/kb.enrichment.2.js"]) (0, eval)(readFileSync(join(ROOT, f), "utf8"));
 globalThis.MAIK_AMBIG = require("../kb/ai/ambig-abbrev.js");
 const K = require("../kb-search.js");
 const H = globalThis.KB_ENRICHMENT.byId;
