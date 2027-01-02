@@ -29,7 +29,7 @@
   /* Learn home: a unit's lessons two across. */
   html.smd-tablet .sp-root .ln-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   html.smd-tablet .sp-root .ln-lessons > li > .ln-row { height: 100%; border-top: 1px solid var(--sp-s2); border-radius: 0; }
-  html.smd-tablet .sp-root .ln-lessons > li:nth-child(-n+2) > .ln-row { border-top: 0; }
+  html.smd-tablet.smd-tablet .sp-root .ln-lessons > li:nth-child(-n+2) > .ln-row { border-top: 0; }   /* twice: the lively home draws the phone's line over the second lesson */
 
   /* Learn home "Start here" card: picture beside the text, not a letterboxed banner over it. */
   html.smd-tablet .sp-root .ln-start { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
@@ -50,6 +50,8 @@
   html.smd-tablet .oph-overlay .oph-clinics > li > .oph-clinic { height: 100%; }
   html.smd-tablet .oph-overlay .oph-clinics > li:only-child { grid-column: 1 / -1; }
   html.smd-tablet .oph-overlay .ln-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  html.smd-tablet .oph-overlay .ln-lessons > li > .ln-row { height: 100%; border-top: 1px solid var(--op-s2); border-radius: 0; }
+  html.smd-tablet .oph-overlay .ln-lessons > li:nth-child(-n+2) > .ln-row { border-top: 0; }
   html.smd-tablet .oph-overlay .ln-start { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   html.smd-tablet .oph-overlay .ln-start-img { height: auto; min-height: 220px; }
   html.smd-tablet .oph-overlay .ln-start-b { padding: 20px 24px; align-self: center; }
@@ -165,3 +167,8 @@
   html.smd-tablet #cbpRoot#cbpRoot { align-items: center; padding: 24px; box-sizing: border-box; }
   html.smd-tablet #cbpRoot#cbpRoot .cbp-sheet { border: 1px solid var(--cbp-line, #343a40); border-radius: 12px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
 }
+
+/* Ophthalmós Learn: "Image Library" and "Revise" have one icon, in a slot made for a strip of pictures: the words sat 64 px away
+   from it, and the row touched the card above. Any width. */
+.oph-overlay :is(.ln-imglib, .ln-revise) .oph-strip { width: auto; min-width: 0; flex: 0 0 auto; }
+.oph-overlay :is(.ln-imglib, .ln-revise) { margin-top: 12px; }

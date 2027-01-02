@@ -1588,7 +1588,8 @@
     if (MP) H += MP.formsHTML(g, opts && opts.brands);
     if (g.summary) H += S('📋', 'Summary', 'What is it?', '<div>' + emph(g.summary, "summary") + '</div>');
     if (g.indications) H += S('🎯', 'Indications', 'When?', bl(g.indications, "indication"));
-    if (g.dosage) H += S('💊', 'Dosage', 'How much?', '<div class="gd-tw"><table class="gd-t"><tr><th>Condition</th><th>Route</th><th>Dose</th><th>Duration</th><th>Notes</th></tr>' + g.dosage.map(function (r) { return '<tr><td><b>' + esc(r.c) + '</b></td><td>' + esc(r.r) + '</td><td>' + emph(r.d, "adult_dose") + '</td><td>' + emph(r.t, "adult_dose") + '</td><td>' + emph(r.n, "adult_dose") + '</td></tr>'; }).join("") + '</table></div>', 'gd-sec-dosage');
+    if (g.dosage) H += S('💊', 'Dosage', 'How much?', '<div class="gd-tw"><table class="gd-t"><tr><th>Condition</th><th>Route</th><th>Dose</th><th>Duration</th><th>Notes</th></tr>' + g.dosage.map(function (r) { return '<tr><td><b>' + esc(r.c) + '</b></td><td>' + esc(r.r) + '</td><td>' + emph(r.d, "adult_dose") + '</td><td>' + emph(r.t, "adult_dose") + '</td><td>' + emph(r.n, "adult_dose") + '</td></tr>'; }).join("")
+      .replace(/>([^<]+)</g, function (m, t) { return ">" + t.replace(/\/(?=[A-Za-z]{4})/g, "/<wbr>") + "<"; }) + '</table></div>', 'gd-sec-dosage');   // "hypokalaemia/hypomagnesaemia" may turn the line at its stroke; unbroken, it pushed the Notes column off the card
     if (g.admin) H += S('✓', 'Administration', 'How to give?', '<ul class="gd-chk">' + g.admin.map(function (x) { return '<li>' + emph(x, "administration") + '</li>'; }).join("") + '</ul>');
     if (MP) H += MP.screeningHTML(g) + MP.infusionHTML(g) + MP.labcalHTML(g);
     if (g.moa) H += S('🧭', 'Mechanism', 'How it works', '<div>' + emph(g.moa, "moa") + '</div>');

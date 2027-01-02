@@ -228,3 +228,8 @@
   html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) :is(.mc-top.mc-top2, .mc-pin, .mc-list) { padding-left: max(24px, calc((100vw - 1100px) / 2)) !important; padding-right: max(24px, calc((100vw - 1100px) / 2)) !important; }
   html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) .mc-grid.mc-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* ---------- Calculators: on iPad there is room to read what a calculator is for; the line was cut after a few words. ---------- */
+@media (min-width: 700px) {
+  html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-row .mc-card-d { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
