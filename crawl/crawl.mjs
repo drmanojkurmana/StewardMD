@@ -148,7 +148,13 @@ async function boot(ctxErr, act) {
   if (act === 'prephome') await ctx.addInitScript(`(function(){ var F='/test/fixtures/prep/'; window.SMD_PREP_BANK_VER='v1'; window.SMD_PREP_PYQ_VER='v2'; window.SMD_PREP_BASE=F; window.SMD_PREP_BANK_API=F+'api/'; window.SMD_PREP_FLAG_API=F+'hidden.json'; window.SMD_PREP_ONBOARD=false; try{ localStorage.setItem('smd_prep','1'); localStorage.setItem('smd_prep_arena','0'); localStorage.setItem('smd_prep_ob2','0'); }catch(e){} })();`);
   await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/') && !/firebasejs|identitytoolkit|firestore|securetoken|firebaseapp/.test(u.href)) return r.continue(); return r.abort(); });
   if (MORE) await ctx.addInitScript(MORE);
+  if (SW !== W) await ctx.addInitScript(`(function(){var d=function(k,v){try{Object.defineProperty(Screen.prototype,k,{configurable:true,get:function(){return v}})}catch(e){}};d('width',${SW});d('availWidth',${SW});d('height',${SH});d('availHeight',${SH});})()`);
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
+  // A page that stops answering must not stop the run: every call has a limit, and the first one that runs out marks the page.
+  const guard = (o, m, ms) => { const f = o[m].bind(o); o[m] = (...a) => page.__hung ? Promise.reject(new Error(page.__hung)) : Promise.race([f(...a), new Promise((_, j) => setTimeout(() => j(new Error('HUNG ' + m + ' ' + String(a[0]).replace(/\s+/g, ' ').slice(0, 60))), ms))]).catch((e) => { if (/^HUNG/.test(e.message)) page.__hung = page.__hung || e.message; throw e; }); };
+  guard(page, 'evaluate', 25000); guard(page, 'screenshot', 25000); guard(page, 'setViewportSize', 12000);
+  const nc = ctx.newCDPSession.bind(ctx); ctx.newCDPSession = async (pg) => { const c = await nc(pg); guard(c, 'send', 10000); return c; };
+  const cl = ctx.close.bind(ctx); ctx.close = () => Promise.race([cl(), new Promise((r) => setTimeout(r, 8000))]);
   page.on('pageerror', (e) => ctxErr.push('exception: ' + String(e.message).slice(0, 160)));
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
   const cdp = await ctx.newCDPSession(page);
@@ -289,8 +295,8 @@ async function runAct(act) {
   try {
     if (PLAN) { for (const path of PLAN[act] || []) { try { const ok = await fresh(path); const info = await page.evaluate(CANDS); const r = await capture(page, act, path, errs, info); if (!ok) r.missed = true; } catch (e) { report.push({ act, path, failed: String(e.message).slice(0, 200) }); } } }
     else {
-      await fresh([]); let base = await page.evaluate(CANDS); for (let k = 0; k < 5 && base.cands.length < 2; k++) { await page.waitForTimeout(1200); base = await page.evaluate(CANDS); } seen.add(base.sig); await capture(page, act, [], errs, base); n++;
-      let queue = base.cands.map((c) => [[c.label, c.n]]); let clean = true;
+      await fresh([]); let base = await page.evaluate(CANDS); for (let k = 0; k < 5 && base.cands.length < 2; k++) { await page.waitForTimeout(1200); base = await page.evaluate(CANDS); } seen.add(base.sig); await capture(page, act, [], errs, base); n++; if (page.__hung) { report.push({ act, path: [], name: act, hung: page.__hung, issues: [] }); await ctx.close().catch(() => {}); ({ ctx, page } = await boot(errs, act)); }
+      let queue = base.cands.map((c) => [[c.label, c.n]]); let clean = n === 1 && !report.some((r) => r.act === act && r.hung);
       while (queue.length && n < CAP && Date.now() - T0 < BUDGET && Date.now() - t0 < ACTCAP) {
         const path = queue.shift();
         try {
@@ -302,15 +308,16 @@ async function runAct(act) {
           if (!ok) { clean = false; continue; }
           const info = await page.evaluate(CANDS); clean = info.root === base.root && info.cands.length > 2;
           if (seen.has(info.sig)) continue; seen.add(info.sig);
-          await capture(page, act, path, errs, info); n++;
+          await capture(page, act, path, errs, info); n++; if (page.__hung) throw new Error(page.__hung);
           if (act === 'home' || act === 'alltools' || act === 'hospital') { clean = false; continue; }
           if (path.length < DEPTH) { const old = new Set(base.cands.map((c) => c.label)); const kinds = {}; const next = info.cands.filter((c) => !old.has(c.label)).filter((c) => (kinds[c.k] = (kinds[c.k] || 0) + 1) <= (c.isTab ? 5 : 1)).slice(0, 5).map((c) => [...path, [c.label, c.n]]); queue = queue.concat(next); }
           if (info.root !== base.root) clean = false;
-        } catch (e) { clean = false; errs.push('step ' + JSON.stringify(path) + ': ' + String(e.message).slice(0, 100)); if (page.isClosed()) { ({ ctx, page } = await boot(errs, act)); } }
+        } catch (e) { clean = false; errs.push('step ' + JSON.stringify(path) + ': ' + String(e.message).slice(0, 100)); if (page.__hung) report.push({ act, path, name: act, hung: page.__hung, issues: [] }); if (page.isClosed() || page.__hung) { await ctx.close().catch(() => {}); ({ ctx, page } = await boot(errs, act)); } }
       }
       if (queue.length) report.push({ act, left: queue.length });
     }
   } catch (e) { report.push({ act, failed: String(e.message).slice(0, 300), errs }); }
+  writeFileSync(join(OUT, `report-${si}.json`), JSON.stringify({ mode: MODE, report }, null, 0));
   const tab = await page.evaluate(() => document.documentElement.classList.contains('smd-tablet')).catch(() => '?');
   await ctx.close().catch(() => {});
   console.log(`${act}: ${process.env.TOUCH ? 'tablet=' + tab + ' ' : ''}${n} screens, ${Math.round((Date.now() - t0) / 1000)}s`);
