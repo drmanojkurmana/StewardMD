@@ -1,0 +1,239 @@
+{
+  "id": "hyperacusis",
+  "name": "Hyperacusis",
+  "hyTerms": [
+    "Hearing test",
+    "Loudness discomfort levels",
+    "Hyperacusis Questionnaire",
+    "Ear examination",
+    "Screen mood and sleep",
+    "Misophonia",
+    "Phonophobia",
+    "Loudness recruitment",
+    "Superior canal dehiscence",
+    "Explanation and reassurance",
+    "Graded sound therapy",
+    "Cognitive behavioural therapy",
+    "Avoid overusing ear protection",
+    "Treat linked conditions"
+  ],
+  "aliases": [
+    "sound sensitivity",
+    "reduced sound tolerance",
+    "loudness hyperacusis"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "Audiology / ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fackrell K et al. Clinical interventions for hyperacusis in adults: a scoping review to assess the current position and determine priorities for research. BioMed Research International, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Everyday sounds feel too loud, uncomfortable or painful",
+      "Reported by about 9 percent of adults, with hearing tests often normal",
+      "Most people who seek help also have tinnitus",
+      "Linked with head injury, depression, PTSD, fibromyalgia and Williams syndrome",
+      "Counselling advises against overprotecting the ears"
+    ],
+    "pathophysiology": "The brain is thought to turn up its central gain for sound, and the change persists. Fear and avoidance then add to the distress.",
+    "additionalDifferentials": [
+      "Misophonia: Strong dislike of particular sounds",
+      "Phonophobia: Fear of sound",
+      "Loudness recruitment",
+      "Superior canal dehiscence"
+    ],
+    "additionalInvestigations": [
+      "Hearing test: Normal or mild loss",
+      "Loudness discomfort levels: Often reduced, with variable reliability",
+      "Hyperacusis Questionnaire: Measures impact",
+      "Ear examination: Excludes ear disease",
+      "Screen mood and sleep: Anxiety and depression"
+    ],
+    "redFlags": [
+      "Sudden hearing loss",
+      "Dizziness brought on by sound",
+      "Severe low mood"
+    ],
+    "prognosis": "Many improve over months with counselling and graded sound. Evidence is limited and comes largely from small studies.",
+    "pitfalls": [
+      "Advising silence and constant ear plugs",
+      "Missing depression",
+      "Confusing it with misophonia"
+    ],
+    "management": [
+      "Explanation and reassurance: Ordinary sounds are not damaging the ears",
+      "Graded sound therapy: Low-level background sound, slowly increased",
+      "Cognitive behavioural therapy: Improved tolerance in one trial of 60 patients",
+      "Avoid overusing ear protection: It is a form of avoidance",
+      "Treat linked conditions: Tinnitus, anxiety and depression"
+    ],
+    "references": [
+      "Fackrell K et al. Clinical interventions for hyperacusis in adults: a scoping review to assess the current position and determine priorities for research. BioMed Research International, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5654244/"
+    ],
+    "crossLinks": [
+      "tinnitus",
+      "misophonia",
+      "superior_semicircular_canal_dehiscence"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fackrell K et al. Clinical interventions for hyperacusis in adults: a scoping review to assess the current position and determine priorities for research. BioMed Research International, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5654244/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hyperacusis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Normal or mild loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Loudness discomfort levels",
+          "cells": [
+            {
+              "text": "Often reduced, with variable reliability"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hyperacusis Questionnaire",
+          "cells": [
+            {
+              "text": "Measures impact"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ear examination",
+          "cells": [
+            {
+              "text": "Excludes ear disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen mood and sleep",
+          "cells": [
+            {
+              "text": "Anxiety and depression"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hyperacusis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Misophonia",
+          "cells": [
+            {
+              "text": "Strong dislike of particular sounds"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Phonophobia",
+          "cells": [
+            {
+              "text": "Fear of sound"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hyperacusis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explanation and reassurance",
+          "cells": [
+            {
+              "text": "Ordinary sounds are not damaging the ears"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Graded sound therapy",
+          "cells": [
+            {
+              "text": "Low-level background sound, slowly increased"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Improved tolerance in one trial of 60 patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid overusing ear protection",
+          "cells": [
+            {
+              "text": "It is a form of avoidance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat linked conditions",
+          "cells": [
+            {
+              "text": "Tinnitus, anxiety and depression"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

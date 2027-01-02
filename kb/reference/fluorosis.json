@@ -1,0 +1,266 @@
+{
+  "id": "fluorosis",
+  "name": "Fluorosis (dental and skeletal)",
+  "hyTerms": [
+    "Dental examination",
+    "Radiographs of spine, pelvis and forearm",
+    "24-hour urinary fluoride",
+    "Drinking water fluoride",
+    "Calcium, vitamin D and parathyroid hormone",
+    "MRI spine",
+    "Osteoblastic bone metastases",
+    "Paget disease of bone",
+    "Ankylosing spondylitis",
+    "Diffuse idiopathic skeletal hyperostosis",
+    "Osteopetrosis",
+    "Safe water",
+    "Reduce other fluoride",
+    "Pain relief and physiotherapy"
+  ],
+  "aliases": [
+    "dental fluorosis",
+    "skeletal fluorosis",
+    "chronic fluoride poisoning",
+    "mottled enamel",
+    "fluoride toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal / Dental",
+  "specialty": "General Medicine / Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gupta N et al. Image diagnosis: dental and skeletal fluorosis. The Permanente Journal, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Damage to teeth and bones from too much fluoride over years, usually from groundwater",
+      "Common in parts of India and across a belt from Turkey to Japan",
+      "Teeth show chalky patches, brown stains or pits; bones become dense and ligaments calcify",
+      "Think of it in joint and back pain with stained teeth in someone from an affected area",
+      "WHO limit for drinking water is 1.5 mg/L; the Indian standard is 1.0 mg/L"
+    ],
+    "pathophysiology": "Excess fluoride disturbs enamel while teeth are forming. In bone it gives dense but poor-quality bone and painful calcification of tendons and ligaments. Fluoride leaves bone very slowly.",
+    "additionalDifferentials": [
+      "Osteoblastic bone metastases: Easily confused; biopsy may be needed",
+      "Paget disease of bone",
+      "Ankylosing spondylitis",
+      "Diffuse idiopathic skeletal hyperostosis",
+      "Osteopetrosis"
+    ],
+    "additionalInvestigations": [
+      "Dental examination: Grade 1 chalky patches, grade 2 brown staining, grade 3 pitting",
+      "Radiographs of spine, pelvis and forearm: Dense bone and calcified ligaments or interosseous membrane",
+      "24-hour urinary fluoride: Best test of intake; about 0.1 to 2 ppm is usual",
+      "Drinking water fluoride: Confirms the cause",
+      "Calcium, vitamin D and parathyroid hormone: Secondary hyperparathyroidism may be present",
+      "MRI spine: If there are signs of cord compression"
+    ],
+    "redFlags": [
+      "Leg weakness, numbness or bladder trouble from spinal cord compression",
+      "Fracture after minor injury"
+    ],
+    "prognosis": "Pain can ease soon after exposure stops, before radiographs change. Bone recovers over years, and only in part.",
+    "pitfalls": [
+      "Treating as arthritis without asking about water",
+      "Calling dense bone cancer without asking about fluoride"
+    ],
+    "management": [
+      "Safe water: Change supply or remove fluoride; the key step",
+      "Reduce other fluoride: Swallowed toothpaste, heavy tea drinking and inhaled fluorinated gases",
+      "Pain relief and physiotherapy: Symptomatic",
+      "Calcium and vitamin D: May help; evidence is limited",
+      "Dental referral: For stained or pitted teeth",
+      "Spinal surgery opinion: For cord compression"
+    ],
+    "references": [
+      "Gupta N et al. Image diagnosis: dental and skeletal fluorosis. The Permanente Journal, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4732806/",
+      "Skeletal fluorosis: a case of inhalant abuse. Journal of Investigative Medicine High Impact Case Reports, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC8966097",
+      "Park YA et al. Skeletal fluorosis secondary to methoxyflurane use for chronic pain. JBMR Plus, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10994646"
+    ],
+    "crossLinks": [
+      "ankylosing_spondylitis",
+      "diffuse_idiopathic_skeletal_hyperostosis",
+      "osteopetrosis",
+      "vitamin_d_deficiency"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gupta N et al. Image diagnosis: dental and skeletal fluorosis. The Permanente Journal, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4732806/"
+    },
+    {
+      "id": "c2",
+      "label": "Skeletal fluorosis: a case of inhalant abuse. Journal of Investigative Medicine High Impact Case Reports, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8966097"
+    },
+    {
+      "id": "c3",
+      "label": "Park YA et al. Skeletal fluorosis secondary to methoxyflurane use for chronic pain. JBMR Plus, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10994646"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fluorosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dental examination",
+          "cells": [
+            {
+              "text": "Grade 1 chalky patches, grade 2 brown staining, grade 3 pitting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiographs of spine, pelvis and forearm",
+          "cells": [
+            {
+              "text": "Dense bone and calcified ligaments or interosseous membrane"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "24-hour urinary fluoride",
+          "cells": [
+            {
+              "text": "Best test of intake; about 0.1 to 2 ppm is usual"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drinking water fluoride",
+          "cells": [
+            {
+              "text": "Confirms the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium, vitamin D and parathyroid hormone",
+          "cells": [
+            {
+              "text": "Secondary hyperparathyroidism may be present"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "MRI spine",
+          "cells": [
+            {
+              "text": "If there are signs of cord compression"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "fluorosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Osteoblastic bone metastases",
+          "cells": [
+            {
+              "text": "Easily confused; biopsy may be needed"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "fluorosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Safe water",
+          "cells": [
+            {
+              "text": "Change supply or remove fluoride; the key step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reduce other fluoride",
+          "cells": [
+            {
+              "text": "Swallowed toothpaste, heavy tea drinking and inhaled fluorinated gases"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Pain relief and physiotherapy",
+          "cells": [
+            {
+              "text": "Symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and vitamin D",
+          "cells": [
+            {
+              "text": "May help; evidence is limited"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Dental referral",
+          "cells": [
+            {
+              "text": "For stained or pitted teeth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal surgery opinion",
+          "cells": [
+            {
+              "text": "For cord compression"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

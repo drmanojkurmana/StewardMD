@@ -1,0 +1,263 @@
+{
+  "id": "postcholecystectomy_syndrome",
+  "name": "Postcholecystectomy syndrome",
+  "hyTerms": [
+    "History with Carnett test",
+    "Liver tests after an attack of pain",
+    "Ultrasound",
+    "Gastroscopy",
+    "MRCP or endoscopic ultrasound",
+    "CT",
+    "Faecal elastase or bile acid test",
+    "Retained bile duct stone",
+    "Bile duct injury or stricture",
+    "Peptic ulcer or reflux",
+    "Chronic pancreatitis",
+    "Irritable bowel syndrome or functional dyspepsia",
+    "Anterior cutaneous nerve entrapment",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "post-cholecystectomy pain",
+    "pain after gallbladder removal",
+    "PCS biliary"
+  ],
+  "class": "non_infective",
+  "system": "Hepatobiliary",
+  "specialty": "Gastroenterology / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bekkali NLH, Oppong KW. How to manage postcholecystectomy abdominal pain. Frontline Gastroenterology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Abdominal pain that persists or starts after the gallbladder is removed, in around 40 percent",
+      "Often the gallbladder was not the cause of the pain in the first place",
+      "Look for bile duct stones, ulcer, reflux and pancreatitis",
+      "Diarrhoea after surgery suggests bile acid malabsorption",
+      "Most patients have a functional disorder, and ERCP without a clear target does more harm than good"
+    ],
+    "pathophysiology": "Causes are biliary (retained stone, stricture, narrowed sphincter), non-biliary (ulcer, reflux, pancreas, abdominal wall nerve) or functional, where gut nerves are oversensitive.",
+    "additionalDifferentials": [
+      "Retained bile duct stone: Raised liver tests, duct over 10 mm",
+      "Bile duct injury or stricture",
+      "Peptic ulcer or reflux",
+      "Chronic pancreatitis",
+      "Irritable bowel syndrome or functional dyspepsia",
+      "Anterior cutaneous nerve entrapment: Positive Carnett test"
+    ],
+    "additionalInvestigations": [
+      "History with Carnett test: Pain on tensing the abdominal wall suggests nerve entrapment",
+      "Liver tests after an attack of pain: The rise may not show for about 24 hours",
+      "Ultrasound: First imaging; may miss duct stones",
+      "Gastroscopy: Ulcer, reflux or gastritis",
+      "MRCP or endoscopic ultrasound: Duct stones and stricture; endoscopic ultrasound finds small stones",
+      "CT: If tests are unclear",
+      "Faecal elastase or bile acid test: If diarrhoea or weight loss"
+    ],
+    "redFlags": [
+      "Fever, jaundice or rigors: cholangitis",
+      "Severe pain soon after surgery: bile duct injury",
+      "Weight loss"
+    ],
+    "prognosis": "Good when a treatable cause is found. Functional pain can be long-lasting but improves with support and pain-modifying medicine.",
+    "pitfalls": [
+      "Going straight to ERCP",
+      "Excluding a stone because ultrasound is normal",
+      "Dismissing functional pain"
+    ],
+    "management": [
+      "Treat the cause: ERCP for stones; acid suppression for ulcer or reflux",
+      "Treat bile acid malabsorption: If diarrhoea is the main problem",
+      "Low-dose tricyclic antidepressant: For functional biliary-type pain",
+      "Endoscopic sphincterotomy: Only for proven narrowing with raised tests and a wide duct",
+      "Pain team and psychology: For lasting pain"
+    ],
+    "references": [
+      "Bekkali NLH, Oppong KW. How to manage postcholecystectomy abdominal pain. Frontline Gastroenterology, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC7873542/"
+    ],
+    "crossLinks": [
+      "choledocholithiasis",
+      "sphincter_of_oddi_dysfunction",
+      "chronic_pancreatitis",
+      "ibs",
+      "bile_acid_diarrhea"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bekkali NLH, Oppong KW. How to manage postcholecystectomy abdominal pain. Frontline Gastroenterology, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873542/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "postcholecystectomy_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History with Carnett test",
+          "cells": [
+            {
+              "text": "Pain on tensing the abdominal wall suggests nerve entrapment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests after an attack of pain",
+          "cells": [
+            {
+              "text": "The rise may not show for about 24 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "First imaging; may miss duct stones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gastroscopy",
+          "cells": [
+            {
+              "text": "Ulcer, reflux or gastritis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRCP or endoscopic ultrasound",
+          "cells": [
+            {
+              "text": "Duct stones and stricture; endoscopic ultrasound finds small stones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "If tests are unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Faecal elastase or bile acid test",
+          "cells": [
+            {
+              "text": "If diarrhoea or weight loss"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postcholecystectomy_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Retained bile duct stone",
+          "cells": [
+            {
+              "text": "Raised liver tests, duct over 10 mm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anterior cutaneous nerve entrapment",
+          "cells": [
+            {
+              "text": "Positive Carnett test"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postcholecystectomy_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "ERCP for stones; acid suppression for ulcer or reflux"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat bile acid malabsorption",
+          "cells": [
+            {
+              "text": "If diarrhoea is the main problem"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Low-dose tricyclic antidepressant",
+          "cells": [
+            {
+              "text": "For functional biliary-type pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic sphincterotomy",
+          "cells": [
+            {
+              "text": "Only for proven narrowing with raised tests and a wide duct"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain team and psychology",
+          "cells": [
+            {
+              "text": "For lasting pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

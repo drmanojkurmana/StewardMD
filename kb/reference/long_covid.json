@@ -1,0 +1,298 @@
+{
+  "id": "long_covid",
+  "name": "Long COVID (post COVID-19 condition)",
+  "hyTerms": [
+    "History, examination and daily function",
+    "Basic blood tests",
+    "Lying and standing pulse and blood pressure",
+    "ECG, chest radiograph and lung function",
+    "Mood, sleep and memory questionnaires",
+    "Anaemia or thyroid disease",
+    "Asthma, lung fibrosis or pulmonary embolism",
+    "Heart failure, myocarditis or coronary disease",
+    "Sleep disorder or depression",
+    "Chronic fatigue syndrome (ME/CFS)",
+    "Explain, believe and plan together",
+    "Pacing",
+    "Breathing exercises or pulmonary rehabilitation",
+    "Smell training"
+  ],
+  "aliases": [
+    "long COVID",
+    "post-COVID syndrome",
+    "post COVID-19 condition",
+    "post-acute sequelae of SARS-CoV-2",
+    "PASC",
+    "COVID long hauler"
+  ],
+  "class": "infective",
+  "system": "Infection / Multisystem",
+  "specialty": "General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Herman E, Shih E, Cheng A. Long COVID: rapid evidence review. American Family Physician, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Symptoms that start within about 3 months of COVID-19 and last at least 2 months (WHO), or at least 3 months (CDC)",
+      "About 6 in 100 infected people are affected, and recent infections seem to carry less risk",
+      "Tiredness, breathlessness, poor concentration, poor sleep and altered smell or taste are typical",
+      "Symptoms that get worse 12 to 72 hours after effort (post-exertional malaise) change the whole exercise plan",
+      "Normal tests do not rule it out, and a past positive COVID-19 test is not required"
+    ],
+    "pathophysiology": "The cause is not settled. Lingering virus, altered immunity and tiny clots have been found in studies. Almost any organ can be affected.",
+    "additionalDifferentials": [
+      "Anaemia or thyroid disease",
+      "Asthma, lung fibrosis or pulmonary embolism: Breathlessness",
+      "Heart failure, myocarditis or coronary disease: Breathlessness or poor effort tolerance",
+      "Sleep disorder or depression: May coexist",
+      "Chronic fatigue syndrome (ME/CFS): Some people meet its criteria"
+    ],
+    "additionalInvestigations": [
+      "History, examination and daily function: Ask what brings on relapses",
+      "Basic blood tests: Blood count, kidney, liver and thyroid function, CRP, ferritin, vitamin D and B12",
+      "Lying and standing pulse and blood pressure: A pulse rise of 30 or more a minute within 10 minutes without a fall in blood pressure suggests POTS",
+      "ECG, chest radiograph and lung function: Breathlessness or chest pain",
+      "Mood, sleep and memory questionnaires: As symptoms suggest"
+    ],
+    "redFlags": [
+      "New chest pain or breathlessness",
+      "New weakness or speech trouble: stroke",
+      "Signs of a clot in the leg or lung",
+      "Severe depression"
+    ],
+    "prognosis": "Most people improve slowly, often within 4 to 9 months, with ups and downs. About 15 in 100 of those affected still have symptoms at 12 months.",
+    "pitfalls": [
+      "Blaming anxiety without evidence",
+      "Pushing exercise in someone with post-exertional malaise",
+      "Missing a new illness that needs its own treatment"
+    ],
+    "management": [
+      "Explain, believe and plan together: Most people can be managed in primary care",
+      "Pacing: Plan, prioritise and rest before tiredness; build activity slowly by symptoms",
+      "Breathing exercises or pulmonary rehabilitation: Breathlessness",
+      "Extra fluid and salt, compression garments and lying-down exercise: POTS; medicine if these fail",
+      "Smell training: Loss of smell",
+      "Review every 2 to 3 months: Refer complex or worsening cases",
+      "Vaccination: Lowers the risk of long COVID"
+    ],
+    "references": [
+      "Herman E, Shih E, Cheng A. Long COVID: rapid evidence review. American Family Physician, 2022. https://www.aafp.org/pubs/afp/issues/2022/1100/long-covid.html",
+      "World Health Organization. Post COVID-19 condition (long COVID), 2025. https://www.who.int/news-room/fact-sheets/detail/post-covid-19-condition-(long-covid)",
+      "Centers for Disease Control and Prevention. Clinical overview of long COVID, 2026. https://www.cdc.gov/long-covid/hcp/clinical-overview/index.html"
+    ],
+    "crossLinks": [
+      "covid19",
+      "anosmia",
+      "myalgic_encephalomyelitis_chronic_fatigue",
+      "postural_orthostatic_tachycardia_syndrome",
+      "pe"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Herman E, Shih E, Cheng A. Long COVID: rapid evidence review. American Family Physician, 2022",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2022/1100/long-covid.html"
+    },
+    {
+      "id": "c2",
+      "label": "World Health Organization. Post COVID-19 condition (long COVID), 2025",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/post-covid-19-condition-(long-covid)"
+    },
+    {
+      "id": "c3",
+      "label": "Centers for Disease Control and Prevention. Clinical overview of long COVID, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/long-covid/hcp/clinical-overview/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "long_covid-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History, examination and daily function",
+          "cells": [
+            {
+              "text": "Ask what brings on relapses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Basic blood tests",
+          "cells": [
+            {
+              "text": "Blood count, kidney, liver and thyroid function, CRP, ferritin, vitamin D and B12"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lying and standing pulse and blood pressure",
+          "cells": [
+            {
+              "text": "A pulse rise of 30 or more a minute within 10 minutes without a fall in blood pressure suggests POTS"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG, chest radiograph and lung function",
+          "cells": [
+            {
+              "text": "Breathlessness or chest pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mood, sleep and memory questionnaires",
+          "cells": [
+            {
+              "text": "As symptoms suggest"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "long_covid-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Asthma, lung fibrosis or pulmonary embolism",
+          "cells": [
+            {
+              "text": "Breathlessness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart failure, myocarditis or coronary disease",
+          "cells": [
+            {
+              "text": "Breathlessness or poor effort tolerance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sleep disorder or depression",
+          "cells": [
+            {
+              "text": "May coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chronic fatigue syndrome (ME/CFS)",
+          "cells": [
+            {
+              "text": "Some people meet its criteria"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "long_covid-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain, believe and plan together",
+          "cells": [
+            {
+              "text": "Most people can be managed in primary care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pacing",
+          "cells": [
+            {
+              "text": "Plan, prioritise and rest before tiredness; build activity slowly by symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing exercises or pulmonary rehabilitation",
+          "cells": [
+            {
+              "text": "Breathlessness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Extra fluid and salt, compression garments and lying-down exercise",
+          "cells": [
+            {
+              "text": "POTS; medicine if these fail"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Smell training",
+          "cells": [
+            {
+              "text": "Loss of smell"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review every 2 to 3 months",
+          "cells": [
+            {
+              "text": "Refer complex or worsening cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaccination",
+          "cells": [
+            {
+              "text": "Lowers the risk of long COVID"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

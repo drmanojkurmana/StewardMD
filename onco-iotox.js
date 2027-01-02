@@ -175,8 +175,8 @@
       var meta = ORGAN_META[o.id] || { icon: "medical_services", highAcuity: false };
       var badge = meta.highAcuity
         ? '<span class="stg-badge" style="background:#ef4444;color:#fff;border:none;font-weight:700;font-size:10px;padding:2px 6px;">HIGH ACUITY</span>'
-        : '<span class="stg-badge stg-badge-sc" style="font-size:10px;">irAE</span>';
-      return '<button class="oh-row" data-iot-act="organ:' + esc(o.id) + '" style="display:flex;align-items:center;gap:12px;padding:12px 14px;">' +
+        : '<span class="stg-badge stg-badge-sc" style="font-size:10px;text-transform:none;">irAE</span>';
+      return '<button class="oh-row" data-iot-act="organ:' + esc(o.id) + '" style="display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 14px;">' +
         '<div style="width:36px;height:36px;border-radius:8px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0;">' +
           ms(meta.icon) +
         '</div>' +

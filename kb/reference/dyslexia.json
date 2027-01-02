@@ -1,0 +1,221 @@
+{
+  "id": "dyslexia",
+  "name": "Dyslexia (specific learning disorder in reading)",
+  "hyTerms": [
+    "History",
+    "Hearing and vision tests",
+    "Reading, spelling and phonological tests",
+    "Screen for other conditions",
+    "Hearing or visual impairment",
+    "Poor or interrupted teaching",
+    "Language disorder",
+    "Intellectual disability",
+    "Normal variation",
+    "Structured phonics teaching",
+    "School adjustments",
+    "Treat ADHD and anxiety",
+    "Family support",
+    "Avoid unproven treatment"
+  ],
+  "aliases": [
+    "developmental dyslexia",
+    "reading disability",
+    "specific reading disorder",
+    "word blindness"
+  ],
+  "class": "non_infective",
+  "system": "Developmental / Psychiatry",
+  "specialty": "Developmental Paediatrics / Psychology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dyslexia: neurobiology, clinical features, evaluation and management. Translational Pediatrics, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting difficulty with accurate or fluent word reading and spelling that is unexpected for the child's ability and teaching",
+      "The core problem is linking sounds to letters",
+      "Affects about 5 to 17 percent of schoolchildren and runs in families",
+      "20 to 40 percent also have ADHD",
+      "Early, structured phonics teaching works; eye exercises do not"
+    ],
+    "pathophysiology": "Strongly inherited differences in left-sided brain reading networks make it hard to break words into sounds and to retrieve them quickly.",
+    "additionalDifferentials": [
+      "Hearing or visual impairment",
+      "Poor or interrupted teaching",
+      "Language disorder",
+      "Intellectual disability",
+      "Normal variation: Letter reversals are common before age 7"
+    ],
+    "additionalInvestigations": [
+      "History: Early speech, letter learning, reading progress and family history",
+      "Hearing and vision tests: Essential before the diagnosis",
+      "Reading, spelling and phonological tests: Done by a psychologist or specialist teacher; no single test is enough",
+      "Screen for other conditions: ADHD, language disorder, mathematics difficulty, anxiety and low mood"
+    ],
+    "redFlags": [
+      "Loss of skills already gained",
+      "School refusal, low mood or self-harm",
+      "New reading loss in an adult: consider stroke"
+    ],
+    "prognosis": "Dyslexia lasts for life, but reading usually becomes functional with help. Without support, school failure, anxiety and depression are more likely.",
+    "pitfalls": [
+      "Waiting for the child to grow out of it",
+      "Diagnosing from letter reversal alone",
+      "Ordering brain imaging to make the diagnosis"
+    ],
+    "management": [
+      "Structured phonics teaching: Explicit, systematic and in small groups, as early as possible",
+      "School adjustments: Extra time, audiobooks, speech-to-text and oral answers",
+      "Treat ADHD and anxiety: Improves school performance",
+      "Family support: Help parents ask the school for assessment in writing",
+      "Avoid unproven treatment: Vision therapy, supplements and chiropractic have no benefit"
+    ],
+    "references": [
+      "Dyslexia: neurobiology, clinical features, evaluation and management. Translational Pediatrics, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7082242/"
+    ],
+    "crossLinks": [
+      "neurodevelopmental_disorders",
+      "adhd"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dyslexia: neurobiology, clinical features, evaluation and management. Translational Pediatrics, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082242/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dyslexia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History",
+          "cells": [
+            {
+              "text": "Early speech, letter learning, reading progress and family history"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing and vision tests",
+          "cells": [
+            {
+              "text": "Essential before the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reading, spelling and phonological tests",
+          "cells": [
+            {
+              "text": "Done by a psychologist or specialist teacher; no single test is enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for other conditions",
+          "cells": [
+            {
+              "text": "ADHD, language disorder, mathematics difficulty, anxiety and low mood"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dyslexia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Normal variation",
+          "cells": [
+            {
+              "text": "Letter reversals are common before age 7"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dyslexia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Structured phonics teaching",
+          "cells": [
+            {
+              "text": "Explicit, systematic and in small groups, as early as possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School adjustments",
+          "cells": [
+            {
+              "text": "Extra time, audiobooks, speech-to-text and oral answers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat ADHD and anxiety",
+          "cells": [
+            {
+              "text": "Improves school performance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family support",
+          "cells": [
+            {
+              "text": "Help parents ask the school for assessment in writing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid unproven treatment",
+          "cells": [
+            {
+              "text": "Vision therapy, supplements and chiropractic have no benefit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

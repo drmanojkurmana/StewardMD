@@ -1,0 +1,219 @@
+{
+  "id": "alcoholic_hallucinosis",
+  "name": "Alcoholic hallucinosis",
+  "hyTerms": [
+    "Mental state examination",
+    "Time of the last drink",
+    "Check orientation, tremor and agitation",
+    "Suicide and violence risk",
+    "Delirium tremens",
+    "Schizophrenia",
+    "Hospital care",
+    "Benzodiazepine",
+    "Antipsychotic",
+    "Stop alcohol for good"
+  ],
+  "aliases": [
+    "alcohol-induced psychotic disorder",
+    "alcohol hallucinosis",
+    "alcohol induced psychosis"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Skryabin VY, et al. Acute alcoholic hallucinosis: a review. Psychopathology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Voices in a clear-headed person, usually within 2 days of stopping heavy drinking",
+      "The person knows who and where they are, unlike in delirium tremens",
+      "Voices often talk about the person and may threaten or blame",
+      "Fear can lead to suicide attempts or aggression",
+      "Most recover in 3 to 5 weeks"
+    ],
+    "pathophysiology": "Linked with alcohol withdrawal after long heavy drinking, though it can begin during a binge. The exact mechanism is not settled.",
+    "additionalDifferentials": [
+      "Delirium tremens: Confused, shaky and agitated, with mostly visual hallucinations",
+      "Schizophrenia: Family history, disordered thinking and no heavy drinking"
+    ],
+    "additionalInvestigations": [
+      "Mental state examination: Voices with clear consciousness",
+      "Time of the last drink: Mostly within 2 days",
+      "Check orientation, tremor and agitation: Separates it from delirium tremens",
+      "Suicide and violence risk: Every patient"
+    ],
+    "redFlags": [
+      "Suicidal thoughts or aggression",
+      "Confusion or shaking: think of delirium tremens",
+      "Symptoms beyond 1 to 2 weeks"
+    ],
+    "prognosis": "Good for most. A minority have symptoms for 6 months or longer, and the risk rises if they last beyond 1 to 2 weeks.",
+    "pitfalls": [
+      "Antipsychotic alone during withdrawal, which can bring on fits",
+      "Labelling the person with schizophrenia at the first episode"
+    ],
+    "management": [
+      "Hospital care: Fear, agitation, suicidal thoughts or aggression",
+      "Benzodiazepine: Covers withdrawal and lowers the risk of fits",
+      "Antipsychotic: Troublesome voices or delusions",
+      "Stop alcohol for good: Everyone"
+    ],
+    "references": [
+      "Skryabin VY, et al. Acute alcoholic hallucinosis: a review. Psychopathology, 2023. https://karger.com/psp/article-split/56/5/383/836125/Acute-Alcoholic-Hallucinosis-A-Review",
+      "De Vicente Blanco A, et al. Alcohol-induced psychosis: beyond Korsakoff. European Psychiatry, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11862165/"
+    ],
+    "crossLinks": [
+      "delirium_tremens",
+      "alcohol_withdrawal",
+      "alcohol_use_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Skryabin VY, et al. Acute alcoholic hallucinosis: a review. Psychopathology, 2023",
+      "kind": "web",
+      "url": "https://karger.com/psp/article-split/56/5/383/836125/Acute-Alcoholic-Hallucinosis-A-Review"
+    },
+    {
+      "id": "c2",
+      "label": "De Vicente Blanco A, et al. Alcohol-induced psychosis: beyond Korsakoff. European Psychiatry, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11862165/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alcoholic_hallucinosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Mental state examination",
+          "cells": [
+            {
+              "text": "Voices with clear consciousness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Time of the last drink",
+          "cells": [
+            {
+              "text": "Mostly within 2 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check orientation, tremor and agitation",
+          "cells": [
+            {
+              "text": "Separates it from delirium tremens"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suicide and violence risk",
+          "cells": [
+            {
+              "text": "Every patient"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcoholic_hallucinosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Delirium tremens",
+          "cells": [
+            {
+              "text": "Confused, shaky and agitated, with mostly visual hallucinations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Schizophrenia",
+          "cells": [
+            {
+              "text": "Family history, disordered thinking and no heavy drinking"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcoholic_hallucinosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Fear, agitation, suicidal thoughts or aggression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Benzodiazepine",
+          "cells": [
+            {
+              "text": "Covers withdrawal and lowers the risk of fits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antipsychotic",
+          "cells": [
+            {
+              "text": "Troublesome voices or delusions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop alcohol for good",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

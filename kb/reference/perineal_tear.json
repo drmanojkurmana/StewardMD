@@ -1,0 +1,195 @@
+{
+  "id": "perineal_tear",
+  "name": "Perineal tear and obstetric anal sphincter injury",
+  "hyTerms": [
+    "Inspection with good light",
+    "Finger examination of the rectum",
+    "Grade the tear",
+    "Vaginal wall tear",
+    "Tear of the vulva",
+    "No stitches",
+    "Continuous absorbable suture",
+    "Repair in theatre by an experienced team",
+    "Cold packs, paracetamol and anti-inflammatory drugs",
+    "Laxative and pelvic floor exercises",
+    "Prevention"
+  ],
+  "aliases": [
+    "obstetric laceration",
+    "OASIS",
+    "third degree tear",
+    "fourth degree tear",
+    "childbirth tear"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Leli K, Arnold MJ, Sadler K. Obstetric lacerations: prevention and repair. American Family Physician, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tears affect up to 79 percent of vaginal births, and most are minor",
+      "First degree is skin only; second involves muscle; third the anal sphincter; fourth also the rectal lining",
+      "Examine with good light and a finger in the rectum after every vaginal birth",
+      "Sphincter tears double the risk of bowel leakage at five years",
+      "Routine episiotomy is not advised, and a midline cut raises the risk"
+    ],
+    "pathophysiology": "The baby's head stretches the tissue beyond its limit. Large babies, instruments, a first birth and a long second stage add risk.",
+    "additionalDifferentials": [
+      "Vaginal wall tear",
+      "Tear of the vulva"
+    ],
+    "additionalInvestigations": [
+      "Inspection with good light: Bleeding and depth",
+      "Finger examination of the rectum: Finds sphincter injury",
+      "Grade the tear: Decides who repairs it and where"
+    ],
+    "redFlags": [
+      "Heavy bleeding",
+      "Torn sphincter or rectal lining",
+      "Later fever, rising pain or discharge",
+      "Loss of bowel control"
+    ],
+    "prognosis": "Most small tears heal without lasting trouble. Pain, painful sex and bladder or bowel leakage can last after severe tears.",
+    "pitfalls": [
+      "Missing a sphincter tear by not examining the rectum",
+      "Opioids for pain that is really infection or a failed repair"
+    ],
+    "management": [
+      "No stitches: Small first or second-degree tears that do not bleed and lie together well",
+      "Continuous absorbable suture: Second-degree tears",
+      "Repair in theatre by an experienced team: Third and fourth-degree tears",
+      "Cold packs, paracetamol and anti-inflammatory drugs: First days",
+      "Laxative and pelvic floor exercises: After repair",
+      "Prevention: Perineal massage from 35 weeks, warm compresses and support of the perineum"
+    ],
+    "references": [
+      "Leli K, Arnold MJ, Sadler K. Obstetric lacerations: prevention and repair. American Family Physician, 2021. https://www.aafp.org/pubs/afp/issues/2021/0615/p745.html"
+    ],
+    "crossLinks": [
+      "postpartum_haemorrhage"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Leli K, Arnold MJ, Sadler K. Obstetric lacerations: prevention and repair. American Family Physician, 2021",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2021/0615/p745.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "perineal_tear-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Inspection with good light",
+          "cells": [
+            {
+              "text": "Bleeding and depth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Finger examination of the rectum",
+          "cells": [
+            {
+              "text": "Finds sphincter injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Grade the tear",
+          "cells": [
+            {
+              "text": "Decides who repairs it and where"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "perineal_tear-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No stitches",
+          "cells": [
+            {
+              "text": "Small first or second-degree tears that do not bleed and lie together well"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Continuous absorbable suture",
+          "cells": [
+            {
+              "text": "Second-degree tears"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repair in theatre by an experienced team",
+          "cells": [
+            {
+              "text": "Third and fourth-degree tears"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cold packs, paracetamol and anti-inflammatory drugs",
+          "cells": [
+            {
+              "text": "First days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laxative and pelvic floor exercises",
+          "cells": [
+            {
+              "text": "After repair"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Perineal massage from 35 weeks, warm compresses and support of the perineum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

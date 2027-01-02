@@ -1,0 +1,227 @@
+{
+  "id": "umbilical_granuloma",
+  "name": "Umbilical granuloma",
+  "hyTerms": [
+    "Clinical examination",
+    "Ultrasound",
+    "Umbilical polyp",
+    "Patent urachus",
+    "Open bowel channel to the navel",
+    "Common salt, applied as staff show the parents",
+    "Mild steroid ointment",
+    "Silver nitrate",
+    "Tying off or removal",
+    "Wait and see",
+    "Surgical review"
+  ],
+  "aliases": [
+    "wet navel in a newborn",
+    "navel granuloma",
+    "belly button granuloma"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jois RS, Rao S. Management of umbilical granuloma in infants: a systematic review. Australian Journal of General Practice, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small, soft, moist, pink or red lump in a baby's navel after the cord falls off",
+      "3 to 10 mm across, and may ooze a little",
+      "Harmless, and easy to treat",
+      "Urine or stool from the navel means an open connection to the bladder or bowel, not a granuloma",
+      "A hard, cherry-red lump that does not respond to treatment may be a polyp"
+    ],
+    "pathophysiology": "Healing tissue at the base of the cord stump overgrows before skin covers it.",
+    "additionalDifferentials": [
+      "Umbilical polyp: Hard, smooth and cherry red; does not respond to treatment",
+      "Patent urachus: Leaks urine",
+      "Open bowel channel to the navel: Leaks stool"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Soft, moist, pink lump at the base of the navel",
+      "Ultrasound: If unsure: a granuloma has a rich blood supply and a polyp does not"
+    ],
+    "redFlags": [
+      "Urine or stool from the navel",
+      "No better after treatment"
+    ],
+    "prognosis": "Over 90 percent clear with salt, steroid or silver nitrate in most studies.",
+    "pitfalls": [
+      "Silver nitrate touching healthy skin, which burns it",
+      "Treating a polyp again and again"
+    ],
+    "management": [
+      "Common salt, applied as staff show the parents: Simple, effective, and no side effects reported",
+      "Mild steroid ointment: Short course; can thin or lighten the skin",
+      "Silver nitrate: By trained staff, with the skin around it protected",
+      "Tying off or removal: If other treatment fails",
+      "Wait and see: Some children's hospitals advise this",
+      "Surgical review: Not settling, or leak of urine or stool"
+    ],
+    "references": [
+      "Jois RS, Rao S. Management of umbilical granuloma in infants: a systematic review. Australian Journal of General Practice, 2021. https://www1.racgp.org.au/ajgp/2021/august/management-of-umbilical-granuloma-in-infants",
+      "Iijima S. Umbilical granuloma: frequency, associated factors, treatment trends and effectiveness. Journal of Clinical Medicine, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10531942/"
+    ],
+    "crossLinks": [
+      "urachal_anomalies"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jois RS, Rao S. Management of umbilical granuloma in infants: a systematic review. Australian Journal of General Practice, 2021",
+      "kind": "web",
+      "url": "https://www1.racgp.org.au/ajgp/2021/august/management-of-umbilical-granuloma-in-infants"
+    },
+    {
+      "id": "c2",
+      "label": "Iijima S. Umbilical granuloma: frequency, associated factors, treatment trends and effectiveness. Journal of Clinical Medicine, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10531942/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "umbilical_granuloma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Soft, moist, pink lump at the base of the navel"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "If unsure: a granuloma has a rich blood supply and a polyp does not"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "umbilical_granuloma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Umbilical polyp",
+          "cells": [
+            {
+              "text": "Hard, smooth and cherry red; does not respond to treatment"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Patent urachus",
+          "cells": [
+            {
+              "text": "Leaks urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Open bowel channel to the navel",
+          "cells": [
+            {
+              "text": "Leaks stool"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "umbilical_granuloma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Common salt, applied as staff show the parents",
+          "cells": [
+            {
+              "text": "Simple, effective, and no side effects reported"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mild steroid ointment",
+          "cells": [
+            {
+              "text": "Short course; can thin or lighten the skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Silver nitrate",
+          "cells": [
+            {
+              "text": "By trained staff, with the skin around it protected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tying off or removal",
+          "cells": [
+            {
+              "text": "If other treatment fails"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Wait and see",
+          "cells": [
+            {
+              "text": "Some children's hospitals advise this"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical review",
+          "cells": [
+            {
+              "text": "Not settling, or leak of urine or stool"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

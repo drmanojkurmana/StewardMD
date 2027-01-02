@@ -1,0 +1,254 @@
+{
+  "id": "bromhidrosis",
+  "name": "Bromhidrosis (body odour)",
+  "hyTerms": [
+    "History and skin examination",
+    "Look for skin infection",
+    "Tests for metabolic disease",
+    "Look in the nose",
+    "Trimethylaminuria",
+    "Olfactory reference syndrome",
+    "Olfactory hallucinations",
+    "Wash daily and change sweaty clothes promptly",
+    "Antiperspirant or deodorant",
+    "Shave armpit hair",
+    "Antiseptic soap or antibiotic cream",
+    "Treat heavy sweating or skin infection",
+    "Botulinum toxin, microwave, laser or surgery"
+  ],
+  "aliases": [
+    "body odour",
+    "body odor",
+    "smelly sweat",
+    "osmidrosis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ngan V, Bandla M, Keefe M. Bromhidrosis. DermNet, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Unpleasant body smell, which the person may not notice",
+      "Sweat itself hardly smells: skin bacteria break it down",
+      "Armpit odour starts at puberty",
+      "Garlic, onion, curry, alcohol and some medicines such as penicillin can cause it",
+      "Smell that also affects breath or urine suggests a metabolic cause"
+    ],
+    "pathophysiology": "Bacteria turn the oily sweat of the armpits and groin into smelly acids. Elsewhere they break down skin softened by sweat.",
+    "additionalDifferentials": [
+      "Trimethylaminuria: Generalised smell from an inherited disorder",
+      "Olfactory reference syndrome: Fear of smelling when others notice nothing",
+      "Olfactory hallucinations: Nerve or mental health cause"
+    ],
+    "additionalInvestigations": [
+      "History and skin examination: Usually enough",
+      "Look for skin infection: Erythrasma, pitted keratolysis or trichomycosis",
+      "Tests for metabolic disease: Children, or odour of breath or urine too",
+      "Look in the nose: Foreign body in a child"
+    ],
+    "redFlags": [
+      "New odour with no clear cause",
+      "Child with odour of breath and urine",
+      "Social withdrawal or distress"
+    ],
+    "prognosis": "Often improves a great deal with simple care, but not every case clears.",
+    "pitfalls": [
+      "Missing a treatable skin infection",
+      "Dismissing the distress it causes"
+    ],
+    "management": [
+      "Wash daily and change sweaty clothes promptly: First step",
+      "Antiperspirant or deodorant: Less sweat, or hides the smell",
+      "Shave armpit hair: May help",
+      "Antiseptic soap or antibiotic cream: Short course; limited evidence",
+      "Treat heavy sweating or skin infection: If present",
+      "Botulinum toxin, microwave, laser or surgery: Severe cases; results vary"
+    ],
+    "references": [
+      "Ngan V, Bandla M, Keefe M. Bromhidrosis. DermNet, 2023. https://dermnetnz.org/topics/bromhidrosis",
+      "Das S. Bromhidrosis. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/dermatologic-disorders/sweating-disorders/bromhidrosis"
+    ],
+    "crossLinks": [
+      "primary_hyperhidrosis",
+      "trimethylaminuria",
+      "erythrasma",
+      "pitted_keratolysis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ngan V, Bandla M, Keefe M. Bromhidrosis. DermNet, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/bromhidrosis"
+    },
+    {
+      "id": "c2",
+      "label": "Das S. Bromhidrosis. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/sweating-disorders/bromhidrosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bromhidrosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and skin examination",
+          "cells": [
+            {
+              "text": "Usually enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for skin infection",
+          "cells": [
+            {
+              "text": "Erythrasma, pitted keratolysis or trichomycosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for metabolic disease",
+          "cells": [
+            {
+              "text": "Children, or odour of breath or urine too"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look in the nose",
+          "cells": [
+            {
+              "text": "Foreign body in a child"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bromhidrosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Trimethylaminuria",
+          "cells": [
+            {
+              "text": "Generalised smell from an inherited disorder"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Olfactory reference syndrome",
+          "cells": [
+            {
+              "text": "Fear of smelling when others notice nothing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Olfactory hallucinations",
+          "cells": [
+            {
+              "text": "Nerve or mental health cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bromhidrosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wash daily and change sweaty clothes promptly",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiperspirant or deodorant",
+          "cells": [
+            {
+              "text": "Less sweat, or hides the smell"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Shave armpit hair",
+          "cells": [
+            {
+              "text": "May help"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Antiseptic soap or antibiotic cream",
+          "cells": [
+            {
+              "text": "Short course; limited evidence"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Treat heavy sweating or skin infection",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Botulinum toxin, microwave, laser or surgery",
+          "cells": [
+            {
+              "text": "Severe cases; results vary"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

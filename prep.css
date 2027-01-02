@@ -2126,7 +2126,7 @@ html body .pn-root .pn-lm .pn-lm-list .pn-km-fb::after { background: var(--pn-mu
 .pn-root .pn-il-cats { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .pn-root .pn-il-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
 @media (min-width: 640px) { .pn-root .pn-il-grid { grid-template-columns: 1fr 1fr; } }
-.pn-root .pn-il-card { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); overflow: hidden; background: var(--pn-s0); }
+.pn-root .pn-il-card { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); overflow: hidden; background: var(--pn-card); }
 .pn-root .pn-il-fig { margin: 0; }
 .pn-root .pn-il-fig img { display: block; width: 100%; height: auto; }
 .pn-root .pn-il-fig figcaption { padding: 2px 12px 0; }

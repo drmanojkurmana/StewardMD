@@ -1,0 +1,207 @@
+{
+  "id": "oral_hairy_leukoplakia",
+  "name": "Oral hairy leukoplakia",
+  "hyTerms": [
+    "HIV test",
+    "Examination",
+    "Biopsy with virus studies",
+    "Oral candidiasis",
+    "Oral lichen planus",
+    "Geographic tongue",
+    "Oral leukoplakia of another cause",
+    "No treatment",
+    "Antiretroviral therapy",
+    "Aciclovir-type antivirals",
+    "Topical agents",
+    "Excision"
+  ],
+  "aliases": [
+    "hairy leukoplakia",
+    "EBV leukoplakia of the tongue",
+    "OHL"
+  ],
+  "class": "infective",
+  "system": "Oral / Infection",
+  "specialty": "Oral Medicine / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hairy leukoplakia. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White, corrugated patches on the side of the tongue that cannot be wiped off",
+      "Caused by Epstein-Barr virus, usually in an immunocompromised person",
+      "May be the first sign of HIV, or a sign that HIV treatment is failing or not being taken",
+      "Also seen after transplantation, in some blood disorders and with inhaled steroids",
+      "It is not premalignant"
+    ],
+    "pathophysiology": "Epstein-Barr virus replicates in the surface cells of the tongue, which have few immune surveillance cells. The virus delays cell death, so the surface thickens and folds.",
+    "additionalDifferentials": [
+      "Oral candidiasis: May coexist and hide the typical look",
+      "Oral lichen planus",
+      "Geographic tongue",
+      "Oral leukoplakia of another cause"
+    ],
+    "additionalInvestigations": [
+      "HIV test: Offer to anyone without a known cause of immunosuppression",
+      "Examination: White streaks or furrowed plaques on one or both sides of the tongue",
+      "Biopsy with virus studies: Confirms the diagnosis; in situ hybridisation can also be done on a scraping or smear"
+    ],
+    "redFlags": [
+      "New diagnosis in a person with unknown HIV status",
+      "Lesion that is ulcerated, hard or on another site: biopsy for cancer"
+    ],
+    "prognosis": "Harmless in itself and may clear spontaneously, but in HIV it signals marked immune suppression. It tends to return when antiviral drugs are stopped.",
+    "pitfalls": [
+      "Treating repeatedly as thrush without testing for HIV",
+      "Calling it premalignant"
+    ],
+    "management": [
+      "No treatment: Usual choice because it causes few symptoms",
+      "Antiretroviral therapy: Improves the lesion in HIV",
+      "Aciclovir-type antivirals: Improve appearance, with relapse after stopping",
+      "Topical agents: Retinoic acid, gentian violet or podophyllin have been used in small numbers, with early recurrence",
+      "Excision: Occasionally, for symptoms"
+    ],
+    "references": [
+      "Hairy leukoplakia. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/oral-hairy-leukoplakia"
+    ],
+    "crossLinks": [
+      "hiv_aids",
+      "oral_leukoplakia",
+      "infectious_mononucleosis",
+      "oral_candidiasis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hairy leukoplakia. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/oral-hairy-leukoplakia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oral_hairy_leukoplakia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "HIV test",
+          "cells": [
+            {
+              "text": "Offer to anyone without a known cause of immunosuppression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "White streaks or furrowed plaques on one or both sides of the tongue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy with virus studies",
+          "cells": [
+            {
+              "text": "Confirms the diagnosis; in situ hybridisation can also be done on a scraping or smear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oral_hairy_leukoplakia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral candidiasis",
+          "cells": [
+            {
+              "text": "May coexist and hide the typical look"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oral_hairy_leukoplakia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "Usual choice because it causes few symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiretroviral therapy",
+          "cells": [
+            {
+              "text": "Improves the lesion in HIV"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aciclovir-type antivirals",
+          "cells": [
+            {
+              "text": "Improve appearance, with relapse after stopping"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical agents",
+          "cells": [
+            {
+              "text": "Retinoic acid, gentian violet or podophyllin have been used in small numbers, with early recurrence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Excision",
+          "cells": [
+            {
+              "text": "Occasionally, for symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

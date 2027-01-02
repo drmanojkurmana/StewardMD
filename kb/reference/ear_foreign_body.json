@@ -1,0 +1,180 @@
+{
+  "id": "ear_foreign_body",
+  "name": "Foreign body in the ear",
+  "hyTerms": [
+    "Look with an otoscope",
+    "Hearing test",
+    "Look in the other ear and the nose",
+    "Ear wax",
+    "Otitis externa",
+    "Otitis media",
+    "Syringing, hook, loop, forceps or suction",
+    "Oil, alcohol or lidocaine in the ear",
+    "ENT referral",
+    "Antibiotic ear drops"
+  ],
+  "aliases": [
+    "insect in the ear",
+    "bead in the ear",
+    "object in ear canal"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Heim SW, et al. Foreign bodies in the ear, nose, and throat. American Family Physician, 2007",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Common in children under 8: beads, toys, pebbles and popcorn; insects are more common in older people",
+      "May cause no symptoms, or pain, fullness, poor hearing or discharge",
+      "A button battery needs urgent removal, and must never be syringed",
+      "Kill a live insect first with oil or lidocaine if the eardrum is whole",
+      "The first try is the best chance: repeated tries cause harm"
+    ],
+    "pathophysiology": "Smooth objects wedged in the inner two thirds of the canal are the hardest to remove. A battery burns tissue with its current and contents.",
+    "additionalDifferentials": [
+      "Ear wax",
+      "Otitis externa",
+      "Otitis media"
+    ],
+    "additionalInvestigations": [
+      "Look with an otoscope: Object, and state of canal and eardrum",
+      "Hearing test: If the eardrum may be hurt",
+      "Look in the other ear and the nose: Small children often have more than one"
+    ],
+    "redFlags": [
+      "Button battery",
+      "Sharp object, or one that touches the eardrum",
+      "Bleeding, or torn canal or eardrum"
+    ],
+    "prognosis": "Good when removed gently. Repeated attempts can tear the canal or eardrum or push the object deeper.",
+    "pitfalls": [
+      "Syringing a battery",
+      "Repeated attempts in a struggling child"
+    ],
+    "management": [
+      "Syringing, hook, loop, forceps or suction: Object that can be seen and grasped; calm patient",
+      "Oil, alcohol or lidocaine in the ear: Live insect, only with a whole eardrum",
+      "ENT referral: Battery, sharp or wedged object, need for sedation, or one failed attempt",
+      "Antibiotic ear drops: Scratched or infected canal"
+    ],
+    "references": [
+      "Heim SW, et al. Foreign bodies in the ear, nose, and throat. American Family Physician, 2007. https://www.aafp.org/pubs/afp/issues/2007/1015/p1185.html",
+      "Wilson JL. Foreign bodies in the ear, nose, and throat. American Family Physician, 2025. https://www.aafp.org/pubs/afp/issues/2025/0700/foreign-bodies-ear-nose-throat.html"
+    ],
+    "crossLinks": [
+      "earwax_impaction",
+      "nasal_foreign_body"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Heim SW, et al. Foreign bodies in the ear, nose, and throat. American Family Physician, 2007",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2007/1015/p1185.html"
+    },
+    {
+      "id": "c2",
+      "label": "Wilson JL. Foreign bodies in the ear, nose, and throat. American Family Physician, 2025",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2025/0700/foreign-bodies-ear-nose-throat.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ear_foreign_body-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look with an otoscope",
+          "cells": [
+            {
+              "text": "Object, and state of canal and eardrum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "If the eardrum may be hurt"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look in the other ear and the nose",
+          "cells": [
+            {
+              "text": "Small children often have more than one"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ear_foreign_body-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Syringing, hook, loop, forceps or suction",
+          "cells": [
+            {
+              "text": "Object that can be seen and grasped; calm patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oil, alcohol or lidocaine in the ear",
+          "cells": [
+            {
+              "text": "Live insect, only with a whole eardrum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ENT referral",
+          "cells": [
+            {
+              "text": "Battery, sharp or wedged object, need for sedation, or one failed attempt"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Antibiotic ear drops",
+          "cells": [
+            {
+              "text": "Scratched or infected canal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

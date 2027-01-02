@@ -1,0 +1,221 @@
+{
+  "id": "phenytoin_toxicity",
+  "name": "Phenytoin toxicity",
+  "hyTerms": [
+    "Phenytoin level with albumin",
+    "Liver and kidney function",
+    "Medicine review",
+    "Heart rhythm and blood pressure",
+    "CT, EEG or lumbar puncture",
+    "Structural brain disease",
+    "Non-convulsive seizures",
+    "Brain infection",
+    "Stop or cut down the medicine",
+    "Supportive care",
+    "Look for the cause"
+  ],
+  "aliases": [
+    "phenytoin overdose",
+    "phenytoin poisoning",
+    "dilantin toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Neurology",
+  "specialty": "Neurology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Elashmawy S, Kingston K. Phenytoin toxicity. Cureus, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Jerky eyes, unsteady walk, tremor, double vision and confusion in someone taking phenytoin",
+      "A small rise in the tablet strength can cause a large rise in blood level",
+      "Low albumin hides it: the total level looks normal while the active part is high",
+      "Older people and those with liver or kidney disease are most at risk",
+      "Very high levels can cause fits"
+    ],
+    "pathophysiology": "The liver enzyme that clears phenytoin becomes saturated, so the level climbs quickly and falls slowly. The cerebellum is affected first.",
+    "additionalDifferentials": [
+      "Structural brain disease: CT or MRI",
+      "Non-convulsive seizures: EEG",
+      "Brain infection: Lumbar puncture"
+    ],
+    "additionalInvestigations": [
+      "Phenytoin level with albumin: Free level, or corrected for low albumin; repeat",
+      "Liver and kidney function: Risk factors",
+      "Medicine review: Interactions and recent changes",
+      "Heart rhythm and blood pressure: Both can be disturbed",
+      "CT, EEG or lumbar puncture: If the picture does not fit"
+    ],
+    "redFlags": [
+      "Coma or repeated fits",
+      "Low blood pressure or abnormal rhythm",
+      "Repeated falls"
+    ],
+    "prognosis": "Many recover over days as the level falls, but deaths occur. Shrinking of the cerebellum has been reported.",
+    "pitfalls": [
+      "Blaming falls or confusion on age alone",
+      "Trusting a normal total level in someone with low albumin"
+    ],
+    "management": [
+      "Stop or cut down the medicine: With levels repeated until safe",
+      "Supportive care: No specific guideline exists",
+      "Look for the cause: Interaction, low albumin, or liver or kidney disease"
+    ],
+    "references": [
+      "Elashmawy S, Kingston K. Phenytoin toxicity. Cureus, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13739195/"
+    ],
+    "crossLinks": [
+      "seizure_epilepsy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Elashmawy S, Kingston K. Phenytoin toxicity. Cureus, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13739195/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "phenytoin_toxicity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Phenytoin level with albumin",
+          "cells": [
+            {
+              "text": "Free level, or corrected for low albumin; repeat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver and kidney function",
+          "cells": [
+            {
+              "text": "Risk factors"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Interactions and recent changes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart rhythm and blood pressure",
+          "cells": [
+            {
+              "text": "Both can be disturbed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT, EEG or lumbar puncture",
+          "cells": [
+            {
+              "text": "If the picture does not fit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "phenytoin_toxicity-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Structural brain disease",
+          "cells": [
+            {
+              "text": "CT or MRI"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Non-convulsive seizures",
+          "cells": [
+            {
+              "text": "EEG"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain infection",
+          "cells": [
+            {
+              "text": "Lumbar puncture"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "phenytoin_toxicity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop or cut down the medicine",
+          "cells": [
+            {
+              "text": "With levels repeated until safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "No specific guideline exists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for the cause",
+          "cells": [
+            {
+              "text": "Interaction, low albumin, or liver or kidney disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "prolonged_obstructed_labour",
+  "name": "Prolonged and obstructed labour",
+  "hyTerms": [
+    "Serial cervical examination",
+    "Contractions by hand or pressure catheter",
+    "Baby's size, lie and position",
+    "Mother's pelvis",
+    "Normal slow early labour",
+    "Abnormal position, such as occiput posterior",
+    "Womb over-stimulated by oxytocin",
+    "Oxytocin",
+    "Forceps or vacuum",
+    "Caesarean section",
+    "Change position, stop oxytocin, relieve pain",
+    "Prepare for shoulder dystocia"
+  ],
+  "aliases": [
+    "obstructed labour",
+    "labor dystocia",
+    "protracted labour",
+    "arrested labour",
+    "failure to progress"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Moldenhauer JS. Protracted or arrested labor. Merck Manual Professional, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Labour that moves too slowly or stops",
+      "Caused by a large or badly placed baby, a small pelvis, or weak contractions",
+      "Active labour starts at about 4 to 6 cm; no change for 2 to 4 hours after that is arrest",
+      "Pushing for over 3 hours in a first birth, or 2 hours later on, is prolonged; add an hour with an epidural",
+      "Neglected obstruction is the main cause of obstetric fistula in poorer countries"
+    ],
+    "pathophysiology": "The baby and pelvis do not match, or the womb does not contract well enough to push the baby through.",
+    "additionalDifferentials": [
+      "Normal slow early labour: Up to 20 hours in a first birth, 14 later",
+      "Abnormal position, such as occiput posterior",
+      "Womb over-stimulated by oxytocin"
+    ],
+    "additionalInvestigations": [
+      "Serial cervical examination: Plots progress",
+      "Contractions by hand or pressure catheter: Weak, rare, or too frequent",
+      "Baby's size, lie and position: By examination or ultrasound",
+      "Mother's pelvis: Assessed for size and shape"
+    ],
+    "redFlags": [
+      "No progress in spite of oxytocin: possible disproportion",
+      "Very large baby: shoulder dystocia"
+    ],
+    "prognosis": "Depends on the cause. A very large baby brings risk of shoulder dystocia and severe tears.",
+    "pitfalls": [
+      "Calling slow early labour an arrest",
+      "Not estimating the size of the baby before oxytocin"
+    ],
+    "management": [
+      "Oxytocin: Weak contractions, when the baby should fit",
+      "Forceps or vacuum: Long second stage, if size and position are suitable",
+      "Caesarean section: Disproportion, or no progress after oxytocin",
+      "Change position, stop oxytocin, relieve pain: Contractions too strong or frequent",
+      "Prepare for shoulder dystocia: Large baby"
+    ],
+    "references": [
+      "Moldenhauer JS. Protracted or arrested labor. Merck Manual Professional, 2024. https://www.merckmanuals.com/professional/gynecology-and-obstetrics/labor-and-delivery/protracted-or-arrested-labor",
+      "Stamatakos M, et al. Vesicovaginal fistula: diagnosis and management. Indian Journal of Surgery, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC4039689/"
+    ],
+    "crossLinks": [
+      "shoulder_dystocia",
+      "uterine_rupture",
+      "vesicovaginal_fistula"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Moldenhauer JS. Protracted or arrested labor. Merck Manual Professional, 2024",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/labor-and-delivery/protracted-or-arrested-labor"
+    },
+    {
+      "id": "c2",
+      "label": "Stamatakos M, et al. Vesicovaginal fistula: diagnosis and management. Indian Journal of Surgery, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4039689/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "prolonged_obstructed_labour-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serial cervical examination",
+          "cells": [
+            {
+              "text": "Plots progress"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contractions by hand or pressure catheter",
+          "cells": [
+            {
+              "text": "Weak, rare, or too frequent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Baby's size, lie and position",
+          "cells": [
+            {
+              "text": "By examination or ultrasound"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mother's pelvis",
+          "cells": [
+            {
+              "text": "Assessed for size and shape"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prolonged_obstructed_labour-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Normal slow early labour",
+          "cells": [
+            {
+              "text": "Up to 20 hours in a first birth, 14 later"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prolonged_obstructed_labour-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oxytocin",
+          "cells": [
+            {
+              "text": "Weak contractions, when the baby should fit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Forceps or vacuum",
+          "cells": [
+            {
+              "text": "Long second stage, if size and position are suitable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Caesarean section",
+          "cells": [
+            {
+              "text": "Disproportion, or no progress after oxytocin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Change position, stop oxytocin, relieve pain",
+          "cells": [
+            {
+              "text": "Contractions too strong or frequent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prepare for shoulder dystocia",
+          "cells": [
+            {
+              "text": "Large baby"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

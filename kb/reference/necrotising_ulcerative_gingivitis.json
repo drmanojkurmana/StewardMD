@@ -1,0 +1,224 @@
+{
+  "id": "necrotising_ulcerative_gingivitis",
+  "name": "Acute necrotising ulcerative gingivitis",
+  "hyTerms": [
+    "Look in the mouth",
+    "Blood count",
+    "Throat swab",
+    "Ask about HIV and other immune problems",
+    "Agranulocytosis",
+    "Diphtheria",
+    "Gentle cleaning by a dentist over several days",
+    "Chlorhexidine, peroxide or salt-water rinses",
+    "Pain relief, rest, fluids and good food",
+    "Oral antibiotic",
+    "Stop smoking"
+  ],
+  "aliases": [
+    "ANUG",
+    "trench mouth",
+    "Vincent angina of the gums",
+    "Vincent infection"
+  ],
+  "class": "infective",
+  "system": "Dental / Infection",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ubertalli JT. Acute necrotizing ulcerative gingivitis. Merck Manual Professional, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden, very painful bleeding gums with foul breath",
+      "Punched-out ulcers between the teeth under a grey film",
+      "Smoking, stress, poor sleep, poor diet and poor mouth care set it off",
+      "Consider HIV or other immune weakness",
+      "Improves within 1 to 2 days of cleaning"
+    ],
+    "pathophysiology": "Mouth bacteria, mostly Treponema and Fusobacterium, overgrow when defences are low and kill the gum edge.",
+    "additionalDifferentials": [
+      "Agranulocytosis: Low neutrophils",
+      "Diphtheria: Film on the tonsils"
+    ],
+    "additionalInvestigations": [
+      "Look in the mouth: Ulcers on the gum points between teeth",
+      "Blood count: If it does not improve, to exclude agranulocytosis",
+      "Throat swab: If the tonsils are involved, to exclude diphtheria",
+      "Ask about HIV and other immune problems: Known risk factor"
+    ],
+    "redFlags": [
+      "Cheek, tonsils or throat involved (rare)",
+      "High fever or very unwell",
+      "No better in 2 days"
+    ],
+    "prognosis": "Marked improvement is usual within 1 to 2 days. Lost gum may need later surgery.",
+    "pitfalls": [
+      "Antibiotics without cleaning the teeth",
+      "Missing low white cells"
+    ],
+    "management": [
+      "Gentle cleaning by a dentist over several days: Main treatment",
+      "Chlorhexidine, peroxide or salt-water rinses: While brushing is painful",
+      "Pain relief, rest, fluids and good food: Support",
+      "Oral antibiotic: If cleaning is delayed",
+      "Stop smoking: Prevents return"
+    ],
+    "references": [
+      "Ubertalli JT. Acute necrotizing ulcerative gingivitis. Merck Manual Professional, 2024. https://www.merckmanuals.com/professional/dental-disorders/periodontal-disorders/acute-necrotizing-ulcerative-gingivitis-anug"
+    ],
+    "crossLinks": [
+      "gingivitis",
+      "periodontitis",
+      "drug_induced_agranulocytosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ubertalli JT. Acute necrotizing ulcerative gingivitis. Merck Manual Professional, 2024",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dental-disorders/periodontal-disorders/acute-necrotizing-ulcerative-gingivitis-anug"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "necrotising_ulcerative_gingivitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look in the mouth",
+          "cells": [
+            {
+              "text": "Ulcers on the gum points between teeth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "If it does not improve, to exclude agranulocytosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Throat swab",
+          "cells": [
+            {
+              "text": "If the tonsils are involved, to exclude diphtheria"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about HIV and other immune problems",
+          "cells": [
+            {
+              "text": "Known risk factor"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "necrotising_ulcerative_gingivitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Agranulocytosis",
+          "cells": [
+            {
+              "text": "Low neutrophils"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diphtheria",
+          "cells": [
+            {
+              "text": "Film on the tonsils"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "necrotising_ulcerative_gingivitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gentle cleaning by a dentist over several days",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chlorhexidine, peroxide or salt-water rinses",
+          "cells": [
+            {
+              "text": "While brushing is painful"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief, rest, fluids and good food",
+          "cells": [
+            {
+              "text": "Support"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral antibiotic",
+          "cells": [
+            {
+              "text": "If cleaning is delayed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop smoking",
+          "cells": [
+            {
+              "text": "Prevents return"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

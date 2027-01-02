@@ -14,7 +14,8 @@
  */
 
 #cblRoot {
-  position: fixed; inset: 0; height: 100dvh; z-index: 10000;
+  /* No height here: the Display setting zooms <html> and 100dvh then stops short of the screen's bottom edge. */
+  position: fixed; inset: 0; z-index: 10000;
   display: none; flex-direction: column; overflow: hidden;
   /* Night Shift v3 tokens (default dark) */
   --cbl-bg: #101317; --cbl-surface: #171b20; --cbl-ink: #f4f7fa;
@@ -455,7 +456,7 @@ body:not(.dark) #cblRoot .cbl-btn.cbl-primary {
 #cblRoot .cbl-strip {
   display: flex; align-items: stretch; gap: 0;
   background: var(--cbl-s1); border-bottom: 1px solid var(--cbl-hairline);
-  padding-bottom: env(safe-area-inset-top, 0px);
+  padding: 0 6px;
   overflow-x: auto; scrollbar-width: none;
 }
 #cblRoot .cbl-strip::-webkit-scrollbar { display: none; }
@@ -782,7 +783,7 @@ body:not(.dark) #cblRoot .cbl-btn.cbl-primary {
 #cblRoot .cbl-barfill { background: var(--cbl-accent); }
 
 /* ---- cb4-D fixed app shell (layout contract) ----
- * #cblRoot is a 100dvh flex column: header, status strip, content
+ * #cblRoot is a full-screen flex column: header, status strip, content
  * region (flex 1, min-height 0), tab bar. The page never scrolls.
  * Only the secondary tiles region scrolls, inside itself. No fixed
  * bars overlap content: End lives in the header, tabs in flow. */
@@ -1106,7 +1107,7 @@ body:not(.dark) #cblRoot .cbl-btn.cbl-primary {
 #cblRoot .cbl-box svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 /* Settings */
 #cblRoot .cbl-searchwrap{position:relative;margin:0 0 12px}
-#cblRoot .cbl-searchicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--cbl-muted);pointer-events:none}
+#cblRoot .cbl-searchicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;z-index:1;color:var(--cbl-muted);pointer-events:none}
 #cblRoot .cbl-searchicon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75}
 #cblRoot .cbl-searchinput{padding-left:38px;width:100%;box-sizing:border-box}
 #cblRoot .cbl-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
@@ -1202,3 +1203,22 @@ body:not(.dark) #cblRoot .cbl-btn.cbl-primary {
 @media (max-width: 480px) {
   #cblRoot .cbl-status:has(.cbl-watchchip) [data-act="audio"] span { display: none; }
 }
+
+/* Phone header: mode, badges, Voice, Sound, settings, End and close share one row. The words on Voice and Sound printed
+ * over their neighbours and pushed close off the screen, so a phone shows the icons (each button keeps its spoken name). */
+@media (max-width: 480px) {
+  #cblRoot .cbl-status { gap: 5px; padding-left: 8px; padding-right: 8px; }
+  #cblRoot .cbl-status .cbl-iconbtn { flex: none; white-space: nowrap; }
+  #cblRoot .cbl-status .cbl-iconbtn[data-act="audio"], #cblRoot .cbl-status #cblVoiceBtn,
+  #cblRoot .cbl-status .cbl-iconbtn[data-cbp-settings], #cblRoot .cbl-status .cbl-iconbtn[data-act="close"] { min-width: 40px; width: 40px; padding: 0; justify-content: center; }
+  #cblRoot .cbl-status .cbl-iconbtn[data-act="audio"] span, #cblRoot .cbl-status #cblVoiceBtn span { display: none; }
+  #cblRoot .cbl-status .cbl-mode { display: block; flex: 0 1 auto; min-width: 44px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #cblRoot .cbl-status .cbl-badge { flex: none; letter-spacing: 0.02em; padding: 2px 6px; }
+  #cblRoot .cbl-status .cbl-endbtn { padding: 0 12px; }
+  #cblRoot .cbl-spacer { min-width: 0; }
+  /* Quick settings: two to a row, so "Metronome" and "Training" are not cut to three letters. */
+  #cblRoot .cbl-quick { grid-template-columns: 1fr 1fr; }
+}
+
+/* The blue gradient ends in a deep blue, where the dark default ink was hard to read on Start: white on the default themes. */
+#cblRoot:is(:not([data-cb-theme]), [data-cb-theme="night-shift"], [data-cb-theme="auto"]) .cbl-btn.cbl-primary { color: #fff; }

@@ -17,8 +17,10 @@ offline; this pipeline only produces the data it consumes.
 - **ONC / NLM High-Priority DDI list** (public domain) — curated pairwise seeds.
 - **openFDA** structured product labeling (public domain) — class/brand enrichment
   + evidence provenance (never NLP-mined into rules).
-- **CredibleMeds QT** — QT-prolongation membership. *Non-commercial educational
-  terms — verify licence before commercial redistribution.*
+- **FDA labels (DailyMed/openFDA)** — QT-prolongation tiers curated from US
+  prescribing information. CredibleMeds was removed 2027-01-02 (licence
+  unresolved for commercial use); `crediblemeds_qt.json` is retained only as
+  a historical seed and must not be redistributed.
 
 ## How it works
 
@@ -67,7 +69,7 @@ more than the fix), put it in `curated/` AND apply the same delta to both artifa
 | `mechanism_rules.json` | class×class rules (the coverage multiplier) |
 | `curated_overrides.json` | class pins, denies, exclusions, name aliases |
 | `universe_additions.json` | drugs to add beyond the app formularies |
-| `crediblemeds_qt.json` | QT-prolongation membership |
+| `crediblemeds_qt.json` | historical QT seed (do not redistribute; QT tiers now FDA-label curated) |
 | `onc_hpddi.json` | extra ONC-derived pairwise rules |
 | `legacy_*.json` | verbatim migration of the pre-pipeline ruleset |
 | `signoff.json` | clinician sign-off manifest (gates the build) |
@@ -101,3 +103,14 @@ reviewed change, use `python scripts/interactions/sync_curated_rules.py RULE_ID 
 to update explicit source-backed mechanism rules while preserving both class maps.
 It validates all selected rules against both consumers before writing either.
 A full `emit` must not be used to erase consumer differences without review.
+
+## 2027-01-02 audit fix (dataset v2.0.0)
+
+Dead `epc:*` duplicate rules removed (coverage counts firing rules only);
+induction, absorption, CYP2D6, antiepileptic, gabapentinoid, hyperkalaemia
+and QT-tier rules added; patient context (age/eGFR/K+/QTc/pregnancy/liver)
+wired through the UI; salt stripping in the engine; one card per pair per
+mechanism; intended DAPT/insulin+SU downgraded to monitor. Regression gate:
+`node --test test/interactions-regression.test.mjs` (200+ known pairs).
+New major/contraindicated rules are `pending` in `signoff.json` until the
+clinician owner signs them; the UI shows the pending count honestly.

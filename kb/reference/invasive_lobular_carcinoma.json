@@ -1,0 +1,247 @@
+{
+  "id": "invasive_lobular_carcinoma",
+  "name": "Invasive lobular carcinoma of the breast",
+  "hyTerms": [
+    "Mammography",
+    "Ultrasound",
+    "MRI breast",
+    "Core biopsy",
+    "Genetic referral",
+    "Invasive ductal carcinoma",
+    "Lobular carcinoma in situ",
+    "Fibrocystic change",
+    "Lymphoma",
+    "Surgery",
+    "Sentinel node biopsy",
+    "Endocrine therapy",
+    "Chemotherapy",
+    "Radiotherapy"
+  ],
+  "aliases": [
+    "ILC",
+    "lobular breast cancer",
+    "lobular carcinoma"
+  ],
+  "class": "non_infective",
+  "system": "Breast / Oncology",
+  "specialty": "Breast Surgery / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lobular Breast Cancer: A Review. Frontiers in Oncology, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Second commonest breast cancer: 5 to 15 percent of invasive tumours",
+      "Cells grow in single file without forming a clear lump, so it may feel like thickening or nothing at all",
+      "Mammography misses more of these cancers than other types; ultrasound and MRI help",
+      "Loss of E-cadherin is the hallmark, and about 95 percent are oestrogen receptor positive",
+      "Hereditary cases are linked to CDH1 and diffuse stomach cancer"
+    ],
+    "pathophysiology": "Inactivation of CDH1 removes E-cadherin, which normally holds cells together. Loose cells spread singly through breast tissue. Hormone exposure, including combined hormone replacement therapy, alcohol, late first birth and low parity raise the risk.",
+    "additionalDifferentials": [
+      "Invasive ductal carcinoma: E-cadherin present",
+      "Lobular carcinoma in situ: No invasion",
+      "Fibrocystic change",
+      "Lymphoma: Solid type can mimic it"
+    ],
+    "additionalInvestigations": [
+      "Mammography: Sensitivity about 57 to 81 percent; may show only distortion or asymmetry",
+      "Ultrasound: Irregular dark mass with shadowing; sensitivity 68 to 98 percent",
+      "MRI breast: Sensitivity about 93 percent and finds extra disease, with more false alarms",
+      "Core biopsy: Single-file cells, E-cadherin negative; receptor status",
+      "Genetic referral: For family history of lobular breast or diffuse gastric cancer"
+    ],
+    "redFlags": [
+      "New thickening, dimpling or shape change with a normal mammogram",
+      "Family history of diffuse gastric cancer"
+    ],
+    "prognosis": "Overall survival is similar to ductal cancer. The pleomorphic type behaves worst and the tubulolobular type best.",
+    "pitfalls": [
+      "Stopping investigation after a normal mammogram",
+      "Underestimating size before surgery",
+      "Expecting a large shrinkage with chemotherapy"
+    ],
+    "management": [
+      "Surgery: Breast-conserving or mastectomy; clear margins are harder to achieve and re-excision is common",
+      "Sentinel node biopsy: Needs careful pathology as single cells are easily missed",
+      "Endocrine therapy: Main drug treatment; letrozole did better than tamoxifen in one large trial",
+      "Chemotherapy: Responds less than ductal cancer, so weigh the benefit",
+      "Radiotherapy: As for other breast cancers"
+    ],
+    "references": [
+      "Lobular Breast Cancer: A Review. Frontiers in Oncology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7844138/"
+    ],
+    "crossLinks": [
+      "breast_cancer",
+      "hereditary_diffuse_gastric_cancer",
+      "inflammatory_breast_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lobular Breast Cancer: A Review. Frontiers in Oncology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7844138/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "invasive_lobular_carcinoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Mammography",
+          "cells": [
+            {
+              "text": "Sensitivity about 57 to 81 percent; may show only distortion or asymmetry"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Irregular dark mass with shadowing; sensitivity 68 to 98 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI breast",
+          "cells": [
+            {
+              "text": "Sensitivity about 93 percent and finds extra disease, with more false alarms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Core biopsy",
+          "cells": [
+            {
+              "text": "Single-file cells, E-cadherin negative; receptor status"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic referral",
+          "cells": [
+            {
+              "text": "For family history of lobular breast or diffuse gastric cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "invasive_lobular_carcinoma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Invasive ductal carcinoma",
+          "cells": [
+            {
+              "text": "E-cadherin present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lobular carcinoma in situ",
+          "cells": [
+            {
+              "text": "No invasion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphoma",
+          "cells": [
+            {
+              "text": "Solid type can mimic it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "invasive_lobular_carcinoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Breast-conserving or mastectomy; clear margins are harder to achieve and re-excision is common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sentinel node biopsy",
+          "cells": [
+            {
+              "text": "Needs careful pathology as single cells are easily missed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endocrine therapy",
+          "cells": [
+            {
+              "text": "Main drug treatment; letrozole did better than tamoxifen in one large trial"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy",
+          "cells": [
+            {
+              "text": "Responds less than ductal cancer, so weigh the benefit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "As for other breast cancers"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

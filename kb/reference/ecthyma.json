@@ -1,0 +1,217 @@
+{
+  "id": "ecthyma",
+  "name": "Ecthyma",
+  "hyTerms": [
+    "Clinical examination",
+    "Swab for culture",
+    "Check for an underlying cause",
+    "Impetigo",
+    "Ecthyma gangrenosum",
+    "Insect bite reaction",
+    "Cutaneous leishmaniasis",
+    "Soak and remove crusts",
+    "Topical antibiotic or antiseptic",
+    "Oral anti-staphylococcal penicillin",
+    "Hygiene",
+    "Treat scabies or dermatitis"
+  ],
+  "aliases": [
+    "deep impetigo",
+    "streptococcal ecthyma",
+    "ulcerated impetigo"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious disease",
+  "specialty": "Dermatology / General Practice",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ecthyma. DermNet (modified 8 August 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A deep form of impetigo: a hard crust with an ulcer beneath it",
+      "Caused by Streptococcus pyogenes, Staphylococcus aureus or both",
+      "Usually on the buttocks, legs and feet, often after bites, scratches or untreated impetigo",
+      "It heals slowly and leaves a scar",
+      "It is a different disease from ecthyma gangrenosum and from orf"
+    ],
+    "pathophysiology": "Bacteria enter through minor skin damage and erode into the dermis. Heat, humidity, crowding, poor hygiene, diabetes and immune suppression favour it.",
+    "additionalDifferentials": [
+      "Impetigo: Superficial; heals without scarring",
+      "Ecthyma gangrenosum: Black ulcer in a very ill, neutropenic patient",
+      "Insect bite reaction",
+      "Cutaneous leishmaniasis"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Crusted ulcer 0.5 to 3 cm across with a firm red edge",
+      "Swab for culture: Identifies the organism and its sensitivity",
+      "Check for an underlying cause: Scabies, dermatitis, diabetes or immune deficiency"
+    ],
+    "redFlags": [
+      "Fever or spreading redness",
+      "Black centre in an immunocompromised patient",
+      "Dark urine or facial swelling after infection, suggesting glomerulonephritis"
+    ],
+    "prognosis": "Some sores settle by themselves, others enlarge. Spread to deeper tissue or blood is uncommon, as is kidney inflammation after streptococcal infection.",
+    "pitfalls": [
+      "Treating the surface without removing crusts",
+      "Missing scabies"
+    ],
+    "management": [
+      "Soak and remove crusts: Several times a day",
+      "Topical antibiotic or antiseptic: For a few sores",
+      "Oral anti-staphylococcal penicillin: For extensive or slow-healing disease; may need several weeks",
+      "Hygiene: Separate towels, clean clothes and bedding",
+      "Treat scabies or dermatitis: Prevents new sores"
+    ],
+    "references": [
+      "Ecthyma. DermNet (modified 8 August 2024). https://dermnetnz.org/topics/ecthyma"
+    ],
+    "crossLinks": [
+      "impetigo",
+      "CELLULITIS",
+      "scabies",
+      "orf_infection"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ecthyma. DermNet (modified 8 August 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/ecthyma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ecthyma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Crusted ulcer 0.5 to 3 cm across with a firm red edge"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab for culture",
+          "cells": [
+            {
+              "text": "Identifies the organism and its sensitivity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for an underlying cause",
+          "cells": [
+            {
+              "text": "Scabies, dermatitis, diabetes or immune deficiency"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ecthyma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Impetigo",
+          "cells": [
+            {
+              "text": "Superficial; heals without scarring"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ecthyma gangrenosum",
+          "cells": [
+            {
+              "text": "Black ulcer in a very ill, neutropenic patient"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ecthyma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Soak and remove crusts",
+          "cells": [
+            {
+              "text": "Several times a day"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical antibiotic or antiseptic",
+          "cells": [
+            {
+              "text": "For a few sores"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral anti-staphylococcal penicillin",
+          "cells": [
+            {
+              "text": "For extensive or slow-healing disease; may need several weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hygiene",
+          "cells": [
+            {
+              "text": "Separate towels, clean clothes and bedding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat scabies or dermatitis",
+          "cells": [
+            {
+              "text": "Prevents new sores"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

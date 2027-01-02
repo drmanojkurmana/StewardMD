@@ -1,0 +1,204 @@
+{
+  "id": "peritoneal_metastases",
+  "name": "Peritoneal metastases (peritoneal carcinomatosis)",
+  "hyTerms": [
+    "CT abdomen and pelvis",
+    "Peritoneal fluid cytology",
+    "CEA",
+    "Laparoscopy with biopsy",
+    "Tuberculous peritonitis",
+    "Cirrhotic ascites",
+    "Peritoneal mesothelioma",
+    "Pseudomyxoma peritonei",
+    "Primary peritoneal or ovarian cancer",
+    "Specialist multidisciplinary review",
+    "Systemic chemotherapy",
+    "Cytoreductive surgery",
+    "Heated intraperitoneal chemotherapy",
+    "Palliative care"
+  ],
+  "aliases": [
+    "peritoneal carcinomatosis",
+    "carcinomatosis peritonei",
+    "malignant peritoneal disease"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Gastroenterology",
+  "specialty": "Surgical Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sugarbaker PH. Prevention and treatment of peritoneal metastases: a comprehensive review. Indian Journal of Surgical Oncology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Spread of cancer over the lining of the abdomen, for example from ovary, stomach, bowel, appendix or pancreas",
+      "Presents with swelling from ascites, bowel obstruction, pain and weight loss",
+      "CT misses most nodules smaller than 0.5 cm",
+      "Selected patients with limited disease can have surgery to clear it, with or without heated chemotherapy",
+      "For others, relief of symptoms and systemic treatment are the priority"
+    ],
+    "pathophysiology": "Cells shed from the primary tumour, or released during surgery, stick to the peritoneum and grow. Growing nodules cause ascites and bowel obstruction.",
+    "additionalDifferentials": [
+      "Tuberculous peritonitis",
+      "Cirrhotic ascites",
+      "Peritoneal mesothelioma",
+      "Pseudomyxoma peritonei",
+      "Primary peritoneal or ovarian cancer"
+    ],
+    "additionalInvestigations": [
+      "CT abdomen and pelvis: Ascites and larger nodules; small ones are missed",
+      "Peritoneal fluid cytology: Positive cells mean high risk of peritoneal spread",
+      "CEA: Followed in bowel and appendix cancer",
+      "Laparoscopy with biopsy: Shows extent for the peritoneal cancer index"
+    ],
+    "redFlags": [
+      "Bowel obstruction",
+      "Tense ascites with breathlessness",
+      "Bowel perforation"
+    ],
+    "prognosis": "In older series, average survival was about 7 months in colorectal and 2 to 7 months in stomach cancer. With complete clearance it reached about 32 months in selected colorectal patients, and about 5 years in mesothelioma.",
+    "pitfalls": [
+      "Assuming a clear CT excludes it",
+      "Offering no specialist opinion to fit patients with limited disease",
+      "Surgery that leaves bulky disease behind"
+    ],
+    "management": [
+      "Specialist multidisciplinary review: Early, for fit patients",
+      "Systemic chemotherapy: According to the primary",
+      "Cytoreductive surgery: Aim is to leave no visible disease",
+      "Heated intraperitoneal chemotherapy: Added in selected centres; benefit depends on tumour type, extent and clearance",
+      "Palliative care: Ascites, obstruction, pain and nutrition"
+    ],
+    "severityClassification": "The peritoneal cancer index scores how far disease has spread. In colorectal cancer a score of 10 or less goes with best long-term results; above 20, surgery seldom helps.",
+    "references": [
+      "Sugarbaker PH. Prevention and treatment of peritoneal metastases: a comprehensive review. Indian Journal of Surgical Oncology, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6414583/"
+    ],
+    "crossLinks": [
+      "ovarian_cancer",
+      "gastric_neoplasms_peptic_ulcer_and_gastrectomy",
+      "colorectal_cancer",
+      "pseudomyxoma_peritonei",
+      "abdominal_tuberculosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sugarbaker PH. Prevention and treatment of peritoneal metastases: a comprehensive review. Indian Journal of Surgical Oncology, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6414583/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "peritoneal_metastases-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT abdomen and pelvis",
+          "cells": [
+            {
+              "text": "Ascites and larger nodules; small ones are missed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peritoneal fluid cytology",
+          "cells": [
+            {
+              "text": "Positive cells mean high risk of peritoneal spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CEA",
+          "cells": [
+            {
+              "text": "Followed in bowel and appendix cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laparoscopy with biopsy",
+          "cells": [
+            {
+              "text": "Shows extent for the peritoneal cancer index"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "peritoneal_metastases-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Specialist multidisciplinary review",
+          "cells": [
+            {
+              "text": "Early, for fit patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Systemic chemotherapy",
+          "cells": [
+            {
+              "text": "According to the primary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cytoreductive surgery",
+          "cells": [
+            {
+              "text": "Aim is to leave no visible disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heated intraperitoneal chemotherapy",
+          "cells": [
+            {
+              "text": "Added in selected centres; benefit depends on tumour type, extent and clearance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Palliative care",
+          "cells": [
+            {
+              "text": "Ascites, obstruction, pain and nutrition"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "superior_limbic_keratoconjunctivitis",
+  "name": "Superior limbic keratoconjunctivitis",
+  "hyTerms": [
+    "Slit lamp with the upper lid everted",
+    "Fluorescein staining",
+    "Thyroid function tests",
+    "Dry eye disease",
+    "Trachoma",
+    "Vernal keratoconjunctivitis",
+    "Contact lens-related conjunctivitis",
+    "Preservative-free lubricants",
+    "Topical corticosteroid",
+    "Control thyroid disease",
+    "Triamcinolone injection above the lid",
+    "Silver nitrate solution",
+    "Surgery"
+  ],
+  "aliases": [
+    "SLK",
+    "Theodore superior limbic keratoconjunctivitis",
+    "Theodore syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology (Cornea)",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Extensive superior limbic keratoconjunctivitis in Graves' disease: case report and mini-review of the literature. Clinical Ophthalmology, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Chronic irritation and redness confined to the upper part of the eye, usually on both sides",
+      "At least a third of cases are linked to thyroid eye disease, so check thyroid function",
+      "Lift the upper lid: the signs are hidden beneath it",
+      "Triad: papillae under the upper lid, redness of the upper eyeball and staining of the upper cornea",
+      "It settles and returns, and may improve when thyroid disease is controlled"
+    ],
+    "pathophysiology": "Abnormal rubbing between the upper lid and the eyeball causes long-term inflammation. Loose conjunctiva develops and increases the friction. Severe cases may damage limbal stem cells.",
+    "additionalDifferentials": [
+      "Dry eye disease",
+      "Trachoma",
+      "Vernal keratoconjunctivitis",
+      "Contact lens-related conjunctivitis"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp with the upper lid everted: Redness, papillae and sometimes filaments",
+      "Fluorescein staining: Fine punctate staining of the upper cornea",
+      "Thyroid function tests: Looks for thyroid disease"
+    ],
+    "redFlags": [
+      "Falling vision or double vision with bulging eyes",
+      "Corneal ulcer or infiltrate"
+    ],
+    "prognosis": "Usually responds to treatment. Relapse can follow when steroid is stopped quickly, so taper it slowly.",
+    "pitfalls": [
+      "Missing it because the upper eye was not examined",
+      "Not testing the thyroid",
+      "Stopping steroid drops abruptly"
+    ],
+    "management": [
+      "Preservative-free lubricants: For all",
+      "Topical corticosteroid: Short course with slow taper and pressure checks",
+      "Control thyroid disease: Improves the eye signs",
+      "Triamcinolone injection above the lid: If drops fail",
+      "Silver nitrate solution: Applied by a specialist to the upper conjunctiva",
+      "Surgery: Removal of loose conjunctiva or lid correction for resistant cases"
+    ],
+    "references": [
+      "Extensive superior limbic keratoconjunctivitis in Graves' disease: case report and mini-review of the literature. Clinical Ophthalmology, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4362972/"
+    ],
+    "crossLinks": [
+      "dry_eye_disease",
+      "limbal_stem_cell_deficiency"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Extensive superior limbic keratoconjunctivitis in Graves' disease: case report and mini-review of the literature. Clinical Ophthalmology, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4362972/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "superior_limbic_keratoconjunctivitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp with the upper lid everted",
+          "cells": [
+            {
+              "text": "Redness, papillae and sometimes filaments"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluorescein staining",
+          "cells": [
+            {
+              "text": "Fine punctate staining of the upper cornea"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function tests",
+          "cells": [
+            {
+              "text": "Looks for thyroid disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "superior_limbic_keratoconjunctivitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Preservative-free lubricants",
+          "cells": [
+            {
+              "text": "For all"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical corticosteroid",
+          "cells": [
+            {
+              "text": "Short course with slow taper and pressure checks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Control thyroid disease",
+          "cells": [
+            {
+              "text": "Improves the eye signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Triamcinolone injection above the lid",
+          "cells": [
+            {
+              "text": "If drops fail"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Silver nitrate solution",
+          "cells": [
+            {
+              "text": "Applied by a specialist to the upper conjunctiva"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Removal of loose conjunctiva or lid correction for resistant cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

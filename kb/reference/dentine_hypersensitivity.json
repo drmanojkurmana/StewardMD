@@ -1,0 +1,227 @@
+{
+  "id": "dentine_hypersensitivity",
+  "name": "Dentine hypersensitivity (sensitive teeth)",
+  "hyTerms": [
+    "Look and probe for exposed dentine",
+    "Air jet or cold test",
+    "Bite test on cotton roll",
+    "Radiograph",
+    "Dental caries",
+    "Cracked tooth",
+    "Irreversible pulpitis",
+    "Leaking filling",
+    "Sensitivity after whitening",
+    "Gentle brushing technique",
+    "Cut acidic food and drink, and treat reflux",
+    "Bite guard",
+    "Desensitising toothpaste, varnish or sealant",
+    "Filling or gum surgery"
+  ],
+  "aliases": [
+    "sensitive teeth",
+    "tooth sensitivity",
+    "dentin hypersensitivity"
+  ],
+  "class": "non_infective",
+  "system": "Dental",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Liu XX, et al. Pathogenesis, diagnosis and management of dentin hypersensitivity. BMC Oral Health, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short, sharp tooth pain with cold, hot, sweet, sour or touch, which stops when the trigger stops",
+      "Caused by exposed dentine from gum recession or lost enamel",
+      "Hard brushing, acidic drinks, acid reflux and teeth grinding are common causes",
+      "Pain that lingers or comes by itself means another problem",
+      "It is diagnosed only after decay, cracks and gum disease are excluded"
+    ],
+    "pathophysiology": "Open tubules in dentine let fluid move when the tooth is chilled, dried or touched. This stirs the nerve in the pulp.",
+    "additionalDifferentials": [
+      "Dental caries",
+      "Cracked tooth: Pain on biting",
+      "Irreversible pulpitis: Lingering or spontaneous pain",
+      "Leaking filling",
+      "Sensitivity after whitening"
+    ],
+    "additionalInvestigations": [
+      "Look and probe for exposed dentine: Site of the pain",
+      "Air jet or cold test: Brings on the same short pain",
+      "Bite test on cotton roll: Cracked tooth",
+      "Radiograph: Only to exclude other problems"
+    ],
+    "redFlags": [
+      "Pain that lasts or comes by itself",
+      "Swelling or pain on biting"
+    ],
+    "prognosis": "Usually manageable, but the benefit of desensitising agents may not last.",
+    "pitfalls": [
+      "Treating as sensitivity without excluding decay or a crack",
+      "Whitening products, which make it worse"
+    ],
+    "management": [
+      "Gentle brushing technique: First step",
+      "Cut acidic food and drink, and treat reflux: Removes the cause",
+      "Bite guard: Teeth grinding",
+      "Desensitising toothpaste, varnish or sealant: Blocks the tubules",
+      "Filling or gum surgery: Real loss of tooth or gum"
+    ],
+    "references": [
+      "Liu XX, et al. Pathogenesis, diagnosis and management of dentin hypersensitivity. BMC Oral Health, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7409672"
+    ],
+    "crossLinks": [
+      "dental_caries",
+      "pulpitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Liu XX, et al. Pathogenesis, diagnosis and management of dentin hypersensitivity. BMC Oral Health, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7409672"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dentine_hypersensitivity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look and probe for exposed dentine",
+          "cells": [
+            {
+              "text": "Site of the pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Air jet or cold test",
+          "cells": [
+            {
+              "text": "Brings on the same short pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bite test on cotton roll",
+          "cells": [
+            {
+              "text": "Cracked tooth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiograph",
+          "cells": [
+            {
+              "text": "Only to exclude other problems"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dentine_hypersensitivity-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cracked tooth",
+          "cells": [
+            {
+              "text": "Pain on biting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Irreversible pulpitis",
+          "cells": [
+            {
+              "text": "Lingering or spontaneous pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dentine_hypersensitivity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gentle brushing technique",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cut acidic food and drink, and treat reflux",
+          "cells": [
+            {
+              "text": "Removes the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bite guard",
+          "cells": [
+            {
+              "text": "Teeth grinding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Desensitising toothpaste, varnish or sealant",
+          "cells": [
+            {
+              "text": "Blocks the tubules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Filling or gum surgery",
+          "cells": [
+            {
+              "text": "Real loss of tooth or gum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

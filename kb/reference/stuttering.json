@@ -1,0 +1,205 @@
+{
+  "id": "stuttering",
+  "name": "Stuttering (childhood-onset fluency disorder)",
+  "hyTerms": [
+    "Speech and language assessment",
+    "Developmental history",
+    "Neurological assessment",
+    "Normal early speech repetition",
+    "Cluttering",
+    "Tic disorder",
+    "Neurogenic stuttering",
+    "Speech therapy",
+    "Advice to parents",
+    "Older children and adults",
+    "School support and self-help groups",
+    "Medicines"
+  ],
+  "aliases": [
+    "stammering",
+    "childhood-onset fluency disorder",
+    "stammer"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Speech",
+  "specialty": "Paediatrics / Speech Therapy",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Institute on Deafness and Other Communication Disorders. Stuttering, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated sounds, drawn-out sounds or blocks that break up speech",
+      "Usually starts between 2 and 6 years, and 5 to 10 percent of children stutter for a time",
+      "About 75 percent recover",
+      "Refer if it lasts 3 to 6 months, comes with struggle or runs in the family",
+      "New stuttering in an adult suggests stroke or brain injury"
+    ],
+    "pathophysiology": "Brain networks that plan and time speech work differently. Genes contribute, with several linked variants. Emotional trauma is a rare cause.",
+    "additionalDifferentials": [
+      "Normal early speech repetition",
+      "Cluttering",
+      "Tic disorder",
+      "Neurogenic stuttering: After stroke or head injury"
+    ],
+    "additionalInvestigations": [
+      "Speech and language assessment: Confirms it and predicts persistence",
+      "Developmental history: Family history and other speech problems",
+      "Neurological assessment: Adult onset"
+    ],
+    "redFlags": [
+      "New stuttering in an adult",
+      "Struggle or distress when speaking"
+    ],
+    "prognosis": "Most children recover. In about a quarter it continues, and boys are more likely to go on stuttering.",
+    "pitfalls": [
+      "Waiting years before referral",
+      "Finishing the child's sentences or interrupting"
+    ],
+    "management": [
+      "Speech therapy: Early referral may prevent lifelong stuttering",
+      "Advice to parents: Slow relaxed speech, time to talk, no interruption",
+      "Older children and adults: Fluency techniques and help with speaking anxiety",
+      "School support and self-help groups: Useful at every age",
+      "Medicines: None approved; side effects limit use"
+    ],
+    "references": [
+      "National Institute on Deafness and Other Communication Disorders. Stuttering, 2017. https://www.nidcd.nih.gov/health/stuttering"
+    ],
+    "crossLinks": [
+      "tourette_syndrome",
+      "social_anxiety_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Institute on Deafness and Other Communication Disorders. Stuttering, 2017",
+      "kind": "web",
+      "url": "https://www.nidcd.nih.gov/health/stuttering"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "stuttering-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Speech and language assessment",
+          "cells": [
+            {
+              "text": "Confirms it and predicts persistence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Developmental history",
+          "cells": [
+            {
+              "text": "Family history and other speech problems"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological assessment",
+          "cells": [
+            {
+              "text": "Adult onset"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stuttering-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Neurogenic stuttering",
+          "cells": [
+            {
+              "text": "After stroke or head injury"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stuttering-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Speech therapy",
+          "cells": [
+            {
+              "text": "Early referral may prevent lifelong stuttering"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Advice to parents",
+          "cells": [
+            {
+              "text": "Slow relaxed speech, time to talk, no interruption"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Older children and adults",
+          "cells": [
+            {
+              "text": "Fluency techniques and help with speaking anxiety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School support and self-help groups",
+          "cells": [
+            {
+              "text": "Useful at every age"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicines",
+          "cells": [
+            {
+              "text": "None approved; side effects limit use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

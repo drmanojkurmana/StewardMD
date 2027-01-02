@@ -1,0 +1,226 @@
+{
+  "id": "nightmare_disorder",
+  "name": "Nightmare disorder",
+  "hyTerms": [
+    "Sleep and dream history",
+    "Screen for PTSD, depression and substance use",
+    "Medicine review",
+    "Effect on sleep and mood",
+    "Bad dreams without distress or poor function",
+    "PTSD",
+    "Sleep terrors",
+    "REM sleep behaviour disorder",
+    "Image rehearsal therapy",
+    "Cognitive behavioural therapy or exposure with relaxation",
+    "Prazosin",
+    "Treat PTSD, depression or a trigger medicine",
+    "Clonazepam and venlafaxine"
+  ],
+  "aliases": [
+    "recurrent nightmares",
+    "dream anxiety disorder"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Sleep",
+  "specialty": "Psychiatry / Sleep Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Morgenthaler TI et al. Position paper for the treatment of nightmare disorder in adults. Journal of Clinical Sleep Medicine, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated, long, very upsetting dreams that are well remembered and cause distress or poor daytime function",
+      "The person wakes fully alert",
+      "Affects about 4 percent of adults",
+      "Up to 80 percent of people with PTSD have nightmares",
+      "Image rehearsal therapy is the recommended treatment"
+    ],
+    "pathophysiology": "May have no clear cause, follow trauma, or come from medicines that act on brain chemicals, or from stopping drugs that suppress dream sleep.",
+    "additionalDifferentials": [
+      "Bad dreams without distress or poor function: Not a disorder",
+      "PTSD: Nightmares after trauma",
+      "Sleep terrors",
+      "REM sleep behaviour disorder"
+    ],
+    "additionalInvestigations": [
+      "Sleep and dream history: Content, timing and effect on the day",
+      "Screen for PTSD, depression and substance use: Common links",
+      "Medicine review: Drugs acting on noradrenaline, serotonin or dopamine, and recent withdrawal",
+      "Effect on sleep and mood: Poor sleep, anxiety and low mood are linked"
+    ],
+    "redFlags": [
+      "Nightmares soon after severe trauma: watch for PTSD",
+      "Substance misuse",
+      "Poor daytime function"
+    ],
+    "prognosis": "Nightmares linked with PTSD can last after other symptoms settle.",
+    "pitfalls": [
+      "Giving clonazepam or venlafaxine for it",
+      "Not asking about trauma"
+    ],
+    "management": [
+      "Image rehearsal therapy: Rewrite the dream and rehearse the new version while awake",
+      "Cognitive behavioural therapy or exposure with relaxation: Other helpful options",
+      "Prazosin: May help some; a large trial was negative",
+      "Treat PTSD, depression or a trigger medicine: At the same time",
+      "Clonazepam and venlafaxine: Not recommended for this use"
+    ],
+    "references": [
+      "Morgenthaler TI et al. Position paper for the treatment of nightmare disorder in adults. Journal of Clinical Sleep Medicine, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5991964/"
+    ],
+    "crossLinks": [
+      "ptsd",
+      "rem_sleep_behavior_disorder",
+      "parasomnia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Morgenthaler TI et al. Position paper for the treatment of nightmare disorder in adults. Journal of Clinical Sleep Medicine, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5991964/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nightmare_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Sleep and dream history",
+          "cells": [
+            {
+              "text": "Content, timing and effect on the day"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for PTSD, depression and substance use",
+          "cells": [
+            {
+              "text": "Common links"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Drugs acting on noradrenaline, serotonin or dopamine, and recent withdrawal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Effect on sleep and mood",
+          "cells": [
+            {
+              "text": "Poor sleep, anxiety and low mood are linked"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nightmare_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bad dreams without distress or poor function",
+          "cells": [
+            {
+              "text": "Not a disorder"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PTSD",
+          "cells": [
+            {
+              "text": "Nightmares after trauma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nightmare_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Image rehearsal therapy",
+          "cells": [
+            {
+              "text": "Rewrite the dream and rehearse the new version while awake"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy or exposure with relaxation",
+          "cells": [
+            {
+              "text": "Other helpful options"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prazosin",
+          "cells": [
+            {
+              "text": "May help some; a large trial was negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat PTSD, depression or a trigger medicine",
+          "cells": [
+            {
+              "text": "At the same time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clonazepam and venlafaxine",
+          "cells": [
+            {
+              "text": "Not recommended for this use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

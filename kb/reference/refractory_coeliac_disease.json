@@ -1,0 +1,270 @@
+{
+  "id": "refractory_coeliac_disease",
+  "name": "Refractory coeliac disease",
+  "hyTerms": [
+    "Review of the original diagnosis",
+    "Dietitian review with tissue transglutaminase antibody",
+    "Repeat duodenal biopsies",
+    "Flow cytometry of intraepithelial lymphocytes",
+    "Capsule endoscopy, MR enterography or enteroscopy",
+    "FDG-PET",
+    "Albumin and nutrient levels",
+    "Gluten contamination",
+    "Drug enteropathy",
+    "Giardiasis, tuberculosis, Whipple disease or HIV",
+    "Common variable immunodeficiency or autoimmune enteropathy",
+    "Nutrition",
+    "Type 1, first line",
+    "Type 1, second line"
+  ],
+  "aliases": [
+    "refractory celiac disease",
+    "RCD",
+    "refractory sprue",
+    "RCD type 2"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Refractory Celiac Disease: What the Gastroenterologist Should Know. International Journal of Molecular Sciences, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Malabsorption with villous atrophy that persists after at least a year on a strict gluten-free diet, with other causes excluded",
+      "It affects fewer than 1 percent of people with coeliac disease, nearly always adults",
+      "Hidden gluten is the commonest reason for lasting symptoms, so check the diet first",
+      "Type 1 has normal immune cells and a good outlook; type 2 has an abnormal T-cell clone and behaves like a low-grade lymphoma",
+      "Type 2 turns into enteropathy-associated T-cell lymphoma in 30 to 50 percent"
+    ],
+    "pathophysiology": "In type 2, abnormal intraepithelial lymphocytes driven by interleukin-15 survive and multiply without gluten, often carrying JAK1 or STAT3 mutations. Type 1 looks like active coeliac disease under the microscope.",
+    "additionalDifferentials": [
+      "Gluten contamination: Commonest cause",
+      "Drug enteropathy: Olmesartan above all; also mycophenolate and methotrexate",
+      "Giardiasis, tuberculosis, Whipple disease or HIV",
+      "Common variable immunodeficiency or autoimmune enteropathy",
+      "Lactose intolerance, bacterial overgrowth or microscopic colitis: Symptoms with healed villi"
+    ],
+    "additionalInvestigations": [
+      "Review of the original diagnosis: Serology, biopsies and HLA-DQ2 or DQ8",
+      "Dietitian review with tissue transglutaminase antibody: Looks for gluten exposure; a negative test does not exclude it",
+      "Repeat duodenal biopsies: At least four from the second part and one or two from the bulb",
+      "Flow cytometry of intraepithelial lymphocytes: 20 percent or more abnormal cells indicates type 2",
+      "Capsule endoscopy, MR enterography or enteroscopy: Ulcers or lymphoma",
+      "FDG-PET: Helps look for lymphoma",
+      "Albumin and nutrient levels: Low albumin favours type 2"
+    ],
+    "redFlags": [
+      "Rapid weight loss, fever or low albumin",
+      "Bowel obstruction, bleeding or perforation",
+      "Large small-bowel ulcers"
+    ],
+    "prognosis": "Five-year survival is 80 to 90 percent in type 1 and under 50 percent in type 2.",
+    "pitfalls": [
+      "Diagnosing refractory disease without a dietitian review",
+      "Missing olmesartan",
+      "Giving azathioprine in type 2, where it may speed lymphoma"
+    ],
+    "management": [
+      "Nutrition: Correct deficiencies; parenteral feeding if needed",
+      "Type 1, first line: Open-capsule budesonide",
+      "Type 1, second line: Azathioprine or another thiopurine",
+      "Type 2: Specialist centre; cladribine, with autologous stem cell transplant in selected patients",
+      "Lymphoma watch: Low threshold for repeat imaging and endoscopy"
+    ],
+    "references": [
+      "Refractory Celiac Disease: What the Gastroenterologist Should Know. International Journal of Molecular Sciences, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11477276/"
+    ],
+    "crossLinks": [
+      "CELIAC_DISEASE",
+      "enteropathy_associated_t_cell_lymphoma",
+      "giardiasis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Refractory Celiac Disease: What the Gastroenterologist Should Know. International Journal of Molecular Sciences, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11477276/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "refractory_coeliac_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Review of the original diagnosis",
+          "cells": [
+            {
+              "text": "Serology, biopsies and HLA-DQ2 or DQ8"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dietitian review with tissue transglutaminase antibody",
+          "cells": [
+            {
+              "text": "Looks for gluten exposure; a negative test does not exclude it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat duodenal biopsies",
+          "cells": [
+            {
+              "text": "At least four from the second part and one or two from the bulb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Flow cytometry of intraepithelial lymphocytes",
+          "cells": [
+            {
+              "text": "20 percent or more abnormal cells indicates type 2"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Capsule endoscopy, MR enterography or enteroscopy",
+          "cells": [
+            {
+              "text": "Ulcers or lymphoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FDG-PET",
+          "cells": [
+            {
+              "text": "Helps look for lymphoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Albumin and nutrient levels",
+          "cells": [
+            {
+              "text": "Low albumin favours type 2"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "refractory_coeliac_disease-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Gluten contamination",
+          "cells": [
+            {
+              "text": "Commonest cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drug enteropathy",
+          "cells": [
+            {
+              "text": "Olmesartan above all; also mycophenolate and methotrexate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lactose intolerance, bacterial overgrowth or microscopic colitis",
+          "cells": [
+            {
+              "text": "Symptoms with healed villi"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "refractory_coeliac_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Nutrition",
+          "cells": [
+            {
+              "text": "Correct deficiencies; parenteral feeding if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Type 1, first line",
+          "cells": [
+            {
+              "text": "Open-capsule budesonide"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Type 1, second line",
+          "cells": [
+            {
+              "text": "Azathioprine or another thiopurine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Type 2",
+          "cells": [
+            {
+              "text": "Specialist centre; cladribine, with autologous stem cell transplant in selected patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphoma watch",
+          "cells": [
+            {
+              "text": "Low threshold for repeat imaging and endoscopy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

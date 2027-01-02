@@ -1,0 +1,218 @@
+{
+  "id": "hepatitis_e",
+  "name": "Hepatitis E",
+  "hyTerms": [
+    "Hepatitis E IgM antibody",
+    "RT-PCR in blood or stool",
+    "Bilirubin, ALT and AST",
+    "Hepatitis A IgM",
+    "Hepatitis A",
+    "Acute hepatitis B",
+    "Leptospirosis, dengue, malaria or yellow fever",
+    "Acute fatty liver of pregnancy or HELLP syndrome",
+    "Supportive care",
+    "Consider admission in pregnancy",
+    "Avoid unnecessary medicines",
+    "Specialist review",
+    "Safe water and sanitation"
+  ],
+  "aliases": [
+    "hepatitis E virus infection",
+    "acute hepatitis E",
+    "waterborne hepatitis"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "Infectious Diseases / Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "WHO. Hepatitis E fact sheet, 28 July 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Acute hepatitis, mostly from contaminated drinking water, and common in south Asia",
+      "In the last three months of pregnancy, up to 20 to 25 percent of infected women may die",
+      "Young adults aged 15 to 40 are most often ill; children usually have mild or no symptoms",
+      "Incubation is 2 to 10 weeks",
+      "Genotypes 3 and 4 come from animals, through raw or undercooked meat"
+    ],
+    "pathophysiology": "Genotypes 1 and 2 infect only humans and spread through faeces in water, causing large outbreaks. Genotypes 3 and 4 live in animals. Long-lasting infection is rare and is seen mainly in transplant recipients on immunosuppression.",
+    "additionalDifferentials": [
+      "Hepatitis A",
+      "Acute hepatitis B",
+      "Leptospirosis, dengue, malaria or yellow fever: Can look similar",
+      "Acute fatty liver of pregnancy or HELLP syndrome"
+    ],
+    "additionalInvestigations": [
+      "Hepatitis E IgM antibody: Usual test; rapid kits exist",
+      "RT-PCR in blood or stool: For chronic infection or when antibody tests are unclear",
+      "Bilirubin, ALT and AST: Raised",
+      "Hepatitis A IgM: Often negative, which should prompt hepatitis E testing"
+    ],
+    "redFlags": [
+      "Pregnancy with jaundice",
+      "Confusion or bleeding: acute liver failure",
+      "Jaundice in a transplant recipient"
+    ],
+    "prognosis": "Most recover within 1 to 6 weeks. Liver failure, loss of the baby and death are the main risks in pregnancy.",
+    "pitfalls": [
+      "Sending a jaundiced pregnant woman home without assessment",
+      "Missing chronic infection in a transplant recipient"
+    ],
+    "management": [
+      "Supportive care: No antiviral changes ordinary acute disease",
+      "Consider admission in pregnancy: And always for liver failure",
+      "Avoid unnecessary medicines: Including paracetamol",
+      "Specialist review: For chronic infection in immunosuppression",
+      "Safe water and sanitation: Main prevention; a vaccine exists and is licensed in China"
+    ],
+    "references": [
+      "WHO. Hepatitis E fact sheet, 28 July 2026. https://www.who.int/news-room/fact-sheets/detail/hepatitis-e"
+    ],
+    "crossLinks": [
+      "hepatitis_a",
+      "hepatitis_cirrhosis_and_liver_failure",
+      "acute_fatty_liver_of_pregnancy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "WHO. Hepatitis E fact sheet, 28 July 2026",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hepatitis_e-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hepatitis E IgM antibody",
+          "cells": [
+            {
+              "text": "Usual test; rapid kits exist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RT-PCR in blood or stool",
+          "cells": [
+            {
+              "text": "For chronic infection or when antibody tests are unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bilirubin, ALT and AST",
+          "cells": [
+            {
+              "text": "Raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hepatitis A IgM",
+          "cells": [
+            {
+              "text": "Often negative, which should prompt hepatitis E testing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_e-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Leptospirosis, dengue, malaria or yellow fever",
+          "cells": [
+            {
+              "text": "Can look similar"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_e-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "No antiviral changes ordinary acute disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Consider admission in pregnancy",
+          "cells": [
+            {
+              "text": "And always for liver failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid unnecessary medicines",
+          "cells": [
+            {
+              "text": "Including paracetamol"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist review",
+          "cells": [
+            {
+              "text": "For chronic infection in immunosuppression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safe water and sanitation",
+          "cells": [
+            {
+              "text": "Main prevention; a vaccine exists and is licensed in China"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

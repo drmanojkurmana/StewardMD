@@ -1,0 +1,225 @@
+{
+  "id": "anaplastic_large_cell_lymphoma",
+  "name": "Anaplastic large cell lymphoma (systemic)",
+  "hyTerms": [
+    "Lymph node biopsy",
+    "PET-CT",
+    "Bone marrow",
+    "Blood tests",
+    "Hodgkin lymphoma",
+    "Skin-only anaplastic lymphoma",
+    "Breast implant-associated type",
+    "Some B-cell lymphomas",
+    "Brentuximab vedotin with chemotherapy",
+    "CHOP-type chemotherapy",
+    "ALK inhibitor such as crizotinib",
+    "Stem cell transplant"
+  ],
+  "aliases": [
+    "ALCL",
+    "ALK-positive anaplastic large cell lymphoma",
+    "Ki-1 lymphoma"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gromowsky MJ et al. ALK-positive anaplastic large cell lymphoma in adults. Faculty Reviews, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "An uncommon, fast-growing T-cell lymphoma whose cells carry CD30",
+      "ALK-positive disease affects younger people, at a median of 34 years, and does better",
+      "ALK-negative disease affects older people, at a median of 58 years, and does worse",
+      "Enlarged nodes with fever, night sweats and weight loss are usual",
+      "About two thirds have widespread disease at diagnosis"
+    ],
+    "pathophysiology": "In ALK-positive disease a gene swap, usually between chromosomes 2 and 5, switches on the ALK protein and drives growth.",
+    "additionalDifferentials": [
+      "Hodgkin lymphoma: Also CD30 positive",
+      "Skin-only anaplastic lymphoma: Skin lumps alone",
+      "Breast implant-associated type",
+      "Some B-cell lymphomas: Can also be CD30 positive"
+    ],
+    "additionalInvestigations": [
+      "Lymph node biopsy: Large cells with horseshoe-shaped nuclei, positive for CD30; test for ALK",
+      "PET-CT: Stage",
+      "Bone marrow: Involved in about 1 in 8",
+      "Blood tests: Before treatment"
+    ],
+    "redFlags": [
+      "Spread to the nervous system",
+      "Marrow involvement",
+      "Relapse or no response to first treatment"
+    ],
+    "prognosis": "About 70 percent of adults with ALK-positive disease are alive at 5 years. Age over 40, ALK-negative disease and relapse make it worse.",
+    "pitfalls": [
+      "Not testing for both CD30 and ALK",
+      "Ruling it out because CD3 is negative"
+    ],
+    "management": [
+      "Brentuximab vedotin with chemotherapy: Preferred first treatment in adults",
+      "CHOP-type chemotherapy: If brentuximab is not available",
+      "ALK inhibitor such as crizotinib: Relapsed ALK-positive disease",
+      "Stem cell transplant: Mainly after relapse"
+    ],
+    "references": [
+      "Gromowsky MJ et al. ALK-positive anaplastic large cell lymphoma in adults. Faculty Reviews, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10467138/"
+    ],
+    "crossLinks": [
+      "primary_cutaneous_anaplastic_large_cell_lymphoma",
+      "hodgkin_lymphoma_reed_sternberg_and_staging",
+      "non_hodgkin_lymphoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gromowsky MJ et al. ALK-positive anaplastic large cell lymphoma in adults. Faculty Reviews, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10467138/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anaplastic_large_cell_lymphoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Lymph node biopsy",
+          "cells": [
+            {
+              "text": "Large cells with horseshoe-shaped nuclei, positive for CD30; test for ALK"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PET-CT",
+          "cells": [
+            {
+              "text": "Stage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow",
+          "cells": [
+            {
+              "text": "Involved in about 1 in 8"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "Before treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anaplastic_large_cell_lymphoma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hodgkin lymphoma",
+          "cells": [
+            {
+              "text": "Also CD30 positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin-only anaplastic lymphoma",
+          "cells": [
+            {
+              "text": "Skin lumps alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Some B-cell lymphomas",
+          "cells": [
+            {
+              "text": "Can also be CD30 positive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anaplastic_large_cell_lymphoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Brentuximab vedotin with chemotherapy",
+          "cells": [
+            {
+              "text": "Preferred first treatment in adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CHOP-type chemotherapy",
+          "cells": [
+            {
+              "text": "If brentuximab is not available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ALK inhibitor such as crizotinib",
+          "cells": [
+            {
+              "text": "Relapsed ALK-positive disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stem cell transplant",
+          "cells": [
+            {
+              "text": "Mainly after relapse"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

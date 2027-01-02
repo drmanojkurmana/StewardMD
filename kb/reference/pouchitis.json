@@ -1,0 +1,237 @@
+{
+  "id": "pouchitis",
+  "name": "Pouchitis",
+  "hyTerms": [
+    "Pouchoscopy with biopsy",
+    "Stool tests",
+    "Pouchitis Disease Activity Index",
+    "Faecal calprotectin and CRP",
+    "Clostridioides difficile or cytomegalovirus infection",
+    "Crohn disease of the pouch",
+    "Ischaemic or NSAID-related pouchitis",
+    "Pouch outlet obstruction or pelvic floor dysfunction",
+    "Antibiotic for a first attack",
+    "Antibiotic-dependent disease",
+    "Budesonide",
+    "Vedolizumab",
+    "Other biologics",
+    "Surgery"
+  ],
+  "aliases": [
+    "ileal pouch inflammation",
+    "J pouch inflammation",
+    "chronic pouchitis",
+    "inflammatory pouch disorder"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology / Colorectal Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnosis and Medical Treatment of Acute and Chronic Idiopathic Pouchitis in Inflammatory Bowel Disease. Medicina, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The commonest inflammatory complication of an ileal pouch made after colectomy for ulcerative colitis",
+      "Up to 60 percent have at least one attack within two years; about 15 percent develop chronic disease",
+      "Suspect it with more frequent stools, urgency and lower abdominal pain",
+      "Confirm with pouchoscopy and biopsy, since symptoms match findings poorly",
+      "Primary sclerosing cholangitis greatly raises the risk"
+    ],
+    "pathophysiology": "Stool stasis in the pouch and a shift of its lining towards colonic type change the bacterial mix. In susceptible people this provokes an abnormal immune response. Secondary causes include infection, ischaemia, NSAIDs and radiation.",
+    "additionalDifferentials": [
+      "Clostridioides difficile or cytomegalovirus infection",
+      "Crohn disease of the pouch: Fistula or ulceration of the ileum above the pouch",
+      "Ischaemic or NSAID-related pouchitis",
+      "Pouch outlet obstruction or pelvic floor dysfunction: Symptoms without inflammation"
+    ],
+    "additionalInvestigations": [
+      "Pouchoscopy with biopsy: Redness, friability, erosions or ulcers",
+      "Stool tests: Exclude infection, especially Clostridioides difficile",
+      "Pouchitis Disease Activity Index: Score of 7 or more is used to define pouchitis",
+      "Faecal calprotectin and CRP: Help follow inflammation"
+    ],
+    "redFlags": [
+      "Fever, severe pain or dehydration",
+      "Heavy bleeding",
+      "New fistula",
+      "No response to 2 to 4 weeks of antibiotics"
+    ],
+    "prognosis": "Acute attacks usually respond to antibiotics. Some patients become dependent on or resistant to antibiotics, and a few need the pouch removed.",
+    "pitfalls": [
+      "Repeating antibiotics without pouchoscopy or stool tests",
+      "Overlooking NSAID use",
+      "Missing Crohn disease of the pouch"
+    ],
+    "management": [
+      "Antibiotic for a first attack: Ciprofloxacin or metronidazole for 2 to 4 weeks",
+      "Antibiotic-dependent disease: Intermittent or rotating antibiotics; a probiotic may help keep remission",
+      "Budesonide: For antibiotic-resistant disease; avoid long-term use",
+      "Vedolizumab: Remission at week 14 in 31 percent against 10 percent with placebo",
+      "Other biologics: Anti-TNF agents or ustekinumab with variable results",
+      "Surgery: Pouch excision for refractory disease"
+    ],
+    "references": [
+      "Diagnosis and Medical Treatment of Acute and Chronic Idiopathic Pouchitis in Inflammatory Bowel Disease. Medicina, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11205934/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnosis and Medical Treatment of Acute and Chronic Idiopathic Pouchitis in Inflammatory Bowel Disease. Medicina, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11205934/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pouchitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Pouchoscopy with biopsy",
+          "cells": [
+            {
+              "text": "Redness, friability, erosions or ulcers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool tests",
+          "cells": [
+            {
+              "text": "Exclude infection, especially Clostridioides difficile"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pouchitis Disease Activity Index",
+          "cells": [
+            {
+              "text": "Score of 7 or more is used to define pouchitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Faecal calprotectin and CRP",
+          "cells": [
+            {
+              "text": "Help follow inflammation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pouchitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Crohn disease of the pouch",
+          "cells": [
+            {
+              "text": "Fistula or ulceration of the ileum above the pouch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pouch outlet obstruction or pelvic floor dysfunction",
+          "cells": [
+            {
+              "text": "Symptoms without inflammation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pouchitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotic for a first attack",
+          "cells": [
+            {
+              "text": "Ciprofloxacin or metronidazole for 2 to 4 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic-dependent disease",
+          "cells": [
+            {
+              "text": "Intermittent or rotating antibiotics; a probiotic may help keep remission"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Budesonide",
+          "cells": [
+            {
+              "text": "For antibiotic-resistant disease; avoid long-term use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vedolizumab",
+          "cells": [
+            {
+              "text": "Remission at week 14 in 31 percent against 10 percent with placebo"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other biologics",
+          "cells": [
+            {
+              "text": "Anti-TNF agents or ustekinumab with variable results"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Pouch excision for refractory disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "freckles_and_solar_lentigines",
+  "name": "Freckles and solar lentigines (age spots)",
+  "hyTerms": [
+    "Clinical examination, with a dermatoscope",
+    "Excision for pathology",
+    "Lentigo maligna or melanoma",
+    "Seborrhoeic keratosis",
+    "Actinic keratosis",
+    "Melasma",
+    "Sun protection with clothing, shade and sunscreen",
+    "No treatment needed",
+    "Fading creams",
+    "Freezing, peel, laser or light treatment",
+    "Full excision"
+  ],
+  "aliases": [
+    "freckles",
+    "ephelides",
+    "age spots",
+    "liver spots",
+    "sun spots",
+    "solar lentigo"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Oakley A, Witherspoon J. Brown spots and freckles. DermNet, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Freckles are small flat brown spots that darken in summer and fade in winter",
+      "Solar lentigines are larger, sharply edged brown patches that stay all year, mostly after 40",
+      "Both are harmless and come from sun on fair skin",
+      "Freckles run in families and go with red hair",
+      "An uneven or changing patch must be checked for melanoma"
+    ],
+    "pathophysiology": "In freckles the skin makes more pigment after sun. In lentigines sun causes surface skin cells to multiply.",
+    "additionalDifferentials": [
+      "Lentigo maligna or melanoma: Unusual colour, shape or dermatoscope pattern",
+      "Seborrhoeic keratosis: Thicker and scaly",
+      "Actinic keratosis: Rough and scaly",
+      "Melasma"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination, with a dermatoscope: Even colour and sharp edge",
+      "Excision for pathology: Any patch that looks unusual"
+    ],
+    "redFlags": [
+      "Patch that changes, or has uneven colour or border"
+    ],
+    "prognosis": "Harmless. Freckles become less noticeable with age, and lentigines may fade but persist.",
+    "pitfalls": [
+      "Laser treatment of a patch that has not been diagnosed",
+      "Treatment without sun protection, since pigment often returns"
+    ],
+    "management": [
+      "Sun protection with clothing, shade and sunscreen: Prevents new spots",
+      "No treatment needed: Most people",
+      "Fading creams: Cosmetic",
+      "Freezing, peel, laser or light treatment: Cosmetic; can leave darker marks",
+      "Full excision: Unusual patch"
+    ],
+    "references": [
+      "Oakley A, Witherspoon J. Brown spots and freckles. DermNet, 2018. https://dermnetnz.org/topics/brown-spots-and-freckles"
+    ],
+    "crossLinks": [
+      "melanoma",
+      "melasma",
+      "seborrhoeic_keratosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Oakley A, Witherspoon J. Brown spots and freckles. DermNet, 2018",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/brown-spots-and-freckles"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "freckles_and_solar_lentigines-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination, with a dermatoscope",
+          "cells": [
+            {
+              "text": "Even colour and sharp edge"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Excision for pathology",
+          "cells": [
+            {
+              "text": "Any patch that looks unusual"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "freckles_and_solar_lentigines-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Lentigo maligna or melanoma",
+          "cells": [
+            {
+              "text": "Unusual colour, shape or dermatoscope pattern"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Seborrhoeic keratosis",
+          "cells": [
+            {
+              "text": "Thicker and scaly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Actinic keratosis",
+          "cells": [
+            {
+              "text": "Rough and scaly"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "freckles_and_solar_lentigines-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sun protection with clothing, shade and sunscreen",
+          "cells": [
+            {
+              "text": "Prevents new spots"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No treatment needed",
+          "cells": [
+            {
+              "text": "Most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fading creams",
+          "cells": [
+            {
+              "text": "Cosmetic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Freezing, peel, laser or light treatment",
+          "cells": [
+            {
+              "text": "Cosmetic; can leave darker marks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full excision",
+          "cells": [
+            {
+              "text": "Unusual patch"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

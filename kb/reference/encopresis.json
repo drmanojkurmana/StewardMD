@@ -1,0 +1,229 @@
+{
+  "id": "encopresis",
+  "name": "Encopresis (stool soiling in children)",
+  "hyTerms": [
+    "History and abdominal examination",
+    "Rectal examination",
+    "Abdominal radiograph",
+    "Anorectal pressure test or rectal biopsy",
+    "Hirschsprung disease",
+    "Coeliac disease",
+    "Psychological problem",
+    "Explain and remove blame",
+    "Clear the bowel",
+    "Daily maintenance laxative",
+    "Toilet routine",
+    "Slow withdrawal and follow-up",
+    "Behavioural therapy"
+  ],
+  "aliases": [
+    "faecal incontinence in children",
+    "soiling",
+    "stool incontinence in children",
+    "overflow soiling"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Gastroenterology",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Di Guglielmo MD. Stool incontinence in children. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Passing stool in the wrong place after the age of 4, in about 2 to 5 percent of 4-year-olds",
+      "Nearly always overflow from long-standing constipation, not naughtiness",
+      "Soft stool leaks past a hard mass, and the child may not feel it",
+      "Treatment means clearing the bowel first, then months of laxative and toilet routine",
+      "Soiling without constipation needs a search for another cause"
+    ],
+    "pathophysiology": "Holding back stool stretches the rectum, dries the stool and dulls feeling. Liquid stool then escapes without warning.",
+    "additionalDifferentials": [
+      "Hirschsprung disease",
+      "Coeliac disease",
+      "Psychological problem: Consider when there is no constipation"
+    ],
+    "additionalInvestigations": [
+      "History and abdominal examination: Hard stool, painful passing and holding back",
+      "Rectal examination: In a cooperative child, helps exclude other causes",
+      "Abdominal radiograph: Only if unclear",
+      "Anorectal pressure test or rectal biopsy: Long-lasting or unclear cases"
+    ],
+    "redFlags": [
+      "Soiling without constipation or holding back",
+      "Late return of soiling without constipation",
+      "No response to full treatment"
+    ],
+    "prognosis": "Good but slow. Up to half are cured within a year and about 80 percent by 10 years. Relapse is common when laxatives stop too early.",
+    "pitfalls": [
+      "Blaming or punishing the child",
+      "Reassurance without active treatment",
+      "Stopping laxatives too early"
+    ],
+    "management": [
+      "Explain and remove blame: To child and family",
+      "Clear the bowel: Oral macrogol, rectal treatment or both",
+      "Daily maintenance laxative: Aim for 1 to 2 soft stools a day, for months",
+      "Toilet routine: 5 to 10 minutes after meals with small rewards",
+      "Slow withdrawal and follow-up: Restart early if stools harden",
+      "Behavioural therapy: If home measures fail"
+    ],
+    "references": [
+      "Di Guglielmo MD. Stool incontinence in children. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/pediatrics/stool-incontinence-in-children/stool-incontinence-in-children"
+    ],
+    "crossLinks": [
+      "paediatric_functional_constipation",
+      "nocturnal_enuresis",
+      "hirschsprung_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Di Guglielmo MD. Stool incontinence in children. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/pediatrics/stool-incontinence-in-children/stool-incontinence-in-children"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "encopresis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and abdominal examination",
+          "cells": [
+            {
+              "text": "Hard stool, painful passing and holding back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rectal examination",
+          "cells": [
+            {
+              "text": "In a cooperative child, helps exclude other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Abdominal radiograph",
+          "cells": [
+            {
+              "text": "Only if unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anorectal pressure test or rectal biopsy",
+          "cells": [
+            {
+              "text": "Long-lasting or unclear cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "encopresis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Psychological problem",
+          "cells": [
+            {
+              "text": "Consider when there is no constipation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "encopresis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and remove blame",
+          "cells": [
+            {
+              "text": "To child and family"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clear the bowel",
+          "cells": [
+            {
+              "text": "Oral macrogol, rectal treatment or both"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Daily maintenance laxative",
+          "cells": [
+            {
+              "text": "Aim for 1 to 2 soft stools a day, for months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Toilet routine",
+          "cells": [
+            {
+              "text": "5 to 10 minutes after meals with small rewards"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Slow withdrawal and follow-up",
+          "cells": [
+            {
+              "text": "Restart early if stools harden"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Behavioural therapy",
+          "cells": [
+            {
+              "text": "If home measures fail"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "hypertensive_heart_disease",
+  "name": "Hypertensive heart disease",
+  "hyTerms": [
+    "Echocardiography",
+    "Diastolic indices and strain",
+    "ECG",
+    "Cardiac MRI",
+    "Hypertrophic cardiomyopathy",
+    "Cardiac amyloidosis",
+    "Aortic stenosis",
+    "Athlete's heart",
+    "Blood pressure control",
+    "ARB or ACE inhibitor",
+    "Calcium channel blocker or thiazide",
+    "SGLT2 inhibitor",
+    "Heart failure treatment",
+    "Lifestyle"
+  ],
+  "aliases": [
+    "HHD",
+    "hypertensive cardiomyopathy",
+    "hypertensive left ventricular hypertrophy",
+    "LVH due to hypertension"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hypertensive Heart Disease: Mechanisms, Diagnosis and Treatment. Reviews in Cardiovascular Medicine, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Heart damage from long-standing high blood pressure, from silent stiffness and hypertrophy to heart failure",
+      "About 1.16 million deaths worldwide in 2019",
+      "More than 20 percent of people with hypertension have left ventricular hypertrophy on echocardiography",
+      "Ejection fraction can be normal while the heart is already failing to relax",
+      "It raises the risk of atrial fibrillation, heart attack, stroke and sudden death"
+    ],
+    "pathophysiology": "Pressure overload thickens the heart muscle. Angiotensin II, sympathetic drive, inflammation and altered energy use add fibrosis, so the ventricle stiffens and the left atrium enlarges. Over time this leads to heart failure with preserved and then, in some, reduced ejection fraction.",
+    "additionalDifferentials": [
+      "Hypertrophic cardiomyopathy",
+      "Cardiac amyloidosis",
+      "Aortic stenosis",
+      "Athlete's heart"
+    ],
+    "additionalInvestigations": [
+      "Echocardiography: Main test; LV mass index above 115 g/m2 in men or 95 g/m2 in women",
+      "Diastolic indices and strain: E/e ratio and longitudinal strain change before ejection fraction",
+      "ECG: Looks for hypertrophy and atrial fibrillation",
+      "Cardiac MRI: Most accurate for mass and fibrosis, and when another cause is possible"
+    ],
+    "redFlags": [
+      "Acute pulmonary oedema",
+      "Chest pain or fainting",
+      "New atrial fibrillation"
+    ],
+    "prognosis": "Regression of hypertrophy goes with better heart function. Blood pressure drugs have not clearly reduced sudden death in trials.",
+    "pitfalls": [
+      "Excluding heart disease because ejection fraction is normal",
+      "Assuming all thick hearts are due to blood pressure",
+      "Ignoring poor treatment adherence"
+    ],
+    "management": [
+      "Blood pressure control: The main treatment",
+      "ARB or ACE inhibitor: Best at reversing hypertrophy; ARBs ranked highest in one network meta-analysis",
+      "Calcium channel blocker or thiazide: Add to reach target",
+      "SGLT2 inhibitor: Helps heart failure and lowers LV mass in diabetes",
+      "Heart failure treatment: According to ejection fraction",
+      "Lifestyle: Less salt, DASH-style diet and aerobic exercise"
+    ],
+    "references": [
+      "Hypertensive Heart Disease: Mechanisms, Diagnosis and Treatment. Reviews in Cardiovascular Medicine, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11263885/"
+    ],
+    "crossLinks": [
+      "primary_hypertension",
+      "heart_failure",
+      "hypertrophic_cardiomyopathy",
+      "cardiac_amyloidosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hypertensive Heart Disease: Mechanisms, Diagnosis and Treatment. Reviews in Cardiovascular Medicine, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11263885/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypertensive_heart_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Main test; LV mass index above 115 g/m2 in men or 95 g/m2 in women"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diastolic indices and strain",
+          "cells": [
+            {
+              "text": "E/e ratio and longitudinal strain change before ejection fraction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Looks for hypertrophy and atrial fibrillation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac MRI",
+          "cells": [
+            {
+              "text": "Most accurate for mass and fibrosis, and when another cause is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypertensive_heart_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood pressure control",
+          "cells": [
+            {
+              "text": "The main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ARB or ACE inhibitor",
+          "cells": [
+            {
+              "text": "Best at reversing hypertrophy; ARBs ranked highest in one network meta-analysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium channel blocker or thiazide",
+          "cells": [
+            {
+              "text": "Add to reach target"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SGLT2 inhibitor",
+          "cells": [
+            {
+              "text": "Helps heart failure and lowers LV mass in diabetes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart failure treatment",
+          "cells": [
+            {
+              "text": "According to ejection fraction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lifestyle",
+          "cells": [
+            {
+              "text": "Less salt, DASH-style diet and aerobic exercise"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

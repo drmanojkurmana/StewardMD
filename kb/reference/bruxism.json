@@ -1,0 +1,220 @@
+{
+  "id": "bruxism",
+  "name": "Bruxism (tooth grinding and clenching)",
+  "hyTerms": [
+    "History from patient and bed partner",
+    "Dental examination",
+    "Medicine review",
+    "Sleep study",
+    "Temporomandibular disorder",
+    "Dental erosion",
+    "Oromandibular dystonia",
+    "Sleep-related epilepsy",
+    "Explain and reduce triggers",
+    "Occlusal splint",
+    "Review SSRI",
+    "Botulinum toxin",
+    "Jaw advancement device"
+  ],
+  "aliases": [
+    "teeth grinding",
+    "tooth grinding",
+    "sleep bruxism",
+    "awake bruxism",
+    "jaw clenching"
+  ],
+  "class": "non_infective",
+  "system": "Oral / Sleep",
+  "specialty": "Dentistry / Sleep Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sleep bruxism: current knowledge and contemporary management (review article)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated clenching or grinding of the teeth, or bracing of the jaw, awake or asleep",
+      "Frequent sleep bruxism affects about 13 percent of adults, and over 80 percent do not know they do it",
+      "Faulty bite is not the cause; it is driven by the brain and linked to brief arousals from sleep",
+      "Stress, anxiety and SSRIs can bring it on or make it worse",
+      "No treatment cures it; the aim is to protect teeth and ease pain"
+    ],
+    "pathophysiology": "Most sleep episodes occur in light non-REM sleep after a brief arousal. Genes explain about half of the variation between people. Awake bruxism is mainly clenching and is related to stress.",
+    "additionalDifferentials": [
+      "Temporomandibular disorder: Often coexists",
+      "Dental erosion",
+      "Oromandibular dystonia",
+      "Sleep-related epilepsy"
+    ],
+    "additionalInvestigations": [
+      "History from patient and bed partner: Grinding sounds, morning jaw ache or temple headache",
+      "Dental examination: Tooth wear and jaw muscle tenderness",
+      "Medicine review: SSRIs",
+      "Sleep study: Definitive test, but rarely needed in routine care"
+    ],
+    "redFlags": [
+      "Loud snoring with pauses in breathing: assess separately for sleep apnoea",
+      "Rapid tooth damage",
+      "New grinding after starting a medicine"
+    ],
+    "prognosis": "Tends to lessen with age. Long-term effects are tooth wear, broken restorations and jaw pain.",
+    "pitfalls": [
+      "Grinding down teeth to correct the bite",
+      "Blaming sleep apnoea, for which the review found no proven causal link",
+      "Long-term clonazepam, because of dependence"
+    ],
+    "management": [
+      "Explain and reduce triggers: Mainly stress",
+      "Occlusal splint: Protects teeth; does not cure, and soft splints can increase activity",
+      "Review SSRI: With the prescriber if onset fits",
+      "Botulinum toxin: Reduces intensity for a time in severe cases; can make chewing difficult",
+      "Jaw advancement device: May reduce episodes, but pain makes many people stop"
+    ],
+    "references": [
+      "Sleep bruxism: current knowledge and contemporary management (review article). https://pmc.ncbi.nlm.nih.gov/articles/PMC5026093/"
+    ],
+    "crossLinks": [
+      "tmj_disorder",
+      "generalized_anxiety_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sleep bruxism: current knowledge and contemporary management (review article)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5026093/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bruxism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History from patient and bed partner",
+          "cells": [
+            {
+              "text": "Grinding sounds, morning jaw ache or temple headache"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental examination",
+          "cells": [
+            {
+              "text": "Tooth wear and jaw muscle tenderness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "SSRIs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sleep study",
+          "cells": [
+            {
+              "text": "Definitive test, but rarely needed in routine care"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bruxism-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Temporomandibular disorder",
+          "cells": [
+            {
+              "text": "Often coexists"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bruxism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and reduce triggers",
+          "cells": [
+            {
+              "text": "Mainly stress"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Occlusal splint",
+          "cells": [
+            {
+              "text": "Protects teeth; does not cure, and soft splints can increase activity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review SSRI",
+          "cells": [
+            {
+              "text": "With the prescriber if onset fits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Botulinum toxin",
+          "cells": [
+            {
+              "text": "Reduces intensity for a time in severe cases; can make chewing difficult"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Jaw advancement device",
+          "cells": [
+            {
+              "text": "May reduce episodes, but pain makes many people stop"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

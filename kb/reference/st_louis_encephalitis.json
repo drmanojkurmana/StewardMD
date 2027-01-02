@@ -1,0 +1,188 @@
+{
+  "id": "st_louis_encephalitis",
+  "name": "St Louis encephalitis",
+  "hyTerms": [
+    "Spinal fluid",
+    "CT of the brain",
+    "EEG",
+    "West Nile virus disease",
+    "Herpes simplex encephalitis",
+    "Eastern equine encephalitis",
+    "Enterovirus infection",
+    "Hospital care with fluids, pain relief and nursing",
+    "Rest, fluids and pain relief",
+    "Avoid mosquito bites"
+  ],
+  "aliases": [
+    "Saint Louis encephalitis",
+    "SLE virus infection"
+  ],
+  "class": "infective",
+  "system": "Neurology / Infection",
+  "specialty": "Infection / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical signs and symptoms of St. Louis encephalitis, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mosquito-borne brain infection seen in the United States",
+      "Fewer than 1 in 100 infected people fall ill",
+      "Fever, headache and vomiting, then confusion, tremor or fits",
+      "Older people are hit hardest, and 5 to 20 percent of ill patients die",
+      "Looks like West Nile virus disease"
+    ],
+    "pathophysiology": "The virus spreads by mosquito bites. In a few people it reaches the brain or its coverings.",
+    "additionalDifferentials": [
+      "West Nile virus disease: Very similar illness",
+      "Herpes simplex encephalitis",
+      "Eastern equine encephalitis",
+      "Enterovirus infection"
+    ],
+    "additionalInvestigations": [
+      "Spinal fluid: Lymphocytes, with high protein in half or more",
+      "CT of the brain: Usually normal",
+      "EEG: General slowing"
+    ],
+    "redFlags": [
+      "Confusion or drowsiness",
+      "Fits",
+      "Weakness or trouble speaking"
+    ],
+    "prognosis": "A third to a half have tiredness, tremor or poor memory for months or longer. 5 to 10 percent have lasting nerve damage.",
+    "pitfalls": [
+      "Forgetting herpes simplex, which must be considered too"
+    ],
+    "management": [
+      "Hospital care with fluids, pain relief and nursing: Severe illness; no medicine kills the virus",
+      "Rest, fluids and pain relief: Mild illness",
+      "Avoid mosquito bites: Prevention; there is no vaccine"
+    ],
+    "references": [
+      "CDC. Clinical signs and symptoms of St. Louis encephalitis, 2026. https://www.cdc.gov/sle/hcp/clinical-signs/index.html",
+      "CDC. About St. Louis encephalitis virus, 2026. https://www.cdc.gov/sle/about/"
+    ],
+    "crossLinks": [
+      "west_nile_virus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical signs and symptoms of St. Louis encephalitis, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/sle/hcp/clinical-signs/index.html"
+    },
+    {
+      "id": "c2",
+      "label": "CDC. About St. Louis encephalitis virus, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/sle/about/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "st_louis_encephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Spinal fluid",
+          "cells": [
+            {
+              "text": "Lymphocytes, with high protein in half or more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the brain",
+          "cells": [
+            {
+              "text": "Usually normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "General slowing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "st_louis_encephalitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "West Nile virus disease",
+          "cells": [
+            {
+              "text": "Very similar illness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "st_louis_encephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hospital care with fluids, pain relief and nursing",
+          "cells": [
+            {
+              "text": "Severe illness; no medicine kills the virus"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Rest, fluids and pain relief",
+          "cells": [
+            {
+              "text": "Mild illness"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Avoid mosquito bites",
+          "cells": [
+            {
+              "text": "Prevention; there is no vaccine"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

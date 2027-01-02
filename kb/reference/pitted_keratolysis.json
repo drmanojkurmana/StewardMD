@@ -1,0 +1,146 @@
+{
+  "id": "pitted_keratolysis",
+  "name": "Pitted keratolysis",
+  "hyTerms": [
+    "Clinical examination",
+    "Athlete's foot",
+    "Plantar warts",
+    "Wash and dry feet well; change socks twice a day",
+    "Antibiotic cream such as mupirocin",
+    "Antiperspirant on the soles",
+    "Less time in closed shoes"
+  ],
+  "aliases": [
+    "smelly pitted soles",
+    "keratolysis plantare sulcatum"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Saravanan R, Baalann KP. Pitted keratolysis. Pan African Medical Journal, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small punched-out pits on the soles with a strong smell",
+      "Commoner in young men who wear closed shoes all day and sweat a lot",
+      "Diagnosed by looking",
+      "Caused by skin bacteria, not fungus",
+      "Keeping feet dry is half the cure"
+    ],
+    "pathophysiology": "Kytococcus sedentarius and Corynebacterium infect the outermost layer of thick skin. Closed shoes and sweating favour them.",
+    "additionalDifferentials": [
+      "Athlete's foot",
+      "Plantar warts"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Pits on the sole and the smell"
+    ],
+    "redFlags": [
+      "No better after treatment: think again"
+    ],
+    "prognosis": "Much better within 2 weeks of treatment in the reported case.",
+    "pitfalls": [
+      "Treating as fungus without looking closely",
+      "Not treating the sweating"
+    ],
+    "management": [
+      "Wash and dry feet well; change socks twice a day: Everyone",
+      "Antibiotic cream such as mupirocin: Short course",
+      "Antiperspirant on the soles: Heavy sweating",
+      "Less time in closed shoes: Prevention"
+    ],
+    "references": [
+      "Saravanan R, Baalann KP. Pitted keratolysis. Pan African Medical Journal, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9250681/"
+    ],
+    "crossLinks": [
+      "primary_hyperhidrosis",
+      "erythrasma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Saravanan R, Baalann KP. Pitted keratolysis. Pan African Medical Journal, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9250681/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pitted_keratolysis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Pits on the sole and the smell"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pitted_keratolysis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Wash and dry feet well; change socks twice a day",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic cream such as mupirocin",
+          "cells": [
+            {
+              "text": "Short course"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiperspirant on the soles",
+          "cells": [
+            {
+              "text": "Heavy sweating"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Less time in closed shoes",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

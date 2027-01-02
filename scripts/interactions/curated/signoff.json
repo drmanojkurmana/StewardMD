@@ -3,65 +3,833 @@
   "grandfather_legacy": true,
   "grandfather_note": "The 38 rules migrated from interaction-rules.js v0.1.0-starter were the app's existing shipped starter set; they retain their original reviewDate and are grandfathered here. New rules require explicit sign-off below.",
   "signed": [
-    { "id": "mech-nitrate-pde5i", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-sympathomimetic-maoi", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-lithium-nsaid", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-lithium-raas-diuretic", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-pde5i-dhp-ccb", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-
-    { "id": "mech-cyp3a4strong-simvastatin", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-cyp3a4strong-lovastatin", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-cyp3a4strong-atorvastatin", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-cyp3a4strong-pde5i", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-cyp3a4strong-calcineurin", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-cyp3a4strong-dhp-ccb", "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine", "date": "2026-07-10", "status": "signed" },
-    { "id": "mech-cyp3a4strong-nondhp-ccb", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-lithium-thiazide", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-lithium-loop", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-potassium-sparing-supplement", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-xanthineoxidase-azathioprine", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-digoxin-pgp", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-doac-pgp", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-amiodarone-statin", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-carbamazepine-cyp3a4", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-phenytoin-cyp2c9", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-phenytoin-azole", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-theophylline-cyp1a2", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-corticosteroid-nsaid", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-loop-aminoglycoside", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-anticoagulant-antiplatelet", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-warfarin-cyp2c9", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-warfarin-fluoroquinolone", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-colchicine-cyp3a4strong", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    { "id": "pair-colchicine-pgp", "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off", "date": "2026-08-05", "status": "pending" },
-    {"id": "pair-sacubitril-acei", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-riociguat-pde5i", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-riociguat-nitrate", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-pethidine-maoi", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-methyleneblue-serotonergic", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-mercaptopurine-xoi", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ergotamine-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ergotamine-triptan", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-dihydroergotamine-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-dihydroergotamine-triptan", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ivabradine-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ivabradine-nondhp-ccb", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-meropenem-valproate", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-imipenem-valproate", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ertapenem-valproate", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-apixaban-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-rivaroxaban-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-dabigatran-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-midazolam-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-fentanyl-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ethinylestradiol-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-bedaquiline-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-ticagrelor-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-voriconazole-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-clozapine-carbamazepine", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-disulfiram-metronidazole", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-bupropion-maoi", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-nevirapine-rifampicin", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"},
-    {"id": "pair-eplerenone-cyp3a4strong", "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off", "date": "2026-12-25", "status": "pending"}
+    {
+      "id": "mech-nitrate-pde5i",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-sympathomimetic-maoi",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-lithium-nsaid",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-lithium-raas-diuretic",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-pde5i-dhp-ccb",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-simvastatin",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-lovastatin",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-atorvastatin",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-pde5i",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-calcineurin",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-dhp-ccb",
+      "reviewer": "Dr. Manoj Kumar Kurmana, MBBS MD Internal Medicine",
+      "date": "2026-07-10",
+      "status": "signed"
+    },
+    {
+      "id": "mech-cyp3a4strong-nondhp-ccb",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-lithium-thiazide",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-lithium-loop",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-potassium-sparing-supplement",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-xanthineoxidase-azathioprine",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-digoxin-pgp",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-doac-pgp",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-amiodarone-statin",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-carbamazepine-cyp3a4",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-phenytoin-cyp2c9",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-phenytoin-azole",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-theophylline-cyp1a2",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-corticosteroid-nsaid",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-loop-aminoglycoside",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-anticoagulant-antiplatelet",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-warfarin-cyp2c9",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-warfarin-fluoroquinolone",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-colchicine-cyp3a4strong",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-colchicine-pgp",
+      "reviewer": "pending: R1-reviewed 2026-08-05, awaiting clinician sign-off",
+      "date": "2026-08-05",
+      "status": "pending"
+    },
+    {
+      "id": "pair-sacubitril-acei",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-riociguat-pde5i",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-riociguat-nitrate",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-pethidine-maoi",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-methyleneblue-serotonergic",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-mercaptopurine-xoi",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ergotamine-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ergotamine-triptan",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-dihydroergotamine-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-dihydroergotamine-triptan",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ivabradine-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ivabradine-nondhp-ccb",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-meropenem-valproate",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-imipenem-valproate",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ertapenem-valproate",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-apixaban-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-rivaroxaban-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-dabigatran-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-midazolam-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-fentanyl-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ethinylestradiol-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-bedaquiline-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ticagrelor-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-voriconazole-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-clozapine-carbamazepine",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-disulfiram-metronidazole",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-bupropion-maoi",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-nevirapine-rifampicin",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "pair-eplerenone-cyp3a4strong",
+      "reviewer": "pending: drafted from the US label 2026-12-25, awaiting clinician sign-off",
+      "date": "2026-12-25",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-doac",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-warfarin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-contraceptive",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-calcineurin-mtor",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-mtor",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-azole",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-antiretroviral",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-ticagrelor-ivabradine",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inducer-methadone",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-pgp-inducer-dabigatran-digoxin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4strong-benzo",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4strong-ticagrelor",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4moderate-ticagrelor",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4strong-ivabradine-ranolazine-lurasidone",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4-ergot",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4moderate-calcineurin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4-mtor",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp3a4-venetoclax-ibrutinib",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-inhaled-steroid-ritonavir",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-simvastatin-nondhp",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-rosuvastatin-ciclosporin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-pitavastatin-erythromycin-ciclosporin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-statin-gemfibrozil",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-fluoroquinolone-cation",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-bisphosphonate-cation",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-azole-acid-suppression",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-atazanavir-rilpivirine-ppi",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-tamoxifen",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-codeine-tramadol",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-metoprolol-atomoxetine-tca",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-valproate-carbapenem",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-valproate-phenytoin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-phenytoin-isoniazid",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-valproate-lamotrigine",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-estrogen-lamotrigine",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-phenytoin-warfarin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-levodopa-antipsychotic",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "combo-serotonin-high",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "combo-qt-known-known",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-domperidone-azole-macrolide",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ondansetron-apomorphine",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-anticoagulant-nsaid",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-trimethoprim-raas",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-trimethoprim-potassium-sparing",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ace-sacubitril",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-ace-arb-aliskiren",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-vancomycin-aminoglycoside",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-amphotericin-nephrotoxic",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-nsaid-aminoglycoside",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-gabapentinoid-opioid",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-zdrug-opioid-benzo",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-tizanidine-cyp1a2",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-clozapine-cyp1a2",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-digoxin-macrolide",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-clonidine-betablocker",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-riociguat-pde5-nitrate",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-metronidazole-warfarin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-cotrimoxazole-warfarin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-capecitabine-warfarin",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-methotrexate-ppi",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "pair-xanthine-thiopurine",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "dup-zdrug",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-raas-pregnancy",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-valproate-pregnancy",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-methotrexate-isotretinoin-pregnancy",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-warfarin-pregnancy",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-nsaid-pregnancy",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-tetracycline-fq-pregnancy",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-metformin-renal",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-gabapentinoid-renal",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-digoxin-renal-electrolyte",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-lithium-renal",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-qt-electrolyte",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-elderly-sedative",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-elderly-nsaid-su",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-paediatric-aspirin-codeine",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-hepatic-paracetamol-mtx",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "ctx-hyperkalaemia-raas-trimethoprim",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    },
+    {
+      "id": "mech-cyp2d6-tricyclic",
+      "reviewer": "pending: clinician sign-off required (2027-01-02 audit fix)",
+      "date": "2027-01-02",
+      "status": "pending"
+    }
   ]
 }

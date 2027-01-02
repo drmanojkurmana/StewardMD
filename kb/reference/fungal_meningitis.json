@@ -1,0 +1,225 @@
+{
+  "id": "fungal_meningitis",
+  "name": "Fungal meningitis",
+  "hyTerms": [
+    "Spinal fluid cell count, protein and glucose",
+    "Cryptococcal antigen and fungal culture",
+    "Repeat large samples of spinal fluid",
+    "Check for HIV and travel or residence",
+    "MRI with contrast",
+    "Tuberculous meningitis",
+    "Cancer in the meninges",
+    "Syphilis, Lyme disease or sarcoidosis",
+    "Amphotericin B with flucytosine, then fluconazole",
+    "Long-term fluconazole",
+    "Amphotericin B",
+    "Voriconazole"
+  ],
+  "aliases": [
+    "coccidioidal meningitis",
+    "chronic fungal meningitis"
+  ],
+  "class": "infective",
+  "system": "Neurology / Infection",
+  "specialty": "Neurology / Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Klein RS. Subacute and chronic meningitis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Headache, confusion, vomiting or fever that comes on slowly, above all in advanced HIV",
+      "Cryptococcus is the commonest cause",
+      "Neck stiffness may be missing",
+      "Test spinal fluid for cryptococcal antigen as well as culture",
+      "TB and cancer can look the same"
+    ],
+    "pathophysiology": "Fungi settle in the coverings at the base of the brain. They can block the flow of spinal fluid, damage cranial nerves and inflame blood vessels.",
+    "additionalDifferentials": [
+      "Tuberculous meningitis: Very similar; use a TB gene test on spinal fluid",
+      "Cancer in the meninges: Known cancer; cancer cells in the fluid",
+      "Syphilis, Lyme disease or sarcoidosis"
+    ],
+    "additionalInvestigations": [
+      "Spinal fluid cell count, protein and glucose: Lymphocytes, high protein and low glucose; few cells in advanced HIV",
+      "Cryptococcal antigen and fungal culture: Every sample",
+      "Repeat large samples of spinal fluid: Fungi are often few",
+      "Check for HIV and travel or residence: Advanced HIV, or areas with Coccidioides or Histoplasma",
+      "MRI with contrast: Water on the brain, lesions or another cause"
+    ],
+    "redFlags": [
+      "Water on the brain (hydrocephalus)",
+      "Cranial nerve weakness",
+      "Stroke",
+      "Back injection of steroid in the last 6 months"
+    ],
+    "prognosis": "Serious. It can last for months or years with relapses, and some forms need medicine for life.",
+    "pitfalls": [
+      "Excluding it because the neck is soft or the fluid has few cells",
+      "Sending only one small sample"
+    ],
+    "management": [
+      "Amphotericin B with flucytosine, then fluconazole: Cryptococcus",
+      "Long-term fluconazole: Prevents relapse in advanced HIV, and for Coccidioides",
+      "Amphotericin B: Most other fungi",
+      "Voriconazole: Suggested after contaminated steroid injection"
+    ],
+    "references": [
+      "Klein RS. Subacute and chronic meningitis. Merck Manual Professional, 2026. https://merckmanuals.com/professional/neurologic-disorders/meningitis/subacute-and-chronic-meningitis"
+    ],
+    "crossLinks": [
+      "cryptococcosis",
+      "coccidioidomycosis",
+      "tuberculous_meningitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Klein RS. Subacute and chronic meningitis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://merckmanuals.com/professional/neurologic-disorders/meningitis/subacute-and-chronic-meningitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fungal_meningitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Spinal fluid cell count, protein and glucose",
+          "cells": [
+            {
+              "text": "Lymphocytes, high protein and low glucose; few cells in advanced HIV"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cryptococcal antigen and fungal culture",
+          "cells": [
+            {
+              "text": "Every sample"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat large samples of spinal fluid",
+          "cells": [
+            {
+              "text": "Fungi are often few"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for HIV and travel or residence",
+          "cells": [
+            {
+              "text": "Advanced HIV, or areas with Coccidioides or Histoplasma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI with contrast",
+          "cells": [
+            {
+              "text": "Water on the brain, lesions or another cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fungal_meningitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Tuberculous meningitis",
+          "cells": [
+            {
+              "text": "Very similar; use a TB gene test on spinal fluid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cancer in the meninges",
+          "cells": [
+            {
+              "text": "Known cancer; cancer cells in the fluid"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fungal_meningitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Amphotericin B with flucytosine, then fluconazole",
+          "cells": [
+            {
+              "text": "Cryptococcus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term fluconazole",
+          "cells": [
+            {
+              "text": "Prevents relapse in advanced HIV, and for Coccidioides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Amphotericin B",
+          "cells": [
+            {
+              "text": "Most other fungi"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Voriconazole",
+          "cells": [
+            {
+              "text": "Suggested after contaminated steroid injection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

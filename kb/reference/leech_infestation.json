@@ -1,0 +1,214 @@
+{
+  "id": "leech_infestation",
+  "name": "Leech infestation (nose, throat or airway)",
+  "hyTerms": [
+    "Look in the nose and throat, with an endoscope if needed",
+    "Haemoglobin",
+    "Ask about the source of water",
+    "Nosebleed from another cause",
+    "Throat infection",
+    "Asthma",
+    "Lift the leech out with forceps",
+    "Salt water or suction",
+    "Removal under general anaesthetic",
+    "Iron, or transfusion if severe",
+    "Antibiotic",
+    "Safe drinking water"
+  ],
+  "aliases": [
+    "hirudiniasis",
+    "nasal leech",
+    "leech in the nose",
+    "leech bite"
+  ],
+  "class": "infective",
+  "system": "Ear, nose and throat / Infection",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kasuka A, Bisso F, Kabagenyi F. Bloody wiggler, a case report of a leech in the pharynx. International Medical Case Reports Journal, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated bleeding from the nose or mouth, or a wriggling feeling in the throat",
+      "Follows drinking or washing in untreated pond, stream or spring water",
+      "The nose is the commonest site, then the throat; the voice box and windpipe are rare but dangerous",
+      "The bite is painless because the leech numbs it",
+      "Bleeding goes on because its saliva stops clotting"
+    ],
+    "pathophysiology": "The leech fixes itself to moist lining and feeds on blood. Its saliva contains hirudin, which prevents clotting.",
+    "additionalDifferentials": [
+      "Nosebleed from another cause: No leech seen",
+      "Throat infection",
+      "Asthma"
+    ],
+    "additionalInvestigations": [
+      "Look in the nose and throat, with an endoscope if needed: Dark moving body",
+      "Haemoglobin: If bleeding has lasted",
+      "Ask about the source of water: Rural or outdoor exposure"
+    ],
+    "redFlags": [
+      "Leech in the voice box or windpipe",
+      "Pallor or heavy bleeding"
+    ],
+    "prognosis": "Full recovery once the leech is out.",
+    "pitfalls": [
+      "Treating as a throat infection without looking",
+      "Forgetting to look for anaemia"
+    ],
+    "management": [
+      "Lift the leech out with forceps: Nose or throat; anaesthetic if needed",
+      "Salt water or suction: Helps it let go",
+      "Removal under general anaesthetic: Voice box or windpipe",
+      "Iron, or transfusion if severe: Anaemia",
+      "Antibiotic: Given in the reported case; Aeromonas infection is a risk",
+      "Safe drinking water: Prevention"
+    ],
+    "references": [
+      "Kasuka A, Bisso F, Kabagenyi F. Bloody wiggler, a case report of a leech in the pharynx. International Medical Case Reports Journal, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9507971"
+    ],
+    "crossLinks": [
+      "epistaxis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kasuka A, Bisso F, Kabagenyi F. Bloody wiggler, a case report of a leech in the pharynx. International Medical Case Reports Journal, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9507971"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "leech_infestation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look in the nose and throat, with an endoscope if needed",
+          "cells": [
+            {
+              "text": "Dark moving body"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin",
+          "cells": [
+            {
+              "text": "If bleeding has lasted"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about the source of water",
+          "cells": [
+            {
+              "text": "Rural or outdoor exposure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "leech_infestation-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Nosebleed from another cause",
+          "cells": [
+            {
+              "text": "No leech seen"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "leech_infestation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lift the leech out with forceps",
+          "cells": [
+            {
+              "text": "Nose or throat; anaesthetic if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Salt water or suction",
+          "cells": [
+            {
+              "text": "Helps it let go"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal under general anaesthetic",
+          "cells": [
+            {
+              "text": "Voice box or windpipe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Iron, or transfusion if severe",
+          "cells": [
+            {
+              "text": "Anaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Given in the reported case; Aeromonas infection is a risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safe drinking water",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

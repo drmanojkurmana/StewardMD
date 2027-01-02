@@ -1,0 +1,224 @@
+{
+  "id": "pancreatic_exocrine_insufficiency",
+  "name": "Pancreatic exocrine insufficiency",
+  "hyTerms": [
+    "Faecal elastase-1",
+    "Nutritional assessment",
+    "CT, MRI or endoscopic ultrasound",
+    "Breath test or fat absorption test",
+    "Bone density",
+    "Coeliac disease",
+    "Small intestinal bacterial overgrowth",
+    "Bile acid diarrhoea",
+    "Giardiasis",
+    "Irritable bowel syndrome",
+    "Pancreatic enzyme capsules",
+    "Check technique and dose, then add a proton pump inhibitor",
+    "Normal diet with dietitian support",
+    "Replace vitamins and minerals"
+  ],
+  "aliases": [
+    "PEI",
+    "EPI",
+    "exocrine pancreatic insufficiency",
+    "pancreatic insufficiency",
+    "pancreatic malabsorption"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dominguez-Munoz JE et al. European guidelines for the diagnosis and treatment of pancreatic exocrine insufficiency. United European Gastroenterology Journal, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Too little pancreatic enzyme reaches food, causing poor digestion, weight loss and vitamin deficiency",
+      "Main causes: chronic pancreatitis, pancreatic cancer (about 70 percent), pancreatic surgery, cystic fibrosis and severe acute pancreatitis",
+      "Obvious fatty stool is often absent, so ask about weight loss, bloating and wind",
+      "Faecal elastase below 200 micrograms/g supports the diagnosis, though no cut-off is perfect",
+      "Treat everyone who has it, with enzymes taken during meals"
+    ],
+    "pathophysiology": "Loss of gland tissue, a blocked duct or poor mixing of food with enzymes reduces fat and protein digestion. Low fat absorption leads to deficiency of vitamins A, D, E and K, bone loss and muscle wasting.",
+    "additionalDifferentials": [
+      "Coeliac disease",
+      "Small intestinal bacterial overgrowth",
+      "Bile acid diarrhoea",
+      "Giardiasis",
+      "Irritable bowel syndrome"
+    ],
+    "additionalInvestigations": [
+      "Faecal elastase-1: Below 200 micrograms/g suggests it; may miss mild disease, and watery stool gives falsely low results",
+      "Nutritional assessment: Weight trend, fat-soluble vitamins, zinc, magnesium and albumin",
+      "CT, MRI or endoscopic ultrasound: Finds the cause, not the insufficiency",
+      "Breath test or fat absorption test: Breath test preferred; specialist centres",
+      "Bone density: In chronic pancreatitis"
+    ],
+    "redFlags": [
+      "Weight loss with new diabetes or jaundice: look for pancreatic cancer",
+      "Low-trauma fracture",
+      "Persistent diarrhoea despite treatment"
+    ],
+    "prognosis": "Symptoms and nutrition usually improve with enough enzyme. Low faecal elastase has been linked with shorter survival, and enzyme treatment may improve it.",
+    "pitfalls": [
+      "Waiting for visible fatty stool",
+      "Taking capsules before or long after the meal",
+      "Advising a low-fat diet, which is not recommended routinely"
+    ],
+    "management": [
+      "Pancreatic enzyme capsules: First line; taken with every meal and snack, and adjusted to response",
+      "Check technique and dose, then add a proton pump inhibitor: If the response is poor",
+      "Normal diet with dietitian support: No routine fat restriction",
+      "Replace vitamins and minerals: According to levels",
+      "Stop alcohol and smoking: Slows chronic pancreatitis",
+      "Follow-up: About every 6 months in chronic pancreatitis"
+    ],
+    "references": [
+      "Dominguez-Munoz JE et al. European guidelines for the diagnosis and treatment of pancreatic exocrine insufficiency. United European Gastroenterology Journal, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11866322/"
+    ],
+    "crossLinks": [
+      "chronic_pancreatitis",
+      "pancreatic_cancer",
+      "cystic_fibrosis",
+      "CELIAC_DISEASE"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dominguez-Munoz JE et al. European guidelines for the diagnosis and treatment of pancreatic exocrine insufficiency. United European Gastroenterology Journal, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866322/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pancreatic_exocrine_insufficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Faecal elastase-1",
+          "cells": [
+            {
+              "text": "Below 200 micrograms/g suggests it; may miss mild disease, and watery stool gives falsely low results"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutritional assessment",
+          "cells": [
+            {
+              "text": "Weight trend, fat-soluble vitamins, zinc, magnesium and albumin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT, MRI or endoscopic ultrasound",
+          "cells": [
+            {
+              "text": "Finds the cause, not the insufficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breath test or fat absorption test",
+          "cells": [
+            {
+              "text": "Breath test preferred; specialist centres"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone density",
+          "cells": [
+            {
+              "text": "In chronic pancreatitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pancreatic_exocrine_insufficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pancreatic enzyme capsules",
+          "cells": [
+            {
+              "text": "First line; taken with every meal and snack, and adjusted to response"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check technique and dose, then add a proton pump inhibitor",
+          "cells": [
+            {
+              "text": "If the response is poor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Normal diet with dietitian support",
+          "cells": [
+            {
+              "text": "No routine fat restriction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Replace vitamins and minerals",
+          "cells": [
+            {
+              "text": "According to levels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop alcohol and smoking",
+          "cells": [
+            {
+              "text": "Slows chronic pancreatitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "About every 6 months in chronic pancreatitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

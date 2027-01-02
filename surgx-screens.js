@@ -856,12 +856,13 @@
       body += mediaBlock(p.__built ? p.__built.media : null, mid);
     });
     body += nextBtn + toSteps;
-    // Shared pictures and animations for this operation (filled after paint from SMD_IMGLIB, first section only).
-    if (ai === 0) body += '<div class="sgx-related" id="sgxRelated"></div>';
 
     body += calcChips(p.calcs);
     body += sourcesCard(p.sources);
     body += '<div class="sgx-disclaim">' + esc(p.disclaimer) + "</div>";
+    // Shared pictures and animations for this operation (filled after paint from SMD_IMGLIB, first
+    // section only). Owner 2027-01-02: pictures always last, never above the main parts.
+    if (ai === 0) body += '<div class="sgx-related" id="sgxRelated"></div>';
 
     return head(p.title, "03 · " + (p.system || "Procedure")) + tabBar + wrap(body);
   }

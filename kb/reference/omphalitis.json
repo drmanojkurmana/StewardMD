@@ -1,0 +1,207 @@
+{
+  "id": "omphalitis",
+  "name": "Omphalitis (infected umbilical cord stump)",
+  "hyTerms": [
+    "Look at the stump and the skin round it",
+    "Examine the whole baby",
+    "Swab of the pus for culture and sensitivity",
+    "Umbilical granuloma",
+    "Patent urachus or bowel channel",
+    "Hospital and antibiotics into a vein",
+    "Antibiotic by local policy and culture",
+    "Clean cord care and hand washing; nothing else on the stump",
+    "Chlorhexidine on the cord"
+  ],
+  "aliases": [
+    "umbilical cord infection",
+    "infected navel in a newborn",
+    "cord stump infection"
+  ],
+  "class": "infective",
+  "system": "Paediatrics / Infection",
+  "specialty": "Neonatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mullany LC, et al. Risk of mortality subsequent to umbilical cord infection among newborns of southern Nepal. Pediatric Infectious Disease Journal, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Redness, swelling or pus at a newborn's cord stump",
+      "Nearly 9 in 10 cases start in the first week of life",
+      "Redness that spreads onto the skin of the belly is a warning of sepsis",
+      "Cord infection after day 3 raised the risk of death about three times in a Nepal study",
+      "Home remedies put on the cord raise the risk"
+    ],
+    "pathophysiology": "Bacteria grow on the dying cord stump and can enter the blood. Gut bacteria such as Escherichia coli and Klebsiella were commoner than staphylococci in a Ugandan study.",
+    "additionalDifferentials": [
+      "Umbilical granuloma: Moist pink lump without spreading redness",
+      "Patent urachus or bowel channel: Urine or stool from the navel"
+    ],
+    "additionalInvestigations": [
+      "Look at the stump and the skin round it: Mild: stump only. Moderate: under 2 cm of skin. Severe: 2 cm or more",
+      "Examine the whole baby: Signs of sepsis",
+      "Swab of the pus for culture and sensitivity: Guides treatment; resistance to ampicillin is common"
+    ],
+    "redFlags": [
+      "Redness spreading onto the belly",
+      "Pus with redness",
+      "Any sign of sepsis in the baby"
+    ],
+    "prognosis": "Good if caught early. It is a recognised cause of newborn sepsis and death.",
+    "pitfalls": [
+      "Passing spreading redness as normal cord separation",
+      "Relying on a staphylococcal antibiotic alone where gut bacteria are common"
+    ],
+    "management": [
+      "Hospital and antibiotics into a vein: Redness of the belly skin or an unwell baby: treat as serious newborn infection",
+      "Antibiotic by local policy and culture: WHO names cloxacillin for cord infection, and ampicillin with gentamicin for serious newborn infection",
+      "Clean cord care and hand washing; nothing else on the stump: Prevention",
+      "Chlorhexidine on the cord: Prevention for home births where risk is high; WHO does not advise it for births in a health facility"
+    ],
+    "references": [
+      "Mullany LC, et al. Risk of mortality subsequent to umbilical cord infection among newborns of southern Nepal. Pediatric Infectious Disease Journal, 2009. https://pmc.ncbi.nlm.nih.gov/articles/PMC2680481",
+      "Tumuhamye J, et al. Umbilical cord stump infections in central Uganda: incidence, bacteriological profile, and risk factors. International Journal of Environmental Research and Public Health, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9735496"
+    ],
+    "crossLinks": [
+      "neonatal_sepsis",
+      "umbilical_granuloma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mullany LC, et al. Risk of mortality subsequent to umbilical cord infection among newborns of southern Nepal. Pediatric Infectious Disease Journal, 2009",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2680481"
+    },
+    {
+      "id": "c2",
+      "label": "Tumuhamye J, et al. Umbilical cord stump infections in central Uganda: incidence, bacteriological profile, and risk factors. International Journal of Environmental Research and Public Health, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9735496"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "omphalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the stump and the skin round it",
+          "cells": [
+            {
+              "text": "Mild: stump only. Moderate: under 2 cm of skin. Severe: 2 cm or more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examine the whole baby",
+          "cells": [
+            {
+              "text": "Signs of sepsis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab of the pus for culture and sensitivity",
+          "cells": [
+            {
+              "text": "Guides treatment; resistance to ampicillin is common"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "omphalitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Umbilical granuloma",
+          "cells": [
+            {
+              "text": "Moist pink lump without spreading redness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Patent urachus or bowel channel",
+          "cells": [
+            {
+              "text": "Urine or stool from the navel"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "omphalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hospital and antibiotics into a vein",
+          "cells": [
+            {
+              "text": "Redness of the belly skin or an unwell baby: treat as serious newborn infection"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Antibiotic by local policy and culture",
+          "cells": [
+            {
+              "text": "WHO names cloxacillin for cord infection, and ampicillin with gentamicin for serious newborn infection"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Clean cord care and hand washing; nothing else on the stump",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chlorhexidine on the cord",
+          "cells": [
+            {
+              "text": "Prevention for home births where risk is high; WHO does not advise it for births in a health facility"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

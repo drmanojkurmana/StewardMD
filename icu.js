@@ -4887,6 +4887,7 @@
   // Unit navigation: hospital → category (ICU | Ward) → unit type. In group mode the "units" step
   // lists the user's shared units of that category (kind-filtered) + a create option; in solo mode
   // it lists the fixed unit types, each with its own patient list.
+  function anA(w) { return /^[AEIOU]/i.test(w) ? "an " : "a "; }
   function renderUnitPicker() {
     var hosp = _unit.hospital || "";
     var shead = function (backAct, h, s) {
@@ -4911,7 +4912,7 @@
             esc(g.unitType || g.unit || c.label) + (g.hospital ? ' · ' + esc(g.hospital) : ""), active);
         }).join("");
         if (!mine.length) rows = '<div class="icu-empty" style="margin:2px 0 10px">' + (_grpList === null ? "Connecting…" : "No shared " + esc(c.label) + " units yet.") + '</div>';
-        rows += '<button class="icu-btn ghost" data-icu-act="unitgrpnew:' + c.cat + '" style="margin-bottom:6px">' + ico("plus", "＋") + ' Create a ' + esc(c.label) + ' unit</button>';
+        rows += '<button class="icu-btn ghost" data-icu-act="unitgrpnew:' + c.cat + '" style="margin-bottom:6px">' + ico("plus", "＋") + ' Create ' + anA(c.label) + esc(c.label) + ' unit</button>';
       } else {
         rows = c.types.map(function (tp) {
           var active = _unit.cat === c.cat && _unit.type === tp;
@@ -4920,7 +4921,7 @@
       }
       return '<div style="margin-bottom:6px"><div class="icu-sec-lbl" style="margin:4px 2px 8px">' + c.ic + ' ' + esc(c.label) + ' units</div>' + rows + '</div>';
     }).join("");
-    var sub = (hosp ? esc(hosp) + ' · ' : "") + '<button class="icu-tip" data-icu-act="unithospchg" style="color:var(--primary)">change hospital</button>';
+    var sub = (hosp ? esc(hosp) + ' · ' : "") + '<button class="icu-tip" data-icu-act="unithospchg" style="color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0">Change hospital</button>';
     return '<div class="icu-scroll icu-v2-scroll icu-v2-screen">' + shead("close", "Switch unit", sub) +
       '<div style="padding:14px 16px">' + sections + '</div></div>';
   }
@@ -6349,7 +6350,7 @@
     _grpNewCat = (cat === "ward" || cat === "icu") ? cat : (_unit.cat || "icu");
     var meta = unitCatMeta(_grpNewCat);
     var typeOpts = meta.types.map(function (tp) { return '<option value="' + esc(tp) + '"' + (tp === _unit.type ? " selected" : "") + '>' + esc(tp) + '</option>'; }).join("");
-    modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Create a ' + esc(meta.label) + ' unit"><h3>Create a ' + esc(meta.label) + ' unit</h3>' +
+    modalEl.innerHTML = '<div class="icu-sheet" role="dialog" aria-modal="true" aria-label="Create ' + anA(meta.label) + esc(meta.label) + ' unit"><h3>Create ' + anA(meta.label) + esc(meta.label) + ' unit</h3>' +
       '<p class="icu-doc-sub" style="margin:0 0 10px">A shared unit lets your team see the same patients, instructions and timeline live. You become the unit head.</p>' +
       '<div class="icu-fld"><label for="grpType">Unit type</label><select id="grpType">' + typeOpts + '</select></div>' +
       '<div class="icu-fld"><label for="grpNm">Unit name</label><input id="grpNm" type="text" placeholder="e.g. ' + esc(meta.types[0]) + ': Unit I"></div>' +

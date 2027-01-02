@@ -1,0 +1,228 @@
+{
+  "id": "neurotrophic_keratopathy",
+  "name": "Neurotrophic keratopathy",
+  "hyTerms": [
+    "Corneal sensation test",
+    "Slit lamp with fluorescein",
+    "Review of medicines and eye drops",
+    "Search for the cause",
+    "Infective corneal ulcer",
+    "Dry eye disease",
+    "Exposure keratopathy",
+    "Limbal stem cell deficiency",
+    "All stages",
+    "Punctal occlusion or serum drops",
+    "Cenegermin",
+    "Tissue glue, tarsorrhaphy or graft",
+    "Corneal neurotisation"
+  ],
+  "aliases": [
+    "neurotrophic keratitis",
+    "neurotrophic corneal ulcer",
+    "neuroparalytic keratitis"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology (Cornea)",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Expert consensus on the identification, diagnosis, and treatment of neurotrophic keratopathy. BMC Ophthalmology, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Corneal breakdown caused by loss of trigeminal nerve supply, so the eye may look bad but hurt little",
+      "Herpes simplex, herpes zoster, diabetes and surgery or tumour affecting the trigeminal nerve are leading causes",
+      "Test corneal sensation in any painless or slow-healing epithelial defect",
+      "Three stages: epithelial change, persistent defect, then ulcer with melting or perforation",
+      "Estimated at about 5 per 10,000 people and often missed"
+    ],
+    "pathophysiology": "Corneal nerves support the surface cells and drive blinking and tears. When they fail, the epithelium heals poorly, breaks down and may ulcerate to the point of perforation.",
+    "additionalDifferentials": [
+      "Infective corneal ulcer",
+      "Dry eye disease",
+      "Exposure keratopathy: Poor lid closure; may add to the damage",
+      "Limbal stem cell deficiency"
+    ],
+    "additionalInvestigations": [
+      "Corneal sensation test: Reduced or absent; strongly advised for a defect not healing in 14 days",
+      "Slit lamp with fluorescein: Shows and measures epithelial loss",
+      "Review of medicines and eye drops: Preservatives and some systemic drugs worsen the surface",
+      "Search for the cause: Herpes history, diabetes, facial or brain surgery, facial palsy"
+    ],
+    "redFlags": [
+      "Corneal thinning or perforation",
+      "Infiltrate or pus in the anterior chamber",
+      "Fall in vision"
+    ],
+    "prognosis": "Early disease is the best time to reverse damage. Untreated, it can lead to scarring, perforation and blindness.",
+    "pitfalls": [
+      "Being reassured by absence of pain",
+      "Continuing preserved drops",
+      "Treating the surface without the cause"
+    ],
+    "management": [
+      "All stages: Stop preserved drops, use preservative-free lubricants, treat lids, herpes and diabetes",
+      "Punctal occlusion or serum drops: Add support to the surface",
+      "Cenegermin: Nerve growth factor drop approved for this disease, from stage 2",
+      "Protective contact lens, amniotic membrane and preservative-free antibiotic: For a persistent defect",
+      "Tissue glue, tarsorrhaphy or graft: For thinning or perforation",
+      "Corneal neurotisation: Nerve transfer in selected severe cases"
+    ],
+    "references": [
+      "Expert consensus on the identification, diagnosis, and treatment of neurotrophic keratopathy. BMC Ophthalmology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8425140/"
+    ],
+    "crossLinks": [
+      "herpes_zoster_ophthalmicus",
+      "herpes_simplex_keratitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Expert consensus on the identification, diagnosis, and treatment of neurotrophic keratopathy. BMC Ophthalmology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425140/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neurotrophic_keratopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Corneal sensation test",
+          "cells": [
+            {
+              "text": "Reduced or absent; strongly advised for a defect not healing in 14 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Slit lamp with fluorescein",
+          "cells": [
+            {
+              "text": "Shows and measures epithelial loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review of medicines and eye drops",
+          "cells": [
+            {
+              "text": "Preservatives and some systemic drugs worsen the surface"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Search for the cause",
+          "cells": [
+            {
+              "text": "Herpes history, diabetes, facial or brain surgery, facial palsy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neurotrophic_keratopathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Exposure keratopathy",
+          "cells": [
+            {
+              "text": "Poor lid closure; may add to the damage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neurotrophic_keratopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "All stages",
+          "cells": [
+            {
+              "text": "Stop preserved drops, use preservative-free lubricants, treat lids, herpes and diabetes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Punctal occlusion or serum drops",
+          "cells": [
+            {
+              "text": "Add support to the surface"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cenegermin",
+          "cells": [
+            {
+              "text": "Nerve growth factor drop approved for this disease, from stage 2"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Protective contact lens, amniotic membrane and preservative-free antibiotic",
+          "cells": [
+            {
+              "text": "For a persistent defect"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tissue glue, tarsorrhaphy or graft",
+          "cells": [
+            {
+              "text": "For thinning or perforation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal neurotisation",
+          "cells": [
+            {
+              "text": "Nerve transfer in selected severe cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

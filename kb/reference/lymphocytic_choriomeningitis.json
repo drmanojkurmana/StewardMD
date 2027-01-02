@@ -1,0 +1,189 @@
+{
+  "id": "lymphocytic_choriomeningitis",
+  "name": "Lymphocytic choriomeningitis",
+  "hyTerms": [
+    "LCMV antibodies or virus test in blood or CSF",
+    "Lumbar puncture",
+    "Exposure history",
+    "Newborn brain imaging",
+    "Enteroviral meningitis",
+    "Herpes simplex encephalitis",
+    "Congenital cytomegalovirus or toxoplasmosis",
+    "Tuberculous meningitis",
+    "Supportive care",
+    "Corticosteroid",
+    "Ribavirin",
+    "Prevention"
+  ],
+  "aliases": [
+    "LCM",
+    "LCMV infection",
+    "lymphocytic choriomeningitis virus",
+    "congenital LCMV"
+  ],
+  "class": "infective",
+  "system": "Infection / Neurology",
+  "specialty": "Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. About lymphocytic choriomeningitis, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rodent-borne virus infection, mostly mild, caught from house mice, pet hamsters or laboratory animals",
+      "Illness can come in two phases: a flu-like week, a few days of recovery, then meningitis or encephalitis",
+      "Infection in pregnancy can cause miscarriage or severe damage to the baby's brain and eyes",
+      "Organ transplant recipients can develop fatal disease",
+      "There is no specific treatment"
+    ],
+    "pathophysiology": "The virus spreads through fresh urine, droppings, saliva or nesting material of infected rodents. It does not pass from person to person except from mother to baby or through a transplanted organ.",
+    "additionalDifferentials": [
+      "Enteroviral meningitis",
+      "Herpes simplex encephalitis",
+      "Congenital cytomegalovirus or toxoplasmosis",
+      "Tuberculous meningitis"
+    ],
+    "additionalInvestigations": [
+      "LCMV antibodies or virus test in blood or CSF: Confirms infection",
+      "Lumbar puncture: For meningitis symptoms",
+      "Exposure history: Mice, pet rodents or laboratory work",
+      "Newborn brain imaging: Calcification and hydrocephalus in congenital infection"
+    ],
+    "redFlags": [
+      "Headache with stiff neck or confusion",
+      "Muscle weakness or inability to move",
+      "Pregnancy or immunosuppression with rodent exposure"
+    ],
+    "prognosis": "Fewer than 1 percent of people die, but about 70 percent of those with weak immunity do. About 35 percent of infected newborns die. Some people have hearing loss or nerve damage after recovery.",
+    "pitfalls": [
+      "Not asking about rodents",
+      "Not thinking of it in a baby with hydrocephalus or brain calcification"
+    ],
+    "management": [
+      "Supportive care: Hospital care for neurological disease",
+      "Corticosteroid: Sometimes used for brain inflammation",
+      "Ribavirin: Uncertain benefit; specialist decision",
+      "Prevention: Control mice; pregnant and immunosuppressed people should avoid rodents, including pet hamsters"
+    ],
+    "references": [
+      "CDC. About lymphocytic choriomeningitis, 2025. https://www.cdc.gov/lymphocytic-choriomeningitis/about/index.html"
+    ],
+    "crossLinks": [
+      "VIRAL_MENINGITIS",
+      "herpes_simplex_encephalitis",
+      "congenital_cmv",
+      "toxoplasmosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. About lymphocytic choriomeningitis, 2025",
+      "kind": "web",
+      "url": "https://www.cdc.gov/lymphocytic-choriomeningitis/about/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lymphocytic_choriomeningitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "LCMV antibodies or virus test in blood or CSF",
+          "cells": [
+            {
+              "text": "Confirms infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lumbar puncture",
+          "cells": [
+            {
+              "text": "For meningitis symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exposure history",
+          "cells": [
+            {
+              "text": "Mice, pet rodents or laboratory work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Newborn brain imaging",
+          "cells": [
+            {
+              "text": "Calcification and hydrocephalus in congenital infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lymphocytic_choriomeningitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "Hospital care for neurological disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroid",
+          "cells": [
+            {
+              "text": "Sometimes used for brain inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ribavirin",
+          "cells": [
+            {
+              "text": "Uncertain benefit; specialist decision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Control mice; pregnant and immunosuppressed people should avoid rodents, including pet hamsters"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

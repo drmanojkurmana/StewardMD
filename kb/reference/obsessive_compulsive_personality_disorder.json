@@ -1,0 +1,213 @@
+{
+  "id": "obsessive_compulsive_personality_disorder",
+  "name": "Obsessive-compulsive personality disorder",
+  "hyTerms": [
+    "Clinical interview",
+    "At least four of eight features",
+    "Ask about true obsessions and rituals",
+    "Screen for depression and anxiety",
+    "Obsessive-compulsive disorder",
+    "Avoidant personality disorder",
+    "Schizoid personality disorder",
+    "Hoarding disorder",
+    "Cognitive behavioural or psychodynamic therapy",
+    "SSRI",
+    "Treat depression or anxiety"
+  ],
+  "aliases": [
+    "OCPD",
+    "anankastic personality disorder",
+    "perfectionist personality"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zimmerman M. Obsessive-compulsive personality disorder. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting preoccupation with order, perfection and control that gets in the way of finishing things",
+      "It is not OCD: there are no unwanted obsessions or rituals, and the person feels the behaviour is right",
+      "One of the commonest personality disorders, in about 5 percent of people, men and women equally",
+      "Work comes before leisure and friends, and tasks are hard to hand over",
+      "Depression and anxiety often bring the person to care"
+    ],
+    "pathophysiology": "The cause is not known. Family traits of perfectionism, compulsiveness and limited emotion may contribute.",
+    "additionalDifferentials": [
+      "Obsessive-compulsive disorder: Unwanted, distressing thoughts and rituals",
+      "Avoidant personality disorder: Isolation from fear of rejection",
+      "Schizoid personality disorder: Unable to form close ties",
+      "Hoarding disorder"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Long-standing pattern that began by early adulthood",
+      "At least four of eight features: Lists and rules, perfectionism that delays work, overwork, rigid morals, not discarding, not delegating, miserliness and stubbornness",
+      "Ask about true obsessions and rituals: OCD can coexist",
+      "Screen for depression and anxiety: Common"
+    ],
+    "redFlags": [
+      "Depression",
+      "Severe anxiety"
+    ],
+    "prognosis": "Less likely to soften with age than many other personality disorders.",
+    "pitfalls": [
+      "Confusing it with OCD",
+      "Therapy that stays an intellectual debate"
+    ],
+    "management": [
+      "Cognitive behavioural or psychodynamic therapy: Slowed by rigidity and need for control",
+      "SSRI: Limited evidence",
+      "Treat depression or anxiety: When present"
+    ],
+    "references": [
+      "Zimmerman M. Obsessive-compulsive personality disorder. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/obsessive-compulsive-personality-disorder-ocpd"
+    ],
+    "crossLinks": [
+      "personality_disorders",
+      "obsessive_compulsive_disorder",
+      "hoarding_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zimmerman M. Obsessive-compulsive personality disorder. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/obsessive-compulsive-personality-disorder-ocpd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "obsessive_compulsive_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Long-standing pattern that began by early adulthood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least four of eight features",
+          "cells": [
+            {
+              "text": "Lists and rules, perfectionism that delays work, overwork, rigid morals, not discarding, not delegating, miserliness and stubbornness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about true obsessions and rituals",
+          "cells": [
+            {
+              "text": "OCD can coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression and anxiety",
+          "cells": [
+            {
+              "text": "Common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "obsessive_compulsive_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Obsessive-compulsive disorder",
+          "cells": [
+            {
+              "text": "Unwanted, distressing thoughts and rituals"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoidant personality disorder",
+          "cells": [
+            {
+              "text": "Isolation from fear of rejection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Schizoid personality disorder",
+          "cells": [
+            {
+              "text": "Unable to form close ties"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "obsessive_compulsive_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural or psychodynamic therapy",
+          "cells": [
+            {
+              "text": "Slowed by rigidity and need for control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI",
+          "cells": [
+            {
+              "text": "Limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat depression or anxiety",
+          "cells": [
+            {
+              "text": "When present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

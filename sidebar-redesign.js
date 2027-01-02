@@ -1768,9 +1768,9 @@
         ["L6 Arbitral Seat & Law", "Confirmed: Laws of India; sole arbitrator (Arbitration & Conciliation Act 1996); seat Visakhapatnam; CPA 2019 carve-out (s24-25)", "Verified"],
         ["L7 Statutory & Drafting Comments", "Confirmed: Internal Drafting note HTML comments removed from privacy.html, terms.html, and disclaimer.html", "Verified"]
       ];
-      var html = v2group("Status", '<div class="sv2-note" style="padding:12px 14px;color:var(--sv2-ink)"><strong>Confirmed by owner (store-only)</strong> (containsDraftingNotes=false). Apple App Store &amp; Google Play IAP only; internal drafting comments removed.</div>') +
+      var html = v2group("Status", '<div class="sv2-note" style="padding:12px 14px;color:var(--v2-ink)"><strong>Confirmed by owner (store-only)</strong> (containsDraftingNotes=false). Apple App Store &amp; Google Play IAP only; internal drafting comments removed.</div>') +
         v2group("Counsel Sign-Off Items (L1-L7)", items.map(function (it) {
-          return '<div class="sv2-row" style="cursor:default;align-items:flex-start"><span class="sv2-text"><span class="sv2-title">' + v2esc(it[0]) + '</span><span class="sv2-sub" style="display:block;margin-top:2px">' + v2esc(it[1]) + '</span><span class="sv2-sub" style="display:block;margin-top:2px;color:var(--sv2-teal)">Status: ' + v2esc(it[2]) + '</span></span></div>';
+          return '<div class="sv2-row" style="cursor:default;align-items:flex-start"><span class="sv2-text"><span class="sv2-title">' + v2esc(it[0]) + '</span><span class="sv2-sub" style="display:block;margin-top:2px">' + v2esc(it[1]) + '</span><span class="sv2-sub" style="display:block;margin-top:2px;color:var(--v2-acc)">Status: ' + v2esc(it[2]) + '</span></span></div>';
         }).join(""));
       return { title: "Legal sign-off sheet", html: html };
     }

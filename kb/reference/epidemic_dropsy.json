@@ -1,0 +1,218 @@
+{
+  "id": "epidemic_dropsy",
+  "name": "Epidemic dropsy (argemone oil poisoning)",
+  "hyTerms": [
+    "History of shared oil and clustering of cases",
+    "Test of the cooking oil for sanguinarine",
+    "Blood count, albumin and kidney function",
+    "ECG, chest radiograph and echocardiogram",
+    "Eye pressure and fundus",
+    "Heart failure of another cause",
+    "Liver or kidney disease",
+    "Wet beriberi",
+    "Filarial swelling",
+    "Stop the oil at once",
+    "Supportive care",
+    "Treat heart failure",
+    "Treat glaucoma",
+    "Report the cluster"
+  ],
+  "aliases": [
+    "argemone poisoning",
+    "argemone mexicana poisoning",
+    "sanguinarine poisoning",
+    "adulterated mustard oil poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Cardiovascular",
+  "specialty": "General Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sharma T et al. Epidemic dropsy. Cureus, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden swelling of both legs in several members of a family who share the same cooking oil",
+      "Caused by mustard oil mixed with argemone seed oil",
+      "Look for red, tender, darkened skin over swollen legs, diarrhoea, fast pulse and heart failure",
+      "Glaucoma and retinal bleeding can threaten sight",
+      "Oedema responds poorly to diuretics and takes about six weeks to clear"
+    ],
+    "pathophysiology": "The alkaloids sanguinarine and dehydrosanguinarine widen capillaries and make them leak. Protein-rich fluid escapes into tissues, and the body holds on to salt and water.",
+    "additionalDifferentials": [
+      "Heart failure of another cause",
+      "Liver or kidney disease",
+      "Wet beriberi",
+      "Filarial swelling"
+    ],
+    "additionalInvestigations": [
+      "History of shared oil and clustering of cases: Key to diagnosis",
+      "Test of the cooking oil for sanguinarine: Confirms it",
+      "Blood count, albumin and kidney function: Mild anaemia, low protein and raised urea",
+      "ECG, chest radiograph and echocardiogram: Heart failure",
+      "Eye pressure and fundus: Glaucoma, haemorrhages"
+    ],
+    "redFlags": [
+      "Breathlessness lying flat",
+      "Signs of heart failure",
+      "Falling vision or eye pain"
+    ],
+    "prognosis": "Most recover once the oil is stopped. In one hospital series in Assam about 1 in 10 died, mostly from heart failure.",
+    "pitfalls": [
+      "Treating one patient and missing the rest of the household",
+      "Relying on diuretics alone",
+      "Forgetting to check eye pressure"
+    ],
+    "management": [
+      "Stop the oil at once: Keep a sample for testing",
+      "Supportive care: No specific antidote; vitamins and antioxidants have been used",
+      "Treat heart failure: Diuretics and intensive care if severe",
+      "Treat glaucoma: With an eye specialist",
+      "Report the cluster: Food safety and public health teams"
+    ],
+    "references": [
+      "Sharma T et al. Epidemic dropsy. Cureus, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10172017",
+      "Sharma BD et al. Epidemic dropsy in India. Postgraduate Medical Journal, 1999. https://pmc.ncbi.nlm.nih.gov/articles/PMC1741391"
+    ],
+    "crossLinks": [
+      "beriberi",
+      "heart_failure",
+      "nephrotic"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sharma T et al. Epidemic dropsy. Cureus, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10172017"
+    },
+    {
+      "id": "c2",
+      "label": "Sharma BD et al. Epidemic dropsy in India. Postgraduate Medical Journal, 1999",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1741391"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "epidemic_dropsy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History of shared oil and clustering of cases",
+          "cells": [
+            {
+              "text": "Key to diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Test of the cooking oil for sanguinarine",
+          "cells": [
+            {
+              "text": "Confirms it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, albumin and kidney function",
+          "cells": [
+            {
+              "text": "Mild anaemia, low protein and raised urea"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "ECG, chest radiograph and echocardiogram",
+          "cells": [
+            {
+              "text": "Heart failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye pressure and fundus",
+          "cells": [
+            {
+              "text": "Glaucoma, haemorrhages"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "epidemic_dropsy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop the oil at once",
+          "cells": [
+            {
+              "text": "Keep a sample for testing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "No specific antidote; vitamins and antioxidants have been used"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Treat heart failure",
+          "cells": [
+            {
+              "text": "Diuretics and intensive care if severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat glaucoma",
+          "cells": [
+            {
+              "text": "With an eye specialist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Report the cluster",
+          "cells": [
+            {
+              "text": "Food safety and public health teams"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

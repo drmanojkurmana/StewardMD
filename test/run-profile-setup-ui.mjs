@@ -87,7 +87,7 @@ async function fillRequired() {
     return 1;`);
   // "I am a" became a required field (81ee04837, Role box). A practising doctor still answers
   // degree and speciality; the trainee roles skip them.
-  await pick("role", "Doctor (practising)");
+  await ev(`document.querySelector('#pfSetupRoot [data-role-tile="doctor"]').click(); return 1;`); await sleep(150);
   await pick("degree", "MD");
   await pick("speciality", "Internal Medicine");
   await pick("hospital", "King George Hospital");
@@ -111,6 +111,12 @@ try {
   // ── 1. the picker with the keyboard up ────────────────────────────────────────────────────────
   await ev(`SMD_PROFILE_SETUP.open(); return 1;`); await sleep(500);
   ok(await root() === true, "the form opens");
+  // Owner, 2027-01-02, Android: "Can't scroll and worst UI". The middle scrolls; the title and Save never leave the screen.
+  const fit = JSON.parse(await ev(`var r=document.getElementById("pfSetupRoot"), s=r.querySelector(".pfs-scroll"), b=document.getElementById("pfsSave").getBoundingClientRect(); s.scrollTop=9999;
+    return JSON.stringify({ih:window.innerHeight, saveTop:b.top, saveBottom:b.bottom, hidden:s.scrollHeight-s.clientHeight, moved:s.scrollTop, seg:r.querySelectorAll('[data-seg][aria-checked="true"]').length});`));
+  ok(fit.saveTop > 0 && fit.saveBottom <= fit.ih, "Save is on screen as soon as the form opens " + JSON.stringify(fit));
+  ok(fit.hidden <= 1 || fit.moved > 0, "what does not fit scrolls " + JSON.stringify(fit));
+  ok(fit.seg === 0, "no gender is chosen for the doctor " + JSON.stringify(fit));
   await ev(`var b=document.querySelector('#pfSetupRoot [data-pick="speciality"]'); b.click(); return 1;`); await sleep(400);
   ok(await ev(`return !!document.getElementById("pfsQ") && !!document.getElementById("pfsL");`) === true, "the picker opens with a search box and a list");
   ok(await ev(`return document.querySelector("#pfSetupRoot .pfs-card").classList.contains("pfs-choose");`) === true, "the picker card opts into the flex layout");

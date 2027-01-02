@@ -73,7 +73,9 @@ html.psy-lift body .sbref-overlay, html.psy-lift body.ui-v2 .sbref-overlay { z-i
 .psy-root .psy-f input, .psy-root .psy-f select, .psy-root .psy-f textarea, .psy-root .psy-find input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; padding: 10px 14px; }
 .psy-root .psy-f textarea { resize: vertical; }
 .psy-root .psy-f.bad input { border-color: var(--sp-bad); }
-.psy-root .psy-find { margin: 0 0 10px; }
+.psy-root .psy-find { position: relative; margin: 0 0 12px; }
+.psy-root .psy-find > :not(input):not(.smd-search-wrap) { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 1; color: var(--sp-mut); }
+.psy-root .psy-find input { padding-left: 44px; }
 .psy-root .psy :is(button, input, select, textarea, a, summary):focus-visible, .psy-root .psy-svg g:focus-visible, .psy-root .psy-svg rect:focus-visible { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
 .psy-root .psy-tick { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
 .psy-root .psy-tick input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--sp-acc); }

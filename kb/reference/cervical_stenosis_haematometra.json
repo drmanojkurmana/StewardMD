@@ -1,0 +1,194 @@
+{
+  "id": "cervical_stenosis_haematometra",
+  "name": "Cervical stenosis of the womb and haematometra",
+  "hyTerms": [
+    "Pelvic examination",
+    "Pass a 1 to 2 mm probe",
+    "Cervical smear and sample of the womb lining",
+    "Imperforate hymen",
+    "Endometriosis",
+    "Cancer of the womb or cervix",
+    "No treatment",
+    "Widen the cervix",
+    "Stent in the cervix",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "haematometra",
+    "hematometra",
+    "blocked cervix",
+    "pyometra",
+    "stenosis of the cervix uteri"
+  ],
+  "class": "non_infective",
+  "system": "Gynaecology",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kilpatrick C. Cervical stenosis. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The neck of the womb is narrowed or closed, so blood (haematometra) or pus (pyometra) can collect",
+      "Many women have no symptoms, above all after the menopause",
+      "Before the menopause: painful or absent periods, or trouble conceiving",
+      "Menopause, surgery on the cervix, radiotherapy and cancer are the usual causes",
+      "Pyometra after the menopause means look for cancer"
+    ],
+    "pathophysiology": "Menopause, scarring or a growth closes the canal. Blood or pus cannot leave, and the womb swells.",
+    "additionalDifferentials": [
+      "Imperforate hymen",
+      "Endometriosis: Can result from backward flow",
+      "Cancer of the womb or cervix"
+    ],
+    "additionalInvestigations": [
+      "Pelvic examination: Womb may be enlarged",
+      "Pass a 1 to 2 mm probe: Complete stenosis if it cannot enter",
+      "Cervical smear and sample of the womb lining: Symptoms or an abnormal womb, to exclude cancer"
+    ],
+    "redFlags": [
+      "Pyometra or fever",
+      "Abnormal bleeding",
+      "Mass in the pelvis"
+    ],
+    "prognosis": "Most women need no treatment. Backward flow of blood may cause endometriosis.",
+    "pitfalls": [
+      "Leaving pyometra without looking for cancer"
+    ],
+    "management": [
+      "No treatment: No symptoms and a normal womb",
+      "Widen the cervix: Symptoms or trapped fluid",
+      "Stent in the cervix: To keep it open",
+      "Treat the cause: Cancer or infection"
+    ],
+    "references": [
+      "Kilpatrick C. Cervical stenosis. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/gynecology-and-obstetrics/miscellaneous-gynecologic-disorders/cervical-stenosis"
+    ],
+    "crossLinks": [
+      "endometriosis",
+      "imperforate_hymen"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kilpatrick C. Cervical stenosis. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/miscellaneous-gynecologic-disorders/cervical-stenosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cervical_stenosis_haematometra-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Pelvic examination",
+          "cells": [
+            {
+              "text": "Womb may be enlarged"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pass a 1 to 2 mm probe",
+          "cells": [
+            {
+              "text": "Complete stenosis if it cannot enter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cervical smear and sample of the womb lining",
+          "cells": [
+            {
+              "text": "Symptoms or an abnormal womb, to exclude cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cervical_stenosis_haematometra-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Endometriosis",
+          "cells": [
+            {
+              "text": "Can result from backward flow"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cervical_stenosis_haematometra-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "No symptoms and a normal womb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Widen the cervix",
+          "cells": [
+            {
+              "text": "Symptoms or trapped fluid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stent in the cervix",
+          "cells": [
+            {
+              "text": "To keep it open"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Cancer or infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

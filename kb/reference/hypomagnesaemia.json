@@ -1,0 +1,260 @@
+{
+  "id": "hypomagnesaemia",
+  "name": "Hypomagnesaemia (acquired)",
+  "hyTerms": [
+    "Serum magnesium",
+    "Potassium, calcium and phosphate",
+    "Urinary magnesium",
+    "ECG",
+    "Creatinine",
+    "Medicine review",
+    "Hypocalcaemia of other cause",
+    "Hypokalaemia of other cause",
+    "Gitelman syndrome",
+    "Low albumin",
+    "Stop or change the responsible drug",
+    "Oral magnesium",
+    "Intravenous magnesium sulfate",
+    "Correct potassium, calcium and phosphate"
+  ],
+  "aliases": [
+    "hypomagnesemia",
+    "low magnesium",
+    "magnesium deficiency",
+    "PPI-induced hypomagnesaemia"
+  ],
+  "class": "non_infective",
+  "system": "Nephrology / Metabolic",
+  "specialty": "General Medicine / Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "An overview of diagnosis and management of drug-induced hypomagnesemia. Pharmacology Research and Perspectives, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Serum magnesium below 0.65 mmol/L; severe below 0.3 mmol/L",
+      "Low potassium or calcium that will not correct is a classic clue",
+      "Main drug causes: proton pump inhibitors, thiazides, cisplatin, aminoglycosides, amphotericin, calcineurin inhibitors and anti-EGFR antibodies",
+      "Severe deficiency can cause seizures and torsades de pointes",
+      "Cisplatin can cause magnesium loss that lasts for years"
+    ],
+    "pathophysiology": "Magnesium is lost from the gut (diarrhoea, laxatives, poor uptake with proton pump inhibitors) or through the kidney (drugs, alcohol), or shifts into cells (insulin). Low magnesium opens renal potassium channels and impairs release and action of parathyroid hormone, causing low potassium and calcium.",
+    "additionalDifferentials": [
+      "Hypocalcaemia of other cause: Same tetany; check both",
+      "Hypokalaemia of other cause",
+      "Gitelman syndrome",
+      "Low albumin: Falsely low total magnesium"
+    ],
+    "additionalInvestigations": [
+      "Serum magnesium: Interpret with albumin, as low albumin lowers the total level",
+      "Potassium, calcium and phosphate: Often low as well",
+      "Urinary magnesium: Low in gut loss, including with proton pump inhibitors; inappropriately high in renal loss",
+      "ECG: Long PR, wide QRS, U waves or ventricular arrhythmia",
+      "Creatinine: Guides safe replacement",
+      "Medicine review: Looks for the drugs listed above"
+    ],
+    "redFlags": [
+      "Seizure",
+      "Torsades de pointes or other ventricular arrhythmia",
+      "Tetany",
+      "Digoxin treatment"
+    ],
+    "prognosis": "Recovers with replacement and removal of the cause. Loss after cisplatin, carboplatin or amphotericin can persist.",
+    "pitfalls": [
+      "Replacing potassium or calcium without magnesium",
+      "Not testing in long-term proton pump inhibitor users with cramps or arrhythmia",
+      "Full-dose magnesium in kidney disease"
+    ],
+    "management": [
+      "Stop or change the responsible drug: Where possible",
+      "Oral magnesium: For mild deficiency; diarrhoea is the limiting effect",
+      "Intravenous magnesium sulfate: For severe or symptomatic deficiency, given fast in seizures or torsades",
+      "Correct potassium, calcium and phosphate: At the same time",
+      "Potassium-sparing diuretic: Amiloride or spironolactone if a diuretic is needed",
+      "Kidney disease: Halve the dose and monitor closely"
+    ],
+    "references": [
+      "An overview of diagnosis and management of drug-induced hypomagnesemia. Pharmacology Research and Perspectives, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8287009/"
+    ],
+    "crossLinks": [
+      "gitelman_variant_tubulopathy",
+      "gitelman_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "An overview of diagnosis and management of drug-induced hypomagnesemia. Pharmacology Research and Perspectives, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8287009/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypomagnesaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serum magnesium",
+          "cells": [
+            {
+              "text": "Interpret with albumin, as low albumin lowers the total level"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium, calcium and phosphate",
+          "cells": [
+            {
+              "text": "Often low as well"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urinary magnesium",
+          "cells": [
+            {
+              "text": "Low in gut loss, including with proton pump inhibitors; inappropriately high in renal loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Long PR, wide QRS, U waves or ventricular arrhythmia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creatinine",
+          "cells": [
+            {
+              "text": "Guides safe replacement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Looks for the drugs listed above"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypomagnesaemia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hypocalcaemia of other cause",
+          "cells": [
+            {
+              "text": "Same tetany; check both"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Low albumin",
+          "cells": [
+            {
+              "text": "Falsely low total magnesium"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypomagnesaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop or change the responsible drug",
+          "cells": [
+            {
+              "text": "Where possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral magnesium",
+          "cells": [
+            {
+              "text": "For mild deficiency; diarrhoea is the limiting effect"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intravenous magnesium sulfate",
+          "cells": [
+            {
+              "text": "For severe or symptomatic deficiency, given fast in seizures or torsades"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct potassium, calcium and phosphate",
+          "cells": [
+            {
+              "text": "At the same time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium-sparing diuretic",
+          "cells": [
+            {
+              "text": "Amiloride or spironolactone if a diuretic is needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney disease",
+          "cells": [
+            {
+              "text": "Halve the dose and monitor closely"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

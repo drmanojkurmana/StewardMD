@@ -1,0 +1,193 @@
+{
+  "id": "head_lice",
+  "name": "Head lice (pediculosis capitis)",
+  "hyTerms": [
+    "Fine-toothed comb through the hair",
+    "Magnifying lens",
+    "Check close contacts",
+    "Dandruff or hair casts",
+    "Seborrhoeic dermatitis",
+    "Scalp eczema or psoriasis",
+    "Scalp ringworm",
+    "Permethrin or pyrethrin lotion",
+    "Other lotions",
+    "Oral ivermectin",
+    "Do not share combs, hats, towels or bedding"
+  ],
+  "aliases": [
+    "pediculosis capitis",
+    "nits",
+    "lice infestation of the scalp"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infection",
+  "specialty": "Dermatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. About head lice, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Scalp infestation spread by head-to-head contact, most common in young school children",
+      "A live louse is needed for a firm diagnosis",
+      "Itching may take 4 to 6 weeks to start in a first infestation",
+      "Egg cases far from the scalp usually mean an old infestation and need no treatment",
+      "It has nothing to do with poor hygiene, and children need not be sent home"
+    ],
+    "pathophysiology": "Lice feed on blood from the scalp, and itching is an allergic reaction to the bites. Eggs hatch in about a week and the young mature in about another week. Lice die within 2 days off the head.",
+    "additionalDifferentials": [
+      "Dandruff or hair casts",
+      "Seborrhoeic dermatitis",
+      "Scalp eczema or psoriasis",
+      "Scalp ringworm"
+    ],
+    "additionalInvestigations": [
+      "Fine-toothed comb through the hair: Finds live lice",
+      "Magnifying lens: Eggs within 6 mm of the scalp suggest active infestation",
+      "Check close contacts: Household members"
+    ],
+    "redFlags": [
+      "Weeping, crusted or painful scalp: bacterial infection",
+      "Live lice after full repeat treatment"
+    ],
+    "prognosis": "Very good with correct treatment. Lice do not spread other diseases, but can come back from untreated contacts.",
+    "pitfalls": [
+      "Treating for eggs alone",
+      "Missing the repeat treatment",
+      "Using more product or several products at once"
+    ],
+    "management": [
+      "Permethrin or pyrethrin lotion: Sold without prescription; repeat at about 9 days because eggs survive",
+      "Other lotions: Ivermectin, malathion, benzyl alcohol or spinosad if the first fails",
+      "Oral ivermectin: Option in resistant cases; not in pregnancy or small children",
+      "Check close contacts: Household members and caregivers",
+      "Do not share combs, hats, towels or bedding: Spread this way is less common"
+    ],
+    "references": [
+      "CDC. About head lice, 2024. https://www.cdc.gov/lice/about/head-lice.html",
+      "CDC. Clinical care of head lice, 2025. https://www.cdc.gov/lice/hcp/clinical-care/index.html"
+    ],
+    "crossLinks": [
+      "scabies",
+      "seborrheic_dermatitis",
+      "impetigo"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. About head lice, 2024",
+      "kind": "web",
+      "url": "https://www.cdc.gov/lice/about/head-lice.html"
+    },
+    {
+      "id": "c2",
+      "label": "CDC. Clinical care of head lice, 2025",
+      "kind": "web",
+      "url": "https://www.cdc.gov/lice/hcp/clinical-care/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "head_lice-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Fine-toothed comb through the hair",
+          "cells": [
+            {
+              "text": "Finds live lice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Magnifying lens",
+          "cells": [
+            {
+              "text": "Eggs within 6 mm of the scalp suggest active infestation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check close contacts",
+          "cells": [
+            {
+              "text": "Household members"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "head_lice-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Permethrin or pyrethrin lotion",
+          "cells": [
+            {
+              "text": "Sold without prescription; repeat at about 9 days because eggs survive"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Other lotions",
+          "cells": [
+            {
+              "text": "Ivermectin, malathion, benzyl alcohol or spinosad if the first fails"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Oral ivermectin",
+          "cells": [
+            {
+              "text": "Option in resistant cases; not in pregnancy or small children"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Check close contacts",
+          "cells": [
+            {
+              "text": "Household members and caregivers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Do not share combs, hats, towels or bedding",
+          "cells": [
+            {
+              "text": "Spread this way is less common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

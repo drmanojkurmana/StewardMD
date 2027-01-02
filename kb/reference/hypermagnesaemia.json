@@ -1,0 +1,209 @@
+{
+  "id": "hypermagnesaemia",
+  "name": "Hypermagnesaemia",
+  "hyTerms": [
+    "Serum magnesium, calcium and kidney function",
+    "ECG",
+    "Knee jerks and breathing",
+    "Medicine review",
+    "Stop all magnesium",
+    "Calcium gluconate into a vein",
+    "Support breathing and blood pressure",
+    "Fluids with furosemide",
+    "Haemodialysis"
+  ],
+  "aliases": [
+    "hypermagnesemia",
+    "high magnesium",
+    "magnesium toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Renal / Metabolic",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lewis JL. Hypermagnesemia. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Serum magnesium above 1.05 mmol/L (2.6 mg/dL)",
+      "Nearly always kidney failure plus magnesium from antacids or laxatives",
+      "ECG changes come first, and reflexes go as the level nears 5 mmol/L",
+      "Low blood pressure, slow breathing and cardiac arrest follow at higher levels",
+      "Calcium into a vein reverses the danger for a while"
+    ],
+    "pathophysiology": "Healthy kidneys clear extra magnesium easily. When they fail, magnesium from medicines builds up and depresses nerves, muscles and heart.",
+    "additionalDifferentials": [
+      "Diabetic ketoacidosis, hypothyroidism or hyperparathyroidism: Can raise magnesium, mostly without symptoms"
+    ],
+    "additionalInvestigations": [
+      "Serum magnesium, calcium and kidney function: Confirms it",
+      "ECG: Long PR interval, wide QRS and tall T waves",
+      "Knee jerks and breathing: Both fail at high levels",
+      "Medicine review: Antacids and laxatives"
+    ],
+    "redFlags": [
+      "No knee jerks",
+      "Slow breathing or drowsiness",
+      "Low blood pressure or ECG change"
+    ],
+    "prognosis": "Mild cases often have no symptoms. Levels above 6 to 7.5 mmol/L can stop the heart.",
+    "pitfalls": [
+      "Magnesium laxatives or antacids in kidney failure",
+      "Forgetting to ask about shop-bought medicines"
+    ],
+    "management": [
+      "Stop all magnesium: At once",
+      "Calcium gluconate into a vein: Slow breathing or heart effects",
+      "Support breathing and blood pressure: Severe cases",
+      "Fluids with furosemide: If kidneys work",
+      "Haemodialysis: Severe cases or kidney failure"
+    ],
+    "references": [
+      "Lewis JL. Hypermagnesemia. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypermagnesemia"
+    ],
+    "crossLinks": [
+      "ckd"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lewis JL. Hypermagnesemia. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypermagnesemia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypermagnesaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serum magnesium, calcium and kidney function",
+          "cells": [
+            {
+              "text": "Confirms it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Long PR interval, wide QRS and tall T waves"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Knee jerks and breathing",
+          "cells": [
+            {
+              "text": "Both fail at high levels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Antacids and laxatives"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypermagnesaemia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Diabetic ketoacidosis, hypothyroidism or hyperparathyroidism",
+          "cells": [
+            {
+              "text": "Can raise magnesium, mostly without symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypermagnesaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop all magnesium",
+          "cells": [
+            {
+              "text": "At once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium gluconate into a vein",
+          "cells": [
+            {
+              "text": "Slow breathing or heart effects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support breathing and blood pressure",
+          "cells": [
+            {
+              "text": "Severe cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids with furosemide",
+          "cells": [
+            {
+              "text": "If kidneys work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemodialysis",
+          "cells": [
+            {
+              "text": "Severe cases or kidney failure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1578,6 +1578,10 @@
       // #sbDrawer/#sbMenu already stops scroll chaining; this only cancels drags on the
       // non-scrolling backdrop while the drawer is open.
       var block = function (e) {
+        // Only touches on the menu itself or its dimmed backdrop. Anything open on top of the menu (Complete your
+        // profile, Verify your number, a dialog) scrolls by itself: this used to cancel every drag on those too, so a
+        // form longer than the screen was stuck and its Save could not be reached (owner, Android, 2027-01-02).
+        if (e.target && e.target.closest && !e.target.closest("#sbDrawer,#sbBackdrop")) return;
         var sc = e.target && e.target.closest ? e.target.closest("#sbMenu") : null;
         if (sc && sc.scrollHeight > sc.clientHeight + 1) return;   // real, scrollable menu → allow native scroll
         try { e.preventDefault(); } catch (x) {}                   // else block (background / short menu / header)
@@ -1727,6 +1731,8 @@
          of bios nobody scrolls — the "it looks too big" report. Now it is an accordion built from
          the same data: one line per person, bio only on tap, one open at a time. */
       ".smd-ack{--ak-line:var(--hbd,#dde4e8);--ak-mut:var(--hmut,#5a7184);text-align:left}",
+      // In About the Home colours are not set, so dark mode drew white outlines on navy cards with dim grey text.
+      "body:is(.dark,.v3-dark) .smd-ack{--ak-line:rgba(255,255,255,.12);--ak-mut:#a7b0b6}body:is(.dark,.v3-dark) .smd-ack .smd-ack-list{background:rgba(255,255,255,.05)}body:is(.dark,.v3-dark) .smd-ack .smd-ack-hit:active{background:rgba(255,255,255,.08)}body:is(.dark,.v3-dark) .smd-ack .smd-ack-lnk{color:#5fd3bd}",
       ".smd-ack-h{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font:700 11px var(--hfont,var(--sans));text-transform:uppercase;letter-spacing:.07em;color:var(--ak-mut)}",
       ".smd-ack-h:first-child{margin-top:4px}",
       ".smd-ack-n{margin-left:auto;font-weight:700;font-size:11px;color:var(--ak-mut);background:var(--hbg,#f1f5f5);border-radius:999px;padding:2px 8px;letter-spacing:0}",
@@ -12114,7 +12120,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function scClinicalAvail() { try { return !!(window.SMD_VOICE && SMD_VOICE.available && SMD_VOICE.available().whisper); } catch (e) { return false; } }
     function scV2Avail() { try { return !!SMD_VOICE.live.v2.api(); } catch (e) { return false; } }
-    var SC_LIVE = { "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2 Live" };
+    var SC_LIVE = { "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2.2" };
     function scMiniAvail() { try { return !!window.SMD_MAI_VOICE_MINI; } catch (e) { return false; } }
     // recGen: every scStart bumps it and each callback checks it, so a late final from a session that was
     // replaced (Clinical watchdog -> Fast) cannot end or overwrite the new one. recWatch: that watchdog.
@@ -12207,7 +12213,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         '<button type="button" class="maik-eng-opt' + (cur === "fast" ? " on" : "") + '" data-eng="fast">' + SC_SPARK + '<span><span class="maik-eng-tt">Fast</span><span class="maik-eng-sb">Instant, on-device. Best for quick notes.</span></span></button>' +
         '<button type="button" class="maik-eng-opt' + (cur === "clinical" ? " on" : "") + '" data-eng="clinical"' + (hasClin ? "" : " disabled") + '>' + SC_PULSE + '<span><span class="maik-eng-tt">Clinical</span><span class="maik-eng-sb">' + (hasClin ? "On-device medical model. Accents &amp; drug names. First use downloads ~181 MB." : "Available in the installed app only.") + '</span></span></button>' +
         (hasMini ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-mini" ? " on" : "") + '" data-eng="mai-voice-mini">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice Mini</span><span class="maik-eng-sb">5 Indian languages, live streaming on device (~134 MB first use).</span></span></button>' : "") +
-        (scV2Avail() ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-v2-live" ? " on" : "") + '" data-eng="mai-voice-v2-live">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice V2 Live</span><span class="maik-eng-sb">5 Indian languages, more accurate, live on device (~260 MB first use).</span></span></button>' : "");
+        (scV2Avail() ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-v2-live" ? " on" : "") + '" data-eng="mai-voice-v2-live">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice V2.2</span><span class="maik-eng-sb">5 Indian languages, live on device (~260 MB first use).</span></span></button>' : "");
       (sheet.querySelector(".maik-cmp") || sheet).appendChild(pop);
       pop.addEventListener("click", function (ev) {
         var b = ev.target && ev.target.closest ? ev.target.closest(".maik-eng-opt") : null;

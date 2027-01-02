@@ -1,0 +1,211 @@
+{
+  "id": "lathyrism",
+  "name": "Lathyrism (neurolathyrism)",
+  "hyTerms": [
+    "Diet history",
+    "Neurological examination",
+    "HTLV-1 test and imaging of the spine",
+    "Konzo",
+    "HTLV-1 associated myelopathy",
+    "Hereditary spastic paraplegia",
+    "Cord compression",
+    "Stop khesari dal and improve the diet",
+    "Muscle relaxant",
+    "Support with walking",
+    "Public awareness"
+  ],
+  "aliases": [
+    "neurolathyrism",
+    "khesari dal poisoning",
+    "grass pea poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Nutrition",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Singh SS, Rao SLN. Lessons from neurolathyrism. Indian Journal of Medical Research, 2013",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Permanent stiff-legged weakness after months of living mainly on khesari dal (grass pea)",
+      "Outbreaks follow drought and famine, when other crops fail",
+      "Starts suddenly and affects both legs equally, mostly in young men",
+      "Thinking and life expectancy are normal",
+      "Small amounts as part of a mixed diet appear safe"
+    ],
+    "pathophysiology": "The seed contains a nerve toxin (ODAP) and little of the sulphur amino acids that protect nerve cells. Together with poor nutrition this is thought to damage the upper motor neurones. The exact mechanism is not settled.",
+    "additionalDifferentials": [
+      "Konzo: Same picture, from badly prepared bitter cassava",
+      "HTLV-1 associated myelopathy: Positive test",
+      "Hereditary spastic paraplegia",
+      "Cord compression"
+    ],
+    "additionalInvestigations": [
+      "Diet history: Khesari dal as the staple for about 3 to 6 months; others affected nearby",
+      "Neurological examination: Spastic paraparesis",
+      "HTLV-1 test and imaging of the spine: Exclude other causes"
+    ],
+    "redFlags": [
+      "Any feature that does not fit, such as steady worsening: look for another cause",
+      "New cases in the same area"
+    ],
+    "prognosis": "The damage does not reverse, but it does not shorten life.",
+    "pitfalls": [
+      "Labelling every spastic paraparesis as lathyrism without tests",
+      "Missing other affected families"
+    ],
+    "management": [
+      "Stop khesari dal and improve the diet: Prevents further damage; add cereals and varied protein",
+      "Muscle relaxant: Tolperisone improved walking in milder cases in a trial, but cost limits its use",
+      "Support with walking: Aids as needed",
+      "Public awareness: Detoxified or low-toxin seed and varied food during drought"
+    ],
+    "references": [
+      "Singh SS, Rao SLN. Lessons from neurolathyrism. Indian Journal of Medical Research, 2013. https://pmc.ncbi.nlm.nih.gov/articles/PMC3767245",
+      "Ngudi DD et al. Research on motor neuron diseases konzo and neurolathyrism. PLoS Neglected Tropical Diseases, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3409111"
+    ],
+    "crossLinks": [
+      "konzo",
+      "htlv1_associated_myelopathy",
+      "hereditary_spastic_paraplegia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Singh SS, Rao SLN. Lessons from neurolathyrism. Indian Journal of Medical Research, 2013",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3767245"
+    },
+    {
+      "id": "c2",
+      "label": "Ngudi DD et al. Research on motor neuron diseases konzo and neurolathyrism. PLoS Neglected Tropical Diseases, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3409111"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lathyrism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Diet history",
+          "cells": [
+            {
+              "text": "Khesari dal as the staple for about 3 to 6 months; others affected nearby"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Spastic paraparesis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HTLV-1 test and imaging of the spine",
+          "cells": [
+            {
+              "text": "Exclude other causes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lathyrism-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Konzo",
+          "cells": [
+            {
+              "text": "Same picture, from badly prepared bitter cassava"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HTLV-1 associated myelopathy",
+          "cells": [
+            {
+              "text": "Positive test"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lathyrism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop khesari dal and improve the diet",
+          "cells": [
+            {
+              "text": "Prevents further damage; add cereals and varied protein"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Muscle relaxant",
+          "cells": [
+            {
+              "text": "Tolperisone improved walking in milder cases in a trial, but cost limits its use"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Support with walking",
+          "cells": [
+            {
+              "text": "Aids as needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Public awareness",
+          "cells": [
+            {
+              "text": "Detoxified or low-toxin seed and varied food during drought"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

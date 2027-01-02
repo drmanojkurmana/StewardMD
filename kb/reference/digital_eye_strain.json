@@ -1,0 +1,194 @@
+{
+  "id": "digital_eye_strain",
+  "name": "Digital eye strain (computer vision syndrome)",
+  "hyTerms": [
+    "Eye test with refraction",
+    "Tear film tests",
+    "Focusing and eye teaming tests",
+    "Ask about screen hours and desk set-up",
+    "Dry eye disease",
+    "Uncorrected refractive error",
+    "Presbyopia",
+    "Eye teaming problem",
+    "Screen about 50 cm away and a little below eye level",
+    "Right glasses",
+    "Lubricating drops",
+    "Children"
+  ],
+  "aliases": [
+    "computer vision syndrome",
+    "screen eye strain"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kaur K, et al. Digital eye strain: a comprehensive review. Ophthalmology and Therapy, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tired, dry, burning eyes, blurred vision, headache and neck pain after long screen use",
+      "Risk rises with more than about 4 hours a day",
+      "People blink less at screens, so the eyes dry",
+      "Uncorrected glasses power is a common, fixable cause",
+      "Blue-light glasses have shown little or no benefit"
+    ],
+    "pathophysiology": "Less blinking dries the eye, near work tires the focusing muscles, and poor posture strains the neck.",
+    "additionalDifferentials": [
+      "Dry eye disease",
+      "Uncorrected refractive error",
+      "Presbyopia",
+      "Eye teaming problem"
+    ],
+    "additionalInvestigations": [
+      "Eye test with refraction: Finds missing or wrong glasses",
+      "Tear film tests: Dry eye",
+      "Focusing and eye teaming tests: If blurred or double",
+      "Ask about screen hours and desk set-up: Guides advice"
+    ],
+    "redFlags": [
+      "Double vision",
+      "New inward squint in a child after heavy phone use"
+    ],
+    "prognosis": "Good when habits and glasses are corrected. Heavy screen use in children is linked with faster short sight.",
+    "pitfalls": [
+      "Selling blue-light glasses in place of an eye test",
+      "Ignoring dry eye"
+    ],
+    "management": [
+      "Rest the eyes: every 20 minutes look 20 feet away for 20 seconds: Simple advice, mostly expert opinion",
+      "Screen about 50 cm away and a little below eye level: Cut glare",
+      "Right glasses: First check",
+      "Lubricating drops: Lasting dryness",
+      "Children: Less screen time and more time outdoors"
+    ],
+    "references": [
+      "Kaur K, et al. Digital eye strain: a comprehensive review. Ophthalmology and Therapy, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9434525/"
+    ],
+    "crossLinks": [
+      "dry_eye_disease",
+      "presbyopia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kaur K, et al. Digital eye strain: a comprehensive review. Ophthalmology and Therapy, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9434525/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "digital_eye_strain-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye test with refraction",
+          "cells": [
+            {
+              "text": "Finds missing or wrong glasses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tear film tests",
+          "cells": [
+            {
+              "text": "Dry eye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Focusing and eye teaming tests",
+          "cells": [
+            {
+              "text": "If blurred or double"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about screen hours and desk set-up",
+          "cells": [
+            {
+              "text": "Guides advice"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "digital_eye_strain-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest the eyes: every 20 minutes look 20 feet away for 20 seconds",
+          "cells": [
+            {
+              "text": "Simple advice, mostly expert opinion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen about 50 cm away and a little below eye level",
+          "cells": [
+            {
+              "text": "Cut glare"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Right glasses",
+          "cells": [
+            {
+              "text": "First check"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lubricating drops",
+          "cells": [
+            {
+              "text": "Lasting dryness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Children",
+          "cells": [
+            {
+              "text": "Less screen time and more time outdoors"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
