@@ -1,0 +1,250 @@
+{
+  "id": "avoidant_restrictive_food_intake_disorder",
+  "name": "Avoidant/restrictive food intake disorder (ARFID)",
+  "hyTerms": [
+    "Growth and nutrition review",
+    "Vital signs and ECG",
+    "Blood tests",
+    "Structured interview or screening tool",
+    "Medical causes",
+    "Anorexia nervosa",
+    "Specific phobia or OCD",
+    "Autism with food selectivity",
+    "Gastrointestinal disease",
+    "Ordinary fussy eating",
+    "Outpatient psychological treatment",
+    "Nutritional care",
+    "Hospital care",
+    "Treat coexisting conditions"
+  ],
+  "aliases": [
+    "ARFID",
+    "selective eating disorder",
+    "extreme picky eating"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Nutrition",
+  "specialty": "Psychiatry / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Avoidant/Restrictive Food Intake Disorder: Review and Recent Advances. Focus, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Restricted eating that harms growth, nutrition or daily life, without fear of weight gain or concern about body shape",
+      "Three patterns, often mixed: sensory dislike, low interest in food, and fear of choking, vomiting or pain",
+      "Starts earlier than other eating disorders and affects boys and girls about equally",
+      "Anxiety, autism and gut disorders often coexist",
+      "Some patients are at a healthy weight but still lack nutrients"
+    ],
+    "pathophysiology": "Strong sensory reactions, weak hunger signals or a frightening event such as choking can each lead to avoidance. Exclusion diets for allergy or gut symptoms may add to the risk.",
+    "additionalDifferentials": [
+      "Anorexia nervosa: Fear of weight gain or body image concern, which may emerge later",
+      "Specific phobia or OCD",
+      "Autism with food selectivity: Both can be diagnosed if impairment is marked",
+      "Gastrointestinal disease",
+      "Ordinary fussy eating: No harm to growth or function"
+    ],
+    "additionalInvestigations": [
+      "Growth and nutrition review: Falling growth centiles, weight loss or deficiency",
+      "Vital signs and ECG: Slow pulse, low blood pressure or long QT in severe restriction",
+      "Blood tests: Electrolytes, blood count, liver enzymes and nutrient levels",
+      "Structured interview or screening tool: PARDI or Nine Item ARFID Screen",
+      "Medical causes: Allergy, reflux, eosinophilic oesophagitis and swallowing problems"
+    ],
+    "redFlags": [
+      "Slow pulse, low blood pressure or fainting",
+      "Rapid weight loss or refusal of all food and fluid",
+      "Abnormal electrolytes",
+      "Suicidal thoughts"
+    ],
+    "prognosis": "Often long-lasting. In one group 62 percent were in remission a year after hospital discharge, and about a quarter still met criteria at 16 years.",
+    "pitfalls": [
+      "Dismissing it as fussiness because weight is normal",
+      "Applying anorexia ward rules unchanged",
+      "Starting a stimulant without watching appetite"
+    ],
+    "management": [
+      "Outpatient psychological treatment: First line: family-based treatment for children, or CBT adapted for ARFID",
+      "Nutritional care: Correct deficiencies with a dietitian",
+      "Hospital care: For medical instability, with tube feeding if essential",
+      "Treat coexisting conditions: Anxiety, gut disorders and ADHD",
+      "Medicines: Olanzapine, mirtazapine or cyproheptadine have only small studies"
+    ],
+    "references": [
+      "Avoidant/Restrictive Food Intake Disorder: Review and Recent Advances. Focus, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11231462/"
+    ],
+    "crossLinks": [
+      "anorexia_nervosa",
+      "eating_disorders_psych",
+      "autism_spectrum_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Avoidant/Restrictive Food Intake Disorder: Review and Recent Advances. Focus, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231462/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "avoidant_restrictive_food_intake_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Growth and nutrition review",
+          "cells": [
+            {
+              "text": "Falling growth centiles, weight loss or deficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vital signs and ECG",
+          "cells": [
+            {
+              "text": "Slow pulse, low blood pressure or long QT in severe restriction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "Electrolytes, blood count, liver enzymes and nutrient levels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Structured interview or screening tool",
+          "cells": [
+            {
+              "text": "PARDI or Nine Item ARFID Screen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medical causes",
+          "cells": [
+            {
+              "text": "Allergy, reflux, eosinophilic oesophagitis and swallowing problems"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "avoidant_restrictive_food_intake_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Anorexia nervosa",
+          "cells": [
+            {
+              "text": "Fear of weight gain or body image concern, which may emerge later"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Autism with food selectivity",
+          "cells": [
+            {
+              "text": "Both can be diagnosed if impairment is marked"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ordinary fussy eating",
+          "cells": [
+            {
+              "text": "No harm to growth or function"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "avoidant_restrictive_food_intake_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Outpatient psychological treatment",
+          "cells": [
+            {
+              "text": "First line: family-based treatment for children, or CBT adapted for ARFID"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutritional care",
+          "cells": [
+            {
+              "text": "Correct deficiencies with a dietitian"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "For medical instability, with tube feeding if essential"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting conditions",
+          "cells": [
+            {
+              "text": "Anxiety, gut disorders and ADHD"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicines",
+          "cells": [
+            {
+              "text": "Olanzapine, mirtazapine or cyproheptadine have only small studies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

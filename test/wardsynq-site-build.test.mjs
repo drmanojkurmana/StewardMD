@@ -1,6 +1,6 @@
 /* test/wardsynq-site-build.test.mjs - the wardsynq.com build holds every file its pages ask for.
  *
- * Runs the REAL scripts/build-wardsynq-site.sh (never --deploy) in a throwaway root whose entries link to this
+ * Runs the REAL scripts/build-wardsynq-site.sh (--deploy only with a stand-in for npx, so nothing is published) in a throwaway root whose entries link to this
  * checkout, then reads the output. Fonts and oncology templates are stood in for when this checkout does not have
  * them (sparse worktrees). Found 2026-12-28: the barcode, QR, NFC and scanner scripts opd.html loads were not in the
  * build, and Pages answers a missing path with the sign-in page, so nothing reported it.
@@ -9,8 +9,8 @@
  */
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, copyFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync, copyFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -125,4 +125,61 @@ test("the deploy check: same, different, cannot tell", async () => {
   r = await run({ ...base, "https://stewardmd.in/a.js": "throw" });
   assert.deepEqual([r.code, r.unreachable], [2, ["/a.js"]], "a site that did not answer is never called the same");
   assert.equal((await run({ "https://wardsynq.com/build.json": "<!doctype html>" })).code, 2, "the sign-in page is not a stamp");
+});
+
+/* --deploy: where Wrangler is started, and which config it would find there. Run from inside dist-wardsynq/ it found the
+ * repo's wrangler.toml, and the wardsynq project got StewardMD's databases and storage (seen 2027-01-02). */
+const CONFIGS = ["wrangler.json", "wrangler.jsonc", "wrangler.toml", ".wrangler/deploy/config.json"];
+function deploy(tmpDir, npxExit = 0) {
+  const bin = mkdtempSync(path.join(tmp, "bin-")), log = path.join(bin, "log.json");
+  // Records what Wrangler would see: its folder, its arguments, and every config from there up to the root.
+  writeFileSync(path.join(bin, "npx"), `#!${process.execPath}
+const fs = require("fs"), path = require("path"), found = [];
+for (let d = process.cwd(); ; d = path.dirname(d)) { for (const f of ${JSON.stringify(CONFIGS)}) if (fs.existsSync(path.join(d, f))) found.push(path.join(d, f)); if (d === path.dirname(d)) break; }
+const own = path.join(process.cwd(), "wrangler.json");
+fs.writeFileSync(${JSON.stringify(log)}, JSON.stringify({ cwd: process.cwd(), args: process.argv.slice(2), found, config: fs.existsSync(own) ? JSON.parse(fs.readFileSync(own, "utf8")) : null, site: fs.existsSync("site") ? fs.readdirSync("site") : [] }));
+process.exit(${npxExit});
+`, { mode: 0o755 });
+  const r = spawnSync("bash", [path.join(tmp, "scripts/build-wardsynq-site.sh"), "--deploy"], { encoding: "utf8", env: { ...process.env, TMPDIR: tmpDir, PATH: bin + path.delimiter + process.env.PATH } });
+  return { ...r, call: existsSync(log) ? JSON.parse(readFileSync(log, "utf8")) : null };
+}
+
+test("--deploy publishes from a folder outside the repo, where the only config is the site's own and has no bindings", () => {
+  const away = mkdtempSync(path.join(tmpdir(), "wsq-pub-"));
+  try {
+    const { status, call, stderr } = deploy(away);
+    assert.equal(status, 0, stderr);
+    assert.ok(!call.cwd.startsWith(realpathSync(tmp) + path.sep), "not under the repo: " + call.cwd);
+    assert.deepEqual(call.found, [path.join(call.cwd, "wrangler.json")], "StewardMD's config is not reachable");
+    assert.deepEqual(Object.keys(call.config).sort(), ["compatibility_date", "name", "pages_build_output_dir"], "a binding here would be linked to the project");
+    assert.equal(call.config.name, "wardsynq");
+    const a = call.args.join(" ");
+    assert.match(a, /wrangler pages deploy site --project-name wardsynq --branch main/);
+    assert.ok(call.site.includes("index.html") && call.site.includes("_worker.js") && call.site.includes("_headers"));
+    assert.ok(!call.site.some((f) => f.startsWith("wrangler")), "a config inside the site would be a public page");
+    assert.deepEqual(readdirSync(away), [], "the publish folder is removed");
+    assert.ok(existsSync(path.join(OUT, "index.html")), "dist-wardsynq/ is still there");
+  } finally { rmSync(away, { recursive: true, force: true }); }
+});
+
+test("--deploy stops before publishing when another Wrangler config sits above the publish folder", () => {
+  for (const f of CONFIGS) {
+    const away = mkdtempSync(path.join(tmpdir(), "wsq-pub-")), inner = path.join(away, "a/b");
+    try {
+      mkdirSync(inner, { recursive: true }); mkdirSync(path.dirname(path.join(away, f)), { recursive: true }); writeFileSync(path.join(away, f), "");
+      const { status, call, stderr } = deploy(inner);
+      assert.notEqual(status, 0, f); assert.equal(call, null, f + ": Wrangler is never started");
+      assert.match(stderr, /NOT PUBLISHED/); assert.ok(stderr.includes(f));
+      assert.deepEqual(readdirSync(inner), []);
+    } finally { rmSync(away, { recursive: true, force: true }); }
+  }
+});
+
+test("--deploy fails, and cleans up, when Wrangler fails", () => {
+  const away = mkdtempSync(path.join(tmpdir(), "wsq-pub-"));
+  try {
+    const { status, stdout } = deploy(away, 3);
+    assert.equal(status, 3); assert.doesNotMatch(stdout, /Now run/);
+    assert.deepEqual(readdirSync(away), []);
+  } finally { rmSync(away, { recursive: true, force: true }); }
 });

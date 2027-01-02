@@ -1,0 +1,210 @@
+{
+  "id": "anencephaly",
+  "name": "Anencephaly",
+  "hyTerms": [
+    "Ultrasound",
+    "Maternal serum screening",
+    "Examination at birth",
+    "Encephalocele",
+    "Hydranencephaly",
+    "Amniotic band sequence",
+    "Severe microcephaly",
+    "Sensitive counselling",
+    "Palliative and comfort care",
+    "Bereavement support",
+    "Advice before the next pregnancy"
+  ],
+  "aliases": [
+    "anencephalus",
+    "absent cranial vault",
+    "open neural tube defect of the head"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Congenital",
+  "specialty": "Fetal Medicine / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Anencephaly, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A baby develops without major parts of the brain and skull because the upper neural tube fails to close in weeks 3 to 4",
+      "Affects about 1 in 4,800 births in the United States",
+      "It is nearly always fatal before or shortly after birth",
+      "Usually suspected on screening blood test or seen on ultrasound",
+      "Folic acid every day before and in early pregnancy lowers the risk"
+    ],
+    "pathophysiology": "Failure of the top of the neural tube to close leaves the forebrain undeveloped and the remaining tissue uncovered by bone or skin. Genes and environment both contribute.",
+    "additionalDifferentials": [
+      "Encephalocele: Brain tissue bulges through a skull opening",
+      "Hydranencephaly",
+      "Amniotic band sequence: Irregular defects",
+      "Severe microcephaly"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Absent skull vault and brain tissue",
+      "Maternal serum screening: Abnormal result may be the first clue",
+      "Examination at birth: Diagnosis is obvious"
+    ],
+    "redFlags": [
+      "Previous affected pregnancy",
+      "Poorly controlled diabetes or an antiseizure drug in a woman planning pregnancy"
+    ],
+    "prognosis": "There is no cure. Pregnancy loss is common and almost all liveborn babies die shortly after birth.",
+    "pitfalls": [
+      "Starting folic acid only after the pregnancy is confirmed",
+      "Not offering bereavement support and recurrence advice"
+    ],
+    "management": [
+      "Sensitive counselling: Explain the outlook and the choices available under local law",
+      "Palliative and comfort care: For a liveborn baby",
+      "Bereavement support: For the family",
+      "Advice before the next pregnancy: Folic acid (ask the doctor about the right dose), diabetes control and review of antiseizure drugs"
+    ],
+    "references": [
+      "CDC. Anencephaly, 2026. https://www.cdc.gov/birth-defects/about/anencephaly.html",
+      "CDC. Neural tube defects. https://www.cdc.gov/birth-defects/about/neural-tube-defects.html"
+    ],
+    "crossLinks": [
+      "spina_bifida",
+      "hydranencephaly"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Anencephaly, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/birth-defects/about/anencephaly.html"
+    },
+    {
+      "id": "c2",
+      "label": "CDC. Neural tube defects",
+      "kind": "web",
+      "url": "https://www.cdc.gov/birth-defects/about/neural-tube-defects.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anencephaly-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Absent skull vault and brain tissue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Maternal serum screening",
+          "cells": [
+            {
+              "text": "Abnormal result may be the first clue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination at birth",
+          "cells": [
+            {
+              "text": "Diagnosis is obvious"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anencephaly-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Encephalocele",
+          "cells": [
+            {
+              "text": "Brain tissue bulges through a skull opening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Amniotic band sequence",
+          "cells": [
+            {
+              "text": "Irregular defects"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anencephaly-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sensitive counselling",
+          "cells": [
+            {
+              "text": "Explain the outlook and the choices available under local law"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Palliative and comfort care",
+          "cells": [
+            {
+              "text": "For a liveborn baby"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bereavement support",
+          "cells": [
+            {
+              "text": "For the family"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Advice before the next pregnancy",
+          "cells": [
+            {
+              "text": "Folic acid (ask the doctor about the right dose), diabetes control and review of antiseizure drugs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

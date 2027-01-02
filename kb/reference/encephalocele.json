@@ -1,0 +1,220 @@
+{
+  "id": "encephalocele",
+  "name": "Encephalocele",
+  "hyTerms": [
+    "Examination at birth",
+    "Antenatal ultrasound",
+    "MRI",
+    "Look for hydrocephalus and other birth defects",
+    "Cephalhaematoma",
+    "Nasal dermoid or glioma",
+    "Scalp haemangioma or cyst",
+    "Surgery",
+    "Treat hydrocephalus and seizures",
+    "Long-term team care",
+    "Before the next pregnancy"
+  ],
+  "aliases": [
+    "cranium bifidum",
+    "meningoencephalocele",
+    "cephalocele"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Congenital",
+  "specialty": "Neurosurgery / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. About encephalocele, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Brain tissue and its coverings bulge as a sac through a gap in the skull",
+      "A rare neural tube defect, about 1 in 9,000 births in the United States",
+      "Usually at the back of the head, the top of the head or between the forehead and nose",
+      "A small one near the nose or forehead may be missed at birth",
+      "Defects at the back of the head carry more risk of neurological problems"
+    ],
+    "pathophysiology": "The neural tube does not close fully in early pregnancy, leaving a midline opening. Genes, low folate, poorly controlled diabetes, some antiseizure drugs and overheating in early pregnancy may contribute.",
+    "additionalDifferentials": [
+      "Cephalhaematoma: No gap in the skull on imaging",
+      "Nasal dermoid or glioma",
+      "Scalp haemangioma or cyst"
+    ],
+    "additionalInvestigations": [
+      "Examination at birth: Midline sac",
+      "Antenatal ultrasound: May show it before birth",
+      "MRI: Shows the anatomy and other defects, also before birth",
+      "Look for hydrocephalus and other birth defects: About 40 percent have another defect"
+    ],
+    "redFlags": [
+      "Seizures",
+      "Hydrocephalus",
+      "Limb weakness",
+      "Very small head, which carries a poor outlook"
+    ],
+    "prognosis": "Depends on the site and size. About one third of babies with a defect at the back of the head die, mostly on the first day, and about half of the other survivors have some developmental delay.",
+    "pitfalls": [
+      "Mistaking a small one for a scalp swelling",
+      "Not planning long-term follow-up"
+    ],
+    "management": [
+      "Surgery: Returns tissue to the skull and closes the gap; may need more than one operation",
+      "Treat hydrocephalus and seizures: If present",
+      "Long-term team care: Development, vision and movement",
+      "Before the next pregnancy: Daily folic acid and review of diabetes and antiseizure drugs"
+    ],
+    "references": [
+      "CDC. About encephalocele, 2026. https://www.cdc.gov/birth-defects/about/encephalocele.html",
+      "Sakonju A. Encephalocele. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/pediatrics/congenital-neurologic-anomalies/encephalocele",
+      "Cavalheiro S et al. Antenatal management of fetal neurosurgical diseases. Child's Nervous System, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5496971"
+    ],
+    "crossLinks": [
+      "spina_bifida",
+      "anencephaly",
+      "hydrocephalus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. About encephalocele, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/birth-defects/about/encephalocele.html"
+    },
+    {
+      "id": "c2",
+      "label": "Sakonju A. Encephalocele. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/pediatrics/congenital-neurologic-anomalies/encephalocele"
+    },
+    {
+      "id": "c3",
+      "label": "Cavalheiro S et al. Antenatal management of fetal neurosurgical diseases. Child's Nervous System, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5496971"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "encephalocele-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination at birth",
+          "cells": [
+            {
+              "text": "Midline sac"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antenatal ultrasound",
+          "cells": [
+            {
+              "text": "May show it before birth"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Shows the anatomy and other defects, also before birth"
+            }
+          ],
+          "cite": "c3"
+        },
+        {
+          "parameter": "Look for hydrocephalus and other birth defects",
+          "cells": [
+            {
+              "text": "About 40 percent have another defect"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "encephalocele-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cephalhaematoma",
+          "cells": [
+            {
+              "text": "No gap in the skull on imaging"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "encephalocele-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Returns tissue to the skull and closes the gap; may need more than one operation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat hydrocephalus and seizures",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term team care",
+          "cells": [
+            {
+              "text": "Development, vision and movement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Before the next pregnancy",
+          "cells": [
+            {
+              "text": "Daily folic acid and review of diabetes and antiseizure drugs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

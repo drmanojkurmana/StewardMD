@@ -1,0 +1,202 @@
+{
+  "id": "ingrown_toenail",
+  "name": "Ingrown toenail (onychocryptosis)",
+  "hyTerms": [
+    "Clinical examination",
+    "Look for nail fungus",
+    "Medicine review",
+    "Paronychia",
+    "Subungual exostosis",
+    "Fungal nail infection",
+    "Roomy shoes and straight nail cutting",
+    "Warm soaks and a cotton or floss wedge under the edge",
+    "Antibiotic",
+    "Gutter splint"
+  ],
+  "aliases": [
+    "onychocryptosis",
+    "ingrowing toenail",
+    "unguis incarnatus"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Foot",
+  "specialty": "Dermatology / Podiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DermNet. Ingrown toenails (onychocryptosis), 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The edge of the nail digs into the skin, usually on the outer side of the big toe",
+      "Tight shoes and cutting nails short or rounded are the main causes",
+      "Stage 1 is red and tender, stage 2 discharges pus, and stage 3 has overgrown raw tissue",
+      "Early cases settle with soaking and lifting the nail edge",
+      "Oral retinoids, nail fungus and curved nails also cause it"
+    ],
+    "pathophysiology": "The nail edge pierces the side fold and acts as a foreign body, causing swelling, infection and then growth of raw granulation tissue.",
+    "additionalDifferentials": [
+      "Paronychia",
+      "Subungual exostosis",
+      "Fungal nail infection: Can also be the cause"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Shows the stage and nail shape",
+      "Look for nail fungus: A treatable cause",
+      "Medicine review: Isotretinoin and acitretin"
+    ],
+    "redFlags": [
+      "Fever or spreading redness",
+      "More pain, swelling or discharge after surgery"
+    ],
+    "prognosis": "Very good. Destroying the nail root at the edge lowers the chance of regrowth. The mild form in newborns usually clears within a year.",
+    "pitfalls": [
+      "Cutting the nail too short or rounding the corners",
+      "Going back to tight shoes"
+    ],
+    "management": [
+      "Roomy shoes and straight nail cutting: Every stage, and for prevention",
+      "Warm soaks and a cotton or floss wedge under the edge: Stage 1",
+      "Antibiotic: Stage 2 with infection",
+      "Partial nail removal with destruction of the edge of the nail root: Stage 3 or when it keeps coming back",
+      "Gutter splint: Alternative to surgery"
+    ],
+    "references": [
+      "DermNet. Ingrown toenails (onychocryptosis), 2024. https://dermnetnz.org/topics/ingrown-toenail"
+    ],
+    "crossLinks": [
+      "onychomycosis",
+      "DIABETIC_FOOT"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DermNet. Ingrown toenails (onychocryptosis), 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/ingrown-toenail"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ingrown_toenail-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Shows the stage and nail shape"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for nail fungus",
+          "cells": [
+            {
+              "text": "A treatable cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Isotretinoin and acitretin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ingrown_toenail-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Fungal nail infection",
+          "cells": [
+            {
+              "text": "Can also be the cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ingrown_toenail-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Roomy shoes and straight nail cutting",
+          "cells": [
+            {
+              "text": "Every stage, and for prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Warm soaks and a cotton or floss wedge under the edge",
+          "cells": [
+            {
+              "text": "Stage 1"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Stage 2 with infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Partial nail removal with destruction of the edge of the nail root",
+          "cells": [
+            {
+              "text": "Stage 3 or when it keeps coming back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gutter splint",
+          "cells": [
+            {
+              "text": "Alternative to surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

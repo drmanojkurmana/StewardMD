@@ -1,0 +1,214 @@
+{
+  "id": "gaming_disorder",
+  "name": "Gaming disorder",
+  "hyTerms": [
+    "Interview with the person and family",
+    "Effect on school, work, sleep and relationships",
+    "Screen for depression, anxiety and ADHD",
+    "Heavy gaming without harm",
+    "Gambling disorder",
+    "Depression or anxiety",
+    "ADHD",
+    "Agree limits on time",
+    "Cognitive behavioural therapy",
+    "Parent or family programme",
+    "Medicine",
+    "Treat coexisting illness"
+  ],
+  "aliases": [
+    "video game addiction",
+    "internet gaming disorder",
+    "gaming addiction"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "World Health Organization. Addictive behaviours: gaming disorder, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Loss of control over digital or video gaming that takes priority over other parts of life and goes on in spite of harm",
+      "The pattern is usually present for at least 12 months and causes real impairment",
+      "It is a recognised diagnosis in ICD-11",
+      "Most people who play games do not have it; one pooled estimate in children and teenagers was 6.6 percent",
+      "Long hours alone are not enough for the diagnosis"
+    ],
+    "pathophysiology": "The cause is not settled. Loss of control, rising priority and continued play after harm are the core.",
+    "additionalDifferentials": [
+      "Heavy gaming without harm: Control and daily life kept",
+      "Gambling disorder",
+      "Depression or anxiety",
+      "ADHD"
+    ],
+    "additionalInvestigations": [
+      "Interview with the person and family: Control, priority, harm and duration",
+      "Effect on school, work, sleep and relationships: Shows impairment",
+      "Screen for depression, anxiety and ADHD: May coexist or come first"
+    ],
+    "redFlags": [
+      "Dropping out of school or work",
+      "Loss of other activities, sleep or relationships",
+      "Change in physical or mental health"
+    ],
+    "prognosis": "Information on long-term course is limited.",
+    "pitfalls": [
+      "Diagnosing from hours played",
+      "Missing depression behind the gaming"
+    ],
+    "management": [
+      "Agree limits on time: And watch for activities being lost",
+      "Cognitive behavioural therapy: Best studied; most trials showed less gaming, but few beat a control group",
+      "Parent or family programme: Results are mixed",
+      "Medicine: Few studies and mixed results; not routine",
+      "Treat coexisting illness: If present"
+    ],
+    "references": [
+      "World Health Organization. Addictive behaviours: gaming disorder, 2020. https://www.who.int/news-room/questions-and-answers/item/addictive-behaviours-gaming-disorder",
+      "Park et al. Treatment of gaming disorder in children and adolescents: a systematic review. Journal of the Korean Academy of Child and Adolescent Psychiatry, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12223676/"
+    ],
+    "crossLinks": [
+      "gambling_disorder",
+      "adhd",
+      "social_anxiety_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "World Health Organization. Addictive behaviours: gaming disorder, 2020",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/addictive-behaviours-gaming-disorder"
+    },
+    {
+      "id": "c2",
+      "label": "Park et al. Treatment of gaming disorder in children and adolescents: a systematic review. Journal of the Korean Academy of Child and Adolescent Psychiatry, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12223676/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gaming_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Interview with the person and family",
+          "cells": [
+            {
+              "text": "Control, priority, harm and duration"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Effect on school, work, sleep and relationships",
+          "cells": [
+            {
+              "text": "Shows impairment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, anxiety and ADHD",
+          "cells": [
+            {
+              "text": "May coexist or come first"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gaming_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Heavy gaming without harm",
+          "cells": [
+            {
+              "text": "Control and daily life kept"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gaming_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Agree limits on time",
+          "cells": [
+            {
+              "text": "And watch for activities being lost"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Best studied; most trials showed less gaming, but few beat a control group"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parent or family programme",
+          "cells": [
+            {
+              "text": "Results are mixed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine",
+          "cells": [
+            {
+              "text": "Few studies and mixed results; not routine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting illness",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

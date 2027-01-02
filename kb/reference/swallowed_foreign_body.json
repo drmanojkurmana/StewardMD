@@ -1,0 +1,244 @@
+{
+  "id": "swallowed_foreign_body",
+  "name": "Swallowed foreign body (including button battery)",
+  "hyTerms": [
+    "Radiographs of neck, chest and abdomen",
+    "CT",
+    "Endoscopy",
+    "No MRI",
+    "Coin",
+    "Object in the airway",
+    "Food stuck above a narrowing or eosinophilic oesophagitis",
+    "Emergency endoscopy within 2 hours",
+    "Urgent endoscopy within 24 hours",
+    "Battery in the stomach",
+    "Watch with repeat radiographs",
+    "Surgery",
+    "Prevention"
+  ],
+  "aliases": [
+    "button battery ingestion",
+    "coin ingestion",
+    "swallowed magnet",
+    "oesophageal foreign body",
+    "food bolus obstruction"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Emergency",
+  "specialty": "Emergency Medicine / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Demiroren K. Management of gastrointestinal foreign bodies with brief review of the guidelines. Pediatric Gastroenterology, Hepatology and Nutrition, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Most objects (80 to 90 percent) pass by themselves, but a few kinds are emergencies",
+      "A button battery stuck in the gullet can start to burn within 30 minutes: remove it at once",
+      "Two or more magnets can pinch bowel between them and make holes",
+      "Fish bones, glass and wood often do not show on a radiograph",
+      "Not being able to swallow saliva needs emergency endoscopy"
+    ],
+    "pathophysiology": "Objects lodge at narrow points, above all in the gullet. Batteries burn by making alkali, magnets crush bowel, and sharp objects pierce.",
+    "additionalDifferentials": [
+      "Coin: Usually harmless; can look like a battery, so look for a double ring at the edge of a battery",
+      "Object in the airway: Wheeze or stridor",
+      "Food stuck above a narrowing or eosinophilic oesophagitis"
+    ],
+    "additionalInvestigations": [
+      "Radiographs of neck, chest and abdomen: Every child with a suspected object, even without symptoms",
+      "CT: Objects that do not show, or a possible hole",
+      "Endoscopy: Finds and removes it",
+      "No MRI: Before a battery is removed"
+    ],
+    "redFlags": [
+      "Battery in the gullet",
+      "Multiple magnets, or a magnet with metal",
+      "Drooling or breathlessness",
+      "Bleeding, or signs of a hole or blockage"
+    ],
+    "prognosis": "Very good when dangerous objects are removed in time. Less than 1 percent need surgery.",
+    "pitfalls": [
+      "Waiting for symptoms after a battery is swallowed",
+      "Calling a battery a coin"
+    ],
+    "management": [
+      "Emergency endoscopy within 2 hours: Battery in the gullet, or saliva cannot be swallowed",
+      "Urgent endoscopy within 24 hours: Coin in the gullet or sharp object; magnets sooner, within about 12 hours",
+      "Battery in the stomach: Endoscopy at 24 to 48 hours if 20 mm or larger; otherwise repeat radiographs",
+      "Watch with repeat radiographs: Coin or blunt object in the stomach",
+      "Surgery: Hole, blockage or failed removal",
+      "Prevention: Keep magnets and small metal objects away from young children"
+    ],
+    "references": [
+      "Demiroren K. Management of gastrointestinal foreign bodies with brief review of the guidelines. Pediatric Gastroenterology, Hepatology and Nutrition, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC9911172/",
+      "Malik Z. Overview of foreign bodies in the gastrointestinal tract. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/gastrointestinal-disorders/bezoars-and-foreign-bodies/overview-of-foreign-bodies-in-the-gastrointestinal-tract"
+    ],
+    "crossLinks": [
+      "gastric_bezoar"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Demiroren K. Management of gastrointestinal foreign bodies with brief review of the guidelines. Pediatric Gastroenterology, Hepatology and Nutrition, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9911172/"
+    },
+    {
+      "id": "c2",
+      "label": "Malik Z. Overview of foreign bodies in the gastrointestinal tract. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/bezoars-and-foreign-bodies/overview-of-foreign-bodies-in-the-gastrointestinal-tract"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "swallowed_foreign_body-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Radiographs of neck, chest and abdomen",
+          "cells": [
+            {
+              "text": "Every child with a suspected object, even without symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Objects that do not show, or a possible hole"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy",
+          "cells": [
+            {
+              "text": "Finds and removes it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No MRI",
+          "cells": [
+            {
+              "text": "Before a battery is removed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "swallowed_foreign_body-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Coin",
+          "cells": [
+            {
+              "text": "Usually harmless; can look like a battery, so look for a double ring at the edge of a battery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Object in the airway",
+          "cells": [
+            {
+              "text": "Wheeze or stridor"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "swallowed_foreign_body-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emergency endoscopy within 2 hours",
+          "cells": [
+            {
+              "text": "Battery in the gullet, or saliva cannot be swallowed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent endoscopy within 24 hours",
+          "cells": [
+            {
+              "text": "Coin in the gullet or sharp object; magnets sooner, within about 12 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Battery in the stomach",
+          "cells": [
+            {
+              "text": "Endoscopy at 24 to 48 hours if 20 mm or larger; otherwise repeat radiographs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch with repeat radiographs",
+          "cells": [
+            {
+              "text": "Coin or blunt object in the stomach"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Hole, blockage or failed removal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Keep magnets and small metal objects away from young children"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

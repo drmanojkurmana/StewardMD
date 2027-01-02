@@ -1,0 +1,231 @@
+{
+  "id": "bullous_keratopathy",
+  "name": "Bullous keratopathy",
+  "hyTerms": [
+    "Slit lamp examination",
+    "Specular microscopy",
+    "Corneal thickness",
+    "Eye pressure",
+    "Fuchs endothelial dystrophy",
+    "Herpetic endotheliitis",
+    "Acute angle-closure glaucoma",
+    "Corneal graft failure",
+    "Hypertonic saline drops",
+    "Bandage contact lens",
+    "Endothelial keratoplasty (DSAEK or DMEK)",
+    "Penetrating keratoplasty",
+    "Comfort procedures",
+    "Cell injection and ROCK inhibitors"
+  ],
+  "aliases": [
+    "pseudophakic bullous keratopathy",
+    "PBK",
+    "aphakic bullous keratopathy",
+    "corneal decompensation",
+    "corneal oedema after cataract surgery"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology (Cornea)",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Corneal endothelial cell dysfunction: etiologies and management. Therapeutic Advances in Ophthalmology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Corneal swelling with surface blisters when the inner pump cells of the cornea fail",
+      "Cataract surgery and Fuchs dystrophy are the main causes",
+      "It follows about 1 to 2 percent of modern cataract operations, and more when the lens sits in the front chamber",
+      "Blurred vision comes first; burst blisters cause severe pain",
+      "Grafts of the endothelial layer alone recover faster than full-thickness grafts"
+    ],
+    "pathophysiology": "Corneal endothelial cells keep the cornea clear by pumping out water and do not multiply. When too many are lost through surgery, trauma, glaucoma or dystrophy, the cornea swells and fluid blisters form beneath the surface.",
+    "additionalDifferentials": [
+      "Fuchs endothelial dystrophy: Guttae on slit lamp examination",
+      "Herpetic endotheliitis",
+      "Acute angle-closure glaucoma",
+      "Corneal graft failure"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp examination: Thick hazy cornea, folds and surface bullae; guttae in Fuchs dystrophy",
+      "Specular microscopy: Low cell count with large uneven cells",
+      "Corneal thickness: Raised; used to follow treatment",
+      "Eye pressure: Glaucoma may add to the damage"
+    ],
+    "redFlags": [
+      "Infiltrate or pus suggesting infection",
+      "Sudden severe pain with very high eye pressure",
+      "Redness and haze in a previous graft"
+    ],
+    "prognosis": "Long-standing swelling leads to scarring and new vessels. Partial grafts restore useful vision for most, with 20/40 or better often reached within 3 to 6 months, though cells are lost over time.",
+    "pitfalls": [
+      "Repeating hypertonic saline in advanced disease, where it does not help",
+      "Leaving surgery until scarring develops"
+    ],
+    "management": [
+      "Hypertonic saline drops: Early disease only",
+      "Bandage contact lens: Eases pain",
+      "Endothelial keratoplasty (DSAEK or DMEK): Main treatment; faster recovery and less rejection than a full graft",
+      "Penetrating keratoplasty: When the cornea is scarred",
+      "Comfort procedures: Stromal puncture, laser or amniotic membrane when sight cannot be restored",
+      "Cell injection and ROCK inhibitors: Promising but still under study"
+    ],
+    "references": [
+      "Corneal endothelial cell dysfunction: etiologies and management. Therapeutic Advances in Ophthalmology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6293368/"
+    ],
+    "crossLinks": [
+      "fuchs_endothelial_corneal_dystrophy",
+      "cataract",
+      "corneal_dystrophy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Corneal endothelial cell dysfunction: etiologies and management. Therapeutic Advances in Ophthalmology, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6293368/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bullous_keratopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp examination",
+          "cells": [
+            {
+              "text": "Thick hazy cornea, folds and surface bullae; guttae in Fuchs dystrophy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specular microscopy",
+          "cells": [
+            {
+              "text": "Low cell count with large uneven cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal thickness",
+          "cells": [
+            {
+              "text": "Raised; used to follow treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye pressure",
+          "cells": [
+            {
+              "text": "Glaucoma may add to the damage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bullous_keratopathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Fuchs endothelial dystrophy",
+          "cells": [
+            {
+              "text": "Guttae on slit lamp examination"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bullous_keratopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Hypertonic saline drops",
+          "cells": [
+            {
+              "text": "Early disease only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bandage contact lens",
+          "cells": [
+            {
+              "text": "Eases pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endothelial keratoplasty (DSAEK or DMEK)",
+          "cells": [
+            {
+              "text": "Main treatment; faster recovery and less rejection than a full graft"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Penetrating keratoplasty",
+          "cells": [
+            {
+              "text": "When the cornea is scarred"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Comfort procedures",
+          "cells": [
+            {
+              "text": "Stromal puncture, laser or amniotic membrane when sight cannot be restored"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cell injection and ROCK inhibitors",
+          "cells": [
+            {
+              "text": "Promising but still under study"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

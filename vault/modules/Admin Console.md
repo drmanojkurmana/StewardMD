@@ -68,3 +68,18 @@ User control gains a "PrepNucleus Pro" section (give for a period or with no end
 is now "Coupons: Pro and PrepNucleus": choose what a code unlocks, and for PrepNucleus whether only verified
 students and interns may redeem it. Details in [[modules/PrepNucleus]]. Test: `test/run-userctl-admin-ui.mjs`
 (needs `CHROME=<chromium> CHROME_FLAGS=--no-sandbox` on Linux).
+
+## ResearchMD (2027-01-01)
+Pane `researchmd` in `admin/index.html` (under Users). Owner: "give full admin controls of research md for maik
+tokens, plans activation".
+- **Plans switch and plan table:** On / Off / Default for `RMD_PLANS_ON`, and for every plan (Starter, Researcher,
+  Publisher, Thesis pass) and included tier (Resident Pro, Clinician Pro, Ultimate) the Razorpay price, paper credits
+  per month and MaiK Tokens per period. Saved as `billing:cfg` overrides through `POST /api/billing/admin/config`
+  (flags `RMD_PLANS_ON`, `RMD_CREDITS_<PLAN>`, `RMD_MT_<PLAN>`; prices `RMD_*_MONTHLY`, `RMD_THESIS_ONCE`); live in
+  about 30 s with no redeploy. Blank = the code default. Store prices are set in each store, not here.
+- **One account:** `GET/POST /api/ai/admin/rmd-user` (`functions/_rmd_admin.js`): plan, credits left, papers,
+  MaiK Token wallet, free preview; give a plan for 1-730 days, add MaiK Tokens, reset used credits, give the
+  preview again, end the monthly plan or thesis pass. Every change is in Admin activity (`rmd-user`).
+- The admin flag beats the env var, so `RMD_PLANS_ON` no longer needs a Pages secret (the project is near the
+  128-binding cap).
+Tests: `test/rmd-admin.test.mjs`, `test/run-rmd-admin-ui.mjs`.

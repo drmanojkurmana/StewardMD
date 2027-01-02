@@ -1,0 +1,206 @@
+{
+  "id": "avoidant_personality_disorder",
+  "name": "Avoidant personality disorder",
+  "hyTerms": [
+    "Clinical interview over more than one visit",
+    "Suicide risk assessment",
+    "Social anxiety disorder",
+    "Dependent personality disorder",
+    "Schizoid personality disorder",
+    "Autism spectrum disorder",
+    "Cognitive behavioural therapy",
+    "Schema, psychodynamic or group therapy",
+    "SSRI or SNRI",
+    "Allow time to build trust"
+  ],
+  "aliases": [
+    "AVPD",
+    "AvPD",
+    "anxious personality disorder"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lampe L, Malhi GS. Avoidant personality disorder: current insights. Psychology Research and Behavior Management, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A lifelong pattern of avoiding people because of fear of rejection and a deep sense of being inadequate",
+      "The person wants closeness but stays away, unlike schizoid personality disorder",
+      "Affects roughly 1.5 to 2.5 percent of adults",
+      "Overlaps with social anxiety disorder, but about two-thirds do not meet criteria for it",
+      "Depression, substance use and suicidal thoughts are more common"
+    ],
+    "pathophysiology": "Inborn shyness and sensitivity, with early experience of rejection, neglect or overprotection, is linked with fearful attachment and a belief of being inferior. Genes explain a large share of the risk in a twin study. The full cause is not known.",
+    "additionalDifferentials": [
+      "Social anxiety disorder: Fear limited to social performance; often coexists",
+      "Dependent personality disorder: Clings to others",
+      "Schizoid personality disorder: Little wish for closeness",
+      "Autism spectrum disorder"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview over more than one visit: Long-standing pattern across work and relationships",
+      "Screen for depression, anxiety, eating disorder and substance use: Often coexist",
+      "Suicide risk assessment"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Severe isolation",
+      "Harmful alcohol or drug use"
+    ],
+    "prognosis": "Moderately stable. In follow-up studies about half still met criteria after two years.",
+    "pitfalls": [
+      "Writing it off as shyness",
+      "Assuming it is always the same as social anxiety disorder",
+      "Missing depression"
+    ],
+    "management": [
+      "Cognitive behavioural therapy: Graded exposure and work on core beliefs; most evidence comes from social anxiety",
+      "Schema, psychodynamic or group therapy: Some support",
+      "SSRI or SNRI: No trials for this disorder; useful for coexisting anxiety or depression",
+      "Allow time to build trust: Fear of rejection makes the therapy relationship harder to form"
+    ],
+    "references": [
+      "Lampe L, Malhi GS. Avoidant personality disorder: current insights. Psychology Research and Behavior Management, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5848673/"
+    ],
+    "crossLinks": [
+      "social_anxiety_disorder",
+      "personality_disorders",
+      "borderline_personality_disorder",
+      "agoraphobia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lampe L, Malhi GS. Avoidant personality disorder: current insights. Psychology Research and Behavior Management, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5848673/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "avoidant_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview over more than one visit",
+          "cells": [
+            {
+              "text": "Long-standing pattern across work and relationships"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, anxiety, eating disorder and substance use",
+          "cells": [
+            {
+              "text": "Often coexist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "avoidant_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Social anxiety disorder",
+          "cells": [
+            {
+              "text": "Fear limited to social performance; often coexists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dependent personality disorder",
+          "cells": [
+            {
+              "text": "Clings to others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Schizoid personality disorder",
+          "cells": [
+            {
+              "text": "Little wish for closeness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "avoidant_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Graded exposure and work on core beliefs; most evidence comes from social anxiety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Schema, psychodynamic or group therapy",
+          "cells": [
+            {
+              "text": "Some support"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI or SNRI",
+          "cells": [
+            {
+              "text": "No trials for this disorder; useful for coexisting anxiety or depression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Allow time to build trust",
+          "cells": [
+            {
+              "text": "Fear of rejection makes the therapy relationship harder to form"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

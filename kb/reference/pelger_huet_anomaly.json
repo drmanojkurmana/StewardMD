@@ -1,0 +1,198 @@
+{
+  "id": "pelger_huet_anomaly",
+  "name": "Pelger-Huet anomaly",
+  "hyTerms": [
+    "Blood film",
+    "Eosinophils on the film",
+    "Films of parents and family",
+    "LBR gene test",
+    "Left shift from infection",
+    "Pseudo-Pelger cells in myelodysplasia or from medicines",
+    "No treatment",
+    "Record it in the notes",
+    "Genetic advice"
+  ],
+  "aliases": [
+    "Pelger Huet",
+    "bilobed neutrophils",
+    "spectacle-shaped neutrophils"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Yin J, et al. Novel lamin B receptor mutation in a patient with Pelger-Huet anomaly: a case report. Frontiers in Pediatrics, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White cells with two-lobed, spectacle-shaped nuclei on the blood film, found by chance",
+      "Inherited from one parent, and harmless in most people",
+      "Often mistaken for a left shift, and so for infection",
+      "The same look that is new in an older person (pseudo-Pelger) suggests myelodysplasia or a medicine effect",
+      "Look at the parents' films to settle it"
+    ],
+    "pathophysiology": "A change in one copy of the LBR gene alters the shape of the nucleus. Two changed copies cause severe bone disease, which can be fatal before birth.",
+    "additionalDifferentials": [
+      "Left shift from infection: Younger white cells (myelocytes) are present",
+      "Pseudo-Pelger cells in myelodysplasia or from medicines: Acquired; eosinophils look normal"
+    ],
+    "additionalInvestigations": [
+      "Blood film: 55 to 95 percent of neutrophils with two lobes or one, and coarse chromatin",
+      "Eosinophils on the film: Also affected, unlike in pseudo-Pelger",
+      "Films of parents and family: Same finding in one parent",
+      "LBR gene test: Unusual cases or family planning"
+    ],
+    "redFlags": [
+      "New finding in an adult with low blood counts: myelodysplasia",
+      "Skeletal abnormality in a baby or child"
+    ],
+    "prognosis": "Normal health in most people with one changed copy.",
+    "pitfalls": [
+      "Antibiotics for a false left shift",
+      "Missing myelodysplasia"
+    ],
+    "management": [
+      "No treatment: One changed copy and well",
+      "Record it in the notes: Prevents needless tests for infection",
+      "Genetic advice: Both partners affected, or a child with bone disease"
+    ],
+    "references": [
+      "Yin J, et al. Novel lamin B receptor mutation in a patient with Pelger-Huet anomaly: a case report. Frontiers in Pediatrics, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12443853/"
+    ],
+    "crossLinks": [
+      "myelodysplastic_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Yin J, et al. Novel lamin B receptor mutation in a patient with Pelger-Huet anomaly: a case report. Frontiers in Pediatrics, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443853/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pelger_huet_anomaly-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film",
+          "cells": [
+            {
+              "text": "55 to 95 percent of neutrophils with two lobes or one, and coarse chromatin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eosinophils on the film",
+          "cells": [
+            {
+              "text": "Also affected, unlike in pseudo-Pelger"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Films of parents and family",
+          "cells": [
+            {
+              "text": "Same finding in one parent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LBR gene test",
+          "cells": [
+            {
+              "text": "Unusual cases or family planning"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pelger_huet_anomaly-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Left shift from infection",
+          "cells": [
+            {
+              "text": "Younger white cells (myelocytes) are present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pseudo-Pelger cells in myelodysplasia or from medicines",
+          "cells": [
+            {
+              "text": "Acquired; eosinophils look normal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pelger_huet_anomaly-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "One changed copy and well"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Record it in the notes",
+          "cells": [
+            {
+              "text": "Prevents needless tests for infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic advice",
+          "cells": [
+            {
+              "text": "Both partners affected, or a child with bone disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

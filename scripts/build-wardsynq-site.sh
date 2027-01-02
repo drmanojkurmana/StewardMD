@@ -105,9 +105,35 @@ node "$ROOT/scripts/wardsynq-build-stamp.mjs" "$OUT"
 
 echo "built $OUT ($(find "$OUT" -type f | wc -l | tr -d ' ') files)"
 if [ "${1:-}" = "--deploy" ]; then
-  # From INSIDE the output directory, so the repo's wrangler.toml (the stewardmd project and its
-  # bindings) is never read for this project.
-  cd "$OUT"
-  npx --yes --prefix "$ROOT" wrangler pages deploy . --project-name wardsynq --branch main --commit-dirty=true
+  # Published from a fresh folder OUTSIDE the repo, with a config of its own. Wrangler looks for wrangler.json, .jsonc,
+  # .toml and .wrangler/deploy/config.json in the current folder and EVERY folder above it, and --project-name changes the
+  # project but not the config it found. So until 2027-01-02 a publish from inside dist-wardsynq/ read the repo's
+  # wrangler.toml, and each one gave the wardsynq project StewardMD's databases, storage and variables.
+  # The config below names this project and lists no bindings ON PURPOSE: what a config does not list, a publish removes,
+  # while publishing with no config at all keeps whatever the project already has. Secrets are not in a config and stay
+  # (WSQ_CLIENT_IP_KEY: wrangler pages secret put). A binding this site ever needs goes in this config.
+  PUB="$(mktemp -d "${TMPDIR:-/tmp}/wardsynq-site.XXXXXX")"
+  trap 'rm -rf "$PUB"' EXIT
+  PUB="$(cd "$PUB" && pwd -P)"
+  dir="$(dirname "$PUB")"
+  while :; do
+    for f in wrangler.json wrangler.jsonc wrangler.toml .wrangler/deploy/config.json; do
+      if [ -e "$dir/$f" ]; then
+        echo "NOT PUBLISHED: $dir/$f is above the publish folder, so Wrangler could apply another project's settings to wardsynq.com. Move it, or set TMPDIR to a folder with no Wrangler config above it, and run this again." >&2
+        exit 1
+      fi
+    done
+    if [ "$dir" = "/" ]; then break; fi
+    dir="$(dirname "$dir")"
+  done
+  cp -R "$OUT" "$PUB/site"
+  # Beside the site and not in it: a config inside the folder would be published as a page.
+  printf '{\n  "name": "wardsynq",\n  "pages_build_output_dir": "./site",\n  "compatibility_date": "2026-06-28"\n}\n' > "$PUB/wrangler.json"
+  # Outside the repo Wrangler finds neither the account it last used here nor the commit, so both are handed over.
+  if [ -z "${WRANGLER_CACHE_DIR:-}" ] && [ -d "$ROOT/node_modules/.cache/wrangler" ]; then export WRANGLER_CACHE_DIR="$ROOT/node_modules/.cache/wrangler"; fi
+  COMMIT="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)"
+  cd "$PUB"
+  npx --yes --prefix "$ROOT" wrangler pages deploy site --project-name wardsynq --branch main --commit-dirty=true ${COMMIT:+--commit-hash "$COMMIT"}
+  cd "$ROOT"
   echo "Now run: node scripts/check-wardsynq-deploy.mjs   (compares wardsynq.com with stewardmd.in)"
 fi

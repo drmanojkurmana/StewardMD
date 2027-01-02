@@ -22,26 +22,41 @@
  * State lives in KV `rmd:state:<uid>` (credits used per period, paper locks, preview flag); the plan
  * itself lives on the entitlement record (rmdPlan / rmdPlanExp / rmdPlanStart, rmdThesisExp / rmdThesisStart). */
 
+import { cfgFlag, warmBillingCfg } from "./_billingcfg.js";
+
 const DAY = 24 * 3600 * 1000;
 const PERIOD = 30 * DAY;
 export const PAPER_OPEN_MS = 365 * DAY;
 export const PREVIEW_WORDS = 140;
 
-/* Prices in paise via the billing price helper P(key, default), so /admin can override like every plan. */
+/* Live overrides from /admin (KV billing:cfg flags, warmed per request; blank = the default here). */
+function num(name, d) {
+  const v = cfgFlag(null, name);
+  const n = +v;
+  return v != null && v !== "" && Number.isFinite(n) && n >= 0 ? Math.round(n) : d;
+}
+export async function warmRmdCfg(env) { try { await warmBillingCfg(kvOf(env)); } catch (e) {} }
+
+/* Prices in paise via the billing price helper P(key, default), so /admin can override like every plan.
+ * Paper credits and MaiK Tokens per period: flags RMD_CREDITS_<PLAN> / RMD_MT_<PLAN>. */
 export function researchPlanTable(P) {
   P = P || ((k, d) => d);
   return {
-    starter: { amount: P("RMD_STARTER_MONTHLY", 39900), months: 1, credits: 2, shortOnly: true, mt: 150000, label: "Starter" },
-    researcher: { amount: P("RMD_RESEARCHER_MONTHLY", 49900), months: 1, credits: 2, mt: 250000, label: "Researcher" },
-    publisher: { amount: P("RMD_PUBLISHER_MONTHLY", 87900), months: 1, credits: 10, mt: 600000, label: "Publisher" },
-    thesis: { amount: P("RMD_THESIS_ONCE", 299900), months: 12, credits: 0, thesis: 1, mt: 1000000, once: true, label: "Thesis pass" },
+    starter: { amount: P("RMD_STARTER_MONTHLY", 39900), months: 1, credits: num("RMD_CREDITS_STARTER", 2), shortOnly: true, mt: num("RMD_MT_STARTER", 150000), label: "Starter" },
+    researcher: { amount: P("RMD_RESEARCHER_MONTHLY", 49900), months: 1, credits: num("RMD_CREDITS_RESEARCHER", 2), mt: num("RMD_MT_RESEARCHER", 250000), label: "Researcher" },
+    publisher: { amount: P("RMD_PUBLISHER_MONTHLY", 87900), months: 1, credits: num("RMD_CREDITS_PUBLISHER", 10), mt: num("RMD_MT_PUBLISHER", 600000), label: "Publisher" },
+    thesis: { amount: P("RMD_THESIS_ONCE", 299900), months: 12, credits: 0, thesis: 1, mt: num("RMD_MT_THESIS", 1000000), once: true, label: "Thesis pass" },
   };
 }
-export const INCLUDED = {
-  pro: { credits: 2, thesis: 1, mt: 300000, label: "Resident Pro" },
-  physicianpro: { credits: 6, thesis: 0, mt: 600000, label: "Clinician Pro" },
-  ultimate: { credits: 6, thesis: 1, mt: 600000, label: "Ultimate" },
-};
+/* What Pro tiers include (flags RMD_CREDITS_<TIER> / RMD_MT_<TIER>, tier upper-cased). */
+export function includedTable() {
+  return {
+    pro: { credits: num("RMD_CREDITS_PRO", 2), thesis: 1, mt: num("RMD_MT_PRO", 300000), label: "Resident Pro" },
+    physicianpro: { credits: num("RMD_CREDITS_PHYSICIANPRO", 6), thesis: 0, mt: num("RMD_MT_PHYSICIANPRO", 600000), label: "Clinician Pro" },
+    ultimate: { credits: num("RMD_CREDITS_ULTIMATE", 6), thesis: 1, mt: num("RMD_MT_ULTIMATE", 600000), label: "Ultimate" },
+  };
+}
+export const INCLUDED = includedTable();   // the defaults; live code reads includedTable()
 export const RMD_PRODUCT_RE = /^in\.stewardmd\.rmd\.(starter|researcher|publisher|thesis)$/;
 export function rmdPlanFromKey(planKey) {
   const m = /^rmd:([a-z]+)$/.exec(String(planKey || "").trim().toLowerCase());
@@ -51,7 +66,8 @@ export function rmdPlanKeyForProduct(productId) {
   const m = RMD_PRODUCT_RE.exec(String(productId || "").toLowerCase());
   return m ? "rmd:" + m[1] : null;
 }
-export function rmdPlansOn(env) { return String((env && env.RMD_PLANS_ON) || "") === "1"; }
+/* On/off: the /admin flag RMD_PLANS_ON wins over the env value ("1" = on). Warm first (warmRmdCfg). */
+export function rmdPlansOn(env) { return String(cfgFlag(env, "RMD_PLANS_ON") || "") === "1"; }
 
 /* Pure: entitlement patch for a ResearchMD purchase (null when planKey is not one). Extends, never shortens. */
 export function rmdPurchasePatch(record, planKey, opts, now) {
@@ -108,8 +124,9 @@ export function rmdSources(record, now, claimsPro) {
   }
   let tier = liveTier(r, now);
   if (tier === "free" && !r.tier && claimsPro) tier = "pro";
-  if (INCLUDED[tier]) {
-    const inc = INCLUDED[tier];
+  const included = includedTable();
+  if (included[tier]) {
+    const inc = included[tier];
     const ym = istMonth(now);
     out.push({ id: "tier", plan: tier, label: inc.label, credits: inc.credits, shortOnly: false, thesis: inc.thesis, mt: inc.mt,
       period: "m:" + tier + ":" + fmtMonth(ym), prevPeriod: "m:" + tier + ":" + fmtMonth(ym - 1),
@@ -246,6 +263,7 @@ async function entitlementOf(env, uid, deps) {
  * availableCredits (every ResearchMD spend path), cached 10 minutes per account so the entitlement store
  * is not read on every call. Never throws. */
 export async function ensurePlanGrant(env, uid, walletKey, opts) {
+  await warmRmdCfg(env);
   if (!rmdPlansOn(env) || !uid || !walletKey) return { granted: 0 };
   const kv = kvOf(env);
   if (!kv) return { granted: 0 };
@@ -294,6 +312,7 @@ const BLOCK_MSG = {
 export async function paperGate(env, uid, input) {
   const { projectId, project, task, datasetIds, docText, claimsPro, deps } = input;
   const now = input.now || Date.now();
+  await warmRmdCfg(env);
   const kind = paperKind(project && project.study_type, task);
   const lock = lockOf(project && project.study_type, project && project.research_question, datasetIds);
   const fp = docText ? fingerprint(docText) : null;
@@ -353,6 +372,7 @@ export async function paperGate(env, uid, input) {
 /* GET /v1/plans view: prices, what the account holds and what is left. */
 export async function plansView(env, uid, table, opts) {
   const now = Date.now();
+  await warmRmdCfg(env);
   const ent = await entitlementOf(env, uid, opts && opts.deps);
   const sources = rmdSources(ent, now, !!(opts && opts.claimsPro));
   const st = await loadState(env, uid);
@@ -360,7 +380,7 @@ export async function plansView(env, uid, table, opts) {
   return {
     on: rmdPlansOn(env),
     plans: table || researchPlanTable(),
-    included: INCLUDED,
+    included: includedTable(),
     holding: sources.map((s) => ({ id: s.id, plan: s.plan, label: s.label, creditsLeft: creditsLeft(s, st), credits: s.credits,
       thesisLeft: thesisLeft(s, st), shortOnly: s.shortOnly, mtPerPeriod: s.mt, periodEnd: s.periodEnd })),
     previewAvailable: !sources.length && !st.previewUsed,

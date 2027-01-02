@@ -91,7 +91,7 @@ import { listChecklists, getChecklist, checklistSnapshot, getManual, putManual }
 import { findStudies, autoAddStudies } from "./_auto_studies.js";
 import { fetchPdf, listPdfCache, scibotDoiSearch } from "./_pdf_fetch.js";
 import { aiDraft } from "./_ai_draft.js";
-import { rmdPlansOn, paperGate, previewCut, plansView, DRAFT_TASKS } from "../../_research_plans.js";
+import { rmdPlansOn, warmRmdCfg, paperGate, previewCut, plansView, DRAFT_TASKS } from "../../_research_plans.js";
 import { paperCard, explainPaperCard } from "./_paper_card.js";
 import { formatCheck } from "./_format_check.js";
 import { enrichRetractionRoute, enrichOpenAlexRoute } from "./_enrich.js";
@@ -1992,6 +1992,7 @@ async function prismaRoute(db, uid, projectId, requestId) {
  * one free preview per account, cut server-side so the full draft never leaves the server. Off: run(). */
 async function gatedPaper(ctx, projectId, task, input, run, allowPreview) {
   const { env, db, requestId } = ctx;
+  await warmRmdCfg(env);
   if (!rmdPlansOn(env) || DRAFT_TASKS.indexOf(task) < 0) return run();
   const project = await db.prepare(
     "SELECT p.id, p.owner_uid, p.study_type, p.research_question FROM research_projects p JOIN research_members m ON m.project_id=p.id WHERE p.id=? AND m.uid=?")
@@ -2567,6 +2568,7 @@ export async function onRequest({ request, env, params }) {
     return gatedPaper(p3Ctx, aiDraftRoute[1], body && body.task, body && body.input, () => aiDraft(p3Ctx, aiDraftRoute[1], body), true);
   }
   if (path === "/v1/plans" && request.method === "GET") {
+    await warmRmdCfg(env);
     const billing = await import("../billing/[[path]].js");
     const P = billing.plans(env);
     return json(await plansView(env, uid, P.research, { claimsPro: !!(claims && claims.pro) }), 200, { "x-request-id": requestId });

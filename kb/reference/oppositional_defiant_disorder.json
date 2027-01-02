@@ -1,0 +1,255 @@
+{
+  "id": "oppositional_defiant_disorder",
+  "name": "Oppositional defiant disorder",
+  "hyTerms": [
+    "Clinical interview with child, parents and school",
+    "Severity by setting",
+    "Screen for other conditions",
+    "Safeguarding assessment",
+    "Conduct disorder",
+    "ADHD",
+    "Disruptive mood dysregulation disorder",
+    "Normal defiance",
+    "Parent management training",
+    "School-based support",
+    "Problem-solving or anger-coping CBT",
+    "Family or multisystemic therapy",
+    "Treat ADHD",
+    "Medicine for severe aggression"
+  ],
+  "aliases": [
+    "ODD",
+    "defiant behaviour disorder"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Child and Adolescent Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Oppositional defiant disorder: current insight. Psychology Research and Behavior Management, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A lasting pattern of angry mood, argumentative or defiant behaviour and vindictiveness beyond what is normal for age",
+      "Symptoms should occur on most days under age 5 and at least weekly from age 5",
+      "Unlike conduct disorder, it does not involve serious violation of others' rights",
+      "30 to 50 percent also have ADHD, and treating that often helps",
+      "Parent management training is the first-line treatment"
+    ],
+    "pathophysiology": "Risk comes from strong inherited vulnerability combined with harsh or inconsistent parenting, family conflict, maltreatment, poverty and difficulties with peers. Studies point to differences in brain areas that control emotion and impulse.",
+    "additionalDifferentials": [
+      "Conduct disorder: Aggression, theft or other violation of rights",
+      "ADHD: Inattention and overactivity without hostile intent",
+      "Disruptive mood dysregulation disorder: Severe persistent irritability; takes priority when both fit",
+      "Normal defiance: Less frequent and short-lived"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview with child, parents and school: Shows pattern, frequency and number of settings",
+      "Severity by setting: Mild in one setting; severe in three or more",
+      "Screen for other conditions: ADHD, anxiety, depression, learning problems and substance use",
+      "Safeguarding assessment: Ask about maltreatment and family violence"
+    ],
+    "redFlags": [
+      "Violence or cruelty",
+      "Suicidal thoughts",
+      "Signs of abuse or neglect"
+    ],
+    "prognosis": "In boys it raises the risk of conduct disorder; in girls it is linked with later depression and anxiety. Severe symptoms are more likely to persist.",
+    "pitfalls": [
+      "Labelling ordinary toddler or teenage defiance",
+      "Starting an antipsychotic before parent training",
+      "Missing ADHD, a learning problem or abuse"
+    ],
+    "management": [
+      "Parent management training: First line, for example Triple P or Incredible Years",
+      "School-based support: Behaviour programmes in class",
+      "Problem-solving or anger-coping CBT: For older children",
+      "Family or multisystemic therapy: For adolescents with severe problems",
+      "Treat ADHD: Methylphenidate has the best evidence when both are present",
+      "Medicine for severe aggression: Risperidone has most evidence, used only after other steps and with metabolic monitoring"
+    ],
+    "references": [
+      "Oppositional defiant disorder: current insight. Psychology Research and Behavior Management, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5716335/"
+    ],
+    "crossLinks": [
+      "adhd",
+      "conduct_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Oppositional defiant disorder: current insight. Psychology Research and Behavior Management, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5716335/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oppositional_defiant_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview with child, parents and school",
+          "cells": [
+            {
+              "text": "Shows pattern, frequency and number of settings"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Severity by setting",
+          "cells": [
+            {
+              "text": "Mild in one setting; severe in three or more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for other conditions",
+          "cells": [
+            {
+              "text": "ADHD, anxiety, depression, learning problems and substance use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safeguarding assessment",
+          "cells": [
+            {
+              "text": "Ask about maltreatment and family violence"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oppositional_defiant_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Conduct disorder",
+          "cells": [
+            {
+              "text": "Aggression, theft or other violation of rights"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ADHD",
+          "cells": [
+            {
+              "text": "Inattention and overactivity without hostile intent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Disruptive mood dysregulation disorder",
+          "cells": [
+            {
+              "text": "Severe persistent irritability; takes priority when both fit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Normal defiance",
+          "cells": [
+            {
+              "text": "Less frequent and short-lived"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oppositional_defiant_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Parent management training",
+          "cells": [
+            {
+              "text": "First line, for example Triple P or Incredible Years"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School-based support",
+          "cells": [
+            {
+              "text": "Behaviour programmes in class"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Problem-solving or anger-coping CBT",
+          "cells": [
+            {
+              "text": "For older children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family or multisystemic therapy",
+          "cells": [
+            {
+              "text": "For adolescents with severe problems"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat ADHD",
+          "cells": [
+            {
+              "text": "Methylphenidate has the best evidence when both are present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine for severe aggression",
+          "cells": [
+            {
+              "text": "Risperidone has most evidence, used only after other steps and with metabolic monitoring"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

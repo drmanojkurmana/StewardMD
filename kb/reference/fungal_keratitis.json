@@ -1,0 +1,239 @@
+{
+  "id": "fungal_keratitis",
+  "name": "Fungal keratitis (mycotic corneal ulcer)",
+  "hyTerms": [
+    "Corneal scraping with KOH and Gram stain",
+    "Culture",
+    "Confocal microscopy",
+    "PCR",
+    "Glucose",
+    "Bacterial keratitis",
+    "Acanthamoeba keratitis",
+    "Herpes simplex keratitis",
+    "Urgent eye specialist care",
+    "Natamycin drops",
+    "Topical voriconazole",
+    "Oral antifungal",
+    "Corneal graft",
+    "Prevention"
+  ],
+  "aliases": [
+    "mycotic keratitis",
+    "keratomycosis",
+    "fungal corneal ulcer"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology / Infection",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hoffman JJ, Burton MJ, Leck A. Mycotic keratitis: a global threat from the filamentous fungi. Journal of Fungi, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Corneal ulcer after injury with leaves, crops or soil, common in farm workers in the tropics",
+      "Feathery edges and a raised surface suggest fungus, but looks alone are were right only about two times in three in a study of photographs",
+      "Scrape every ulcer before treatment",
+      "Steroid drops are linked with deeper disease and a worse result",
+      "About 1 in 4 eyes perforates or is lost"
+    ],
+    "pathophysiology": "Fusarium, Aspergillus or dark moulds enter through a corneal scratch and grow into deeper layers.",
+    "additionalDifferentials": [
+      "Bacterial keratitis: Hard to tell apart without a scraping",
+      "Acanthamoeba keratitis",
+      "Herpes simplex keratitis"
+    ],
+    "additionalInvestigations": [
+      "Corneal scraping with KOH and Gram stain: Shows fungal threads",
+      "Culture: Names the fungus; slow and often negative",
+      "Confocal microscopy: Shows threads where available",
+      "PCR: Sensitive but costly",
+      "Glucose: Diabetes raises risk and severity"
+    ],
+    "redFlags": [
+      "Thinning or perforation",
+      "Pus in the front chamber",
+      "Falling vision",
+      "Use of steroid drops or traditional eye medicine"
+    ],
+    "prognosis": "Often poor. Scarring is common, and many eyes do not regain useful vision.",
+    "pitfalls": [
+      "Starting steroid drops for a red eye after farm injury",
+      "Judging by looks alone without a scraping"
+    ],
+    "management": [
+      "Urgent eye specialist care: With scraping first",
+      "Natamycin drops: First choice, hourly at the start",
+      "Topical voriconazole: Did worse than natamycin in a large trial; reserve",
+      "Oral antifungal: Adding oral voriconazole gave no benefit in a trial; specialist decision",
+      "Corneal graft: For perforation or failure of medicine",
+      "Prevention: Avoid steroid drops and traditional eye medicine"
+    ],
+    "references": [
+      "Hoffman JJ, Burton MJ, Leck A. Mycotic keratitis: a global threat from the filamentous fungi. Journal of Fungi, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8066744"
+    ],
+    "crossLinks": [
+      "corneal_ulcer_keratitis",
+      "acanthamoeba_keratitis",
+      "herpes_simplex_keratitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hoffman JJ, Burton MJ, Leck A. Mycotic keratitis: a global threat from the filamentous fungi. Journal of Fungi, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8066744"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fungal_keratitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Corneal scraping with KOH and Gram stain",
+          "cells": [
+            {
+              "text": "Shows fungal threads"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture",
+          "cells": [
+            {
+              "text": "Names the fungus; slow and often negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Confocal microscopy",
+          "cells": [
+            {
+              "text": "Shows threads where available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR",
+          "cells": [
+            {
+              "text": "Sensitive but costly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose",
+          "cells": [
+            {
+              "text": "Diabetes raises risk and severity"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fungal_keratitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bacterial keratitis",
+          "cells": [
+            {
+              "text": "Hard to tell apart without a scraping"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fungal_keratitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent eye specialist care",
+          "cells": [
+            {
+              "text": "With scraping first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Natamycin drops",
+          "cells": [
+            {
+              "text": "First choice, hourly at the start"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical voriconazole",
+          "cells": [
+            {
+              "text": "Did worse than natamycin in a large trial; reserve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral antifungal",
+          "cells": [
+            {
+              "text": "Adding oral voriconazole gave no benefit in a trial; specialist decision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal graft",
+          "cells": [
+            {
+              "text": "For perforation or failure of medicine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Avoid steroid drops and traditional eye medicine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

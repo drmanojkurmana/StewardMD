@@ -1,0 +1,202 @@
+{
+  "id": "stasis_dermatitis",
+  "name": "Stasis dermatitis (varicose eczema)",
+  "hyTerms": [
+    "Clinical examination",
+    "Doppler ultrasound",
+    "Contact dermatitis",
+    "Cellulitis",
+    "Other eczema",
+    "Raise the legs and use compression",
+    "Treat the vein disease or other cause of swelling",
+    "Medium-strength steroid cream",
+    "Simple or hydrocolloid dressing",
+    "Oral antibiotic"
+  ],
+  "aliases": [
+    "varicose eczema",
+    "venous eczema",
+    "gravitational eczema"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Vascular",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ruenger TM. Stasis dermatitis. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy, red, scaly skin on the shins in a person with swollen legs",
+      "Brown staining, varicose veins and hard tight skin point to vein disease",
+      "Cellulitis can come on top of it, so look again if it suddenly changes",
+      "Contact allergy to creams and dressings is common",
+      "Ulcers follow if swelling is not controlled"
+    ],
+    "pathophysiology": "Long-lasting swelling from faulty veins, right heart failure or lymphoedema raises pressure in small vessels. Fibrin leaks out, the skin barrier breaks and inflammation follows.",
+    "additionalDifferentials": [
+      "Contact dermatitis: Often added by creams and dressings",
+      "Cellulitis: May complicate it",
+      "Other eczema"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Skin and veins",
+      "Doppler ultrasound: Vein disease"
+    ],
+    "redFlags": [
+      "Sudden spread, heat or fever",
+      "Ulcer"
+    ],
+    "prognosis": "Depends on treating the cause of the swelling.",
+    "pitfalls": [
+      "Antibiotics for red legs without infection",
+      "Many creams at once, above all with lanolin, antibiotics or local anaesthetics"
+    ],
+    "management": [
+      "Raise the legs and use compression: Main treatment",
+      "Treat the vein disease or other cause of swelling: Correct it as far as possible",
+      "Medium-strength steroid cream: Dry, itchy areas",
+      "Simple or hydrocolloid dressing: Weeping areas and ulcers",
+      "Oral antibiotic: For cellulitis"
+    ],
+    "references": [
+      "Ruenger TM. Stasis dermatitis. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/dermatologic-disorders/dermatitis/stasis-dermatitis"
+    ],
+    "crossLinks": [
+      "chronic_venous_disease",
+      "venous_leg_ulcer",
+      "contact_dermatitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ruenger TM. Stasis dermatitis. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dermatologic-disorders/dermatitis/stasis-dermatitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "stasis_dermatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Skin and veins"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Doppler ultrasound",
+          "cells": [
+            {
+              "text": "Vein disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stasis_dermatitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Contact dermatitis",
+          "cells": [
+            {
+              "text": "Often added by creams and dressings"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cellulitis",
+          "cells": [
+            {
+              "text": "May complicate it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stasis_dermatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Raise the legs and use compression",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the vein disease or other cause of swelling",
+          "cells": [
+            {
+              "text": "Correct it as far as possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medium-strength steroid cream",
+          "cells": [
+            {
+              "text": "Dry, itchy areas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Simple or hydrocolloid dressing",
+          "cells": [
+            {
+              "text": "Weeping areas and ulcers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral antibiotic",
+          "cells": [
+            {
+              "text": "For cellulitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

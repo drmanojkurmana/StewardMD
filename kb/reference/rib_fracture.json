@@ -1,0 +1,245 @@
+{
+  "id": "rib_fracture",
+  "name": "Rib fracture",
+  "hyTerms": [
+    "Chest radiograph",
+    "CT of the chest",
+    "Oxygen level and breathing",
+    "Examine the abdomen",
+    "Bruised chest wall",
+    "Pneumothorax",
+    "Flail chest",
+    "Cancer in the rib",
+    "Good pain relief: anti-inflammatory drug, with paracetamol",
+    "Nerve block or epidural",
+    "Admit",
+    "Surgical fixation",
+    "Child protection"
+  ],
+  "aliases": [
+    "broken rib",
+    "fractured ribs",
+    "cracked rib"
+  ],
+  "class": "non_infective",
+  "system": "Trauma / Respiratory",
+  "specialty": "Emergency Medicine / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Forrester JD. Rib fracture. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sharp chest pain on breathing, coughing or moving after a blow, with one very tender spot",
+      "Older people can break ribs in a minor fall, and up to 1 in 5 with several broken ribs die",
+      "A chest radiograph misses about half, so a normal film does not exclude it",
+      "Lower ribs (7 to 12): think of spleen and other abdominal injury. First two ribs: think of large vessels",
+      "In a young child it strongly suggests abuse"
+    ],
+    "pathophysiology": "Pain stops the person from breathing deeply and coughing. Lung bases then collapse and pneumonia follows.",
+    "additionalDifferentials": [
+      "Bruised chest wall",
+      "Pneumothorax: Can occur with it",
+      "Flail chest: Three or more ribs in a row, each broken in two places",
+      "Cancer in the rib: Little or no injury"
+    ],
+    "additionalInvestigations": [
+      "Chest radiograph: Pneumothorax, blood in the chest and some fractures",
+      "CT of the chest: Best test for ribs; suspected other injury or cancer",
+      "Oxygen level and breathing: Below 95 percent in an older person is a warning",
+      "Examine the abdomen: Lower rib fractures"
+    ],
+    "redFlags": [
+      "Breathlessness or low oxygen",
+      "Part of the chest moving the wrong way",
+      "Three or more ribs, or age over 65",
+      "Belly pain with lower rib fractures"
+    ],
+    "prognosis": "Hurts for weeks to months. Healthy young people with one or two broken ribs seldom have complications.",
+    "pitfalls": [
+      "Strapping the chest, which leads to pneumonia",
+      "Sending home an older person with several broken ribs"
+    ],
+    "management": [
+      "Good pain relief: anti-inflammatory drug, with paracetamol: First-line; opioid only if needed",
+      "Deep breathing, coughing with a pillow held to the chest, and early walking: Everyone",
+      "Nerve block or epidural: Cannot cough or breathe deeply",
+      "Admit: Three or more ribs, or heart or lung disease",
+      "Surgical fixation: Flail chest with respiratory failure, or a fracture that will not heal",
+      "Child protection: Unexplained fracture in a child"
+    ],
+    "references": [
+      "Forrester JD. Rib fracture. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/rib-fracture"
+    ],
+    "crossLinks": [
+      "pneumothorax"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Forrester JD. Rib fracture. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/rib-fracture"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "rib_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Pneumothorax, blood in the chest and some fractures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the chest",
+          "cells": [
+            {
+              "text": "Best test for ribs; suspected other injury or cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oxygen level and breathing",
+          "cells": [
+            {
+              "text": "Below 95 percent in an older person is a warning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examine the abdomen",
+          "cells": [
+            {
+              "text": "Lower rib fractures"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rib_fracture-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Pneumothorax",
+          "cells": [
+            {
+              "text": "Can occur with it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Flail chest",
+          "cells": [
+            {
+              "text": "Three or more ribs in a row, each broken in two places"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cancer in the rib",
+          "cells": [
+            {
+              "text": "Little or no injury"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rib_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Good pain relief: anti-inflammatory drug, with paracetamol",
+          "cells": [
+            {
+              "text": "First-line; opioid only if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Deep breathing, coughing with a pillow held to the chest, and early walking",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve block or epidural",
+          "cells": [
+            {
+              "text": "Cannot cough or breathe deeply"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Admit",
+          "cells": [
+            {
+              "text": "Three or more ribs, or heart or lung disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical fixation",
+          "cells": [
+            {
+              "text": "Flail chest with respiratory failure, or a fracture that will not heal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Child protection",
+          "cells": [
+            {
+              "text": "Unexplained fracture in a child"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

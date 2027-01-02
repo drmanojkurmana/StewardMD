@@ -1,0 +1,214 @@
+{
+  "id": "simple_liver_cyst",
+  "name": "Simple liver cyst",
+  "hyTerms": [
+    "Ultrasound",
+    "CT or MRI",
+    "Tissue or surgical review",
+    "Hydatid cyst",
+    "Cystadenoma",
+    "Polycystic liver disease",
+    "Liver abscess",
+    "No treatment",
+    "Deroofing by keyhole surgery",
+    "Drainage with sclerotherapy",
+    "Surgical review"
+  ],
+  "aliases": [
+    "hepatic cyst",
+    "simple hepatic cyst",
+    "liver cyst"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Hepatology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mavilia MG, et al. Differentiating cystic liver lesions: a review of imaging modalities, diagnosis and management. Journal of Clinical and Translational Hepatology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Thin-walled pocket of clear fluid in the liver, found in 2.5 to 18 percent of people",
+      "Nearly always found by chance, and about 15 percent cause symptoms",
+      "A cyst without symptoms needs no treatment",
+      "Thick wall, calcium, daughter cysts or many septa mean it is not a simple cyst",
+      "More than 20 cysts suggests polycystic liver disease"
+    ],
+    "pathophysiology": "Most form before birth from small ducts that are not joined to the bile system. They fill slowly with fluid.",
+    "additionalDifferentials": [
+      "Hydatid cyst: May look simple early; later a thick, calcified wall and daughter cysts",
+      "Cystadenoma: Can be mistaken for a simple cyst",
+      "Polycystic liver disease: More than 20 cysts",
+      "Liver abscess"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Black inside, with a sharp edge and bright area behind",
+      "CT or MRI: No enhancement with contrast",
+      "Tissue or surgical review: Unusual features on the scan"
+    ],
+    "redFlags": [
+      "Bleeding into the cyst or rupture",
+      "Infected cyst",
+      "Blocked bile duct",
+      "Wall or septa that look unusual"
+    ],
+    "prognosis": "Harmless in most people. Large cysts are the ones that bleed, burst or become infected.",
+    "pitfalls": [
+      "Draining with a needle alone, since it fills again",
+      "Missing a hydatid cyst"
+    ],
+    "management": [
+      "No treatment: No symptoms and typical scan",
+      "Deroofing by keyhole surgery: Symptoms; first choice among operations",
+      "Drainage with sclerotherapy: Symptoms; also works well",
+      "Surgical review: Suspected tumour"
+    ],
+    "references": [
+      "Mavilia MG, et al. Differentiating cystic liver lesions: a review of imaging modalities, diagnosis and management. Journal of Clinical and Translational Hepatology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6018306/"
+    ],
+    "crossLinks": [
+      "polycystic_liver_disease",
+      "hydatid_liver_cyst"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mavilia MG, et al. Differentiating cystic liver lesions: a review of imaging modalities, diagnosis and management. Journal of Clinical and Translational Hepatology, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6018306/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "simple_liver_cyst-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Black inside, with a sharp edge and bright area behind"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MRI",
+          "cells": [
+            {
+              "text": "No enhancement with contrast"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tissue or surgical review",
+          "cells": [
+            {
+              "text": "Unusual features on the scan"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "simple_liver_cyst-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hydatid cyst",
+          "cells": [
+            {
+              "text": "May look simple early; later a thick, calcified wall and daughter cysts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystadenoma",
+          "cells": [
+            {
+              "text": "Can be mistaken for a simple cyst"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Polycystic liver disease",
+          "cells": [
+            {
+              "text": "More than 20 cysts"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "simple_liver_cyst-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "No symptoms and typical scan"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Deroofing by keyhole surgery",
+          "cells": [
+            {
+              "text": "Symptoms; first choice among operations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drainage with sclerotherapy",
+          "cells": [
+            {
+              "text": "Symptoms; also works well"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical review",
+          "cells": [
+            {
+              "text": "Suspected tumour"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

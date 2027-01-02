@@ -1,0 +1,221 @@
+{
+  "id": "nitrite_poisoning",
+  "name": "Nitrite poisoning",
+  "hyTerms": [
+    "Co-oximetry on a blood gas sample",
+    "Blood gas",
+    "Look at the blood",
+    "G6PD history or test",
+    "Methaemoglobinaemia from local anaesthetics or other drugs",
+    "Inherited methaemoglobinaemia",
+    "Lung or heart disease",
+    "Remove the source and give oxygen",
+    "Methylene blue",
+    "Hyperbaric oxygen or exchange transfusion",
+    "Resuscitation",
+    "Mental health assessment"
+  ],
+  "aliases": [
+    "sodium nitrite poisoning",
+    "poppers toxicity",
+    "amyl nitrite toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Haematology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hunter L, et al. Methaemoglobinaemia associated with the use of cocaine and volatile nitrites as recreational drugs: a review. British Journal of Clinical Pharmacology, 2011",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blue-grey skin that does not improve with oxygen",
+      "Blood looks brown like chocolate",
+      "The finger oximeter is misleading and tends to read about 85 percent",
+      "Swallowing is more dangerous than breathing it in",
+      "Give methylene blue early when the person has symptoms"
+    ],
+    "pathophysiology": "Nitrite changes the iron in haemoglobin so that it cannot carry oxygen (methaemoglobin). The rest of the haemoglobin then holds its oxygen too tightly.",
+    "additionalDifferentials": [
+      "Methaemoglobinaemia from local anaesthetics or other drugs: Same tests and treatment",
+      "Inherited methaemoglobinaemia",
+      "Lung or heart disease"
+    ],
+    "additionalInvestigations": [
+      "Co-oximetry on a blood gas sample: Measures methaemoglobin; test the sample quickly",
+      "Blood gas: Oxygen pressure may look normal; acidosis and high lactate are bad signs",
+      "Look at the blood: Chocolate brown",
+      "G6PD history or test: Affects treatment"
+    ],
+    "redFlags": [
+      "Breathlessness, headache, dizziness or fainting",
+      "Fits, coma or abnormal rhythm",
+      "Heart or lung disease or anaemia, which bring symptoms at lower levels"
+    ],
+    "prognosis": "Most people who breathed it in survived in published reports. Swallowed nitrite can kill quickly.",
+    "pitfalls": [
+      "Trusting the finger oximeter",
+      "Methylene blue in G6PD deficiency, which works less well and can burst red cells"
+    ],
+    "management": [
+      "Remove the source and give oxygen: Everyone",
+      "Methylene blue: Anyone with symptoms",
+      "Hyperbaric oxygen or exchange transfusion: If methylene blue fails or cannot be used",
+      "Resuscitation: Fits, shock or abnormal rhythm",
+      "Mental health assessment: If it was deliberate"
+    ],
+    "references": [
+      "Hunter L, et al. Methaemoglobinaemia associated with the use of cocaine and volatile nitrites as recreational drugs: a review. British Journal of Clinical Pharmacology, 2011. https://pmc.ncbi.nlm.nih.gov/articles/PMC3141183",
+      "Wettstein ZS, Yarid NA, Shah S. Fatal methaemoglobinemia due to intentional sodium nitrite ingestion. BMJ Case Reports, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9748921"
+    ],
+    "crossLinks": [
+      "acquired_methemoglobinemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hunter L, et al. Methaemoglobinaemia associated with the use of cocaine and volatile nitrites as recreational drugs: a review. British Journal of Clinical Pharmacology, 2011",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3141183"
+    },
+    {
+      "id": "c2",
+      "label": "Wettstein ZS, Yarid NA, Shah S. Fatal methaemoglobinemia due to intentional sodium nitrite ingestion. BMJ Case Reports, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9748921"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nitrite_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Co-oximetry on a blood gas sample",
+          "cells": [
+            {
+              "text": "Measures methaemoglobin; test the sample quickly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood gas",
+          "cells": [
+            {
+              "text": "Oxygen pressure may look normal; acidosis and high lactate are bad signs"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Look at the blood",
+          "cells": [
+            {
+              "text": "Chocolate brown"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "G6PD history or test",
+          "cells": [
+            {
+              "text": "Affects treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nitrite_poisoning-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Methaemoglobinaemia from local anaesthetics or other drugs",
+          "cells": [
+            {
+              "text": "Same tests and treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nitrite_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove the source and give oxygen",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methylene blue",
+          "cells": [
+            {
+              "text": "Anyone with symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hyperbaric oxygen or exchange transfusion",
+          "cells": [
+            {
+              "text": "If methylene blue fails or cannot be used"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Resuscitation",
+          "cells": [
+            {
+              "text": "Fits, shock or abnormal rhythm"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Mental health assessment",
+          "cells": [
+            {
+              "text": "If it was deliberate"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

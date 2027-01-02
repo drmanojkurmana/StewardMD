@@ -1,0 +1,182 @@
+{
+  "id": "ganglioneuroma",
+  "name": "Ganglioneuroma",
+  "hyTerms": [
+    "CT or MRI",
+    "Catecholamine tests in urine or blood",
+    "Biopsy or removed tumour",
+    "Neuroblastoma",
+    "Phaeochromocytoma",
+    "Adrenal adenoma",
+    "Sarcoma",
+    "Complete removal",
+    "Partial removal or watching",
+    "Chemotherapy or radiotherapy"
+  ],
+  "aliases": [
+    "benign neural crest tumour",
+    "mature neuroblastic tumour"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Endocrine",
+  "specialty": "Surgery / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Xiao J et al. Primary retroperitoneal ganglioneuroma: a retrospective cohort study of 32 patients. Frontiers in Surgery, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A slow-growing benign tumour of sympathetic nerve tissue in children and young adults",
+      "Found in the abdomen near the adrenal gland, or in the back of the chest",
+      "Two thirds cause no symptoms and are found on a scan done for another reason",
+      "Most make no hormones",
+      "Cannot be told for certain from neuroblastoma or sarcoma on a scan"
+    ],
+    "pathophysiology": "It is the mature, harmless end of the neuroblastic tumour family, made of ganglion cells and nerve sheath tissue.",
+    "additionalDifferentials": [
+      "Neuroblastoma",
+      "Phaeochromocytoma",
+      "Adrenal adenoma",
+      "Sarcoma: Irregular or mixed density"
+    ],
+    "additionalInvestigations": [
+      "CT or MRI: Smooth, low density, little enhancement, sometimes with fine calcium",
+      "Catecholamine tests in urine or blood: Usually normal; a few make hormones",
+      "Biopsy or removed tumour: Only tissue confirms it; needle samples can miss"
+    ],
+    "redFlags": [
+      "Backache or nerve symptoms from pressure",
+      "Breathlessness or vomiting from pressure"
+    ],
+    "prognosis": "Excellent. Return after surgery and change to cancer are both rare.",
+    "pitfalls": [
+      "Dangerous surgery to remove every last piece of a benign tumour",
+      "Trusting a negative needle biopsy"
+    ],
+    "management": [
+      "Complete removal: Usual treatment when safe",
+      "Partial removal or watching: If it wraps round vessels, nerves or the spine",
+      "Chemotherapy or radiotherapy: Not used"
+    ],
+    "references": [
+      "Xiao J et al. Primary retroperitoneal ganglioneuroma: a retrospective cohort study of 32 patients. Frontiers in Surgery, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8176303/"
+    ],
+    "crossLinks": [
+      "neuroblastoma",
+      "pheochromocytoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Xiao J et al. Primary retroperitoneal ganglioneuroma: a retrospective cohort study of 32 patients. Frontiers in Surgery, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8176303/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ganglioneuroma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or MRI",
+          "cells": [
+            {
+              "text": "Smooth, low density, little enhancement, sometimes with fine calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Catecholamine tests in urine or blood",
+          "cells": [
+            {
+              "text": "Usually normal; a few make hormones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or removed tumour",
+          "cells": [
+            {
+              "text": "Only tissue confirms it; needle samples can miss"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ganglioneuroma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Sarcoma",
+          "cells": [
+            {
+              "text": "Irregular or mixed density"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ganglioneuroma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Complete removal",
+          "cells": [
+            {
+              "text": "Usual treatment when safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Partial removal or watching",
+          "cells": [
+            {
+              "text": "If it wraps round vessels, nerves or the spine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chemotherapy or radiotherapy",
+          "cells": [
+            {
+              "text": "Not used"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

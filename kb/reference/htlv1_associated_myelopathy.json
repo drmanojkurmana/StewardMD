@@ -1,0 +1,222 @@
+{
+  "id": "htlv1_associated_myelopathy",
+  "name": "HTLV-1-associated myelopathy (tropical spastic paraparesis)",
+  "hyTerms": [
+    "HTLV-1 antibody test",
+    "Neurological examination",
+    "Timed 10-metre and 6-minute walk",
+    "Infection screen",
+    "Blood count and film",
+    "MRI of the spine",
+    "Spinal cord compression",
+    "Multiple sclerosis, progressive form",
+    "Vitamin B12 or copper deficiency",
+    "Hereditary spastic paraplegia",
+    "Syphilis or HIV myelopathy",
+    "Rapid progression",
+    "Slow progression",
+    "Very slow or stable disease"
+  ],
+  "aliases": [
+    "HAM/TSP",
+    "tropical spastic paraparesis",
+    "HTLV-1 myelopathy",
+    "TSP"
+  ],
+  "class": "infective",
+  "system": "Neurology / Infection",
+  "specialty": "Neurology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Management of HAM/TSP: Systematic Review and Consensus-based Recommendations 2019. Neurology: Clinical Practice, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slowly progressive stiff, weak legs with bladder trouble in a person carrying HTLV-1",
+      "Affects about 3 percent of carriers, with wide variation between countries",
+      "Back pain, constipation and sexual dysfunction are common",
+      "About half need a wheelchair within 20 years of onset",
+      "Rapid decline over months to 2 years needs prompt treatment"
+    ],
+    "pathophysiology": "HTLV-1 persists for life in T cells. In a minority, a high load of infected cells is associated with chronic inflammation of the spinal cord.",
+    "additionalDifferentials": [
+      "Spinal cord compression",
+      "Multiple sclerosis, progressive form",
+      "Vitamin B12 or copper deficiency",
+      "Hereditary spastic paraplegia",
+      "Syphilis or HIV myelopathy"
+    ],
+    "additionalInvestigations": [
+      "HTLV-1 antibody test: Confirms infection",
+      "Neurological examination: Spastic weakness of the legs, with bladder and bowel symptoms",
+      "Timed 10-metre and 6-minute walk: Track progression over 3 months",
+      "Infection screen: HIV, hepatitis B and C, syphilis, strongyloides and tuberculosis before immunosuppression",
+      "Blood count and film: Look for adult T-cell leukaemia/lymphoma",
+      "MRI of the spine: Excludes compression and other cord disease"
+    ],
+    "redFlags": [
+      "Loss of walking within months",
+      "New urinary retention",
+      "Fever or severe infection while on steroids, including strongyloides"
+    ],
+    "prognosis": "Usually chronic and progressive, but speed varies widely. Response to treatment is better early and in milder disease.",
+    "pitfalls": [
+      "Giving steroids without testing for strongyloides and tuberculosis",
+      "Stopping steroids suddenly",
+      "Prescribing antiretrovirals, which do not lower established virus load"
+    ],
+    "management": [
+      "Rapid progression: Pulsed intravenous methylprednisolone, then oral maintenance",
+      "Slow progression: Pulsed or low-dose corticosteroid, with a steroid-sparing drug in selected patients",
+      "Very slow or stable disease: Observation and physiotherapy",
+      "Symptom care: Spasticity, bladder, bowel, pain and sexual function",
+      "Trial entry: Offer where available, since evidence is weak"
+    ],
+    "references": [
+      "Management of HAM/TSP: Systematic Review and Consensus-based Recommendations 2019. Neurology: Clinical Practice, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8101298/"
+    ],
+    "crossLinks": [
+      "adult_t_cell_leukemia_lymphoma",
+      "strongyloidiasis",
+      "hereditary_spastic_paraplegia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Management of HAM/TSP: Systematic Review and Consensus-based Recommendations 2019. Neurology: Clinical Practice, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101298/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "htlv1_associated_myelopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "HTLV-1 antibody test",
+          "cells": [
+            {
+              "text": "Confirms infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Spastic weakness of the legs, with bladder and bowel symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Timed 10-metre and 6-minute walk",
+          "cells": [
+            {
+              "text": "Track progression over 3 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Infection screen",
+          "cells": [
+            {
+              "text": "HIV, hepatitis B and C, syphilis, strongyloides and tuberculosis before immunosuppression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count and film",
+          "cells": [
+            {
+              "text": "Look for adult T-cell leukaemia/lymphoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the spine",
+          "cells": [
+            {
+              "text": "Excludes compression and other cord disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "htlv1_associated_myelopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rapid progression",
+          "cells": [
+            {
+              "text": "Pulsed intravenous methylprednisolone, then oral maintenance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Slow progression",
+          "cells": [
+            {
+              "text": "Pulsed or low-dose corticosteroid, with a steroid-sparing drug in selected patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Very slow or stable disease",
+          "cells": [
+            {
+              "text": "Observation and physiotherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Symptom care",
+          "cells": [
+            {
+              "text": "Spasticity, bladder, bowel, pain and sexual function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial entry",
+          "cells": [
+            {
+              "text": "Offer where available, since evidence is weak"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

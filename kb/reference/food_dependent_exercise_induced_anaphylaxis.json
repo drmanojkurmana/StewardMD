@@ -1,0 +1,271 @@
+{
+  "id": "food_dependent_exercise_induced_anaphylaxis",
+  "name": "Exercise-induced anaphylaxis (including food-dependent)",
+  "hyTerms": [
+    "Detailed history",
+    "Specific IgE to omega-5 gliadin",
+    "Skin prick testing",
+    "Baseline tryptase",
+    "Supervised food and exercise challenge",
+    "Classic food allergy",
+    "Chronic or cholinergic urticaria",
+    "Hereditary angioedema",
+    "Mastocytosis",
+    "Exercise-induced asthma",
+    "Acute attack",
+    "Observation",
+    "Separate food and exercise",
+    "Avoid NSAIDs and alcohol"
+  ],
+  "aliases": [
+    "FDEIA",
+    "EIA anaphylaxis",
+    "exercise-induced anaphylaxis",
+    "wheat-dependent exercise-induced anaphylaxis",
+    "WDEIA"
+  ],
+  "class": "non_infective",
+  "system": "Allergy / Emergency",
+  "specialty": "Allergy and Immunology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Food-Dependent Exercise-Induced Anaphylaxis: A Distinct Form of Food Allergy. Foods, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Anaphylaxis during or after exercise, often only when a certain food was eaten in the hours before",
+      "Wheat is the commonest trigger food, then shellfish",
+      "The food alone and exercise alone are usually tolerated, so the link is easily missed",
+      "Aspirin and other NSAIDs, alcohol, heat and infection lower the threshold",
+      "Intramuscular adrenaline is the first treatment of an attack"
+    ],
+    "pathophysiology": "Exercise makes the gut more permeable and lowers stomach acid, so larger food proteins enter the blood and activate mast cells through IgE. NSAIDs and alcohol act in a similar way.",
+    "additionalDifferentials": [
+      "Classic food allergy: Reacts at rest every time",
+      "Chronic or cholinergic urticaria: Small weals without collapse",
+      "Hereditary angioedema: No weals or itch",
+      "Mastocytosis",
+      "Exercise-induced asthma: Wheeze alone"
+    ],
+    "additionalInvestigations": [
+      "Detailed history: Food, timing, exercise, medicines and alcohol in the 4 hours before",
+      "Specific IgE to omega-5 gliadin: Best blood test when wheat is suspected",
+      "Skin prick testing: Supports the history; a negative test does not exclude it",
+      "Baseline tryptase: Raised level suggests mastocytosis",
+      "Supervised food and exercise challenge: Reference test, done only where resuscitation is available; can be falsely negative"
+    ],
+    "redFlags": [
+      "Collapse, throat swelling or wheeze during exercise",
+      "Any previous severe attack without an adrenaline pen",
+      "Exercising alone after a reaction"
+    ],
+    "prognosis": "Long-term course is uncertain and there is no cure, but attacks can be prevented by separating the food from exercise.",
+    "pitfalls": [
+      "Calling it asthma or fainting",
+      "Accepting a negative blood or skin test as proof against it",
+      "Forgetting NSAIDs and alcohol as triggers"
+    ],
+    "management": [
+      "Acute attack: Stop exercise, lie flat and give intramuscular adrenaline; repeat after 5 to 15 minutes if needed",
+      "Observation: 4 to 8 hours after an attack",
+      "Separate food and exercise: Avoid the trigger food for 4 to 6 hours before and 1 to 4 hours after exercise",
+      "Avoid NSAIDs and alcohol: Around exercise and the trigger food",
+      "Adrenaline auto-injector and action plan: Carry at all times and exercise with a partner",
+      "Review beta-blockers and ACE inhibitors: They can worsen anaphylaxis"
+    ],
+    "references": [
+      "Food-Dependent Exercise-Induced Anaphylaxis: A Distinct Form of Food Allergy. Foods, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10606284/"
+    ],
+    "crossLinks": [
+      "anaphylaxis",
+      "cholinergic_urticaria",
+      "systemic_mastocytosis",
+      "hereditary_angioedema"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Food-Dependent Exercise-Induced Anaphylaxis: A Distinct Form of Food Allergy. Foods, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10606284/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "food_dependent_exercise_induced_anaphylaxis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Detailed history",
+          "cells": [
+            {
+              "text": "Food, timing, exercise, medicines and alcohol in the 4 hours before"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specific IgE to omega-5 gliadin",
+          "cells": [
+            {
+              "text": "Best blood test when wheat is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin prick testing",
+          "cells": [
+            {
+              "text": "Supports the history; a negative test does not exclude it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Baseline tryptase",
+          "cells": [
+            {
+              "text": "Raised level suggests mastocytosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supervised food and exercise challenge",
+          "cells": [
+            {
+              "text": "Reference test, done only where resuscitation is available; can be falsely negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "food_dependent_exercise_induced_anaphylaxis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Classic food allergy",
+          "cells": [
+            {
+              "text": "Reacts at rest every time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chronic or cholinergic urticaria",
+          "cells": [
+            {
+              "text": "Small weals without collapse"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hereditary angioedema",
+          "cells": [
+            {
+              "text": "No weals or itch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exercise-induced asthma",
+          "cells": [
+            {
+              "text": "Wheeze alone"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "food_dependent_exercise_induced_anaphylaxis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute attack",
+          "cells": [
+            {
+              "text": "Stop exercise, lie flat and give intramuscular adrenaline; repeat after 5 to 15 minutes if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "4 to 8 hours after an attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Separate food and exercise",
+          "cells": [
+            {
+              "text": "Avoid the trigger food for 4 to 6 hours before and 1 to 4 hours after exercise"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid NSAIDs and alcohol",
+          "cells": [
+            {
+              "text": "Around exercise and the trigger food"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adrenaline auto-injector and action plan",
+          "cells": [
+            {
+              "text": "Carry at all times and exercise with a partner"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review beta-blockers and ACE inhibitors",
+          "cells": [
+            {
+              "text": "They can worsen anaphylaxis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

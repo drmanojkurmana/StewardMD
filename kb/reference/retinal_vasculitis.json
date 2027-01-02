@@ -1,0 +1,264 @@
+{
+  "id": "retinal_vasculitis",
+  "name": "Retinal vasculitis",
+  "hyTerms": [
+    "Dilated fundus examination",
+    "Fluorescein angiography, widefield if possible",
+    "OCT",
+    "Syphilis serology, TB tests and chest imaging",
+    "Targeted blood tests",
+    "MRI brain",
+    "Ocular fluid PCR or biopsy",
+    "Retinal vein occlusion",
+    "Diabetic retinopathy",
+    "Primary intraocular lymphoma",
+    "Hypertensive retinopathy",
+    "Treat infection first",
+    "Corticosteroids",
+    "Steroid-sparing drugs"
+  ],
+  "aliases": [
+    "inflammation of retinal vessels",
+    "occlusive retinal vasculitis",
+    "retinal periphlebitis",
+    "idiopathic retinal vasculitis"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology (Uveitis)",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A Comprehensive Update on Retinal Vasculitis: Etiologies, Manifestations and Treatments. Journal of Clinical Medicine, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inflammation of the retinal vessels: sheathing, leakage and sometimes closure on fluorescein angiography",
+      "It is a sign, so look for an infection, a systemic disease or a cancer that mimics inflammation",
+      "Exclude tuberculosis and syphilis before giving steroids alone",
+      "Veins are mainly affected in Behcet disease, sarcoidosis and Eales disease; arteries in acute retinal necrosis and Susac syndrome",
+      "Closed vessels lead to new vessels, vitreous bleeding and retinal detachment"
+    ],
+    "pathophysiology": "Immune or infective injury to the vessel wall causes leakage and macular swelling. When vessels close, the starved retina drives growth of fragile new vessels.",
+    "additionalDifferentials": [
+      "Retinal vein occlusion",
+      "Diabetic retinopathy",
+      "Primary intraocular lymphoma: Steroids can unmask or worsen it",
+      "Hypertensive retinopathy"
+    ],
+    "additionalInvestigations": [
+      "Dilated fundus examination: Vessel sheathing, haemorrhages, cotton-wool spots and vitreous cells",
+      "Fluorescein angiography, widefield if possible: Key test for leakage, closure and areas without flow",
+      "OCT: Detects macular oedema",
+      "Syphilis serology, TB tests and chest imaging: Look for treatable infection and sarcoidosis",
+      "Targeted blood tests: ANCA, antiphospholipid antibodies or HLA typing as the picture suggests",
+      "MRI brain: If multiple sclerosis or Susac syndrome is suspected",
+      "Ocular fluid PCR or biopsy: For suspected viral retinitis or lymphoma"
+    ],
+    "redFlags": [
+      "Rapid loss of vision",
+      "Retinal whitening suggesting acute retinal necrosis",
+      "Hearing loss or confusion with branch artery occlusions, suggesting Susac syndrome",
+      "New floaters from vitreous haemorrhage"
+    ],
+    "prognosis": "Varies with the cause. Occlusive disease, especially viral necrosis, often leaves permanent visual loss. Biological drugs have improved the outlook in Behcet disease.",
+    "pitfalls": [
+      "Giving steroids before excluding infection",
+      "Relying on fundoscopy, which misses peripheral ischaemia",
+      "Using anti-TNF drugs when multiple sclerosis is possible"
+    ],
+    "management": [
+      "Treat infection first: For example anti-tuberculous drugs, penicillin for syphilis or antivirals for herpes",
+      "Corticosteroids: Mainstay for non-infective disease",
+      "Steroid-sparing drugs: Methotrexate, azathioprine or mycophenolate",
+      "Biologicals: Adalimumab or infliximab, often early in Behcet disease",
+      "Laser and anti-VEGF injection: For ischaemia and new vessels",
+      "Joint care: With rheumatology, neurology or infectious diseases"
+    ],
+    "references": [
+      "A Comprehensive Update on Retinal Vasculitis: Etiologies, Manifestations and Treatments. Journal of Clinical Medicine, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9101900/"
+    ],
+    "crossLinks": [
+      "behcet_disease",
+      "sarcoidosis",
+      "syphilis",
+      "eales_disease",
+      "susac_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A Comprehensive Update on Retinal Vasculitis: Etiologies, Manifestations and Treatments. Journal of Clinical Medicine, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9101900/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "retinal_vasculitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dilated fundus examination",
+          "cells": [
+            {
+              "text": "Vessel sheathing, haemorrhages, cotton-wool spots and vitreous cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluorescein angiography, widefield if possible",
+          "cells": [
+            {
+              "text": "Key test for leakage, closure and areas without flow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "OCT",
+          "cells": [
+            {
+              "text": "Detects macular oedema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Syphilis serology, TB tests and chest imaging",
+          "cells": [
+            {
+              "text": "Look for treatable infection and sarcoidosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Targeted blood tests",
+          "cells": [
+            {
+              "text": "ANCA, antiphospholipid antibodies or HLA typing as the picture suggests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "If multiple sclerosis or Susac syndrome is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ocular fluid PCR or biopsy",
+          "cells": [
+            {
+              "text": "For suspected viral retinitis or lymphoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "retinal_vasculitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Primary intraocular lymphoma",
+          "cells": [
+            {
+              "text": "Steroids can unmask or worsen it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "retinal_vasculitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat infection first",
+          "cells": [
+            {
+              "text": "For example anti-tuberculous drugs, penicillin for syphilis or antivirals for herpes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroids",
+          "cells": [
+            {
+              "text": "Mainstay for non-infective disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid-sparing drugs",
+          "cells": [
+            {
+              "text": "Methotrexate, azathioprine or mycophenolate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biologicals",
+          "cells": [
+            {
+              "text": "Adalimumab or infliximab, often early in Behcet disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laser and anti-VEGF injection",
+          "cells": [
+            {
+              "text": "For ischaemia and new vessels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Joint care",
+          "cells": [
+            {
+              "text": "With rheumatology, neurology or infectious diseases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

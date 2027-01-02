@@ -1,0 +1,160 @@
+{
+  "id": "bullous_myringitis",
+  "name": "Bullous myringitis",
+  "hyTerms": [
+    "Otoscopy",
+    "Acute otitis media without blisters",
+    "Otitis externa",
+    "Shingles of the ear",
+    "Strong enough pain relief",
+    "Antibiotic as for acute otitis media",
+    "Antibiotic with steroid ear drops",
+    "Opening the blisters",
+    "Keep the ear dry"
+  ],
+  "aliases": [
+    "blisters on the eardrum",
+    "haemorrhagic myringitis",
+    "infectious myringitis"
+  ],
+  "class": "infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jan TA. Myringitis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden severe ear pain with blisters on the eardrum",
+      "Pain lasts 24 to 48 hours",
+      "Comes with acute otitis media from viruses, Streptococcus pneumoniae or mycoplasma",
+      "Fever and hearing loss suggest bacteria",
+      "Treat as for otitis media, since the germ cannot be told by looking"
+    ],
+    "pathophysiology": "Infection of the middle ear inflames the eardrum, and fluid or blood collects in blisters on it.",
+    "additionalDifferentials": [
+      "Acute otitis media without blisters",
+      "Otitis externa",
+      "Shingles of the ear"
+    ],
+    "additionalInvestigations": [
+      "Otoscopy: Blisters on the eardrum, sometimes bloody"
+    ],
+    "redFlags": [
+      "Hearing loss",
+      "Fever",
+      "Pain that does not settle"
+    ],
+    "prognosis": "Pain settles in a day or two in most people.",
+    "pitfalls": [
+      "Letting water into the ear, which prolongs it"
+    ],
+    "management": [
+      "Strong enough pain relief: Everyone",
+      "Antibiotic as for acute otitis media: Cause is usually uncertain",
+      "Antibiotic with steroid ear drops: Lowers pain and swelling",
+      "Opening the blisters: Severe lasting pain, by ENT",
+      "Keep the ear dry: Cotton ball with petroleum jelly when bathing; no swimming"
+    ],
+    "references": [
+      "Jan TA. Myringitis. Merck Manual Professional, 2026. https://merckmanuals.com/professional/ear-nose-and-throat-disorders/middle-ear-and-tympanic-membrane-disorders/myringitis"
+    ],
+    "crossLinks": [
+      "acute_otitis_media"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jan TA. Myringitis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://merckmanuals.com/professional/ear-nose-and-throat-disorders/middle-ear-and-tympanic-membrane-disorders/myringitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bullous_myringitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Otoscopy",
+          "cells": [
+            {
+              "text": "Blisters on the eardrum, sometimes bloody"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bullous_myringitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Strong enough pain relief",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic as for acute otitis media",
+          "cells": [
+            {
+              "text": "Cause is usually uncertain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic with steroid ear drops",
+          "cells": [
+            {
+              "text": "Lowers pain and swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Opening the blisters",
+          "cells": [
+            {
+              "text": "Severe lasting pain, by ENT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep the ear dry",
+          "cells": [
+            {
+              "text": "Cotton ball with petroleum jelly when bathing; no swimming"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

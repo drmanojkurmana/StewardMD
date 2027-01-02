@@ -24,7 +24,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-warfarin-macrolide-azole",
@@ -48,7 +51,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "anticoagulant-levels",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=warfarin",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-ace-potassium-sparing",
@@ -72,7 +78,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-methotrexate-nsaid",
@@ -96,31 +105,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": true
-    },
-    {
-      "id": "pair-statin-macrolide-azole",
-      "type": "pair",
-      "subjects": [
-        {
-          "kind": "class",
-          "value": "statin"
-        },
-        {
-          "kind": "class",
-          "value": "cyp3a4_inhibitor"
-        }
-      ],
-      "severity": "major",
-      "mechanism": "Macrolide and azole CYP3A4 inhibitors reduce metabolism of CYP3A4-dependent statins (notably simvastatin and atorvastatin), raising statin exposure.",
-      "effect": "Increased risk of myopathy and rhabdomyolysis.",
-      "action": "Suspend simvastatin/atorvastatin during a short interacting course, or switch to a statin not dependent on CYP3A4 (e.g. pravastatin/rosuvastatin). Avoid high statin doses with strong inhibitors.",
-      "monitoring": "Advise the patient to report muscle pain/weakness or dark urine; check creatine kinase if symptomatic.",
-      "sourceId": "openfda-labeling",
-      "evidence": "established",
-      "reviewDate": "2026-07-04",
-      "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": true,
+      "clinicalGroup": "methotrexate-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=methotrexate",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-maoi-serotonergic",
@@ -144,7 +132,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "pair-maoi-serotonergic",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-clopidogrel-cyp2c19-ppi",
@@ -168,7 +159,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "antiplatelet-efficacy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clopidogrel",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-clopidogrel-ppi",
@@ -192,7 +186,10 @@
       "evidence": "theoretical",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "antiplatelet-efficacy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clopidogrel",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-betablocker-nondhp-ccb",
@@ -216,7 +213,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "bradycardia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-ssri-anticoagulant",
@@ -240,7 +240,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-ssri-nsaid",
@@ -264,7 +267,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-statin-fibrate",
@@ -279,8 +285,8 @@
           "value": "fibrate"
         }
       ],
-      "severity": "major",
-      "mechanism": "Fibrates add an independent myotoxic effect to statins; gemfibrozil additionally inhibits statin glucuronidation and OATP1B1 uptake, markedly raising statin exposure (fenofibrate interacts far less).",
+      "severity": "moderate",
+      "mechanism": "Statin plus fibrate adds myopathy risk; gemfibrozil is much higher risk than fenofibrate (see specific gemfibrozil rule).",
       "effect": "Increased risk of myopathy and rhabdomyolysis (with acute kidney injury).",
       "action": "Avoid gemfibrozil with any statin. If a statin–fibrate combination is required, prefer fenofibrate with a low statin dose. Counsel the patient to report muscle symptoms.",
       "monitoring": "Advise reporting of muscle pain/weakness or dark urine; check creatine kinase and renal function if symptomatic.",
@@ -288,7 +294,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-raas-potassium-supplement",
@@ -312,7 +321,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-arb-potassium-sparing",
@@ -336,7 +348,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "pair-methotrexate-trimethoprim",
@@ -360,7 +375,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "methotrexate-toxicity",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=methotrexate",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-nsaid",
@@ -380,7 +398,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-anticoagulant",
@@ -400,7 +421,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-antiplatelet",
@@ -411,16 +435,19 @@
           "value": "antiplatelet"
         }
       ],
-      "severity": "moderate",
-      "mechanism": "Two antiplatelet agents additively inhibit platelet function.",
-      "effect": "Increased bleeding risk; justified only for defined indications (e.g. dual antiplatelet therapy after ACS/stent).",
-      "action": "Confirm dual antiplatelet therapy is intended and time-limited per guideline; otherwise reduce to one agent.",
+      "severity": "monitor",
+      "mechanism": "Dual antiplatelet therapy (aspirin plus a P2Y12 inhibitor) is intended after ACS/PCI for a defined duration.",
+      "effect": "Bleeding risk is increased for the planned DAPT duration; premature stopping risks stent thrombosis.",
+      "action": "Confirm the DAPT indication and planned stop date. Do not stop DAPT on this alert alone; add PPI gastroprotection if GI risk is high.",
       "monitoring": "Monitor for bleeding; document the planned DAPT duration.",
       "sourceId": "openfda-labeling",
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-raas",
@@ -440,7 +467,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-qt",
@@ -451,16 +481,19 @@
           "value": "qt_prolonging"
         }
       ],
-      "severity": "major",
-      "mechanism": "Two QT-prolonging drugs additively delay cardiac repolarisation.",
-      "effect": "Increased risk of QT prolongation and torsades de pointes.",
+      "severity": "moderate",
+      "mechanism": "Two or more QT-prolonging medicines (see tiered QT rules for known vs possible risk).",
+      "effect": "Additive QT prolongation; risk depends on the specific drugs, dose, electrolytes and baseline QTc.",
       "action": "Avoid combining QT-prolonging drugs where possible; correct electrolytes and minimise other QT risk factors.",
       "monitoring": "Obtain a baseline and follow-up ECG (QTc); monitor and replete potassium and magnesium.",
-      "sourceId": "crediblemeds-qtdrugs",
+      "sourceId": "fda-qt-labeling",
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-cns-depressant",
@@ -471,16 +504,19 @@
           "value": "cns_depressant"
         }
       ],
-      "severity": "major",
+      "severity": "moderate",
       "mechanism": "Two centrally acting depressants (e.g. benzodiazepine plus another sedative) produce additive suppression of the central nervous system.",
-      "effect": "Excess sedation, respiratory depression and fall risk.",
+      "effect": "Additive sedation, falls and respiratory depression; risk is highest with opioids plus benzodiazepines/Z-drugs/gabapentinoids.",
       "action": "Avoid stacking CNS depressants; use the lowest effective dose of a single agent and deprescribe where possible.",
       "monitoring": "Monitor sedation level and respiratory rate; review need regularly.",
       "sourceId": "onc-nlm-hpddi",
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "cns-sedation",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-serotonergic",
@@ -491,7 +527,7 @@
           "value": "serotonergic"
         }
       ],
-      "severity": "major",
+      "severity": "moderate",
       "mechanism": "Two serotonergic drugs additively increase central and peripheral serotonergic activity.",
       "effect": "Risk of serotonin syndrome (agitation, clonus, hyperthermia, autonomic instability).",
       "action": "Avoid combining serotonergic agents where possible; if combined, start low and counsel on warning symptoms.",
@@ -500,7 +536,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "dup-serotonergic",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-loop-diuretic",
@@ -520,7 +559,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-ppi",
@@ -540,7 +582,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "dup-statin",
@@ -560,7 +605,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "statin-myopathy",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "combo-bleeding-triad",
@@ -579,16 +627,19 @@
           "value": "nsaid"
         }
       ],
-      "severity": "contraindicated",
+      "severity": "major",
       "mechanism": "An anticoagulant, an antiplatelet and an NSAID together impair coagulation, platelet function and gastric mucosal protection simultaneously.",
-      "effect": "Very high risk of major and gastrointestinal haemorrhage.",
-      "action": "Avoid this triple combination. Review each agent's indication and stop the NSAID first; add gastroprotection while any overlap persists.",
+      "effect": "Very high risk of major and gastrointestinal haemorrhage. Triple therapy is occasionally indicated (for example recent PCI with AF) but only for the shortest planned duration.",
+      "action": "Stop the NSAID first unless there is a compelling indication. If triple therapy is intended, document the stop date and add PPI gastroprotection.",
       "monitoring": "If temporarily unavoidable, monitor haemoglobin, coagulation and for overt bleeding, and set a firm stop date.",
       "sourceId": "onc-nlm-hpddi",
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": true
+      "specialistReview": true,
+      "clinicalGroup": "bleeding",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "combo-triple-whammy",
@@ -616,7 +667,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "renal",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "combo-opioid-benzodiazepine",
@@ -640,7 +694,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "cns-sedation",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "combo-serotonin-syndrome",
@@ -655,7 +712,7 @@
           "value": "serotonergic"
         }
       ],
-      "severity": "major",
+      "severity": "moderate",
       "mechanism": "Two or more serotonergic agents together markedly increase synaptic serotonin.",
       "effect": "Serotonin syndrome: neuromuscular excitability (clonus, hyperreflexia), autonomic instability and altered mental state.",
       "action": "Minimise the number of serotonergic agents; avoid combinations with MAO inhibitors (e.g. linezolid). Counsel on early warning symptoms.",
@@ -664,7 +721,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "serotonin",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "combo-qt-multi",
@@ -688,11 +748,14 @@
       "effect": "Marked QTc prolongation with risk of torsades de pointes and sudden cardiac death.",
       "action": "Reduce the number of QT-prolonging drugs; correct electrolytes and avoid combining known high-risk agents.",
       "monitoring": "Baseline and follow-up ECG (QTc); maintain potassium >4.0 mmol/L and magnesium in range.",
-      "sourceId": "crediblemeds-qtdrugs",
+      "sourceId": "fda-qt-labeling",
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "ctx-nsaid-renal-impairment",
@@ -716,7 +779,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "duplicate",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "ctx-qt-prolonged-qtc",
@@ -736,11 +802,14 @@
       "effect": "Increased risk of torsades de pointes.",
       "action": "Avoid QT-prolonging drugs when the baseline QTc is prolonged; choose an alternative and correct reversible causes.",
       "monitoring": "Repeat ECG; correct potassium and magnesium before and during therapy.",
-      "sourceId": "crediblemeds-qtdrugs",
+      "sourceId": "fda-qt-labeling",
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "qt",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "ctx-ace-hyperkalaemia",
@@ -764,7 +833,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-04",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     },
     {
       "id": "ctx-raas-potassium-renal",
@@ -792,7 +864,10 @@
       "evidence": "established",
       "reviewDate": "2026-07-07",
       "doseTimingSeparation": false,
-      "specialistReview": false
+      "specialistReview": false,
+      "clinicalGroup": "hyperkalaemia",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=drug+interactions",
+      "signoffStatus": "grandfathered"
     }
   ]
 }

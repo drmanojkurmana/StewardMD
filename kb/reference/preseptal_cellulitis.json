@@ -1,0 +1,204 @@
+{
+  "id": "preseptal_cellulitis",
+  "name": "Preseptal (periorbital) cellulitis",
+  "hyTerms": [
+    "Full eye examination",
+    "CT or MRI",
+    "Blood cultures",
+    "Orbital cellulitis",
+    "Allergic swelling of the lid",
+    "Stye or chalazion",
+    "Oral antibiotic at home",
+    "Hospital and antibiotics into a vein",
+    "Cover MRSA",
+    "Eye specialist",
+    "Surgery"
+  ],
+  "aliases": [
+    "periorbital cellulitis",
+    "eyelid cellulitis"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology / Infection",
+  "specialty": "Ophthalmology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Allen RC. Preseptal and orbital cellulitis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Infection of the eyelid and skin in front of the eye socket, mostly in children",
+      "The lid is red and swollen but vision, eye movement and eye position are normal",
+      "Pain on moving the eye, bulging or poor vision means orbital cellulitis, an emergency",
+      "Follows a lid injury, insect or animal bite, stye or chalazion",
+      "Always open the lids and check the eye itself"
+    ],
+    "pathophysiology": "Bacteria enter through broken skin or spread from a nearby infection. The orbital septum keeps them out of the socket.",
+    "additionalDifferentials": [
+      "Orbital cellulitis: Pain on movement, bulging eye, poor vision, fever",
+      "Allergic swelling of the lid",
+      "Stye or chalazion"
+    ],
+    "additionalInvestigations": [
+      "Full eye examination: Vision, movement, pupil and position",
+      "CT or MRI: If the eye cannot be examined, the signs are unclear or the orbit may be involved",
+      "Blood cultures: Often taken, but seldom positive"
+    ],
+    "redFlags": [
+      "Pain on eye movement, or the eye moves less",
+      "Bulging eye or falling vision",
+      "Headache and drowsiness: possible meningitis",
+      "Very fast spread: necrotising infection"
+    ],
+    "prognosis": "Depends on keeping it out of the orbit, so follow closely until it clears.",
+    "pitfalls": [
+      "Not checking eye movement because the lid is swollen shut",
+      "Sending a young or unwell child home without close follow-up"
+    ],
+    "management": [
+      "Oral antibiotic at home: Only if orbital disease is excluded, the person is well and review is certain",
+      "Hospital and antibiotics into a vein: Young, unwell or uncertain cases",
+      "Cover MRSA: Where it is common",
+      "Eye specialist: Any doubt about the orbit",
+      "Surgery: Necrotising infection"
+    ],
+    "references": [
+      "Allen RC. Preseptal and orbital cellulitis. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/eye-disorders/orbital-diseases/preseptal-and-orbital-cellulitis"
+    ],
+    "crossLinks": [
+      "orbital_cellulitis",
+      "SINUSITIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Allen RC. Preseptal and orbital cellulitis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/eye-disorders/orbital-diseases/preseptal-and-orbital-cellulitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "preseptal_cellulitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "Vision, movement, pupil and position"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MRI",
+          "cells": [
+            {
+              "text": "If the eye cannot be examined, the signs are unclear or the orbit may be involved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood cultures",
+          "cells": [
+            {
+              "text": "Often taken, but seldom positive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "preseptal_cellulitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Orbital cellulitis",
+          "cells": [
+            {
+              "text": "Pain on movement, bulging eye, poor vision, fever"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "preseptal_cellulitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral antibiotic at home",
+          "cells": [
+            {
+              "text": "Only if orbital disease is excluded, the person is well and review is certain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital and antibiotics into a vein",
+          "cells": [
+            {
+              "text": "Young, unwell or uncertain cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cover MRSA",
+          "cells": [
+            {
+              "text": "Where it is common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye specialist",
+          "cells": [
+            {
+              "text": "Any doubt about the orbit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Necrotising infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

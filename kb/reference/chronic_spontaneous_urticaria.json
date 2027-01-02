@@ -1,0 +1,255 @@
+{
+  "id": "chronic_spontaneous_urticaria",
+  "name": "Chronic spontaneous urticaria",
+  "hyTerms": [
+    "History",
+    "Full blood count, ESR and CRP",
+    "Thyroid antibodies",
+    "Skin biopsy",
+    "C4 and C1 inhibitor",
+    "Weekly Urticaria Activity Score",
+    "Inducible urticaria",
+    "Urticarial vasculitis",
+    "Hereditary or ACE inhibitor angioedema",
+    "Mastocytosis",
+    "Schnitzler syndrome",
+    "Early bullous pemphigoid",
+    "Second-generation antihistamine every day",
+    "Avoid NSAIDs and other personal triggers"
+  ],
+  "aliases": [
+    "CSU",
+    "chronic idiopathic urticaria",
+    "chronic urticaria",
+    "chronic hives"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Allergy",
+  "specialty": "Dermatology / Allergy",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DermNet. Chronic spontaneous urticaria, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy weals, angioedema or both on most days for 6 weeks or more without an outside trigger",
+      "Each weal fades within 24 hours without a mark",
+      "Type I allergy is an exceptionally rare cause, so routine tests are kept to a minimum",
+      "Women are affected twice as often as men, mostly between 20 and 40 years",
+      "Modern antihistamines can be raised to four times the usual dose under supervision"
+    ],
+    "pathophysiology": "Skin mast cells release histamine and other mediators. In many patients this is driven by autoantibodies to IgE or its receptor. Thyroid autoimmunity is commoner than usual. NSAIDs, infection and stress can make it worse.",
+    "additionalDifferentials": [
+      "Inducible urticaria: Brought on by pressure, cold, heat or exercise",
+      "Urticarial vasculitis: Painful weals lasting over 24 hours with bruising",
+      "Hereditary or ACE inhibitor angioedema",
+      "Mastocytosis",
+      "Schnitzler syndrome",
+      "Early bullous pemphigoid"
+    ],
+    "additionalInvestigations": [
+      "History: Two key questions: how long does each weal last, and can you bring them on?",
+      "Full blood count, ESR and CRP: Routine tests",
+      "Thyroid antibodies: Often raised, but not a routine test",
+      "Skin biopsy: If urticarial vasculitis is suspected",
+      "C4 and C1 inhibitor: If hereditary angioedema is suspected",
+      "Weekly Urticaria Activity Score: Tracks control"
+    ],
+    "redFlags": [
+      "Tongue or throat swelling, or breathing difficulty",
+      "Weals that bruise or last over 24 hours",
+      "Fever, joint pain or weight loss"
+    ],
+    "prognosis": "Up to 80 percent settled within a year in one study, but about 11 percent in another had symptoms beyond 5 years.",
+    "pitfalls": [
+      "Repeated courses of oral steroid",
+      "Ordering large panels of tests",
+      "Using sedating antihistamines first"
+    ],
+    "management": [
+      "Second-generation antihistamine every day: First line; increase up to fourfold if needed",
+      "Avoid NSAIDs and other personal triggers",
+      "Omalizumab: Add when antihistamines fail",
+      "Dupilumab or remibrutinib: Newer options after antihistamine failure where approved",
+      "Ciclosporin: Specialist use for severe disease",
+      "Short oral steroid course: Only for severe flares"
+    ],
+    "references": [
+      "DermNet. Chronic spontaneous urticaria, 2025. https://dermnetnz.org/topics/chronic-spontaneous-urticaria"
+    ],
+    "crossLinks": [
+      "hereditary_angioedema",
+      "urticarial_vasculitis",
+      "cholinergic_urticaria",
+      "schnitzler_syndrome",
+      "food_dependent_exercise_induced_anaphylaxis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DermNet. Chronic spontaneous urticaria, 2025",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/chronic-spontaneous-urticaria"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chronic_spontaneous_urticaria-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History",
+          "cells": [
+            {
+              "text": "Two key questions: how long does each weal last, and can you bring them on?"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count, ESR and CRP",
+          "cells": [
+            {
+              "text": "Routine tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid antibodies",
+          "cells": [
+            {
+              "text": "Often raised, but not a routine test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "If urticarial vasculitis is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "C4 and C1 inhibitor",
+          "cells": [
+            {
+              "text": "If hereditary angioedema is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Weekly Urticaria Activity Score",
+          "cells": [
+            {
+              "text": "Tracks control"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chronic_spontaneous_urticaria-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Inducible urticaria",
+          "cells": [
+            {
+              "text": "Brought on by pressure, cold, heat or exercise"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urticarial vasculitis",
+          "cells": [
+            {
+              "text": "Painful weals lasting over 24 hours with bruising"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chronic_spontaneous_urticaria-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Second-generation antihistamine every day",
+          "cells": [
+            {
+              "text": "First line; increase up to fourfold if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Omalizumab",
+          "cells": [
+            {
+              "text": "Add when antihistamines fail"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dupilumab or remibrutinib",
+          "cells": [
+            {
+              "text": "Newer options after antihistamine failure where approved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ciclosporin",
+          "cells": [
+            {
+              "text": "Specialist use for severe disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short oral steroid course",
+          "cells": [
+            {
+              "text": "Only for severe flares"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

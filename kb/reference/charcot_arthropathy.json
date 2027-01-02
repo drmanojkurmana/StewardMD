@@ -1,0 +1,214 @@
+{
+  "id": "charcot_arthropathy",
+  "name": "Neuropathic arthropathy (Charcot joint)",
+  "hyTerms": [
+    "Radiographs",
+    "Nerve examination",
+    "Check for infection",
+    "Look for the cause",
+    "Infection of the joint",
+    "Osteoarthritis",
+    "Take weight off and protect the joint",
+    "Treat the cause",
+    "Look for fractures early",
+    "Surgery"
+  ],
+  "aliases": [
+    "Charcot foot",
+    "Charcot joint",
+    "neurogenic arthropathy",
+    "neuropathic joint"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal / Endocrine",
+  "specialty": "Orthopaedics / Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Yaseen K. Neuropathic arthropathy. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fast joint destruction in a limb that has lost protective feeling",
+      "Diabetes and stroke are the commonest causes; in diabetes the foot and ankle are affected",
+      "Swelling is out of proportion to the pain, which is mild or absent",
+      "Syringomyelia affects the shoulder and elbow, and tabes dorsalis the knee and hip",
+      "Early protection of the joint can save it"
+    ],
+    "pathophysiology": "Without pain or position sense, small injuries go unnoticed and repeat. Increased blood flow also thins the bone, so it breaks and the joint falls apart.",
+    "additionalDifferentials": [
+      "Infection of the joint: Can coexist, with or without fever",
+      "Osteoarthritis: Slower and more painful; early films look alike"
+    ],
+    "additionalInvestigations": [
+      "Radiographs: Early like osteoarthritis; later fragments, bone loss, new bone and dislocation",
+      "Nerve examination: Loss of pain and position sense",
+      "Check for infection: Can coexist, above all in diabetes",
+      "Look for the cause: Diabetes, stroke, spinal cord disease, syphilis, leprosy or amyloid, as the site suggests"
+    ],
+    "redFlags": [
+      "Sudden swelling or dislocation in a numb joint",
+      "Fracture after a minor injury",
+      "Suspected infection"
+    ],
+    "prognosis": "Can destroy a joint within months. Early disease may partly recover.",
+    "pitfalls": [
+      "Calling it simple osteoarthritis",
+      "Waiting for pain as a warning"
+    ],
+    "management": [
+      "Take weight off and protect the joint: Splint, special boot or calliper at once",
+      "Treat the cause: Glucose control or treatment of spinal disease",
+      "Look for fractures early: Immobilise",
+      "Surgery: Fusion for a badly disorganised joint; hip or knee replacement only in selected cases"
+    ],
+    "references": [
+      "Yaseen K. Neuropathic arthropathy. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/neuropathic-arthropathy"
+    ],
+    "crossLinks": [
+      "DIABETIC_FOOT",
+      "diabetic_foot_ulcer",
+      "tabes_dorsalis",
+      "syringomyelia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Yaseen K. Neuropathic arthropathy. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/neuropathic-arthropathy"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "charcot_arthropathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Radiographs",
+          "cells": [
+            {
+              "text": "Early like osteoarthritis; later fragments, bone loss, new bone and dislocation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve examination",
+          "cells": [
+            {
+              "text": "Loss of pain and position sense"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for infection",
+          "cells": [
+            {
+              "text": "Can coexist, above all in diabetes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for the cause",
+          "cells": [
+            {
+              "text": "Diabetes, stroke, spinal cord disease, syphilis, leprosy or amyloid, as the site suggests"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "charcot_arthropathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Infection of the joint",
+          "cells": [
+            {
+              "text": "Can coexist, with or without fever"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Osteoarthritis",
+          "cells": [
+            {
+              "text": "Slower and more painful; early films look alike"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "charcot_arthropathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Take weight off and protect the joint",
+          "cells": [
+            {
+              "text": "Splint, special boot or calliper at once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Glucose control or treatment of spinal disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for fractures early",
+          "cells": [
+            {
+              "text": "Immobilise"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Fusion for a badly disorganised joint; hip or knee replacement only in selected cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

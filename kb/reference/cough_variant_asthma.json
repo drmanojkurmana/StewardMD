@@ -1,0 +1,238 @@
+{
+  "id": "cough_variant_asthma",
+  "name": "Cough variant asthma",
+  "hyTerms": [
+    "Spirometry with reversibility",
+    "Methacholine challenge",
+    "Chest radiograph",
+    "Trial of bronchodilator",
+    "Sputum eosinophils",
+    "Atopic cough",
+    "Eosinophilic bronchitis",
+    "Upper airway cough syndrome",
+    "Reflux-related cough",
+    "Inhaled corticosteroid",
+    "Bronchodilator",
+    "Review the diagnosis",
+    "Follow-up"
+  ],
+  "aliases": [
+    "CVA cough",
+    "cough-variant asthma",
+    "asthmatic cough"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory",
+  "specialty": "Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Magni C et al. Cough variant asthma and atopic cough. Multidisciplinary Respiratory Medicine, 2010",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Asthma in which a dry cough lasting more than 8 weeks is the only symptom, without wheeze or breathlessness",
+      "Chest examination, radiograph and routine spirometry are normal",
+      "The airways are over-reactive on challenge testing and the cough improves with a bronchodilator",
+      "About 30 percent go on to typical asthma; inhaled steroid lowered this to about 6 percent in one study",
+      "Cough is often worse at night"
+    ],
+    "pathophysiology": "Eosinophilic inflammation of large and small airways makes them mildly over-reactive, enough to provoke cough without wheeze.",
+    "additionalDifferentials": [
+      "Atopic cough: No airway hyper-responsiveness and no response to bronchodilator; settles with antihistamine or steroid",
+      "Eosinophilic bronchitis: Sputum eosinophils above 3 percent with no hyper-responsiveness",
+      "Upper airway cough syndrome: Postnasal drip",
+      "Reflux-related cough"
+    ],
+    "additionalInvestigations": [
+      "Spirometry with reversibility: Usually normal",
+      "Methacholine challenge: Positive (airway hyper-responsiveness)",
+      "Chest radiograph: Normal; excludes other disease",
+      "Trial of bronchodilator: Relief supports the diagnosis",
+      "Sputum eosinophils: Often raised"
+    ],
+    "redFlags": [
+      "Coughing blood",
+      "Weight loss or night sweats",
+      "Abnormal chest radiograph",
+      "New wheeze or breathlessness"
+    ],
+    "prognosis": "Good with inhaled steroid. Without it nearly a third develop typical asthma.",
+    "pitfalls": [
+      "Ruling out asthma because there is no wheeze and spirometry is normal",
+      "Calling the cough unexplained without testing airway reactivity or trying treatment",
+      "Stopping inhaled steroid as soon as the cough settles"
+    ],
+    "management": [
+      "Inhaled corticosteroid: Long term, to control cough and reduce progression",
+      "Bronchodilator: Relieves cough",
+      "Review the diagnosis: If there is no response, look for reflux, upper airway disease or another cause",
+      "Follow-up: Watch for wheeze, which shows change to typical asthma"
+    ],
+    "references": [
+      "Magni C et al. Cough variant asthma and atopic cough. Multidisciplinary Respiratory Medicine, 2010. https://pmc.ncbi.nlm.nih.gov/articles/PMC3463094/"
+    ],
+    "crossLinks": [
+      "asthma_exac",
+      "asthma_long_case",
+      "gastroesophageal_reflux_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Magni C et al. Cough variant asthma and atopic cough. Multidisciplinary Respiratory Medicine, 2010",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3463094/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cough_variant_asthma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Spirometry with reversibility",
+          "cells": [
+            {
+              "text": "Usually normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methacholine challenge",
+          "cells": [
+            {
+              "text": "Positive (airway hyper-responsiveness)"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Normal; excludes other disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial of bronchodilator",
+          "cells": [
+            {
+              "text": "Relief supports the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sputum eosinophils",
+          "cells": [
+            {
+              "text": "Often raised"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cough_variant_asthma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Atopic cough",
+          "cells": [
+            {
+              "text": "No airway hyper-responsiveness and no response to bronchodilator; settles with antihistamine or steroid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eosinophilic bronchitis",
+          "cells": [
+            {
+              "text": "Sputum eosinophils above 3 percent with no hyper-responsiveness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Upper airway cough syndrome",
+          "cells": [
+            {
+              "text": "Postnasal drip"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cough_variant_asthma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Inhaled corticosteroid",
+          "cells": [
+            {
+              "text": "Long term, to control cough and reduce progression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bronchodilator",
+          "cells": [
+            {
+              "text": "Relieves cough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review the diagnosis",
+          "cells": [
+            {
+              "text": "If there is no response, look for reflux, upper airway disease or another cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Watch for wheeze, which shows change to typical asthma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

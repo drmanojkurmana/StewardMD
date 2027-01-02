@@ -1,0 +1,218 @@
+{
+  "id": "camphor_poisoning",
+  "name": "Camphor poisoning",
+  "hyTerms": [
+    "Smell of the breath and history",
+    "EEG",
+    "Toxicology screen",
+    "Febrile seizure",
+    "Epilepsy",
+    "Brain infection",
+    "Other poisons that cause fits",
+    "Airway and monitoring",
+    "Short-acting benzodiazepine",
+    "Wash skin with soap and lukewarm water",
+    "Observe for at least 6 hours",
+    "Admit for at least 2 days",
+    "Haemodialysis",
+    "Keep camphor out of children's reach"
+  ],
+  "aliases": [
+    "camphor ingestion",
+    "karpooram poisoning",
+    "camphor seizures"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Paediatrics",
+  "specialty": "Emergency Medicine / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mathen PG, et al. Camphor poisoning: a rare cause of acute symptomatic seizures in children. Journal of Emergencies, Trauma, and Shock, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden fit in a healthy child within two hours of swallowing camphor",
+      "Camphor cubes used in worship and vapour rubs are common sources in India",
+      "The breath smells of camphor",
+      "Symptoms start within 5 to 20 minutes",
+      "Ask about camphor in any child with a first unexplained fit"
+    ],
+    "pathophysiology": "Camphor is absorbed quickly from the gut and can cause fits within minutes. Absorption through the skin is slower.",
+    "additionalDifferentials": [
+      "Febrile seizure",
+      "Epilepsy",
+      "Brain infection",
+      "Other poisons that cause fits"
+    ],
+    "additionalInvestigations": [
+      "Smell of the breath and history: Key clues",
+      "Blood tests: kidney, liver, electrolytes, lactate and ammonia: Exclude other causes",
+      "EEG: Part of the work-up of the fit",
+      "Toxicology screen: Stomach fluid or urine, where available"
+    ],
+    "redFlags": [
+      "Fits that do not stop",
+      "Drowsiness or coma",
+      "Kidney failure"
+    ],
+    "prognosis": "Fits are usually controlled and hardly ever return after recovery.",
+    "pitfalls": [
+      "Long-term antiseizure medicine after one episode",
+      "Charcoal, which has little or no role"
+    ],
+    "management": [
+      "Airway and monitoring: First",
+      "Short-acting benzodiazepine: Fits; add a second medicine if needed",
+      "Wash skin with soap and lukewarm water: Skin contact",
+      "Observe for at least 6 hours: No symptoms",
+      "Admit for at least 2 days: After a fit",
+      "Haemodialysis: Last resort in severe poisoning",
+      "Keep camphor out of children's reach: Prevention"
+    ],
+    "references": [
+      "Mathen PG, et al. Camphor poisoning: a rare cause of acute symptomatic seizures in children. Journal of Emergencies, Trauma, and Shock, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6182968"
+    ],
+    "crossLinks": [
+      "STATUS_EPILEPTICUS",
+      "febrile_seizure"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mathen PG, et al. Camphor poisoning: a rare cause of acute symptomatic seizures in children. Journal of Emergencies, Trauma, and Shock, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6182968"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "camphor_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Smell of the breath and history",
+          "cells": [
+            {
+              "text": "Key clues"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests: kidney, liver, electrolytes, lactate and ammonia",
+          "cells": [
+            {
+              "text": "Exclude other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Part of the work-up of the fit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Toxicology screen",
+          "cells": [
+            {
+              "text": "Stomach fluid or urine, where available"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "camphor_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Airway and monitoring",
+          "cells": [
+            {
+              "text": "First"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short-acting benzodiazepine",
+          "cells": [
+            {
+              "text": "Fits; add a second medicine if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wash skin with soap and lukewarm water",
+          "cells": [
+            {
+              "text": "Skin contact"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observe for at least 6 hours",
+          "cells": [
+            {
+              "text": "No symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Admit for at least 2 days",
+          "cells": [
+            {
+              "text": "After a fit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemodialysis",
+          "cells": [
+            {
+              "text": "Last resort in severe poisoning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep camphor out of children's reach",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "hiccups",
+  "name": "Hiccups (persistent and intractable)",
+  "hyTerms": [
+    "History including medicines and alcohol",
+    "Neurological examination",
+    "Electrolytes and kidney function",
+    "ECG",
+    "Gastroscopy or scans",
+    "Gastro-oesophageal reflux disease",
+    "Brainstem stroke or tumour",
+    "Neuromyelitis optica",
+    "Myocardial ischaemia",
+    "Shingles",
+    "Simple manoeuvres",
+    "Treat the cause",
+    "Gabapentin or baclofen",
+    "Chlorpromazine or metoclopramide"
+  ],
+  "aliases": [
+    "hiccup",
+    "singultus",
+    "persistent hiccups",
+    "intractable hiccups"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Neurology",
+  "specialty": "General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chang FY et al. Hiccup: mystery, nature and treatment. Journal of Neurogastroenterology and Motility, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden repeated jerks of the diaphragm that the person cannot control",
+      "Short bouts are harmless; 48 hours or more is persistent, and over 2 months is intractable",
+      "Persistent hiccups can be a sign of stroke, poor blood supply to the heart, reflux disease, cancer or kidney failure",
+      "Check medicines: steroids, cisplatin, dopamine agonists, aripiprazole and some anaesthetics can cause them",
+      "Chlorpromazine is the only drug approved for hiccups in the United States"
+    ],
+    "pathophysiology": "A reflex arc runs through the phrenic, vagus and sympathetic nerves, the midbrain and the nerves to the diaphragm and ribs. Irritation anywhere along it can set off hiccups.",
+    "additionalDifferentials": [
+      "Gastro-oesophageal reflux disease: One of the commoner causes",
+      "Brainstem stroke or tumour",
+      "Neuromyelitis optica",
+      "Myocardial ischaemia",
+      "Shingles"
+    ],
+    "additionalInvestigations": [
+      "History including medicines and alcohol: Often points to the cause",
+      "Neurological examination: Stroke or brain tumour",
+      "Electrolytes and kidney function: Imbalance or kidney failure",
+      "ECG: Poor blood supply to the heart is a known cause",
+      "Gastroscopy or scans: According to symptoms, for reflux, cancer or chest and brain lesions"
+    ],
+    "redFlags": [
+      "Lasting more than 48 hours",
+      "Any new neurological sign",
+      "Chest pain",
+      "Weight loss, trouble swallowing or dehydration"
+    ],
+    "prognosis": "Short bouts stop by themselves. Long-lasting hiccups can cause exhaustion, poor nutrition, weight loss and dehydration.",
+    "pitfalls": [
+      "Treating for weeks without looking for a cause",
+      "Giving baclofen without care in old age or kidney failure"
+    ],
+    "management": [
+      "Simple manoeuvres: Breath holding, deep held breath, iced water; safe, but unproven for persistent hiccups",
+      "Treat the cause: Stop a trigger drug, treat reflux, correct electrolytes",
+      "Gabapentin or baclofen: Common choices; can cause drowsiness",
+      "Chlorpromazine or metoclopramide: Alternatives; watch for side effects",
+      "Nerve block or stimulation: Specialist option for intractable cases"
+    ],
+    "references": [
+      "Chang FY et al. Hiccup: mystery, nature and treatment. Journal of Neurogastroenterology and Motility, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3325297"
+    ],
+    "crossLinks": [
+      "gastroesophageal_reflux_disease",
+      "lateral_medullary_syndrome",
+      "neuromyelitis_optica"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chang FY et al. Hiccup: mystery, nature and treatment. Journal of Neurogastroenterology and Motility, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3325297"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hiccups-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History including medicines and alcohol",
+          "cells": [
+            {
+              "text": "Often points to the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Stroke or brain tumour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Electrolytes and kidney function",
+          "cells": [
+            {
+              "text": "Imbalance or kidney failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Poor blood supply to the heart is a known cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gastroscopy or scans",
+          "cells": [
+            {
+              "text": "According to symptoms, for reflux, cancer or chest and brain lesions"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hiccups-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Gastro-oesophageal reflux disease",
+          "cells": [
+            {
+              "text": "One of the commoner causes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hiccups-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Simple manoeuvres",
+          "cells": [
+            {
+              "text": "Breath holding, deep held breath, iced water; safe, but unproven for persistent hiccups"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Stop a trigger drug, treat reflux, correct electrolytes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gabapentin or baclofen",
+          "cells": [
+            {
+              "text": "Common choices; can cause drowsiness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chlorpromazine or metoclopramide",
+          "cells": [
+            {
+              "text": "Alternatives; watch for side effects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve block or stimulation",
+          "cells": [
+            {
+              "text": "Specialist option for intractable cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

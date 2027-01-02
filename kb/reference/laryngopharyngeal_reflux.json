@@ -1,0 +1,219 @@
+{
+  "id": "laryngopharyngeal_reflux",
+  "name": "Laryngopharyngeal reflux",
+  "hyTerms": [
+    "Laryngoscopy",
+    "Reflux Symptom Index",
+    "pH and impedance test",
+    "Trial of treatment",
+    "Voice strain",
+    "Smoking or alcohol irritation",
+    "Allergy or postnasal drip",
+    "Infection",
+    "Laryngeal cancer",
+    "Weight loss, no smoking, less alcohol, no late meals",
+    "Cut trigger foods",
+    "Alginate",
+    "Proton pump inhibitor before meals",
+    "Surgery"
+  ],
+  "aliases": [
+    "LPR",
+    "silent reflux",
+    "reflux laryngitis",
+    "throat reflux"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Campagnolo AM, et al. Laryngopharyngeal reflux. International Archives of Otorhinolaryngology, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Throat clearing, cough, hoarseness and a lump feeling, often without heartburn",
+      "Hoarseness is worse in the morning",
+      "No test proves it, and the signs on the voice box are seen in healthy people too",
+      "Look at the voice box in anyone with lasting hoarseness, as cancer can look the same",
+      "If treatment fails, question the diagnosis"
+    ],
+    "pathophysiology": "Stomach contents reach the throat and voice box, where acid and pepsin can injure the lining.",
+    "additionalDifferentials": [
+      "Voice strain",
+      "Smoking or alcohol irritation",
+      "Allergy or postnasal drip",
+      "Infection",
+      "Laryngeal cancer: Lasting hoarseness"
+    ],
+    "additionalInvestigations": [
+      "Laryngoscopy: Redness and swelling at the back; excludes cancer",
+      "Reflux Symptom Index: Scores symptoms",
+      "pH and impedance test: Unclear or resistant cases; no agreed cut-off",
+      "Trial of treatment: Common, but placebo works nearly as well"
+    ],
+    "redFlags": [
+      "Hoarseness that does not clear: examine the voice box for cancer",
+      "No improvement with full treatment"
+    ],
+    "prognosis": "Most improve within 3 months, though full recovery may take 6 months.",
+    "pitfalls": [
+      "Blaming reflux without looking at the voice box",
+      "Raising the dose again and again when treatment does not work"
+    ],
+    "management": [
+      "Weight loss, no smoking, less alcohol, no late meals: First step",
+      "Cut trigger foods: Caffeine, chocolate, fizzy drinks, fat and tomato",
+      "Alginate: Forms a raft that holds reflux back",
+      "Proton pump inhibitor before meals: For at least 3 months, then review",
+      "Surgery: Benefit uncertain; poor results when only voice box symptoms are present"
+    ],
+    "references": [
+      "Campagnolo AM, et al. Laryngopharyngeal reflux. International Archives of Otorhinolaryngology, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4297018/"
+    ],
+    "crossLinks": [
+      "gastroesophageal_reflux_disease",
+      "laryngitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Campagnolo AM, et al. Laryngopharyngeal reflux. International Archives of Otorhinolaryngology, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4297018/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "laryngopharyngeal_reflux-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Laryngoscopy",
+          "cells": [
+            {
+              "text": "Redness and swelling at the back; excludes cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reflux Symptom Index",
+          "cells": [
+            {
+              "text": "Scores symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "pH and impedance test",
+          "cells": [
+            {
+              "text": "Unclear or resistant cases; no agreed cut-off"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial of treatment",
+          "cells": [
+            {
+              "text": "Common, but placebo works nearly as well"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "laryngopharyngeal_reflux-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Laryngeal cancer",
+          "cells": [
+            {
+              "text": "Lasting hoarseness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "laryngopharyngeal_reflux-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Weight loss, no smoking, less alcohol, no late meals",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cut trigger foods",
+          "cells": [
+            {
+              "text": "Caffeine, chocolate, fizzy drinks, fat and tomato"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Alginate",
+          "cells": [
+            {
+              "text": "Forms a raft that holds reflux back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Proton pump inhibitor before meals",
+          "cells": [
+            {
+              "text": "For at least 3 months, then review"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Benefit uncertain; poor results when only voice box symptoms are present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

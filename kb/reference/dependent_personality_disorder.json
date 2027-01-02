@@ -1,0 +1,213 @@
+{
+  "id": "dependent_personality_disorder",
+  "name": "Dependent personality disorder",
+  "hyTerms": [
+    "Clinical interview",
+    "At least five of eight features",
+    "Ask about safety at home",
+    "Screen for depression, anxiety and alcohol use",
+    "Borderline personality disorder",
+    "Avoidant personality disorder",
+    "Histrionic personality disorder",
+    "Dependence during depression, panic disorder or agoraphobia",
+    "Cognitive behavioural or psychodynamic therapy",
+    "Antidepressant",
+    "Avoid benzodiazepines"
+  ],
+  "aliases": [
+    "DPD",
+    "clinging personality"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zimmerman M. Dependent personality disorder. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting, excessive need to be looked after, with clinging and fear of being left",
+      "Everyday decisions need constant advice and reassurance",
+      "May put up with mistreatment to keep support",
+      "Affects under 1 percent of people and is diagnosed more often in women",
+      "When one close relationship ends, another is sought at once"
+    ],
+    "pathophysiology": "The cause is not clear. Temperament, anxiety, early experiences and culture may all contribute.",
+    "additionalDifferentials": [
+      "Borderline personality disorder: Swings between clinging and rage",
+      "Avoidant personality disorder: Holds back until sure of acceptance",
+      "Histrionic personality disorder: Flamboyant rather than shy",
+      "Dependence during depression, panic disorder or agoraphobia"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Long-standing pattern that began by early adulthood",
+      "At least five of eight features: Trouble deciding, handing over responsibility, not disagreeing, not starting things, going to great lengths for support, helpless alone, rushing into a new relationship and fear of self-care",
+      "Ask about safety at home: Mistreatment may be tolerated",
+      "Screen for depression, anxiety and alcohol use: Common"
+    ],
+    "redFlags": [
+      "Abuse at home",
+      "Depression or crisis after a loss",
+      "Benzodiazepine or alcohol use"
+    ],
+    "prognosis": "Can improve with therapy that builds independence.",
+    "pitfalls": [
+      "Therapy that feeds the dependence",
+      "Long-term benzodiazepines, because of misuse"
+    ],
+    "management": [
+      "Cognitive behavioural or psychodynamic therapy: Work on assertiveness and fear of independence",
+      "Antidepressant: For depression or anxiety; weak evidence",
+      "Avoid benzodiazepines: Risk of misuse"
+    ],
+    "references": [
+      "Zimmerman M. Dependent personality disorder. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/dependent-personality-disorder-dpd"
+    ],
+    "crossLinks": [
+      "personality_disorders",
+      "agoraphobia",
+      "major_depressive_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zimmerman M. Dependent personality disorder. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/dependent-personality-disorder-dpd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dependent_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Long-standing pattern that began by early adulthood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least five of eight features",
+          "cells": [
+            {
+              "text": "Trouble deciding, handing over responsibility, not disagreeing, not starting things, going to great lengths for support, helpless alone, rushing into a new relationship and fear of self-care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about safety at home",
+          "cells": [
+            {
+              "text": "Mistreatment may be tolerated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, anxiety and alcohol use",
+          "cells": [
+            {
+              "text": "Common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dependent_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Borderline personality disorder",
+          "cells": [
+            {
+              "text": "Swings between clinging and rage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoidant personality disorder",
+          "cells": [
+            {
+              "text": "Holds back until sure of acceptance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Histrionic personality disorder",
+          "cells": [
+            {
+              "text": "Flamboyant rather than shy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dependent_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural or psychodynamic therapy",
+          "cells": [
+            {
+              "text": "Work on assertiveness and fear of independence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antidepressant",
+          "cells": [
+            {
+              "text": "For depression or anxiety; weak evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid benzodiazepines",
+          "cells": [
+            {
+              "text": "Risk of misuse"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

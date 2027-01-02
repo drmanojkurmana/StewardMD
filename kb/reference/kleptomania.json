@@ -1,0 +1,213 @@
+{
+  "id": "kleptomania",
+  "name": "Kleptomania",
+  "hyTerms": [
+    "Kind, private interview",
+    "Screen for depression, anxiety and substance use",
+    "Rule out other motives",
+    "Ordinary shoplifting",
+    "Antisocial personality disorder",
+    "Mania",
+    "Theft to pay for drugs",
+    "Cognitive behavioural therapy",
+    "SSRI",
+    "Naltrexone",
+    "Treat depression"
+  ],
+  "aliases": [
+    "compulsive stealing",
+    "pathological stealing"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Aboujaoude E, Gamel N, Koran LM. Overview of kleptomania and phenomenological description of 40 patients. Primary Care Companion to the Journal of Clinical Psychiatry, 2004",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated failure to resist the urge to steal things that are not needed",
+      "An anxious urge leads to the theft, which brings brief pleasure and then guilt",
+      "Starts at about 17 years on average, and more women come to care",
+      "Most have depression or another psychiatric illness",
+      "Explains only about 1 in 20 thefts from shops"
+    ],
+    "pathophysiology": "It is an impulse control disorder. The urge is driven by anxiety, and the act brings brief pleasure.",
+    "additionalDifferentials": [
+      "Ordinary shoplifting: For gain or need",
+      "Antisocial personality disorder: No guilt",
+      "Mania: Only during mood episodes",
+      "Theft to pay for drugs"
+    ],
+    "additionalInvestigations": [
+      "Kind, private interview: Most have lied to their family about it",
+      "Screen for depression, anxiety and substance use: Very common",
+      "Rule out other motives: Gain, anger, psychosis or mania"
+    ],
+    "redFlags": [
+      "Arrest or legal trouble",
+      "Depression",
+      "Breakdown of family or work life"
+    ],
+    "prognosis": "Often runs on without a break unless treated. Many are arrested at some point.",
+    "pitfalls": [
+      "Judging instead of treating",
+      "Missing mania or antisocial behaviour as the real cause"
+    ],
+    "management": [
+      "Cognitive behavioural therapy: Favoured, although evidence is small",
+      "SSRI: Often tried first",
+      "Naltrexone: Next option; check the liver",
+      "Treat depression: At the same time"
+    ],
+    "references": [
+      "Aboujaoude E, Gamel N, Koran LM. Overview of kleptomania and phenomenological description of 40 patients. Primary Care Companion to the Journal of Clinical Psychiatry, 2004. https://pmc.ncbi.nlm.nih.gov/articles/PMC535651/"
+    ],
+    "crossLinks": [
+      "obsessive_compulsive_disorder",
+      "gambling_disorder",
+      "major_depressive_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Aboujaoude E, Gamel N, Koran LM. Overview of kleptomania and phenomenological description of 40 patients. Primary Care Companion to the Journal of Clinical Psychiatry, 2004",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC535651/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kleptomania-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Kind, private interview",
+          "cells": [
+            {
+              "text": "Most have lied to their family about it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, anxiety and substance use",
+          "cells": [
+            {
+              "text": "Very common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rule out other motives",
+          "cells": [
+            {
+              "text": "Gain, anger, psychosis or mania"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kleptomania-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ordinary shoplifting",
+          "cells": [
+            {
+              "text": "For gain or need"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antisocial personality disorder",
+          "cells": [
+            {
+              "text": "No guilt"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mania",
+          "cells": [
+            {
+              "text": "Only during mood episodes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kleptomania-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Favoured, although evidence is small"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI",
+          "cells": [
+            {
+              "text": "Often tried first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Naltrexone",
+          "cells": [
+            {
+              "text": "Next option; check the liver"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat depression",
+          "cells": [
+            {
+              "text": "At the same time"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

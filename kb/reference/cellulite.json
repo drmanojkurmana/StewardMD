@@ -1,0 +1,147 @@
+{
+  "id": "cellulite",
+  "name": "Cellulite",
+  "hyTerms": [
+    "Look at the skin",
+    "Cellulitis",
+    "Lipoedema",
+    "Lymphoedema",
+    "Explain that it is normal",
+    "Cutting the bands under the skin (subcision)",
+    "Collagenase injection or laser",
+    "Creams, massage, radiofrequency and shock wave"
+  ],
+  "aliases": [
+    "orange peel skin",
+    "gynoid lipodystrophy",
+    "dimpled skin"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bass LS, Kaminer MS. Insights into the pathophysiology of cellulite: a review. Dermatologic Surgery, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dimpled skin on the thighs and buttocks, present in 80 to 98 percent of women after puberty",
+      "It is normal and harmless, not a disease",
+      "Rare in healthy men",
+      "Creams and most machines give only short-lived change",
+      "It is not cellulitis, which is a hot, painful infection"
+    ],
+    "pathophysiology": "Fibrous bands that run straight down from the skin pull it in, while fat bulges between them. Hormones and the way the bands are arranged in women explain most of it.",
+    "additionalDifferentials": [
+      "Cellulitis",
+      "Lipoedema",
+      "Lymphoedema"
+    ],
+    "additionalInvestigations": [
+      "Look at the skin: No tests are needed"
+    ],
+    "redFlags": [
+      "Red, hot or painful skin: this is not cellulite",
+      "New cellulite-like change in a man: look for a hormone cause"
+    ],
+    "prognosis": "Harmless. Most treatments have only short-lived results.",
+    "pitfalls": [
+      "Costly treatments sold as a cure",
+      "Liposuction, which does not help and may make it worse"
+    ],
+    "management": [
+      "Explain that it is normal: Everyone",
+      "Cutting the bands under the skin (subcision): Longest-lasting result; reports up to 5 years",
+      "Collagenase injection or laser: Some benefit in trials",
+      "Creams, massage, radiofrequency and shock wave: Short-lived or mixed results"
+    ],
+    "references": [
+      "Bass LS, Kaminer MS. Insights into the pathophysiology of cellulite: a review. Dermatologic Surgery, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7515470/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bass LS, Kaminer MS. Insights into the pathophysiology of cellulite: a review. Dermatologic Surgery, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7515470/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cellulite-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the skin",
+          "cells": [
+            {
+              "text": "No tests are needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cellulite-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain that it is normal",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cutting the bands under the skin (subcision)",
+          "cells": [
+            {
+              "text": "Longest-lasting result; reports up to 5 years"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Collagenase injection or laser",
+          "cells": [
+            {
+              "text": "Some benefit in trials"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creams, massage, radiofrequency and shock wave",
+          "cells": [
+            {
+              "text": "Short-lived or mixed results"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

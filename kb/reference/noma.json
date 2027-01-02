@@ -1,0 +1,218 @@
+{
+  "id": "noma",
+  "name": "Noma (cancrum oris)",
+  "hyTerms": [
+    "Clinical staging",
+    "Nutritional assessment",
+    "HIV test and search for other infection",
+    "Simple gingivitis",
+    "Acute herpetic gingivostomatitis",
+    "Dental abscess or facial cellulitis",
+    "Oral cancer",
+    "Antibiotics at once",
+    "Mouth care",
+    "Nutritional support",
+    "Wound dressing and surgery",
+    "Later reconstruction",
+    "Prevention"
+  ],
+  "aliases": [
+    "cancrum oris",
+    "gangrenous stomatitis",
+    "necrotizing ulcerative stomatitis"
+  ],
+  "class": "infective",
+  "system": "Oral / Infection",
+  "specialty": "Infectious Diseases / Maxillofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Noma fact sheet. World Health Organization (15 December 2023)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A rapidly spreading gangrene of the mouth and face, mostly in malnourished children aged 2 to 6",
+      "It begins as a sore on the gum; treatment at that stage can prevent disfigurement and death",
+      "It is not contagious",
+      "Adults with HIV or leukaemia can also develop it",
+      "WHO added it to the neglected tropical diseases list in December 2023"
+    ],
+    "pathophysiology": "Several non-specific mouth organisms together invade tissue in a child weakened by malnutrition, recent infection, poor oral health and poverty. Tissue death that begins at the gum can quickly open a hole in the face. How it starts is still not fully understood.",
+    "additionalDifferentials": [
+      "Simple gingivitis: No tissue death",
+      "Acute herpetic gingivostomatitis",
+      "Dental abscess or facial cellulitis",
+      "Oral cancer"
+    ],
+    "additionalInvestigations": [
+      "Clinical staging: Gingivitis, acute necrotising gingivitis, oedema, gangrene, scarring, then sequelae; there is no bedside laboratory test",
+      "Nutritional assessment: Identifies malnutrition that needs treatment",
+      "HIV test and search for other infection: Identifies treatable causes of immune weakness"
+    ],
+    "redFlags": [
+      "Foul-smelling mouth sore in a malnourished child",
+      "Facial swelling after a gum ulcer",
+      "Blackened skin or a hole in the cheek",
+      "Any airway or feeding difficulty"
+    ],
+    "prognosis": "Often fatal without treatment: older WHO figures gave a death rate near 90 percent, though recent evidence suggests it is now lower. Survivors may have severe facial damage with trouble eating, speaking and breathing, and face stigma.",
+    "pitfalls": [
+      "Waiting for gangrene before giving antibiotics",
+      "Forgetting to treat malnutrition and other infections"
+    ],
+    "management": [
+      "Antibiotics at once: Widely available antibiotics work best in early stages",
+      "Mouth care: Salt water or chlorhexidine mouthwash and oral hygiene",
+      "Nutritional support: Supplements and treatment of malnutrition",
+      "Wound dressing and surgery: For established tissue loss",
+      "Later reconstruction: Reconstructive surgery for survivors",
+      "Prevention: Good nutrition, oral hygiene and early recognition"
+    ],
+    "references": [
+      "Noma fact sheet. World Health Organization (15 December 2023). https://www.who.int/news-room/fact-sheets/detail/noma"
+    ],
+    "crossLinks": [
+      "severe_acute_malnutrition",
+      "hiv_aids"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Noma fact sheet. World Health Organization (15 December 2023)",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/noma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "noma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical staging",
+          "cells": [
+            {
+              "text": "Gingivitis, acute necrotising gingivitis, oedema, gangrene, scarring, then sequelae; there is no bedside laboratory test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutritional assessment",
+          "cells": [
+            {
+              "text": "Identifies malnutrition that needs treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV test and search for other infection",
+          "cells": [
+            {
+              "text": "Identifies treatable causes of immune weakness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "noma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Simple gingivitis",
+          "cells": [
+            {
+              "text": "No tissue death"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "noma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotics at once",
+          "cells": [
+            {
+              "text": "Widely available antibiotics work best in early stages"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mouth care",
+          "cells": [
+            {
+              "text": "Salt water or chlorhexidine mouthwash and oral hygiene"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutritional support",
+          "cells": [
+            {
+              "text": "Supplements and treatment of malnutrition"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wound dressing and surgery",
+          "cells": [
+            {
+              "text": "For established tissue loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Later reconstruction",
+          "cells": [
+            {
+              "text": "Reconstructive surgery for survivors"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Good nutrition, oral hygiene and early recognition"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

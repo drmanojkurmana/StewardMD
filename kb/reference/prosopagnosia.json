@@ -1,0 +1,214 @@
+{
+  "id": "prosopagnosia",
+  "name": "Prosopagnosia (face blindness)",
+  "hyTerms": [
+    "Cambridge Face Memory Test",
+    "Eyesight, visual fields and object recognition",
+    "MRI or CT of the brain",
+    "Memory and general thinking tests",
+    "Poor eyesight, such as macular degeneration",
+    "General memory loss or Alzheimer disease",
+    "Autism spectrum disorder",
+    "General visual agnosia",
+    "Teach use of voice, gait and hair",
+    "Tell school, family and work",
+    "Face training",
+    "Treat the brain disease"
+  ],
+  "aliases": [
+    "face blindness",
+    "cannot recognise faces"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Corrow SL, Dalrymple KA, Barton JJ. Prosopagnosia: current perspectives. Eye and Brain, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cannot recognise familiar faces, though eyesight and memory are good",
+      "People rely on voice, hair, clothes or the way someone walks",
+      "Lifelong form may affect up to 1 in 40 people and can run in families",
+      "New face blindness means brain damage, most often on the right side: take a scan",
+      "It causes real embarrassment and anxiety"
+    ],
+    "pathophysiology": "The network for faces in the temporal and occipital lobes did not develop normally or was damaged by stroke, injury, infection, tumour or shrinkage.",
+    "additionalDifferentials": [
+      "Poor eyesight, such as macular degeneration",
+      "General memory loss or Alzheimer disease: Names and events are lost too",
+      "Autism spectrum disorder",
+      "General visual agnosia: Objects are not recognised either"
+    ],
+    "additionalInvestigations": [
+      "Cambridge Face Memory Test: Measures face recognition",
+      "Eyesight, visual fields and object recognition: Should be normal, or show a wider problem",
+      "MRI or CT of the brain: New onset",
+      "Memory and general thinking tests: Exclude dementia"
+    ],
+    "redFlags": [
+      "Sudden onset: stroke",
+      "Slow worsening: tumour or degenerative disease",
+      "New loss of part of the field of vision"
+    ],
+    "prognosis": "Long-term outcome is not well studied. People learn ways round it.",
+    "pitfalls": [
+      "Taking it for rudeness or poor memory",
+      "No scan when it is new"
+    ],
+    "management": [
+      "Teach use of voice, gait and hair: Main help",
+      "Tell school, family and work: Safety and less embarrassment",
+      "Face training: Limited and mixed results",
+      "Treat the brain disease: New cases"
+    ],
+    "references": [
+      "Corrow SL, Dalrymple KA, Barton JJ. Prosopagnosia: current perspectives. Eye and Brain, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5398751"
+    ],
+    "crossLinks": [
+      "alzheimers_disease",
+      "autism_spectrum_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Corrow SL, Dalrymple KA, Barton JJ. Prosopagnosia: current perspectives. Eye and Brain, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5398751"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "prosopagnosia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Cambridge Face Memory Test",
+          "cells": [
+            {
+              "text": "Measures face recognition"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eyesight, visual fields and object recognition",
+          "cells": [
+            {
+              "text": "Should be normal, or show a wider problem"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT of the brain",
+          "cells": [
+            {
+              "text": "New onset"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Memory and general thinking tests",
+          "cells": [
+            {
+              "text": "Exclude dementia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prosopagnosia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "General memory loss or Alzheimer disease",
+          "cells": [
+            {
+              "text": "Names and events are lost too"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "General visual agnosia",
+          "cells": [
+            {
+              "text": "Objects are not recognised either"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prosopagnosia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Teach use of voice, gait and hair",
+          "cells": [
+            {
+              "text": "Main help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tell school, family and work",
+          "cells": [
+            {
+              "text": "Safety and less embarrassment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Face training",
+          "cells": [
+            {
+              "text": "Limited and mixed results"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the brain disease",
+          "cells": [
+            {
+              "text": "New cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

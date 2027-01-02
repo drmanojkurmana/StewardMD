@@ -88,12 +88,13 @@ test("buildManifest: builds all 7 packs (no PrepNucleus) with real loader URLs a
   const kbUrls = byId.kb.items.map((x) => x.url);
   assert.ok(kbUrls.includes("/kb/dist/kb.core.js?v=gold364-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.clinical.js?v=gold364-dsh1"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold412-dsh1"));
-  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold412-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold413-dsh1"));
+  assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold413-dsh1"));
+  assert.ok(kbUrls.some((u) => /^\/kb\/dist\/kb\.othernames\.js\?v=/.test(u)), "other names are in the offline pack");
   assert.ok(kbUrls.includes("/kb/dist/kb.expanded.js?v=gold364-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1"));
-  assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv25-dose1-asth1-stroke26-refw1-gap1"));
-  assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv25-dose1-asth1-stroke26-refw1-gap1"));
+  assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv25-dose1-asth1-stroke26-refw1-gap2"));
+  assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv25-dose1-asth1-stroke26-refw1-gap2"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b00.json?v=kbh1"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b63.json?v=kbh1"));
 
@@ -133,12 +134,12 @@ test("buildManifest: expands KB enrich chunks, encrypted KB, and clinical protoc
   });
   const byId = Object.fromEntries(man.packs.map((p) => [p.id, p]));
   const kbUrls = byId.kb.items.map((x) => x.url);
-  assert.ok(kbUrls.includes("/kb/dist/enrich/manifest.json?v=gold412-dsh1-s1"));
+  assert.ok(kbUrls.includes("/kb/dist/enrich/manifest.json?v=gold413-dsh1-s1"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/g0.abc.json"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/l0.def.json"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/c00.111.json"));
   assert.ok(kbUrls.includes("/kb/dist/enrich/c01.222.json"));
-  assert.equal(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold412-dsh1"), false);
+  assert.equal(kbUrls.includes("/kb/dist/kb.enrichment.js?v=gold413-dsh1"), false);
 
   assert.deepEqual(byId.protocols.items.map((x) => x.url), [
     "/kb/clinical-protocols/index.json?v=bd81955dcc91",

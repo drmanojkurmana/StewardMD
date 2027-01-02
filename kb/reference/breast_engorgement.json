@@ -1,0 +1,214 @@
+{
+  "id": "breast_engorgement",
+  "name": "Breast engorgement in breastfeeding",
+  "hyTerms": [
+    "Examine both breasts",
+    "Watch a feed",
+    "Temperature and general state",
+    "Mastitis",
+    "Breast abscess",
+    "Blocked duct",
+    "Feed often and on demand",
+    "Look again at how the baby attaches and lies",
+    "Gentle fingertip pressure round the areola before a feed",
+    "Gentle hand expression",
+    "Cabbage leaves, compresses and ultrasound",
+    "Prevention"
+  ],
+  "aliases": [
+    "milk engorgement",
+    "milk coming in",
+    "overfull breasts"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics / Paediatrics",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Douglas P. Re-thinking benign inflammation of the lactating breast. Women's Health, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Both breasts are full, warm, swollen and painful, usually in the first five days after birth",
+      "Affects one third to two thirds of new mothers",
+      "Later engorgement usually means milk is not being removed well",
+      "One red, painful area with fever suggests mastitis instead",
+      "Frequent feeding is the best treatment and prevention"
+    ],
+    "pathophysiology": "High milk pressure in the ducts sets off inflammation, with more blood flow and fluid in the tissue.",
+    "additionalDifferentials": [
+      "Mastitis: One area, often with fever",
+      "Breast abscess",
+      "Blocked duct"
+    ],
+    "additionalInvestigations": [
+      "Examine both breasts: Even fullness on both sides",
+      "Watch a feed: Is milk being removed well?",
+      "Temperature and general state: To exclude mastitis"
+    ],
+    "redFlags": [
+      "Fever or feeling very ill",
+      "One red, painful lump",
+      "Supply falling or feeds being given up"
+    ],
+    "prognosis": "Settles with good milk removal. If not managed it can lower supply or lead to early weaning.",
+    "pitfalls": [
+      "Deep massage of lumps, which can worsen inflammation",
+      "Tight bras or breast shells"
+    ],
+    "management": [
+      "Feed often and on demand: Day and night",
+      "Look again at how the baby attaches and lies: Remove pulling or pressure on the breast",
+      "Gentle fingertip pressure round the areola before a feed: May soften it so the baby can latch; based on experience",
+      "Gentle hand expression: If the baby cannot latch",
+      "Cabbage leaves, compresses and ultrasound: Not enough evidence",
+      "Prevention: Early skin contact and frequent feeds"
+    ],
+    "references": [
+      "Douglas P. Re-thinking benign inflammation of the lactating breast. Women's Health, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9024158/"
+    ],
+    "crossLinks": [
+      "breast_abscess"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Douglas P. Re-thinking benign inflammation of the lactating breast. Women's Health, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9024158/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "breast_engorgement-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examine both breasts",
+          "cells": [
+            {
+              "text": "Even fullness on both sides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch a feed",
+          "cells": [
+            {
+              "text": "Is milk being removed well?"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Temperature and general state",
+          "cells": [
+            {
+              "text": "To exclude mastitis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "breast_engorgement-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Mastitis",
+          "cells": [
+            {
+              "text": "One area, often with fever"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "breast_engorgement-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Feed often and on demand",
+          "cells": [
+            {
+              "text": "Day and night"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look again at how the baby attaches and lies",
+          "cells": [
+            {
+              "text": "Remove pulling or pressure on the breast"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gentle fingertip pressure round the areola before a feed",
+          "cells": [
+            {
+              "text": "May soften it so the baby can latch; based on experience"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gentle hand expression",
+          "cells": [
+            {
+              "text": "If the baby cannot latch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cabbage leaves, compresses and ultrasound",
+          "cells": [
+            {
+              "text": "Not enough evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Early skin contact and frequent feeds"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

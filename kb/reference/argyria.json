@@ -1,0 +1,160 @@
+{
+  "id": "argyria",
+  "name": "Argyria",
+  "hyTerms": [
+    "History of supplements, work and remedies",
+    "Skin biopsy",
+    "Cyanosis",
+    "Drug-induced pigmentation",
+    "Haemochromatosis",
+    "Stop all silver",
+    "Sunscreen and covering clothes",
+    "Q-switched Nd:YAG laser",
+    "Cosmetic cover"
+  ],
+  "aliases": [
+    "silver poisoning of skin",
+    "blue-grey skin from silver",
+    "colloidal silver toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Toxicology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ngan V, Elghblawi E. Argyria. DermNet, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Permanent blue-grey or slate-grey skin from silver building up in the body",
+      "Today colloidal silver supplements are an important cause; silver work, dressings and eye drops are others",
+      "Starts in the gums and is strongest on sun-exposed skin",
+      "Nails and the white of the eye can darken",
+      "A small blue spot can follow acupuncture needles or silver earrings"
+    ],
+    "pathophysiology": "Silver is absorbed through the gut or skin, carried in the blood and deposited in skin, liver, spleen and adrenal glands.",
+    "additionalDifferentials": [
+      "Cyanosis",
+      "Drug-induced pigmentation",
+      "Haemochromatosis"
+    ],
+    "additionalInvestigations": [
+      "History of supplements, work and remedies: Key to diagnosis",
+      "Skin biopsy: Confirms silver deposits"
+    ],
+    "redFlags": [
+      "Blue colour with breathlessness: think of low oxygen first"
+    ],
+    "prognosis": "The colour is permanent.",
+    "pitfalls": [
+      "Missing it because it is rare",
+      "Chelation, which has not worked"
+    ],
+    "management": [
+      "Stop all silver: Supplements, remedies or exposure at work",
+      "Sunscreen and covering clothes: Prevent further darkening",
+      "Q-switched Nd:YAG laser: Reported to help",
+      "Cosmetic cover: Helps appearance"
+    ],
+    "references": [
+      "Ngan V, Elghblawi E. Argyria. DermNet, 2017. https://dermnetnz.org/topics/argyria"
+    ],
+    "crossLinks": [
+      "acquired_methemoglobinemia",
+      "mercury_poisoning"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ngan V, Elghblawi E. Argyria. DermNet, 2017",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/argyria"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "argyria-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History of supplements, work and remedies",
+          "cells": [
+            {
+              "text": "Key to diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Confirms silver deposits"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "argyria-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop all silver",
+          "cells": [
+            {
+              "text": "Supplements, remedies or exposure at work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sunscreen and covering clothes",
+          "cells": [
+            {
+              "text": "Prevent further darkening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Q-switched Nd:YAG laser",
+          "cells": [
+            {
+              "text": "Reported to help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cosmetic cover",
+          "cells": [
+            {
+              "text": "Helps appearance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

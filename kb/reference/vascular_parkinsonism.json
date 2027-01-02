@@ -1,0 +1,199 @@
+{
+  "id": "vascular_parkinsonism",
+  "name": "Vascular parkinsonism",
+  "hyTerms": [
+    "MRI brain",
+    "DaT scan",
+    "Levodopa trial",
+    "Vascular risk assessment",
+    "Parkinson disease",
+    "Binswanger disease",
+    "Normal pressure hydrocephalus",
+    "Progressive supranuclear palsy",
+    "Drug-induced parkinsonism",
+    "Control vascular risk",
+    "Levodopa",
+    "Support walking, memory and bladder"
+  ],
+  "aliases": [
+    "lower body parkinsonism",
+    "arteriosclerotic parkinsonism",
+    "multi-infarct parkinsonism"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Udagedara TB et al. Vascular parkinsonism: a review on management updates. Annals of Indian Academy of Neurology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Parkinsonism from small strokes or poor blood supply deep in the brain",
+      "Mainly affects the legs: short shuffling steps, freezing and falls, with little hand tremor",
+      "Makes up 4 to 12 percent of parkinsonism",
+      "Memory loss, incontinence and brisk reflexes are common",
+      "Only about 3 in 10 respond well to levodopa, but a proper trial is still worthwhile"
+    ],
+    "pathophysiology": "Infarcts in the basal ganglia or widespread white matter damage cut the circuits that control walking. Onset may be sudden after a stroke or slowly progressive.",
+    "additionalDifferentials": [
+      "Parkinson disease: Rest tremor and good response to levodopa",
+      "Binswanger disease",
+      "Normal pressure hydrocephalus",
+      "Progressive supranuclear palsy",
+      "Drug-induced parkinsonism"
+    ],
+    "additionalInvestigations": [
+      "MRI brain: White matter disease and basal ganglia infarcts; supportive, not proof",
+      "DaT scan: An abnormal scan predicts response to levodopa",
+      "Levodopa trial: Adequate amount for long enough",
+      "Vascular risk assessment: As after any stroke"
+    ],
+    "redFlags": [
+      "Sudden worsening: new stroke",
+      "Repeated falls",
+      "Confusion after starting levodopa"
+    ],
+    "prognosis": "Varies. The slow form often gets worse steadily, and memory and behaviour problems are common.",
+    "pitfalls": [
+      "Calling it Parkinson disease from the gait alone",
+      "Blaming white matter change on a scan without matching signs"
+    ],
+    "management": [
+      "Control vascular risk: Stroke prevention",
+      "Levodopa: Trial of adequate length; watch for confusion, agitation and unsteadiness",
+      "Support walking, memory and bladder: Supportive care"
+    ],
+    "references": [
+      "Udagedara TB et al. Vascular parkinsonism: a review on management updates. Annals of Indian Academy of Neurology, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6327701"
+    ],
+    "crossLinks": [
+      "parkinsons_disease",
+      "normal_pressure_hydrocephalus",
+      "progressive_supranuclear_palsy",
+      "ischemic_stroke"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Udagedara TB et al. Vascular parkinsonism: a review on management updates. Annals of Indian Academy of Neurology, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6327701"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vascular_parkinsonism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "White matter disease and basal ganglia infarcts; supportive, not proof"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DaT scan",
+          "cells": [
+            {
+              "text": "An abnormal scan predicts response to levodopa"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Levodopa trial",
+          "cells": [
+            {
+              "text": "Adequate amount for long enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vascular risk assessment",
+          "cells": [
+            {
+              "text": "As after any stroke"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vascular_parkinsonism-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Parkinson disease",
+          "cells": [
+            {
+              "text": "Rest tremor and good response to levodopa"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vascular_parkinsonism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Control vascular risk",
+          "cells": [
+            {
+              "text": "Stroke prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Levodopa",
+          "cells": [
+            {
+              "text": "Trial of adequate length; watch for confusion, agitation and unsteadiness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support walking, memory and bladder",
+          "cells": [
+            {
+              "text": "Supportive care"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

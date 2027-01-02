@@ -1215,3 +1215,13 @@ body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip[ar
   #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard { transition: none; }
   #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard:active { transform: none; }
 }
+
+/* Other names of a disease (kb/other-names.json): a quiet subtitle under the name. Long lists stop at two lines in
+   the index (the page shows them all); a disease with none has no element, so no empty line. */
+.kblib-discover .kblib-aka { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px;
+  font: 400 14px/1.4 var(--sans, system-ui); color: var(--kl-muted); overflow-wrap: anywhere; }
+.kblib-discover .kbl-list .kblib-aka { -webkit-line-clamp: 1; font-size: 13px; }
+#dxOverlay #dxMgmt.dx-reader .dx-aka { margin: 10px 0 0; max-width: 60ch; font: 400 16px/1.45 var(--sans, system-ui); color: var(--rd-ink); overflow-wrap: anywhere; }
+#dxOverlay #dxMgmt.dx-reader .dx-aka-l { color: var(--rd-mut); }
+#dxOverlay #dxMgmt.dx-reader .dx-aka-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#dxOverlay #dxMgmt.dx-reader .kbr-rel small.kbr-aka { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }

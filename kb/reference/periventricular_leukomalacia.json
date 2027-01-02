@@ -1,0 +1,237 @@
+{
+  "id": "periventricular_leukomalacia",
+  "name": "Periventricular leukomalacia",
+  "hyTerms": [
+    "Cranial ultrasound",
+    "MRI",
+    "Diffusion tensor imaging",
+    "Functional visual assessment",
+    "Developmental and hearing assessment",
+    "Delayed visual maturation",
+    "Hydrocephalus",
+    "Inherited white matter disease",
+    "Optic atrophy from eye or nerve disease",
+    "Early intervention",
+    "Eye care",
+    "Cerebral palsy and seizure care",
+    "Long-term follow-up"
+  ],
+  "aliases": [
+    "PVL",
+    "white matter injury of prematurity",
+    "cystic PVL"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Neonatology",
+  "specialty": "Neonatology / Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Periventricular leukomalacia: an ophthalmic perspective. Medical Journal Armed Forces India, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Injury to the white matter beside the ventricles, mainly in preterm babies",
+      "It often goes with cerebral palsy, seizures and visual impairment",
+      "Poor eye contact or a squint in infancy may be the first sign",
+      "The lower half of the visual field is often affected, so children trip on stairs",
+      "Vision loss does not progress and often improves"
+    ],
+    "pathophysiology": "Immature vessels near the ventricles cannot protect the tissue from low oxygen, unstable blood flow or infection. Lost white matter includes the optic radiations and nearby motor fibres, which explains why visual and movement problems occur together.",
+    "additionalDifferentials": [
+      "Delayed visual maturation: No risk factors, and vision catches up",
+      "Hydrocephalus",
+      "Inherited white matter disease: Progressive",
+      "Optic atrophy from eye or nerve disease: May coexist"
+    ],
+    "additionalInvestigations": [
+      "Cranial ultrasound: Screening in high-risk preterm babies",
+      "MRI: Bright periventricular signal, loss of white matter and wide irregular ventricles, worst at the back",
+      "Diffusion tensor imaging: Shows subtle injury in specialist centres",
+      "Functional visual assessment: Acuity cards, fields, eye movements and refraction",
+      "Developmental and hearing assessment: Detects linked problems"
+    ],
+    "redFlags": [
+      "Loss of skills, which suggests a progressive disease",
+      "Seizures",
+      "Fast-growing head"
+    ],
+    "prognosis": "Outcome depends on extent and site; injury around the back of the ventricles has a worse effect on vision. Early rehabilitation helps.",
+    "pitfalls": [
+      "Assuming normal eyes mean normal vision",
+      "Mistaking inattention for blindness",
+      "Predicting outcome from the scan alone"
+    ],
+    "management": [
+      "Early intervention: Physiotherapy, visual stimulation, speech therapy and special education",
+      "Eye care: Glasses, treatment of amblyopia and careful timing of squint surgery",
+      "Cerebral palsy and seizure care: As needed",
+      "Long-term follow-up: Child development and eye teams"
+    ],
+    "references": [
+      "Periventricular leukomalacia: an ophthalmic perspective. Medical Journal Armed Forces India, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8042490/"
+    ],
+    "crossLinks": [
+      "cerebral_palsy",
+      "hypoxic_ischemic_encephalopathy",
+      "strabismus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Periventricular leukomalacia: an ophthalmic perspective. Medical Journal Armed Forces India, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8042490/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "periventricular_leukomalacia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Cranial ultrasound",
+          "cells": [
+            {
+              "text": "Screening in high-risk preterm babies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Bright periventricular signal, loss of white matter and wide irregular ventricles, worst at the back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diffusion tensor imaging",
+          "cells": [
+            {
+              "text": "Shows subtle injury in specialist centres"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Functional visual assessment",
+          "cells": [
+            {
+              "text": "Acuity cards, fields, eye movements and refraction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Developmental and hearing assessment",
+          "cells": [
+            {
+              "text": "Detects linked problems"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "periventricular_leukomalacia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Delayed visual maturation",
+          "cells": [
+            {
+              "text": "No risk factors, and vision catches up"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inherited white matter disease",
+          "cells": [
+            {
+              "text": "Progressive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Optic atrophy from eye or nerve disease",
+          "cells": [
+            {
+              "text": "May coexist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "periventricular_leukomalacia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early intervention",
+          "cells": [
+            {
+              "text": "Physiotherapy, visual stimulation, speech therapy and special education"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye care",
+          "cells": [
+            {
+              "text": "Glasses, treatment of amblyopia and careful timing of squint surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cerebral palsy and seizure care",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term follow-up",
+          "cells": [
+            {
+              "text": "Child development and eye teams"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

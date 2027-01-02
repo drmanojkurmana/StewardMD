@@ -1,0 +1,208 @@
+{
+  "id": "cyclothymic_disorder",
+  "name": "Cyclothymic disorder",
+  "hyTerms": [
+    "Clinical interview with a relative if possible",
+    "Family history",
+    "Suicide risk assessment",
+    "Bipolar I or II disorder",
+    "Recurrent or atypical depression",
+    "Borderline personality disorder",
+    "ADHD",
+    "Substance use or thyroid disease",
+    "Education for patient and family",
+    "Psychological therapy",
+    "Mood stabiliser",
+    "Assess coexisting ADHD and anxiety"
+  ],
+  "aliases": [
+    "cyclothymia",
+    "cyclothymic temperament",
+    "mild bipolar spectrum disorder"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Van Meter AR et al. Cyclothymic disorder in youth: why is it overlooked, what do we know and where is the field headed? Neuropsychiatry, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Long-lasting swings between mild low mood and mild high mood that never reach full depression, hypomania or mania",
+      "In young people, symptoms must last at least 1 year",
+      "It often starts in childhood and is easily mistaken for ADHD, depression or personality difficulty",
+      "About a third later develop bipolar I or II disorder",
+      "Ask about family history of bipolar disorder"
+    ],
+    "pathophysiology": "It is part of the bipolar spectrum, with strong family links. It may act as an inborn temperament, an early stage of bipolar disorder or a disorder in its own right.",
+    "additionalDifferentials": [
+      "Bipolar I or II disorder: Full manic, hypomanic or major depressive episode",
+      "Recurrent or atypical depression",
+      "Borderline personality disorder",
+      "ADHD: Often coexists",
+      "Substance use or thyroid disease"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview with a relative if possible: Pattern over years, sleep and irritability",
+      "Family history: Bipolar disorder in close relatives",
+      "Suicide risk assessment: At every review"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Full mania or psychosis"
+    ],
+    "prognosis": "Tends to be chronic and may be harder to treat than bipolar I or II. Regular review picks up change to bipolar disorder.",
+    "pitfalls": [
+      "Calling it personality and offering no follow-up",
+      "Labelling it ADHD or depression and missing the high periods",
+      "Diagnosing bipolar disorder when full episodes never occurred"
+    ],
+    "management": [
+      "Education for patient and family: About the pattern, sleep and warning signs",
+      "Psychological therapy: Education and cognitive behavioural therapy; few studies",
+      "Mood stabiliser: Same approach as other bipolar disorders, starting low and going slowly; no specific trials",
+      "Assess coexisting ADHD and anxiety: Both are common"
+    ],
+    "references": [
+      "Van Meter AR et al. Cyclothymic disorder in youth: why is it overlooked, what do we know and where is the field headed? Neuropsychiatry, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3609426/"
+    ],
+    "crossLinks": [
+      "bipolar_disorder",
+      "persistent_depressive_disorder",
+      "borderline_personality_disorder",
+      "adhd"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Van Meter AR et al. Cyclothymic disorder in youth: why is it overlooked, what do we know and where is the field headed? Neuropsychiatry, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3609426/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cyclothymic_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview with a relative if possible",
+          "cells": [
+            {
+              "text": "Pattern over years, sleep and irritability"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family history",
+          "cells": [
+            {
+              "text": "Bipolar disorder in close relatives"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suicide risk assessment",
+          "cells": [
+            {
+              "text": "At every review"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cyclothymic_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bipolar I or II disorder",
+          "cells": [
+            {
+              "text": "Full manic, hypomanic or major depressive episode"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ADHD",
+          "cells": [
+            {
+              "text": "Often coexists"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cyclothymic_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Education for patient and family",
+          "cells": [
+            {
+              "text": "About the pattern, sleep and warning signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Psychological therapy",
+          "cells": [
+            {
+              "text": "Education and cognitive behavioural therapy; few studies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mood stabiliser",
+          "cells": [
+            {
+              "text": "Same approach as other bipolar disorders, starting low and going slowly; no specific trials"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assess coexisting ADHD and anxiety",
+          "cells": [
+            {
+              "text": "Both are common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

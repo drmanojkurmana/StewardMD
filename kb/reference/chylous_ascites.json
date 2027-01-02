@@ -1,0 +1,217 @@
+{
+  "id": "chylous_ascites",
+  "name": "Chylous ascites",
+  "hyTerms": [
+    "Ascitic tap",
+    "TB tests on fluid, such as ADA",
+    "CT of abdomen",
+    "Lymphoscintigraphy or lymphangiography",
+    "Laparoscopy with biopsy",
+    "Ordinary ascites from cirrhosis",
+    "Cancer in the peritoneum",
+    "Abdominal tuberculosis",
+    "Treat the cause",
+    "High-protein, low-fat diet with medium-chain triglycerides",
+    "Bowel rest with feeding into a vein",
+    "Octreotide or orlistat",
+    "Tapping the fluid",
+    "Embolisation, TIPS or surgery"
+  ],
+  "aliases": [
+    "milky ascites",
+    "chyloperitoneum"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bhardwaj R et al. Chylous ascites: a review of pathogenesis, diagnosis and treatment. Journal of Clinical and Translational Hepatology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Milky fluid in the abdomen from leaking lymph",
+      "Fluid triglyceride above 200 mg/dL makes the diagnosis",
+      "Cancer and cirrhosis are the main causes in richer countries; infections such as TB lead elsewhere",
+      "Painless swelling over weeks is usual, but it can follow abdominal surgery",
+      "The fluid looks milky, so always look at the sample"
+    ],
+    "pathophysiology": "Lymph vessels leak when blocked by tumour or scarring, injured by surgery or trauma, or overloaded by portal hypertension or heart disease.",
+    "additionalDifferentials": [
+      "Ordinary ascites from cirrhosis",
+      "Cancer in the peritoneum",
+      "Abdominal tuberculosis"
+    ],
+    "additionalInvestigations": [
+      "Ascitic tap: Milky fluid; triglycerides, cells, culture, cytology, protein and albumin",
+      "TB tests on fluid, such as ADA: Where TB is common",
+      "CT of abdomen: Nodes, tumour or injury",
+      "Lymphoscintigraphy or lymphangiography: Finds the leak",
+      "Laparoscopy with biopsy: Cause still unknown"
+    ],
+    "redFlags": [
+      "Fever or night sweats",
+      "Abdominal pain",
+      "Breathlessness"
+    ],
+    "prognosis": "Depends on the cause. Reported deaths are 40 to 70 percent overall, and the outlook is better after surgery-related leaks.",
+    "pitfalls": [
+      "Assuming all ascites is cirrhosis and not looking at the fluid",
+      "Repeated taps as the only treatment"
+    ],
+    "management": [
+      "Treat the cause: Lymphoma, TB, cirrhosis or heart disease",
+      "High-protein, low-fat diet with medium-chain triglycerides: First step",
+      "Bowel rest with feeding into a vein: If diet fails",
+      "Octreotide or orlistat: Added to diet",
+      "Tapping the fluid: Relieves discomfort",
+      "Embolisation, TIPS or surgery: Cases that do not respond"
+    ],
+    "references": [
+      "Bhardwaj R et al. Chylous ascites: a review of pathogenesis, diagnosis and treatment. Journal of Clinical and Translational Hepatology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5863006/"
+    ],
+    "crossLinks": [
+      "chylothorax",
+      "abdominal_tuberculosis",
+      "non_hodgkin_lymphoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bhardwaj R et al. Chylous ascites: a review of pathogenesis, diagnosis and treatment. Journal of Clinical and Translational Hepatology, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5863006/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chylous_ascites-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ascitic tap",
+          "cells": [
+            {
+              "text": "Milky fluid; triglycerides, cells, culture, cytology, protein and albumin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TB tests on fluid, such as ADA",
+          "cells": [
+            {
+              "text": "Where TB is common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of abdomen",
+          "cells": [
+            {
+              "text": "Nodes, tumour or injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphoscintigraphy or lymphangiography",
+          "cells": [
+            {
+              "text": "Finds the leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laparoscopy with biopsy",
+          "cells": [
+            {
+              "text": "Cause still unknown"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chylous_ascites-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Lymphoma, TB, cirrhosis or heart disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-protein, low-fat diet with medium-chain triglycerides",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bowel rest with feeding into a vein",
+          "cells": [
+            {
+              "text": "If diet fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Octreotide or orlistat",
+          "cells": [
+            {
+              "text": "Added to diet"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tapping the fluid",
+          "cells": [
+            {
+              "text": "Relieves discomfort"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Embolisation, TIPS or surgery",
+          "cells": [
+            {
+              "text": "Cases that do not respond"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

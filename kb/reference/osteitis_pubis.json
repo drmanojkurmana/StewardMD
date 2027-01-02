@@ -1,0 +1,258 @@
+{
+  "id": "osteitis_pubis",
+  "name": "Osteitis pubis",
+  "hyTerms": [
+    "Examination",
+    "MRI",
+    "Pelvic radiograph",
+    "Single-leg standing view",
+    "CRP, ESR and white cells",
+    "Joint aspiration",
+    "Pubic osteomyelitis",
+    "Adductor strain or tendinopathy",
+    "Sports hernia",
+    "Hip impingement or labral tear",
+    "Stress fracture of the pubic ramus",
+    "Rest from provoking activity",
+    "Pelvic stabilisation exercises",
+    "Graded return to running and kicking"
+  ],
+  "aliases": [
+    "pubic symphysitis",
+    "pubic symphysis stress injury",
+    "pubic bone stress injury"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Sports Medicine / Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Osteitis pubis in elite athletes: Diagnostic and therapeutic approach. World Journal of Orthopedics, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Overuse inflammation of the pubic symphysis, mostly in athletes who kick, twist and sprint",
+      "Groin pain with tenderness over the symphysis, worse on squeezing the knees together",
+      "It can also follow pregnancy, childbirth or pelvic surgery",
+      "Fever or raised CRP suggests infection of the pubic bone instead",
+      "Most recover with rest and a graded exercise programme"
+    ],
+    "pathophysiology": "Abdominal and adductor muscles pull on the pubic bones in opposite directions. Repeated load, often with stiff hips, causes small injuries and instability of the joint.",
+    "additionalDifferentials": [
+      "Pubic osteomyelitis: Fever, raised markers, often after pelvic procedures",
+      "Adductor strain or tendinopathy: May coexist",
+      "Sports hernia: Deep groin pain on coughing",
+      "Hip impingement or labral tear",
+      "Stress fracture of the pubic ramus"
+    ],
+    "additionalInvestigations": [
+      "Examination: Tender symphysis and pain on adductor squeeze",
+      "MRI: Bone marrow oedema on both sides of the joint; best early test",
+      "Pelvic radiograph: May be normal early; later sclerosis, erosion or widening",
+      "Single-leg standing view: Shift over 2 mm or gap over 7 mm means instability",
+      "CRP, ESR and white cells: Raised in osteomyelitis",
+      "Joint aspiration: If infection is possible"
+    ],
+    "redFlags": [
+      "Fever or night pain",
+      "Recent urological, gynaecological or pelvic surgery",
+      "Inability to bear weight"
+    ],
+    "prognosis": "Average return to sport with conservative care is about 3 weeks in mild disease and 10 weeks in advanced disease. About 5 to 10 percent need surgery.",
+    "pitfalls": [
+      "Missing osteomyelitis",
+      "Returning to sport as soon as pain eases",
+      "Relying on radiographs, which can be abnormal in athletes without pain"
+    ],
+    "management": [
+      "Rest from provoking activity: With ice and simple anti-inflammatory treatment",
+      "Pelvic stabilisation exercises: Cleared symptoms in 79 percent against 14 percent with standard physiotherapy in one trial",
+      "Graded return to running and kicking: Led by symptoms",
+      "Corticosteroid injection: Option if slow to recover; results vary",
+      "Surgery: Curettage, mesh or fusion for resistant cases; none is clearly better"
+    ],
+    "references": [
+      "Osteitis pubis in elite athletes: Diagnostic and therapeutic approach. World Journal of Orthopedics, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4610909/"
+    ],
+    "crossLinks": [
+      "osteomyelitis",
+      "inguinal_hernia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Osteitis pubis in elite athletes: Diagnostic and therapeutic approach. World Journal of Orthopedics, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4610909/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "osteitis_pubis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Tender symphysis and pain on adductor squeeze"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Bone marrow oedema on both sides of the joint; best early test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pelvic radiograph",
+          "cells": [
+            {
+              "text": "May be normal early; later sclerosis, erosion or widening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Single-leg standing view",
+          "cells": [
+            {
+              "text": "Shift over 2 mm or gap over 7 mm means instability"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CRP, ESR and white cells",
+          "cells": [
+            {
+              "text": "Raised in osteomyelitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Joint aspiration",
+          "cells": [
+            {
+              "text": "If infection is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "osteitis_pubis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Pubic osteomyelitis",
+          "cells": [
+            {
+              "text": "Fever, raised markers, often after pelvic procedures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adductor strain or tendinopathy",
+          "cells": [
+            {
+              "text": "May coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sports hernia",
+          "cells": [
+            {
+              "text": "Deep groin pain on coughing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "osteitis_pubis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest from provoking activity",
+          "cells": [
+            {
+              "text": "With ice and simple anti-inflammatory treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pelvic stabilisation exercises",
+          "cells": [
+            {
+              "text": "Cleared symptoms in 79 percent against 14 percent with standard physiotherapy in one trial"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Graded return to running and kicking",
+          "cells": [
+            {
+              "text": "Led by symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroid injection",
+          "cells": [
+            {
+              "text": "Option if slow to recover; results vary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Curettage, mesh or fusion for resistant cases; none is clearly better"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "nasal_foreign_body",
+  "name": "Foreign body in the nose",
+  "hyTerms": [
+    "Look in the nose with a light",
+    "Look in the other nostril and the ears",
+    "Sinusitis",
+    "Nasal tumour or mass",
+    "Decongestant and local anaesthetic spray",
+    "Blow the nose, or parent's kiss",
+    "Forceps, hook, suction or balloon catheter",
+    "ENT referral",
+    "Emergency department"
+  ],
+  "aliases": [
+    "bead in the nose",
+    "object in nostril"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Heim SW, et al. Foreign bodies in the ear, nose, and throat. American Family Physician, 2007",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bad-smelling discharge from one nostril in a child should make you think of a foreign body",
+      "Beads, buttons, toy parts, food and paper are common",
+      "A button battery destroys tissue quickly: remove it at once",
+      "A parent's kiss (a puff into the mouth with the other nostril closed) often blows it out",
+      "Do not push it backwards into the throat"
+    ],
+    "pathophysiology": "The object usually lies on the floor of the nose or in front of the middle turbinate. The lining swells around it.",
+    "additionalDifferentials": [
+      "Sinusitis",
+      "Nasal tumour or mass"
+    ],
+    "additionalInvestigations": [
+      "Look in the nose with a light: Object and swelling",
+      "Look in the other nostril and the ears: More than one object is common"
+    ],
+    "redFlags": [
+      "Button battery",
+      "Object not seen, or a mass is suspected",
+      "Breathing difficulty: object in the airway"
+    ],
+    "prognosis": "Good. Left for long, it can cause granulation tissue or damage to bone.",
+    "pitfalls": [
+      "Pushing the object back into the throat",
+      "Sedation without airway care, which weakens cough and gag"
+    ],
+    "management": [
+      "Decongestant and local anaesthetic spray: Before removal",
+      "Blow the nose, or parent's kiss: First; can be repeated",
+      "Forceps, hook, suction or balloon catheter: Object that can be seen; no more than two attempts",
+      "ENT referral: Battery, failed removal, or much swelling",
+      "Emergency department: Object in the airway"
+    ],
+    "references": [
+      "Heim SW, et al. Foreign bodies in the ear, nose, and throat. American Family Physician, 2007. https://www.aafp.org/pubs/afp/issues/2007/1015/p1185.html",
+      "Wilson JL. Foreign bodies in the ear, nose, and throat. American Family Physician, 2025. https://www.aafp.org/pubs/afp/issues/2025/0700/foreign-bodies-ear-nose-throat.html"
+    ],
+    "crossLinks": [
+      "SINUSITIS",
+      "ear_foreign_body",
+      "foreign_body_aspiration"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Heim SW, et al. Foreign bodies in the ear, nose, and throat. American Family Physician, 2007",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2007/1015/p1185.html"
+    },
+    {
+      "id": "c2",
+      "label": "Wilson JL. Foreign bodies in the ear, nose, and throat. American Family Physician, 2025",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2025/0700/foreign-bodies-ear-nose-throat.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "nasal_foreign_body-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look in the nose with a light",
+          "cells": [
+            {
+              "text": "Object and swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look in the other nostril and the ears",
+          "cells": [
+            {
+              "text": "More than one object is common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "nasal_foreign_body-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Decongestant and local anaesthetic spray",
+          "cells": [
+            {
+              "text": "Before removal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blow the nose, or parent's kiss",
+          "cells": [
+            {
+              "text": "First; can be repeated"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Forceps, hook, suction or balloon catheter",
+          "cells": [
+            {
+              "text": "Object that can be seen; no more than two attempts"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "ENT referral",
+          "cells": [
+            {
+              "text": "Battery, failed removal, or much swelling"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Emergency department",
+          "cells": [
+            {
+              "text": "Object in the airway"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

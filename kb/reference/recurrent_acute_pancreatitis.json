@@ -1,0 +1,196 @@
+{
+  "id": "recurrent_acute_pancreatitis",
+  "name": "Recurrent acute pancreatitis",
+  "hyTerms": [
+    "Alcohol and medical history",
+    "Calcium and triglycerides",
+    "Ultrasound, then CT",
+    "Endoscopic ultrasound",
+    "MRCP, with secretin if available",
+    "IgG4 and genetic tests",
+    "Chronic pancreatitis",
+    "Autoimmune pancreatitis",
+    "Pancreatic tumour",
+    "Treat the cause",
+    "ERCP",
+    "Watch for chronic pancreatitis"
+  ],
+  "aliases": [
+    "relapsing pancreatitis",
+    "idiopathic recurrent pancreatitis",
+    "RAP"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Al-Haddad M, Wallace MB. Diagnostic approach to patients with acute idiopathic and recurrent pancreatitis. World Journal of Gastroenterology, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Two or more attacks of acute pancreatitis with good recovery in between",
+      "About 3 in 10 people have another attack after the first",
+      "Gallstones and alcohol explain about 70 percent of pancreatitis",
+      "In up to 30 percent of recurrent cases routine tests find no cause",
+      "Repeated attacks can lead to chronic pancreatitis"
+    ],
+    "pathophysiology": "Each attack has a trigger such as a stone, alcohol, high triglycerides, high calcium, a duct anomaly, autoimmune disease or a gene variant.",
+    "additionalDifferentials": [
+      "Chronic pancreatitis",
+      "Autoimmune pancreatitis",
+      "Pancreatic tumour"
+    ],
+    "additionalInvestigations": [
+      "Alcohol and medical history: Repeat it carefully",
+      "Calcium and triglycerides: Treatable causes",
+      "Ultrasound, then CT: Stones, tumour or duct change",
+      "Endoscopic ultrasound: Suggested next test, as it is safe",
+      "MRCP, with secretin if available: Duct anomalies such as pancreas divisum",
+      "IgG4 and genetic tests: Suspected autoimmune disease, or no cause found on scans"
+    ],
+    "redFlags": [
+      "Another attack of severe upper abdominal pain",
+      "High calcium",
+      "Triglycerides over 11 mmol/L (1,000 mg/dL)"
+    ],
+    "prognosis": "Depends on the cause. Acute attacks can start the process of chronic pancreatitis.",
+    "pitfalls": [
+      "Going straight to ERCP as a test, since it can cause pancreatitis",
+      "Blaming alcohol and stopping the search"
+    ],
+    "management": [
+      "Treat the cause: Stones, alcohol, high triglycerides, high calcium or autoimmune disease",
+      "ERCP: Only when treatment is planned, such as stone removal",
+      "Watch for chronic pancreatitis: Between and after attacks"
+    ],
+    "references": [
+      "Al-Haddad M, Wallace MB. Diagnostic approach to patients with acute idiopathic and recurrent pancreatitis. World Journal of Gastroenterology, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC2689400/"
+    ],
+    "crossLinks": [
+      "chronic_pancreatitis",
+      "pancreas_divisum",
+      "autoimmune_pancreatitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Al-Haddad M, Wallace MB. Diagnostic approach to patients with acute idiopathic and recurrent pancreatitis. World Journal of Gastroenterology, 2008",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2689400/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "recurrent_acute_pancreatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Alcohol and medical history",
+          "cells": [
+            {
+              "text": "Repeat it carefully"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and triglycerides",
+          "cells": [
+            {
+              "text": "Treatable causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound, then CT",
+          "cells": [
+            {
+              "text": "Stones, tumour or duct change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic ultrasound",
+          "cells": [
+            {
+              "text": "Suggested next test, as it is safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRCP, with secretin if available",
+          "cells": [
+            {
+              "text": "Duct anomalies such as pancreas divisum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "IgG4 and genetic tests",
+          "cells": [
+            {
+              "text": "Suspected autoimmune disease, or no cause found on scans"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "recurrent_acute_pancreatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Stones, alcohol, high triglycerides, high calcium or autoimmune disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ERCP",
+          "cells": [
+            {
+              "text": "Only when treatment is planned, such as stone removal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for chronic pancreatitis",
+          "cells": [
+            {
+              "text": "Between and after attacks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

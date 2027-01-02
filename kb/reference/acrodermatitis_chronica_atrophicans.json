@@ -1,0 +1,206 @@
+{
+  "id": "acrodermatitis_chronica_atrophicans",
+  "name": "Acrodermatitis chronica atrophicans",
+  "hyTerms": [
+    "Borrelia serology",
+    "Skin biopsy",
+    "PCR on skin",
+    "Neurological and joint examination",
+    "Venous insufficiency",
+    "Ageing skin",
+    "Morphoea or systemic sclerosis",
+    "Erysipelas",
+    "Antibiotic course",
+    "Skin care",
+    "Specialist review",
+    "Prevention"
+  ],
+  "aliases": [
+    "ACA",
+    "late cutaneous Lyme disease",
+    "Herxheimer disease"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious disease",
+  "specialty": "Dermatology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acrodermatitis chronica atrophicans. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Late skin stage of Lyme disease, seen mainly in Europe and caused mostly by Borrelia afzelii",
+      "Bluish-red swelling on one limb in a middle-aged or older woman, later turning to thin, papery skin",
+      "It follows a tick bite by months to years",
+      "It is often mistaken for poor circulation or ageing",
+      "Antibiotics reverse the early stage but not established thinning"
+    ],
+    "pathophysiology": "Borrelia persists in the skin after an untreated tick bite. Long-standing inflammation destroys hair follicles, sweat glands and elastic fibres.",
+    "additionalDifferentials": [
+      "Venous insufficiency",
+      "Ageing skin",
+      "Morphoea or systemic sclerosis",
+      "Erysipelas: Acute, with fever"
+    ],
+    "additionalInvestigations": [
+      "Borrelia serology: Strongly positive IgG on ELISA and blot; may stay positive after cure",
+      "Skin biopsy: Lymphocytes and plasma cells around vessels, later thinning",
+      "PCR on skin: Confirms Borrelia",
+      "Neurological and joint examination: Looks for other late Lyme disease"
+    ],
+    "redFlags": [
+      "Numbness, weakness or limb pain",
+      "Heart block or palpitations",
+      "Ulcer or hard nodule in the thinned skin"
+    ],
+    "prognosis": "Good if treated in the red, swollen stage. In the thin stage the infection can be cured but the skin stays fragile.",
+    "pitfalls": [
+      "Treating as venous disease",
+      "Repeating antibiotics because IgG stays positive"
+    ],
+    "management": [
+      "Antibiotic course: Doxycycline or amoxicillin; intravenous ceftriaxone if the nervous system is involved",
+      "Skin care: Protect fragile skin from injury",
+      "Specialist review: If nerve, joint or heart disease is present",
+      "Prevention: Cover skin, use repellent and remove ticks promptly"
+    ],
+    "references": [
+      "Acrodermatitis chronica atrophicans. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/acrodermatitis-chronica-atrophicans"
+    ],
+    "crossLinks": [
+      "lyme_disease",
+      "morphea"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acrodermatitis chronica atrophicans. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/acrodermatitis-chronica-atrophicans"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acrodermatitis_chronica_atrophicans-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Borrelia serology",
+          "cells": [
+            {
+              "text": "Strongly positive IgG on ELISA and blot; may stay positive after cure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Lymphocytes and plasma cells around vessels, later thinning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR on skin",
+          "cells": [
+            {
+              "text": "Confirms Borrelia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological and joint examination",
+          "cells": [
+            {
+              "text": "Looks for other late Lyme disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acrodermatitis_chronica_atrophicans-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Erysipelas",
+          "cells": [
+            {
+              "text": "Acute, with fever"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acrodermatitis_chronica_atrophicans-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotic course",
+          "cells": [
+            {
+              "text": "Doxycycline or amoxicillin; intravenous ceftriaxone if the nervous system is involved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin care",
+          "cells": [
+            {
+              "text": "Protect fragile skin from injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist review",
+          "cells": [
+            {
+              "text": "If nerve, joint or heart disease is present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Cover skin, use repellent and remove ticks promptly"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

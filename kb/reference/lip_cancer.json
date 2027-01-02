@@ -1,0 +1,217 @@
+{
+  "id": "lip_cancer",
+  "name": "Lip cancer",
+  "hyTerms": [
+    "Biopsy",
+    "Examination of mouth and neck",
+    "Staging of the neck",
+    "Actinic cheilitis",
+    "Herpes labialis",
+    "Keratoacanthoma",
+    "Basal cell carcinoma",
+    "Syphilitic chancre",
+    "Stage I and II",
+    "Stage III and IV",
+    "Neck treatment",
+    "Stop tobacco, betel quid and alcohol",
+    "Sun protection and regular review"
+  ],
+  "aliases": [
+    "squamous cell carcinoma of the lip",
+    "carcinoma of the lip",
+    "lip SCC"
+  ],
+  "class": "non_infective",
+  "system": "Oral / Oncology",
+  "specialty": "Head and Neck Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Babu G et al. Treatment outcomes of squamous cell carcinoma of the lip: a retrospective study. Oncology Letters, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Most are squamous cell carcinoma",
+      "Causes are sunlight, smoking, chewing tobacco or betel quid, and alcohol",
+      "A lip ulcer, crust or lump that does not heal needs a biopsy",
+      "Early disease is cured in most people by surgery or radiotherapy",
+      "Node involvement is the strongest predictor of relapse"
+    ],
+    "pathophysiology": "Long-term sun or tobacco damage causes dysplasia of the thin lip lining, often seen first as actinic cheilitis or a white patch, which can become invasive.",
+    "additionalDifferentials": [
+      "Actinic cheilitis: Diffuse scaling; biopsy any ulcer or lump",
+      "Herpes labialis",
+      "Keratoacanthoma",
+      "Basal cell carcinoma",
+      "Syphilitic chancre"
+    ],
+    "additionalInvestigations": [
+      "Biopsy: Confirms cancer and depth",
+      "Examination of mouth and neck: Second lesions and lymph nodes",
+      "Staging of the neck: Node stage guides treatment and outlook"
+    ],
+    "redFlags": [
+      "Ulcer or lump that does not heal",
+      "Neck lump"
+    ],
+    "prognosis": "In an Indian centre 4-year survival was 87 percent overall, from about 89 percent in stage I to 75 percent in stage IVa. About 30 percent relapsed, mostly at the same site, and 18 percent developed a second cancer.",
+    "pitfalls": [
+      "Treating as a cold sore for weeks",
+      "Missing neck nodes",
+      "Stopping follow-up early, given the risk of a second cancer"
+    ],
+    "management": [
+      "Stage I and II: Surgery or radiotherapy alone, including brachytherapy",
+      "Stage III and IV: Surgery with radiotherapy, with or without chemotherapy",
+      "Neck treatment: When nodes are enlarged or involved",
+      "Stop tobacco, betel quid and alcohol: Lowers risk of a second cancer",
+      "Sun protection and regular review: Long term"
+    ],
+    "references": [
+      "Babu G et al. Treatment outcomes of squamous cell carcinoma of the lip: a retrospective study. Oncology Letters, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9713830/",
+      "Actinic cheilitis. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/actinic-cheilitis"
+    ],
+    "crossLinks": [
+      "actinic_cheilitis",
+      "oral_squamous_cell_carcinoma",
+      "oral_cancer",
+      "oral_leukoplakia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Babu G et al. Treatment outcomes of squamous cell carcinoma of the lip: a retrospective study. Oncology Letters, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9713830/"
+    },
+    {
+      "id": "c2",
+      "label": "Actinic cheilitis. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/actinic-cheilitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lip_cancer-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Confirms cancer and depth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination of mouth and neck",
+          "cells": [
+            {
+              "text": "Second lesions and lymph nodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Staging of the neck",
+          "cells": [
+            {
+              "text": "Node stage guides treatment and outlook"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lip_cancer-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Actinic cheilitis",
+          "cells": [
+            {
+              "text": "Diffuse scaling; biopsy any ulcer or lump"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "lip_cancer-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stage I and II",
+          "cells": [
+            {
+              "text": "Surgery or radiotherapy alone, including brachytherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stage III and IV",
+          "cells": [
+            {
+              "text": "Surgery with radiotherapy, with or without chemotherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neck treatment",
+          "cells": [
+            {
+              "text": "When nodes are enlarged or involved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop tobacco, betel quid and alcohol",
+          "cells": [
+            {
+              "text": "Lowers risk of a second cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sun protection and regular review",
+          "cells": [
+            {
+              "text": "Long term"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

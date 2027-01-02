@@ -1,0 +1,291 @@
+{
+  "id": "vitamin_d_toxicity",
+  "name": "Vitamin D toxicity (hypervitaminosis D)",
+  "hyTerms": [
+    "Serum calcium and creatinine",
+    "25-hydroxyvitamin D",
+    "Parathyroid hormone",
+    "1,25-dihydroxyvitamin D",
+    "ECG",
+    "Renal ultrasound",
+    "Myeloma screen and PTHrP",
+    "Primary hyperparathyroidism",
+    "Cancer-related hypercalcaemia",
+    "Sarcoidosis or tuberculosis",
+    "Milk-alkali syndrome",
+    "Stop vitamin D and calcium",
+    "Intravenous fluids",
+    "Loop diuretic"
+  ],
+  "aliases": [
+    "hypervitaminosis D",
+    "vitamin D intoxication",
+    "vitamin D overdose",
+    "vitamin D poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Endocrine / Metabolic",
+  "specialty": "Endocrinology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lim K, Thadhani R. Vitamin D toxicity. Brazilian Journal of Nephrology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "High calcium from too much vitamin D, usually by supplement error or repeated high-dose injections",
+      "25-hydroxyvitamin D is usually above 150 ng/mL (375 nmol/L) with a low or undetectable parathyroid hormone",
+      "Ask about injections, drops, sachets and unlabelled supplements, including doses taken weekly or daily by mistake",
+      "High calcium can last for months because vitamin D is stored in fat",
+      "Sarcoidosis, tuberculosis and lymphoma raise active vitamin D without any overdose"
+    ],
+    "pathophysiology": "Excess vitamin D metabolites fill their binding proteins and free active hormone then enters cells and overstimulates the vitamin D receptor, raising calcium. Stores in liver, muscle and fat keep it high. High calcium can injure the kidney and leave calcium deposits.",
+    "additionalDifferentials": [
+      "Primary hyperparathyroidism: Here parathyroid hormone is not suppressed",
+      "Cancer-related hypercalcaemia: Raised PTHrP or an abnormal myeloma screen",
+      "Sarcoidosis or tuberculosis: High active vitamin D",
+      "Milk-alkali syndrome"
+    ],
+    "additionalInvestigations": [
+      "Serum calcium and creatinine: High calcium, often with acute kidney injury",
+      "25-hydroxyvitamin D: Confirms overdose",
+      "Parathyroid hormone: Suppressed",
+      "1,25-dihydroxyvitamin D: Raised mainly in granulomatous disease or lymphoma; may be normal in overdose",
+      "ECG: Short QT",
+      "Renal ultrasound: Looks for nephrocalcinosis",
+      "Myeloma screen and PTHrP: If the cause is unclear"
+    ],
+    "redFlags": [
+      "Confusion, drowsiness or coma",
+      "Severe hypercalcaemia",
+      "Acute kidney injury or low urine output",
+      "Abnormal heart rhythm"
+    ],
+    "prognosis": "Recovery is usual once calcium is controlled, but calcium may rise again for weeks to months (up to 18 months has been reported).",
+    "pitfalls": [
+      "Not asking about injections given elsewhere",
+      "Stopping calcium checks too early",
+      "Excluding overdose because 1,25-dihydroxyvitamin D is normal"
+    ],
+    "management": [
+      "Stop vitamin D and calcium: Include multivitamins and fortified products",
+      "Intravenous fluids: First step for significant hypercalcaemia",
+      "Loop diuretic: Once fluid is replaced",
+      "Corticosteroid: Used to lower calcium",
+      "Bisphosphonate or calcitonin: If calcium stays high",
+      "Dialysis: For kidney failure or life-threatening levels",
+      "Follow-up: Regular calcium and creatinine until stable"
+    ],
+    "references": [
+      "Lim K, Thadhani R. Vitamin D toxicity. Brazilian Journal of Nephrology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7427646/"
+    ],
+    "crossLinks": [
+      "hypercalcemia",
+      "primary_hyperparathyroidism",
+      "sarcoidosis",
+      "vitamin_d_deficiency"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lim K, Thadhani R. Vitamin D toxicity. Brazilian Journal of Nephrology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7427646/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vitamin_d_toxicity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serum calcium and creatinine",
+          "cells": [
+            {
+              "text": "High calcium, often with acute kidney injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "25-hydroxyvitamin D",
+          "cells": [
+            {
+              "text": "Confirms overdose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parathyroid hormone",
+          "cells": [
+            {
+              "text": "Suppressed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "1,25-dihydroxyvitamin D",
+          "cells": [
+            {
+              "text": "Raised mainly in granulomatous disease or lymphoma; may be normal in overdose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Short QT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal ultrasound",
+          "cells": [
+            {
+              "text": "Looks for nephrocalcinosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Myeloma screen and PTHrP",
+          "cells": [
+            {
+              "text": "If the cause is unclear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_d_toxicity-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Primary hyperparathyroidism",
+          "cells": [
+            {
+              "text": "Here parathyroid hormone is not suppressed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cancer-related hypercalcaemia",
+          "cells": [
+            {
+              "text": "Raised PTHrP or an abnormal myeloma screen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sarcoidosis or tuberculosis",
+          "cells": [
+            {
+              "text": "High active vitamin D"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_d_toxicity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop vitamin D and calcium",
+          "cells": [
+            {
+              "text": "Include multivitamins and fortified products"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intravenous fluids",
+          "cells": [
+            {
+              "text": "First step for significant hypercalcaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Loop diuretic",
+          "cells": [
+            {
+              "text": "Once fluid is replaced"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroid",
+          "cells": [
+            {
+              "text": "Used to lower calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bisphosphonate or calcitonin",
+          "cells": [
+            {
+              "text": "If calcium stays high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dialysis",
+          "cells": [
+            {
+              "text": "For kidney failure or life-threatening levels"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Regular calcium and creatinine until stable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

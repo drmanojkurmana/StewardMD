@@ -1,0 +1,238 @@
+{
+  "id": "drug_induced_agranulocytosis",
+  "name": "Drug-induced agranulocytosis",
+  "hyTerms": [
+    "Full blood count with differential",
+    "Search for infection",
+    "Full medicine list",
+    "Vitamin B12, folate and autoimmune tests",
+    "Bone marrow",
+    "Chemotherapy or radiotherapy",
+    "Myelodysplasia",
+    "Severe sepsis",
+    "Lupus",
+    "Ethnic (Duffy-null) neutropenia",
+    "Stop every suspect drug at once",
+    "Hospital care with infection precautions",
+    "Broad-spectrum antibiotics into a vein",
+    "G-CSF"
+  ],
+  "aliases": [
+    "agranulocytosis",
+    "drug-induced neutropenia",
+    "idiosyncratic agranulocytosis"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Rattay B, Benndorf RA. Drug-induced idiosyncratic agranulocytosis: infrequent but dangerous. Frontiers in Pharmacology, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden severe fall in neutrophils, usually below 0.5 x 10^9/L, as a reaction to a medicine",
+      "Fever, sore throat and mouth ulcers in someone taking a risky drug need a blood count the same day",
+      "Well-known causes are clozapine, carbimazole, propylthiouracil, metamizole, co-trimoxazole, sulfasalazine and carbamazepine",
+      "Starts days to months after beginning the drug",
+      "About 1 in 20 die, mostly from infection"
+    ],
+    "pathophysiology": "Mostly an immune reaction. The drug or its breakdown product binds to neutrophils or their precursors, which are then destroyed.",
+    "additionalDifferentials": [
+      "Chemotherapy or radiotherapy: Expected low counts",
+      "Myelodysplasia",
+      "Severe sepsis",
+      "Lupus",
+      "Ethnic (Duffy-null) neutropenia: Mild, lifelong and harmless"
+    ],
+    "additionalInvestigations": [
+      "Full blood count with differential: Repeat until recovery",
+      "Search for infection: With fever",
+      "Full medicine list: All recent drugs, with start dates",
+      "Vitamin B12, folate and autoimmune tests: Other causes",
+      "Bone marrow: If unclear; missing or arrested neutrophil precursors"
+    ],
+    "redFlags": [
+      "Fever with a neutrophil count under 0.5: give antibiotics at once",
+      "Sepsis",
+      "Age over 65 or count under 0.1"
+    ],
+    "prognosis": "Counts usually recover in 1 to 2 weeks after the drug is stopped.",
+    "pitfalls": [
+      "Treating the sore throat without a blood count",
+      "Giving the same drug again"
+    ],
+    "management": [
+      "Stop every suspect drug at once: Most important step",
+      "Hospital care with infection precautions: Severe neutropenia",
+      "Broad-spectrum antibiotics into a vein: Fever or sepsis, without waiting for cultures",
+      "G-CSF: May shorten recovery by several days; evidence is limited",
+      "Report it and give the patient an alert: Do not give the drug again"
+    ],
+    "references": [
+      "Rattay B, Benndorf RA. Drug-induced idiosyncratic agranulocytosis: infrequent but dangerous. Frontiers in Pharmacology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8414253/"
+    ],
+    "crossLinks": [
+      "FEBRILE_NEUTROPENIA",
+      "large_granular_lymphocytic_leukemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Rattay B, Benndorf RA. Drug-induced idiosyncratic agranulocytosis: infrequent but dangerous. Frontiers in Pharmacology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8414253/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "drug_induced_agranulocytosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full blood count with differential",
+          "cells": [
+            {
+              "text": "Repeat until recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Search for infection",
+          "cells": [
+            {
+              "text": "With fever"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full medicine list",
+          "cells": [
+            {
+              "text": "All recent drugs, with start dates"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vitamin B12, folate and autoimmune tests",
+          "cells": [
+            {
+              "text": "Other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow",
+          "cells": [
+            {
+              "text": "If unclear; missing or arrested neutrophil precursors"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "drug_induced_agranulocytosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Chemotherapy or radiotherapy",
+          "cells": [
+            {
+              "text": "Expected low counts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ethnic (Duffy-null) neutropenia",
+          "cells": [
+            {
+              "text": "Mild, lifelong and harmless"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "drug_induced_agranulocytosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop every suspect drug at once",
+          "cells": [
+            {
+              "text": "Most important step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care with infection precautions",
+          "cells": [
+            {
+              "text": "Severe neutropenia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Broad-spectrum antibiotics into a vein",
+          "cells": [
+            {
+              "text": "Fever or sepsis, without waiting for cultures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "G-CSF",
+          "cells": [
+            {
+              "text": "May shorten recovery by several days; evidence is limited"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Report it and give the patient an alert",
+          "cells": [
+            {
+              "text": "Do not give the drug again"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

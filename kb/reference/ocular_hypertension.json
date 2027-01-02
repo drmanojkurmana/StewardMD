@@ -1,0 +1,253 @@
+{
+  "id": "ocular_hypertension",
+  "name": "Ocular hypertension",
+  "hyTerms": [
+    "Repeated eye pressure",
+    "Corneal thickness",
+    "Gonioscopy",
+    "Optic nerve check with photographs or OCT",
+    "Visual field test",
+    "Medicine review",
+    "Primary open-angle glaucoma",
+    "Steroid-induced rise",
+    "Raised pressure from uveitis, injury or new vessels",
+    "Falsely high reading",
+    "Work out the risk first",
+    "Selective laser trabeculoplasty",
+    "Pressure-lowering drops, usually a prostaglandin",
+    "Observation"
+  ],
+  "aliases": [
+    "raised intraocular pressure",
+    "high eye pressure",
+    "glaucoma suspect"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gordon MO, Kass MA. What we have learned from the Ocular Hypertension Treatment Study. American Journal of Ophthalmology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Eye pressure above 21 mmHg on two occasions with a normal optic nerve and visual field",
+      "Affects roughly 3 to 7 percent of people over 40",
+      "It is a risk factor for glaucoma, not glaucoma itself",
+      "Without treatment about 1 in 10 develop glaucoma in 5 years, and eye drops more than halve that",
+      "Older age, higher pressure, thin cornea and a larger optic cup raise the risk"
+    ],
+    "pathophysiology": "Pressure inside the eye is raised, but tests show no nerve damage yet. Risk of glaucoma goes on building at a steady rate for at least 15 years.",
+    "additionalDifferentials": [
+      "Primary open-angle glaucoma: Nerve or field damage",
+      "Steroid-induced rise",
+      "Raised pressure from uveitis, injury or new vessels",
+      "Falsely high reading: Thick cornea"
+    ],
+    "additionalInvestigations": [
+      "Repeated eye pressure: Above 21 mmHg twice; a thick cornea can give a falsely high reading",
+      "Corneal thickness: Thin corneas carry more risk",
+      "Gonioscopy: Confirms an open angle",
+      "Optic nerve check with photographs or OCT: Baseline for comparison",
+      "Visual field test: Needed as well: a third of early change shows here first",
+      "Medicine review: Steroids"
+    ],
+    "redFlags": [
+      "New optic nerve or field change",
+      "Several risk factors together"
+    ],
+    "prognosis": "Most people are at low risk and never lose sight. In the main trial 16 to 22 percent had glaucoma at 13 years.",
+    "pitfalls": [
+      "Treating everyone regardless of risk",
+      "Losing patients to follow-up"
+    ],
+    "management": [
+      "Work out the risk first: Age, pressure, corneal thickness, optic cup and visual field",
+      "Selective laser trabeculoplasty: First choice in British guidance when pressure is 24 mmHg or more",
+      "Pressure-lowering drops, usually a prostaglandin: If laser is unwanted or unsuitable",
+      "Observation: Reasonable for low risk",
+      "Review every 6 to 12 months: Pressure, nerve and field"
+    ],
+    "references": [
+      "Gordon MO, Kass MA. What we have learned from the Ocular Hypertension Treatment Study. American Journal of Ophthalmology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5915899/",
+      "Jarvis S. Glaucoma and ocular hypertension. Patient.info Professional Reference, 2022. https://patient.info/doctor/glaucoma-and-ocular-hypertension"
+    ],
+    "crossLinks": [
+      "primary_open_angle_glaucoma",
+      "uveitic_glaucoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gordon MO, Kass MA. What we have learned from the Ocular Hypertension Treatment Study. American Journal of Ophthalmology, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5915899/"
+    },
+    {
+      "id": "c2",
+      "label": "Jarvis S. Glaucoma and ocular hypertension. Patient.info Professional Reference, 2022",
+      "kind": "web",
+      "url": "https://patient.info/doctor/glaucoma-and-ocular-hypertension"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ocular_hypertension-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Repeated eye pressure",
+          "cells": [
+            {
+              "text": "Above 21 mmHg twice; a thick cornea can give a falsely high reading"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal thickness",
+          "cells": [
+            {
+              "text": "Thin corneas carry more risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gonioscopy",
+          "cells": [
+            {
+              "text": "Confirms an open angle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Optic nerve check with photographs or OCT",
+          "cells": [
+            {
+              "text": "Baseline for comparison"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Visual field test",
+          "cells": [
+            {
+              "text": "Needed as well: a third of early change shows here first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Steroids"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_hypertension-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Primary open-angle glaucoma",
+          "cells": [
+            {
+              "text": "Nerve or field damage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Falsely high reading",
+          "cells": [
+            {
+              "text": "Thick cornea"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_hypertension-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Work out the risk first",
+          "cells": [
+            {
+              "text": "Age, pressure, corneal thickness, optic cup and visual field"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Selective laser trabeculoplasty",
+          "cells": [
+            {
+              "text": "First choice in British guidance when pressure is 24 mmHg or more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pressure-lowering drops, usually a prostaglandin",
+          "cells": [
+            {
+              "text": "If laser is unwanted or unsuitable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "Reasonable for low risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review every 6 to 12 months",
+          "cells": [
+            {
+              "text": "Pressure, nerve and field"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

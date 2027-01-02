@@ -1,0 +1,298 @@
+{
+  "id": "tuberculous_pleural_effusion",
+  "name": "Tuberculous pleural effusion (pleural tuberculosis)",
+  "hyTerms": [
+    "Chest radiograph",
+    "Ultrasound",
+    "Pleural fluid",
+    "Adenosine deaminase",
+    "Liquid culture of fluid",
+    "Induced sputum culture",
+    "Xpert on pleural fluid",
+    "Image-guided pleural biopsy",
+    "Cytology",
+    "Malignant pleural effusion",
+    "Parapneumonic effusion or empyema",
+    "Rheumatoid effusion",
+    "Lymphoma",
+    "Anti-tuberculous treatment"
+  ],
+  "aliases": [
+    "pleural TB",
+    "TB pleurisy",
+    "tuberculous pleurisy",
+    "tubercular pleural effusion",
+    "pleural tuberculosis"
+  ],
+  "class": "infective",
+  "system": "Respiratory / Infection",
+  "specialty": "Respiratory Medicine / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tuberculous pleural effusions: advances and controversies. Journal of Thoracic Disease, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Second commonest form of tuberculosis outside the lung after lymph node disease",
+      "Usually a one-sided, small to moderate, straw-coloured lymphocytic exudate with fever, dry cough and pleuritic pain",
+      "Pleural fluid smear is positive in under 10 percent, so a negative smear means little",
+      "ADA above about 40 U/L in a lymphocytic exudate strongly supports the diagnosis where TB is common, and a low value helps exclude it where TB is rare",
+      "It may clear without treatment, but active TB often follows later"
+    ],
+    "pathophysiology": "Small numbers of bacilli enter the pleural space and trigger a strong immune response. Neutrophils appear first, then macrophages and lymphocytes, with granulomas on the pleura. Fluid forms faster and drains more slowly.",
+    "additionalDifferentials": [
+      "Malignant pleural effusion: Cytology or biopsy",
+      "Parapneumonic effusion or empyema: Neutrophils, low pH and glucose",
+      "Rheumatoid effusion: Can also raise ADA",
+      "Lymphoma: Can also raise ADA"
+    ],
+    "additionalInvestigations": [
+      "Chest radiograph: One-sided effusion; lung changes in up to 50 percent",
+      "Ultrasound: Guides aspiration and biopsy; may show septations",
+      "Pleural fluid: Exudate with 60 to 90 percent lymphocytes; neutrophils may dominate early",
+      "Adenosine deaminase: Most accurate cut-off about 40 to 60 U/L; raised also in empyema, rheumatoid disease, lymphoma and some cancers",
+      "Liquid culture of fluid: Positive in up to about 70 percent",
+      "Induced sputum culture: Positive in about half, even with a clear radiograph",
+      "Xpert on pleural fluid: Specific, but sensitivity about 62 percent or lower",
+      "Image-guided pleural biopsy: Granulomas; yield up to about 90 percent",
+      "Cytology: Cancer can look the same"
+    ],
+    "redFlags": [
+      "Pleural fluid pH below 7.20 or pus: suspect empyema and consider drainage",
+      "Severe breathlessness",
+      "Pneumothorax with effusion, suggesting bronchopleural fistula"
+    ],
+    "prognosis": "Fever usually settles within 2 weeks and fluid within about 6 weeks, sometimes up to 4 months. Residual pleural thickening is common (26 to 50 percent) and can reduce lung function.",
+    "pitfalls": [
+      "Ruling out TB after one non-diagnostic tap",
+      "Treating on ADA alone where TB is rare, without biopsy",
+      "Starting treatment without sending fluid for culture"
+    ],
+    "management": [
+      "Anti-tuberculous treatment: Same regimen as pulmonary tuberculosis",
+      "Repeat tap with image-guided biopsy: When the first tap does not give the answer",
+      "Therapeutic drainage: For breathlessness; gives a small gain in lung function at 6 months",
+      "Corticosteroids: Not recommended routinely",
+      "Thoracoscopy: When closed biopsy fails and doubt remains"
+    ],
+    "references": [
+      "Tuberculous pleural effusions: advances and controversies. Journal of Thoracic Disease, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4466424/"
+    ],
+    "crossLinks": [
+      "malignant_pleural_effusion",
+      "empyema_thoracic"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tuberculous pleural effusions: advances and controversies. Journal of Thoracic Disease, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4466424/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tuberculous_pleural_effusion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "One-sided effusion; lung changes in up to 50 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Guides aspiration and biopsy; may show septations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pleural fluid",
+          "cells": [
+            {
+              "text": "Exudate with 60 to 90 percent lymphocytes; neutrophils may dominate early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adenosine deaminase",
+          "cells": [
+            {
+              "text": "Most accurate cut-off about 40 to 60 U/L; raised also in empyema, rheumatoid disease, lymphoma and some cancers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liquid culture of fluid",
+          "cells": [
+            {
+              "text": "Positive in up to about 70 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Induced sputum culture",
+          "cells": [
+            {
+              "text": "Positive in about half, even with a clear radiograph"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Xpert on pleural fluid",
+          "cells": [
+            {
+              "text": "Specific, but sensitivity about 62 percent or lower"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Image-guided pleural biopsy",
+          "cells": [
+            {
+              "text": "Granulomas; yield up to about 90 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cytology",
+          "cells": [
+            {
+              "text": "Cancer can look the same"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tuberculous_pleural_effusion-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Malignant pleural effusion",
+          "cells": [
+            {
+              "text": "Cytology or biopsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parapneumonic effusion or empyema",
+          "cells": [
+            {
+              "text": "Neutrophils, low pH and glucose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rheumatoid effusion",
+          "cells": [
+            {
+              "text": "Can also raise ADA"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphoma",
+          "cells": [
+            {
+              "text": "Can also raise ADA"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tuberculous_pleural_effusion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Anti-tuberculous treatment",
+          "cells": [
+            {
+              "text": "Same regimen as pulmonary tuberculosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat tap with image-guided biopsy",
+          "cells": [
+            {
+              "text": "When the first tap does not give the answer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Therapeutic drainage",
+          "cells": [
+            {
+              "text": "For breathlessness; gives a small gain in lung function at 6 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroids",
+          "cells": [
+            {
+              "text": "Not recommended routinely"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thoracoscopy",
+          "cells": [
+            {
+              "text": "When closed biopsy fails and doubt remains"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
