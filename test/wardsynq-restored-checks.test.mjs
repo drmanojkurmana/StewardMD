@@ -1,4 +1,5 @@
-/* The 2027-01-02 interaction data update stopped same-class duplicate alerts on the wards as a side effect. */
+/* The 2027-01-02 interaction data update changed two ward checks as a side effect: same-class duplicates
+ * stopped firing, and anticoagulant + antiplatelet + NSAID stopped being a hard stop. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -23,10 +24,11 @@ test("a penicillin with a macrolide is combination therapy, not a duplicate", ()
   assert.deepEqual(dup(ev("Amoxicillin", ["Clarithromycin", "Warfarin"])), []);
 });
 
-test("blood thinner + aspirin + a painkiller of the NSAID group needs a recorded reason; heart attack treatment does not fire it", () => {
-  const f = ev("Enoxaparin 40mg", ["Aspirin 75mg", "Ibuprofen 400mg"]).findings.find((x) => x.ruleId === "combo-bleeding-triad");
-  assert.ok(f && f.severity === "major" && f.disposition === "overridable");
-  assert.ok(!ev("Enoxaparin 40mg", ["Aspirin 75mg", "Clopidogrel 75mg"]).findings.some((x) => x.ruleId === "combo-bleeding-triad"));
+test("blood thinner + aspirin + a painkiller of the NSAID group stops the order; heart attack treatment does not", () => {
+  const stop = ev("Enoxaparin 40mg", ["Aspirin 75mg", "Ibuprofen 400mg"]);
+  assert.equal(stop.allowed, false);
+  assert.ok(stop.blocks.some((f) => f.ruleId === "combo-bleeding-triad"));
+  assert.equal(ev("Enoxaparin 40mg", ["Aspirin 75mg", "Clopidogrel 75mg"]).blocks.length, 0);
 });
 
 test("the rules are built for the wards only: the shared data keeps none, and data that has one is not doubled", () => {
