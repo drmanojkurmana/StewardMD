@@ -148,3 +148,22 @@ Derm, Psych, Dental). The kit appends composed text to Initial Assessment fields
 brings the active tab into view (nine tabs overflow a phone). Gotcha found on the way: `fieldLabel` is
 declared twice in `opd-emr.js` and the later, DOM-reading one wins everywhere; see the kit note.
 
+## Where a consult is saved, per workplace (2027-01-02)
+| Workplace | Opens from | Save, Authorise, Send to ER go to |
+|---|---|---|
+| GIMSR (GHIS) | GHIS | GHIS, mirrored to the visit timeline |
+| WardSynQ hospital | `GET /api/queue/assessment` | `POST /api/queue/timeline` -> the WardSynQ record |
+| Connected hospital (Connect EMR) | this phone | this phone only, key `cx:<hospital>:<patient>:<visit>`; every save says "Not sent to the hospital EMR." |
+| Personal / shared clinic | the clinic store | the clinic store |
+
+- **A connected hospital must never default to `ghis`.** It used to: its patient number was looked up in GIMSR.
+  The old `queue-clinic-emr-route` test pinned that. The phone copy is NOT in the My Clinic list, so it is not in
+  the doctor's Google Drive backup. There is still no write-back to a connected hospital (the feed is read-only).
+- **WardSynQ reopen** loads the saved note. An unreadable note is an error, never a blank form, and cannot be saved
+  over. Saves carry `baseVersion`; the server answers 409 `version_conflict` to a save built on an older version.
+  Deploy the server before the app build that needs the new GET.
+- **Send to ER** tells the queue first and once, then saves to the workplace's own record, and closes only when saved.
+- **`postWrite` / `postWardsynqTimeline` capture the patient at the tap.** A slow save used to be mirrored under
+  whichever patient was open when it landed.
+- Signing puts each provisional-diagnosis line on the WardSynQ problem list (provisional, free text). Drafts do not.
+- Tests: `test/opd-scribe-to-record.test.mjs`, `test/wardsynq-assessment-record.test.mjs`, `test/wardsynq-opd-route-flow.test.mjs`.

@@ -374,3 +374,16 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+
+## 2027-01-02: after the scribe
+- **Evidence badges were wrong.** The server names evidence by scribe key (`cc`), the review panel by form field
+  (`Chief_complaints_duration`), so with grounding on every correct line read "Not found in the recording".
+  `_groundByField` translates once, in `_applyRefine`.
+- **Telugu / Hindi evidence works.** `sanitizeScribeOutput` stripped native script from `sources` too, which emptied
+  the quotes and switched the check off. Quotes now keep their script; EMR fields are still English only.
+- The English translation is capped at 16000 characters, not 6000, so a vital spoken late is still extracted.
+- Every form field now has a line in the WardSynQ note (`migrate-assessment.js FIELDS`); only 12 did.
+- WardSynQ: each dictated medicine has **Order**, which opens Medications (tab id `meds`) searched and prefilled.
+  The doctor still picks the product, sees the safety check and prescribes.
+- NOT on wardsynq.com: a browser has no on-device Whisper and consult audio must not leave the device. Owner decision.
+- Still no accuracy figure on real consults, and no physical-phone run of this change.

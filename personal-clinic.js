@@ -62,10 +62,11 @@
     var entry = { at: nowISO(), fields: fields || {}, vals: vals || {}, author: meta.author || "" };
     if (_active[id] && r.consults.length) r.consults[0] = entry;   // same open -> update the current entry
     else { r.consults.unshift(entry); _active[id] = true; }        // first save of this open -> new dated entry
-    writeJSON(KEY_P(id), r);
+    if (!writeJSON(KEY_P(id), r)) return false;   // phone storage full: the caller must not say "saved"
     var idx = listPatients(); for (var i = 0; i < idx.length; i++) if (idx[i].id === id) { idx[i].updatedAt = nowISO(); break; }
     writeJSON(KEY_PTS, idx);
     try { scheduleSync(); } catch (e) {}   // auto-encrypt + upload to Drive (debounced)
+    return true;
   }
   function toMs(at) { var ts = 0; try { ts = at ? new Date(at).getTime() : 0; } catch (x) {} return ts; }
   function touchIdx(id) { var idx = listPatients(); for (var i = 0; i < idx.length; i++) if (idx[i].id === id) { idx[i].updatedAt = nowISO(); break; } writeJSON(KEY_PTS, idx); }

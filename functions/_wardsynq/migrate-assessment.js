@@ -16,15 +16,15 @@
  * assessment, plan}" — an open shape, not an enforced one), so this file groups the assessment into
  * that SOAP structure rather than inventing a new one:
  *
- *   subjective   chief complaints, present history, past history
- *   objective    the assessment's own vitals + systemic examination findings
- *   assessment   provisional diagnosis
- *   plan         management plan, referral
- *   raw          the ENTIRE submitted payload, verbatim — nothing is lost to the grouping above
+ *   subjective   complaints, history, comorbidities, allergies, personal, family and obstetric history
+ *   objective    vitals, anthropometry and every examination finding
+ *   assessment   provisional and differential diagnosis
+ *   plan         management plan, referral, advice, follow-up
+ *   raw          the ENTIRE submitted payload, verbatim - what the form is refilled from on reopening
  *
- * `raw` is the honesty valve: the four SOAP keys are structure for the fields that are universally
- * meaningful across any clinical form, and `raw` is what stops the grouping from quietly discarding
- * the other ~80 GHIS-specific fields nobody has decided a canonical shape for yet.
+ * EVERY FIELD IS IN A SECTION (2027-01-02). Until then only twelve were: the rest sat in `raw`, which no
+ * screen renders, so a dictated SpO2, home medicine or cardiac finding was stored and never seen again.
+ * The form's own defaults ("N", "false") are not shown: an untouched "No" is not something anybody said.
  *
  * ONE NOTE PER ENCOUNTER, VERSIONED. Every save of the same visit's assessment is a new VERSION of
  * the ONE ClinicalNote at `noteIdForTicket(ticket, "assessment")` (opd-identity.js) — never a new
@@ -62,6 +62,7 @@ import { VersionConflictError } from "./repository.js";
 import { resolveClinicalActor } from "./actor.js";
 import { RecordService } from "./service.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
+import { recordProblem } from "./migrate-problem.js";
 import { resolveMigration } from "./migration-tenant.js";
 import { patientIdForTicket, encounterIdForTicket, noteIdForTicket } from "./opd-identity.js";
 
@@ -72,36 +73,89 @@ async function assessmentMigration(env, session, deps) {
   return resolveMigration(env, orgId, "assessment", deps);
 }
 
+/** [label, form field] per section, in reading order. A new form field needs a line here; until it has one it is
+ * shown under "subjective" by its own name (test/wardsynq-assessment-record.test.mjs fails on the omission). */
+const FIELDS = Object.freeze({
+  subjective: [
+    ["Chief complaints", "Chief_complaints_duration"], ["Present history", "History_present_illness"], ["Past history", "History_past_illness"],
+    ["Past surgical history", "surgical_history"], ["Home medications", "home_medications"], ["Known allergies", "Known_allergies_details"],
+    ["Previous investigation", "val.investigation_desc"], ["Previous diagnostics", "val.investigation_diagnostic"],
+    ["Previous investigation date", "val.investigation_date"], ["Treatment received", "val.treatment_received"],
+    ["Treatment received on", "val.treatment_received_date"], ["Treatment received at", "val.treatment_received_hospital"],
+    ["Diabetes", "Diabetes_yesNo"], ["Diabetes details", "Diabetes_details"], ["Hypertension", "Hypertension_yesNo"],
+    ["Hypertension details", "Hypertension_details"], ["Cardiac illness", "Cardiac_yesNo"], ["Cardiac illness details", "Cardiac_details"],
+    ["Bronchial asthma", "Bronchial_yesNo"], ["Bronchial asthma details", "Bronchial_details"], ["Tuberculosis", "Tuberculosis_yesNo"],
+    ["Tuberculosis details", "Tuberculosis_details"], ["Thyroid disorder", "Thyroid_yesNo"], ["Thyroid disorder details", "Thyroid_details"],
+    ["Epilepsy", "Epilepsy_yesNo"], ["Epilepsy details", "Epilepsy_details"], ["Kidney disease", "Renal_yesNo"],
+    ["Kidney disease details", "Renal_details"], ["Liver disease", "Liver_yesNo"], ["Liver disease details", "Liver_details"],
+    ["Cancer", "Cancer_yesNo"], ["Cancer details", "Cancer_details"], ["Stroke / TIA", "Cva_yesNo"], ["Stroke / TIA details", "Cva_details"],
+    ["Dyslipidemia", "Dyslipidemia_yesNo"], ["Dyslipidemia details", "Dyslipidemia_details"], ["Other conditions", "Others_details"],
+    ["Immunisation status", "immunization_status"], ["Marital status", "Single_married"], ["Children", "No_of_children"],
+    ["Consanguinity", "Consanguinity"], ["Diet", "Diet"], ["Sleep", "Sleep"], ["Appetite", "Appetite"], ["Bowels", "Bowels"],
+    ["Micturition", "Micturition"], ["Micturition details", "Mic_abnorml_details"], ["Habits", "Habitat_addiction_yesno"],
+    ["Alcohol", "Habitat_addiction_alcohol"], ["Smoking", "Habitat_addiction_smoking"], ["Drug use", "Habitat_addiction_drug"],
+    ["Chewing tobacco", "Habitat_addiction_tobacco"], ["Habit details", "Habitat_addiction_others"], ["Family history", "Family_history_yesno"],
+    ["Family: diabetes", "Family_history_diabetics"], ["Family: hypertension", "Family_history_hypertension"],
+    ["Family: heart disease", "Family_history_Heart"], ["Family: cancer", "Family_history_cancer"], ["Family: TB", "Family_history_TB"],
+    ["Family: asthma", "Family_history_asthma"], ["Family: psychiatric", "Family_history_psych"], ["Family: others", "Family_history_others"],
+    ["Family history details", "Family_history_othersdetails"], ["Menstrual history significant", "menstrual_history_y_n"], ["LMP", "LMP"],
+    ["Age of menarche", "age_menarche"], ["Age of menopause", "age_menopause"], ["Age of marriage", "age_marriage"],
+    ["Dysmenorrhoea", "dysmenorrhoea"], ["Menstrual details", "Others"], ["Obstetric history applicable", "obstetric_history_yes_no"],
+    ["Abortions", "no_of_abortions"], ["Children alive", "children_living"], ["Children died", "children_died"], ["LCB", "LCB"], ["IUD", "IUD"],
+    ["Still birth", "still_birth"], ["Neonatal death", "neonatal_death"], ["Lactating", "lactating"], ["Age of first delivery", "first_delivery_age"],
+    ["Age of last delivery", "last_delivery_age"], ["Breast feeding", "breast_feeding"], ["Breast feeding duration", "feeding_duration"],
+    ["Molar pregnancy", "molar_pregnancy"], ["Pregnancy complications", "pregnancy_comlications"], ["Contraception", "contracception"],
+    ["Sterilization", "sterilization"], ["Informant", "informany_attendant"], ["Informant relation", "informant_relation"],
+  ],
+  objective: [
+    ["Temperature (F)", "Temp"], ["BP", "BP_SYS"], ["Pulse (/min)", "Pulse"], ["Pulse rhythm", "pulse_rhythm"],
+    ["Respiratory rate (/min)", "respiratory"], ["SpO2 (%)", "spo2"], ["Blood sugar (mg/dL)", "grbs"], ["Pain score (0-10)", "pain_score"],
+    ["Height (cm)", "Height"], ["Weight (kg)", "Weight"], ["BMI", "BMI"], ["BSA (m2)", "bsa"], ["Waist (cm)", "waist_cm"], ["MUAC (cm)", "muac_cm"],
+    ["General condition", "general_condition"], ["Nutrition", "Nutrtion"], ["Hydration", "hydration"], ["Pallor", "pallor"], ["Icterus", "icterus"],
+    ["Cyanosis", "cyanosis"], ["Clubbing", "clubbing"], ["Oedema", "Oedema"], ["Lymphadenopathy", "Lymphadenopathy"], ["Rash", "Rash"],
+    ["Goitre", "goitre"], ["Systemic examination", "sys_examination"], ["Respiratory system", "respiratory_exam"],
+    ["Cardiovascular system", "cvs_exam"], ["Cardiac sounds", "cardiac_sound"], ["JVP", "JVP"], ["Per abdomen", "per_abdomen_exam"],
+    ["Abdominal tenderness", "tenderness_yesNo"], ["Tenderness details", "tenderness_details"], ["Palpable mass", "palpable_mass_yesNo"],
+    ["Palpable mass details", "palpable_mass_details"], ["Hernial orifices normal", "hernial_orifices"],
+    ["Hernial orifices details", "hernial_orifices_details"], ["Local examination", "local_examination"], ["Glasgow scale", "glasgow_scale"],
+    ["Cranial nerves", "cranial_nerves"], ["Sensory system", "sensory_sys"], ["Motor system", "motor_sys"], ["Reflexes", "reflexes"],
+    ["Plantars", "plantar"], ["Gait", "gait"], ["Speech", "speech"], ["Cerebellar signs", "cerebellar_sign"],
+    ["Musculoskeletal system", "musculo_skeletal_system"], ["Skin", "skin"], ["Breast", "breast_exam"], ["ENT", "ENT_exam"],
+    ["Teeth and oral cavity", "teeth_exam"], ["Head and neck", "head_neck_exam"], ["Genitalia", "genital"],
+    ["External genitalia and perineum", "external_genitilia_perineum"], ["P/R examination", "examination"],
+  ],
+  assessment: [
+    ["Provisional diagnosis", "provisional_diagnosis"], ["Differential diagnosis", "differential_diagnosis"],
+  ],
+  plan: [
+    ["Management plan", "management_plan"], ["Referred management plan", "refered_management_plan"],
+    ["Diet and lifestyle advice", "diet_lifestyle_advice"], ["Follow-up", "follow_up_advice"],
+  ],
+});
+const KNOWN = new Set(Object.values(FIELDS).flat().map((f) => f[1]).concat("BP_dia"));
+
+/** PURE. One line, or "". "N" and "false" are the form's untouched defaults, not findings. */
 function line(label, value) {
   const v = value == null ? "" : String(value).trim();
-  return v ? `${label}: ${v}` : "";
-}
-function block(...lines) {
-  return lines.filter(Boolean).join("\n");
+  if (!v || v === "N" || v === "false") return "";
+  return `${label}: ${v === "Y" || v === "true" ? "Yes" : v}`;
 }
 
-/**
- * PURE. The GHIS Initial Assessment payload (`st.assessVals`) to SOAP sections. Field names are
- * GHIS's own (`ASSESS_SCHEMA` in opd-emr.js); reading them here does not duplicate that schema —
- * it names the small subset that is universally meaningful, and keeps the rest verbatim in `raw`.
- */
+/** PURE. The assessment form's payload (`st.assessVals`, opd-emr.js) to SOAP sections, plus it all verbatim in `raw`. */
 function sectionsFromAssessment(vals) {
   const v = vals || {};
-  return {
-    subjective: block(
-      line("Chief complaints", v.Chief_complaints_duration),
-      line("Present history", v.History_present_illness),
-      line("Past history", v.History_past_illness),
-    ),
-    objective: block(
-      line("Temperature (F)", v.Temp), line("BP", (v.BP_SYS || v.BP_dia) ? `${v.BP_SYS || "?"}/${v.BP_dia || "?"}` : ""),
-      line("Pulse (/min)", v.Pulse), line("Respiratory rate (/min)", v.respiratory),
-      line("Systemic examination", v.sys_examination),
-    ),
-    assessment: block(line("Provisional diagnosis", v.provisional_diagnosis)),
-    plan: block(line("Management plan", v.management_plan), line("Referred management plan", v.refered_management_plan)),
-    raw: v,
-  };
+  const value = (k) => (k === "BP_SYS" ? ((v.BP_SYS || v.BP_dia) ? `${v.BP_SYS || "?"}/${v.BP_dia || "?"}` : "") : v[k]);
+  const out = {};
+  for (const sec of Object.keys(FIELDS)) out[sec] = FIELDS[sec].map(([label, k]) => line(label, value(k))).filter(Boolean).join("\n");
+  const extra = Object.keys(v).filter((k) => !KNOWN.has(k) && typeof v[k] !== "object").map((k) => line(k.replace(/^val\./, "").replace(/_/g, " "), v[k])).filter(Boolean);
+  if (extra.length) out.subjective = [out.subjective, ...extra].filter(Boolean).join("\n");
+  return { ...out, raw: v };
+}
+
+/** PURE. The diagnoses a doctor wrote, one per line, without repeats. */
+function diagnosesFrom(text) {
+  const seen = new Set();
+  return String(text == null ? "" : text).split("\n").map((x) => x.trim()).filter((x) => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase()));
 }
 
 /**
@@ -150,7 +204,7 @@ function sameNoteContent(a, b) {
 
 /**
  * Writes the assessment to the record as the request's own governed actor. Never throws.
- * ctx: { migration, ticket, vals, actorDeps, recordDeps }
+ * ctx: { migration, ticket, vals, baseVersion?, actorDeps, recordDeps }
  */
 async function recordAssessment(request, env, ctx) {
   const mig = ctx.migration;
@@ -190,6 +244,12 @@ async function recordAssessment(request, env, ctx) {
   // an addendum on a new note, which nothing here models yet — stated, not hidden.
   if (current && current.signedBy) {
     return { ...base, ok: false, status: 409, error: "note_signed", noteId, version: current.version, signedBy: current.signedBy, actor: resolved.actor.id };
+  }
+
+  // The version the doctor had on screen. A save built on an older one would drop whatever was written since.
+  // Absent from app builds before 2027-01-02, which keep the old behaviour.
+  if (Number.isInteger(ctx.baseVersion) && ctx.baseVersion !== (current ? current.version : 0)) {
+    return { ...base, ok: false, status: 409, error: "version_conflict", noteId, version: current ? current.version : 0, actor: resolved.actor.id };
   }
 
   try {
@@ -249,4 +309,36 @@ async function recordAssessmentSignOff(request, env, ctx) {
   }
 }
 
-export { assessmentMigration, sectionsFromAssessment, noteFromAssessment, signedNoteFrom, sameNoteContent, recordAssessment, recordAssessmentSignOff };
+/** This visit's saved assessment, to refill the form. Never throws. ctx: { migration, ticket, actorDeps, recordDeps } */
+async function readAssessment(request, env, ctx) {
+  const noteId = patientIdForTicket(ctx.ticket) && noteIdForTicket(ctx.ticket, "assessment");
+  if (!noteId) return { ok: true, found: false, version: 0 };   // no hospital number: nothing can have been filed
+  try {
+    const r = await resolveClinicalActor(request, env, ctx.migration.tenantId, "record:read", ctx.actorDeps);
+    const svc = new RecordService({ repository: ctx.recordDeps.repository, pseudonym: ctx.recordDeps.pseudonym, tenant: r.tenant, actor: r.actor, role: r.role, roleSource: r.source });
+    const n = await svc.get("ClinicalNote", noteId);
+    if (!n) return { ok: true, found: false, version: 0 };
+    return { ok: true, found: true, version: n.version, vals: (n.sections && n.sections.raw) || {}, signedBy: n.signedBy || null, signedOn: n.signedBy ? (n.meta && n.meta.recordedAt) || null : null };
+  } catch (e) {
+    const status = e instanceof AuthError ? 401 : (e instanceof PermissionError || e instanceof GovernanceError) ? 403 : 502;
+    return { ok: false, status, error: status === 502 ? "record_read_failed" : "forbidden" };
+  }
+}
+
+/**
+ * The SIGNED assessment's diagnoses onto the patient's problem list (migrate-problem.js), provisional, in the
+ * doctor's own words. On sign-off and not on save: a draft diagnosis changes through a consult, and each
+ * abandoned wording would stay on the list as an active problem. ctx as recordAssessmentSignOff.
+ */
+async function recordDiagnosesFromAssessment(request, env, ctx) {
+  const note = await readAssessment(request, env, ctx);
+  if (!note.ok || !note.signedBy) return { ok: note.ok, written: 0, skipped: "unsigned" };
+  let written = 0;
+  for (const display of diagnosesFrom(note.vals.provisional_diagnosis)) {
+    const r = await recordProblem(request, env, { ...ctx, idempotencyKey: null, problem: { patientId: patientIdForTicket(ctx.ticket), encounterId: encounterIdForTicket(ctx.ticket), display } });
+    if (r.ok) written += r.written;
+  }
+  return { ok: true, written };
+}
+
+export { assessmentMigration, sectionsFromAssessment, noteFromAssessment, signedNoteFrom, sameNoteContent, recordAssessment, recordAssessmentSignOff, readAssessment, recordDiagnosesFromAssessment, diagnosesFrom };

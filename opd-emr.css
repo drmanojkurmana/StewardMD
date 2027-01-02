@@ -288,6 +288,9 @@ body.dark #smdOpdEmr .oe-rec-stop { background: rgba(255,255,255,.06); color: #f
 #smdOpdEmr .oe-ai-accept { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: 700 12.5px var(--q-sans); cursor: pointer; }
 #smdOpdEmr .oe-ai-accept .material-symbols-outlined { font-size: 16px; }
 #smdOpdEmr .oe-ai-accept:active { opacity: .85; }
+/* The pill stays compact in a dense row; the area that takes the tap is 44px tall. */
+#smdOpdEmr .oe-ai-accept { position: relative; }
+#smdOpdEmr .oe-ai-accept::after { content: ""; position: absolute; inset: -8px -4px; }
 #smdOpdEmr .oe-ai-added { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 4px; font: 700 12.5px var(--q-sans); color: var(--green, #1c7a4a); }
 #smdOpdEmr .oe-ai-added .material-symbols-outlined { font-size: 18px; }
 /* advisory footer */

@@ -146,7 +146,7 @@ export function scribeExtractPrompt(transcript, opts) {
 export function sanitizeScribeOutput(parsed) {
   const out = { emrFields:{}, suggestions:{ ddx:[], investigations:[] } };
   if (!parsed || typeof parsed !== "object") return out;
-  if (typeof parsed.en === "string" && parsed.en.trim()) out.en = parsed.en.replace(/\s+/g, " ").trim().slice(0, 6000);
+  if (typeof parsed.en === "string" && parsed.en.trim()) out.en = parsed.en.replace(/\s+/g, " ").trim().slice(0, SCRIBE_EN_CAP);
   if (typeof parsed.alcoholDetail === "string" && parsed.alcoholDetail.trim()) out.alcoholDetail = parsed.alcoholDetail.replace(/\s+/g, " ").trim().slice(0, 200);
   // Language guard: an EMR field / suggestion must be clinical ENGLISH — never native script in the
   // chart. If the model slips and returns Indic script (Devanagari/Telugu/Bengali/Gurmukhi/Gujarati/
@@ -169,14 +169,15 @@ export function sanitizeScribeOutput(parsed) {
       out.emrFields[k] = s;
     }
   });
-  // sources: same whitelist, same string cleaning + length cap as emrFields. Additive/optional --
-  // only present when the model actually supplied at least one verbatim supporting sentence.
+  // sources: same whitelist + length cap as emrFields, but NOT the English-only strip: a source is a quote
+  // of what was said, in the language it was said in, and is only ever compared with the transcript.
+  // Stripping it emptied every Telugu / Hindi quote, which switched the evidence check off for those consults.
   const src = parsed.sources || {};
   const sources = {};
   EMR_FIELD_KEYS.forEach(k => {
     const v = src[k];
     if (typeof v === "string" || typeof v === "number") {
-      const s = stripIndic(String(v).replace(/\s+/g, " ").trim()).slice(0, 2000);
+      const s = String(v).replace(/\s+/g, " ").trim().slice(0, 2000);
       if (s) sources[k] = s;
     }
   });
@@ -194,7 +195,7 @@ export function sanitizeScribeOutput(parsed) {
  * proof the fact itself is wrong, and the doctor is the one reading the transcript) -- it only
  * reports which fields the app should badge as unverified. */
 function normalizeForMatch(s) {
-  return String(s || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+  return String(s || "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
 }
 function fuzzySentenceMatch(transcript, sourceSentence) {
   const hay = normalizeForMatch(transcript);
@@ -292,7 +293,7 @@ export function flagContradictions(transcript, sanitized) {
  *   - `sources` is NOT merged: a citation map covering only the delta would badge every earlier field
  *     as unsupported in the client's review panel, so the delta path withholds grounding entirely
  *     (attachGrounding with disabled:true) and the final full refine produces the real one. */
-const SCRIBE_TEXT_CAP = 2000, SCRIBE_EN_CAP = 6000;
+const SCRIBE_TEXT_CAP = 2000, SCRIBE_EN_CAP = 16000;
 function draftWords(s) { return (String(s || "").toLowerCase().match(/[a-z0-9]{3,}/g) || []); }
 function mostlyContained(a, b) {
   const wb = draftWords(b); if (!wb.length) return true;

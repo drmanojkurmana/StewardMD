@@ -818,15 +818,27 @@
     var o = { name: t.name || "", ticketId: t.id, sessionId: st.session && st.session.id, vitals: t.vitals || null,
       orgId: st.orgId || (st.session && (st.session.orgId || st.session.hospitalId)) || "" };   // MaikOS: triage vitals prefill + unified catalog scope ride into the EMR
     if (tab) o.tab = tab;
-    // Hospital workplace (GHIS / Connect / WardSynQ) with a real hospital id -> the hospital record.
-    if (t.ghisPatientId && !inClinicWorkplace()) {
+    var src = (!inClinicWorkplace() && st.openOpts && st.openOpts.source) || "";
+    // Connected hospital (Connect EMR): its feed is read-only and its patient numbers mean nothing to
+    // GHIS, so it must never take the GHIS branch below. The consult is kept on this phone, per hospital
+    // and visit. Not added to the My Clinic list: that list is what backs up to the doctor's own Drive.
+    if (src === "connect") {
+      var cx = G.SMD_CLINIC && G.SMD_CLINIC.localStore;
+      if (!cx) { o.noStore = true; G.OPDEMR.openProfile(o); return; }
+      o.source = "local"; o.localStore = cx; o.displayId = t.ghisPatientId || "";
+      o.patientId = ["cx", st.openOpts.hospitalId || "", t.ghisPatientId || t.id, t.visitId || t.ghisEpisodeId || t.id].join(":");
+      o.emrLabel = "StewardMD"; o.saveNote = "Not sent to the hospital EMR.";
+      o.author = (st.session && st.session.doctorName) || (st.me && st.me.name) || "Doctor";
+      G.OPDEMR.openProfile(o);
+      return;
+    }
+    // Hospital workplace (GHIS / WardSynQ) -> the hospital record. WardSynQ goes here even without a
+    // hospital number: its save then says so, where the clinic branch would quietly keep it on the phone.
+    if (src === "wardsynq" || (t.ghisPatientId && !inClinicWorkplace())) {
       o.patientId = t.ghisPatientId || t.mrn || "";
       o.episodeId = t.ghisEpisodeId || t.visitId || "";
       o.visitId = t.visitId || t.ghisEpisodeId || "";
-      // WardSynQ-native hospital: the ONLY case where opd-emr.js must not default to "ghis". Every
-      // other hospital workplace (GHIS, Connect) is unaffected - o.source stays unset for them, exactly
-      // as before.
-      if (st.openOpts && st.openOpts.source === "wardsynq") o.source = "wardsynq";
+      if (src === "wardsynq") o.source = "wardsynq";   // GHIS leaves source unset: opd-emr.js defaults to it
       G.OPDEMR.openProfile(o);
       return;
     }
