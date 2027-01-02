@@ -8,8 +8,8 @@ import { chromium } from 'playwright-core';
 
 const APP = process.env.APP, OUT = process.env.OUT, MODE = process.env.MODE || 'phone-light';
 const [SIZE, THEME] = [MODE.slice(0, MODE.lastIndexOf('-')), MODE.slice(MODE.lastIndexOf('-') + 1)];
-const SIZES = { android: [411, 923, 48, 24], phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20], iminil: [1133, 744, 24, 20], iprol: [1366, 1024, 24, 20] };
-const [W, H, ST, SB] = SIZES[SIZE]; const DARK = THEME === 'dark';
+const SIZES = { android: [411, 923, 48, 24], phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20], iminil: [1133, 744, 24, 20], iprol: [1366, 1024, 24, 20], ipro: [1024, 1366, 24, 20], imini: [744, 1133, 24, 20], split: [590, 820, 24, 20, 1180, 820], third: [375, 820, 24, 20, 1180, 820], two3: [795, 820, 24, 20, 1180, 820] };
+const [W, H, ST, SB, SW = SIZES[SIZE][0], SH = SIZES[SIZE][1]] = SIZES[SIZE]; const MORE = process.env.MORE ? readFileSync(new URL('./more.js', import.meta.url), 'utf8') : '', ACTCAP = +(process.env.ACTCAP || 240) * 1000, ONLYBAD = !!process.env.ONLYBAD; const kbSeen = new Set(); let NSHOT = 0; const DARK = THEME === 'dark';
 const DEPTH = +(process.env.DEPTH || 2), CAP = +(process.env.CAP || 36), DPR = +(process.env.DPR1 || process.env.DPR || 1), WORKERS = +(process.env.WORKERS || 4);
 const BUDGET = +(process.env.BUDGET || 900) * 1000, T0 = Date.now();
 mkdirSync(OUT, { recursive: true });
@@ -142,11 +142,12 @@ const report = [];
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34) || 'x';
 
 async function boot(ctxErr, act) {
-  const ctx = await browser.newContext({ viewport: { width: W, height: H }, screen: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, colorScheme: DARK ? 'dark' : 'light', serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, screen: { width: SW, height: SH }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, colorScheme: DARK ? 'dark' : 'light', serviceWorkers: 'block' });
   if (act === 'welcome') await ctx.addInitScript(`try{ if(!localStorage.getItem('__uic')) localStorage.setItem('__uic','w'); }catch(e){}`);
   await ctx.addInitScript(INIT); if (process.env.PROBE) await ctx.addInitScript(`(function f(){var d=document.documentElement;if(!d){setTimeout(f,0);return}d.style.setProperty('--sai-top','${ST}px');d.style.setProperty('--sai-bottom','${SB}px')})()`);
   if (act === 'prephome') await ctx.addInitScript(`(function(){ var F='/test/fixtures/prep/'; window.SMD_PREP_BANK_VER='v1'; window.SMD_PREP_PYQ_VER='v2'; window.SMD_PREP_BASE=F; window.SMD_PREP_BANK_API=F+'api/'; window.SMD_PREP_FLAG_API=F+'hidden.json'; window.SMD_PREP_ONBOARD=false; try{ localStorage.setItem('smd_prep','1'); localStorage.setItem('smd_prep_arena','0'); localStorage.setItem('smd_prep_ob2','0'); }catch(e){} })();`);
   await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/') && !/firebasejs|identitytoolkit|firestore|securetoken|firebaseapp/.test(u.href)) return r.continue(); return r.abort(); });
+  if (MORE) await ctx.addInitScript(MORE);
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
   page.on('pageerror', (e) => ctxErr.push('exception: ' + String(e.message).slice(0, 160)));
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
@@ -237,8 +238,10 @@ async function capture(page, act, path, errs, info) {
     try {
       await page.evaluate(CHECKER); const a = await page.evaluate('window.__uiAudit()'); const b = await page.evaluate(EXTRA);
       for (const x of [...a.issues, ...b]) if (!rec.issues.some((y) => y.k === x.k && y.s === x.s)) rec.issues.push({ k: x.k, s: x.s, at: suffix || 'top' });
+      if (MORE) for (const x of await page.evaluate('window.__more ? window.__more() : []')) rec.issues.push({ k: x.k, s: x.s, at: suffix || 'top' });
       if (!suffix) for (const v of await page.evaluate(VARS)) rec.issues.push({ k: 'var', s: v, at: 'top' });
     } catch (e) { rec.errs.push('check: ' + String(e.message).slice(0, 120)); }
+    if (ONLYBAD && !rec.issues.some((x) => x.at === (suffix || 'top') && !/var|truncated|tiny|ghost|contrast|offshadow/.test(x.k))) return;
     await page.evaluate(CHROME_BITS).catch(() => {});
     await page.screenshot({ path: join(OUT, `${name}${suffix}.jpg`), type: 'jpeg', quality: DPR > 1 ? 88 : 72, animations: 'disabled' }).catch((e) => rec.errs.push('shot: ' + String(e.message).slice(0, 80)));
     await page.evaluate(() => document.getElementById('__uicbar')?.remove()).catch(() => {});
@@ -251,13 +254,36 @@ async function capture(page, act, path, errs, info) {
     await page.evaluate(() => { window.__sc.scrollTop = 0; }).catch(() => {});
   }
   if (process.env.TOUCH) { try { for (const x of await touchScroll(page)) rec.issues.push({ k: 'noscroll', s: x, at: 'touch' }); } catch (e) { rec.errs.push('touch: ' + String(e.message).slice(0, 80)); } }
+  if (MORE) { for (const x of (page.__behind || []).splice(0)) rec.issues.push({ k: 'behind', s: x, at: 'press' }); await extra(page, rec, grab).catch((e) => rec.errs.push('extra: ' + String(e.message).slice(0, 120))); }
   report.push(rec); return rec;
 }
+async function extra(page, rec, grab) {
+  const root = async () => { const s = await page.evaluate(STATE).catch(() => null); return s ? s.root : ''; };
+  // sliders: a finger drags each one a third of its length
+  const sl = await page.evaluate('window.__sliders()'); const cdp = await page.context().newCDPSession(page);
+  for (const o of sl) { const key = 'sl' + o.n; if (kbSeen.has(key)) continue; kbSeen.add(key); const d = Math.min(140, (o.vert ? o.h : o.w) * .35) * o.dir, at = (k) => ({ x: o.vert ? o.x : o.x + d * k / 8, y: o.vert ? o.y - d * k / 8 : o.y });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at(0)] }); for (let k = 1; k <= 8; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [at(k)] }); await page.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(150);
+    const v = await page.evaluate(`window.__slv(${o.i})`); if (v !== null && v === o.v) rec.issues.push({ k: 'deadslider', s: o.n + ' stays at ' + v, at: 'touch' }); }
+  await cdp.detach().catch(() => {});
+  const r0 = await root();
+  // turn the iPad with the same screen (and any open box) in front
+  if (!process.env.NOTURN && SW === W) { await page.setViewportSize({ width: H, height: W }); await page.waitForTimeout(700); const r1 = await root(); await grab('@turn'); if (r1 !== r0) rec.issues.push({ k: 'turnlost', s: r0 + ' became ' + r1, at: 'turn' });
+    for (const x of await page.evaluate('window.__front ? window.__front(null) : []')) rec.issues.push({ k: 'behind', s: 'after turning: ' + x, at: 'turn' });
+    await page.setViewportSize({ width: W, height: H }); await page.waitForTimeout(450); const r2 = await root(); if (r2 !== r0) rec.issues.push({ k: 'turnlost', s: r0 + ' became ' + r2 + ' after turning back', at: 'turn' }); }
+  // the keyboard: the web view gets shorter; the field and the screen's last button must stay reachable
+  const inp = await page.evaluate(() => { const E = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=date]):not([type=time]):not([type=datetime-local]),textarea'; const l = [...document.querySelectorAll(E)].filter((e) => { const r = e.getBoundingClientRect(); if (r.width < 40 || r.top < 0 || r.bottom > innerHeight || e.readOnly || e.disabled) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && (h === e || e.parentElement.contains(h)); }); const e = l[l.length - 1]; if (!e) return null; window.__kb = e; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, n: (e.id || e.className || e.placeholder || '').slice(0, 50) }; });
+  if (inp && !kbSeen.has('kb' + rec.act + inp.n)) { kbSeen.add('kb' + rec.act + inp.n);
+    await page.evaluate(() => window.__kb.focus()); const kh = W > H ? H - 398 : H - 320; await page.setViewportSize({ width: W, height: kh }); await page.waitForTimeout(900);
+    const k = await page.evaluate(() => { const e = window.__kb, o = []; if (!e.isConnected) return o; const r = e.getBoundingClientRect(); const h = document.elementFromPoint(Math.max(1, r.left + r.width / 2), Math.min(innerHeight - 2, Math.max(1, r.top + r.height / 2))); if (r.top < 0 || r.bottom > innerHeight + 2) o.push('the field is out of view at ' + Math.round(r.top) + '..' + Math.round(r.bottom) + ' of ' + innerHeight); else if (!h || !(h === e || (e.parentElement && e.parentElement.contains(h)))) o.push('the field is covered by ' + (h ? h.id || String(h.className).slice(0, 40) : '?')); return o; });
+    for (const x of k) rec.issues.push({ k: 'keyboard', s: x + ': ' + inp.n, at: 'kbd' }); if (k.length) await grab('@kbd');
+    await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.setViewportSize({ width: W, height: H }); await page.waitForTimeout(350); }
+}
+async function press(page, l, n) { if (!MORE) return page.evaluate(PRESS(l, n)); await page.evaluate('window.__bf = new Set(window.__boxes ? window.__boxes() : [])').catch(() => {}); const ok = await page.evaluate(PRESS(l, n)); if (ok) { await page.waitForTimeout(700); const b = await page.evaluate('window.__front && window.__bf ? window.__front(window.__bf) : []').catch(() => []); page.__behind = (page.__behind || []).concat(b); } return ok; }
 async function runAct(act) {
   const errs = []; let { ctx, page } = await boot(errs, act); const t0 = Date.now(); let n = 0; const seen = new Set();
   const fresh = async (path) => {
     await load(page, act === 'welcome'); await openAct(page, act);
-    for (const [l, k] of path) { const ok = await page.evaluate(PRESS(l, k)); if (!ok) return false; await settle(page, 800); }
+    for (const [l, k] of path) { const ok = await press(page, l, k); if (!ok) return false; await settle(page, 800); }
     return true;
   };
   try {
@@ -265,13 +291,13 @@ async function runAct(act) {
     else {
       await fresh([]); let base = await page.evaluate(CANDS); for (let k = 0; k < 5 && base.cands.length < 2; k++) { await page.waitForTimeout(1200); base = await page.evaluate(CANDS); } seen.add(base.sig); await capture(page, act, [], errs, base); n++;
       let queue = base.cands.map((c) => [[c.label, c.n]]); let clean = true;
-      while (queue.length && n < CAP && Date.now() - T0 < BUDGET && Date.now() - t0 < 240000) {
+      while (queue.length && n < CAP && Date.now() - T0 < BUDGET && Date.now() - t0 < ACTCAP) {
         const path = queue.shift();
         try {
           // Tabs of the same screen can be pressed in place; otherwise start again from the module's first screen.
           let ok = false; const par = path.slice(0, -1), last = path[path.length - 1];
           const here = clean && par.length === 0 ? true : false;
-          if (here) ok = await page.evaluate(PRESS(last[0], last[1])); if (ok) await settle(page, 800);
+          if (here) ok = await press(page, last[0], last[1]); if (ok) await settle(page, 800);
           if (!ok) ok = await fresh(path);
           if (!ok) { clean = false; continue; }
           const info = await page.evaluate(CANDS); clean = info.root === base.root && info.cands.length > 2;
