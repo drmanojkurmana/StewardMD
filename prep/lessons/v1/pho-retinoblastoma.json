@@ -1,0 +1,292 @@
+{
+ "v": 1,
+ "module": "pho-retinoblastoma",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Retinoblastoma",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Retinoblastoma** is the commonest intraocular malignancy of childhood, arising from retinal cells after loss of both copies of the **RB1 tumour suppressor** on chromosome **13q14**. The classic presentation is **leukocoria**, a white pupillary reflex in photographs, followed by strabismus. Any child with leukocoria needs urgent ophthalmology referral because delay costs vision and life.",
+   "say": "Retinoblastoma is the commonest intraocular malignancy of childhood, arising from retinal cells after loss of both copies of the RB1 tumour suppressor on chromosome 13q14. The classic presentation is leukocoria, a white pupillary reflex in photographs, followed by strabismus. Any child with leukocoria needs urgent ophthalmology referral because delay costs vision and life.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Leukocoria",
+      "White pupil reflex"
+     ],
+     [
+      "Strabismus",
+      "Second commonest sign"
+     ],
+     [
+      "Red painful eye",
+      "Advanced diseas"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Knudson's **two-hit hypothesis** explains hereditary disease: a germline RB1 mutation is the first hit in every cell, and a somatic second hit in a retinal cell starts tumour. Germline disease is usually **bilateral and multifocal** with earlier onset, while sporadic disease is unilateral and unifocal. A minority of unilateral cases still carry germline mutation, so genetic testing is offered broadly.",
+   "say": "Knudson's two-hit hypothesis explains hereditary disease: a germline RB1 mutation is the first hit in every cell, and a somatic second hit in a retinal cell starts tumour. Germline disease is usually bilateral and multifocal with earlier onset, while sporadic disease is unilateral and unifocal. A minority of unilateral cases still carry germline mutation, so genetic testing is offered broadly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Germline RB1",
+     "points": [
+      "Bilateral, multifocal",
+      "Earlier onset",
+      "Second cancer risk",
+      "Family screening"
+     ]
+    },
+    "right": {
+     "title": "Sporadic",
+     "points": [
+      "Unilateral, unifocal",
+      "Later onset",
+      "Two somatic hits"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Examination under anaesthesia maps tumour number, size, seeding and retinal detachment, with ultrasound and MRI of orbits and brain. **MRI** avoids radiation and detects optic nerve invasion, extraocular spread and **trilateral retinoblastoma**, a pineal or suprasellar primitive neuroectodermal tumour in germline disease. CT is avoided where possible because radiation raises second malignancy risk in germline carriers.",
+   "say": "Examination under anaesthesia maps tumour number, size, seeding and retinal detachment, with ultrasound and MRI of orbits and brain. MRI avoids radiation and detects optic nerve invasion, extraocular spread and trilateral retinoblastoma, a pineal or suprasellar primitive neuroectodermal tumour in germline disease. CT is avoided where possible because radiation raises second malignancy risk in germline carriers.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Leukocoria referral"
+     },
+     {
+      "id": "b",
+      "label": "Examination under anaesthesia"
+     },
+     {
+      "id": "c",
+      "label": "MRI orbits and brain"
+     },
+     {
+      "id": "d",
+      "label": "RB1 genetic testing"
+     },
+     {
+      "id": "e",
+      "label": "Treatment planning"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Treatment goals in order are save life, save eye, save vision. Small tumours receive focal therapy: **laser photocoagulation**, cryotherapy or plaque brachytherapy. Larger intraocular disease uses systemic chemotherapy with focal consolidation, or **intra-arterial chemotherapy** delivering melphalan through the ophthalmic artery, and intravitreal chemotherapy for vitreous seeds, in specialist ocular oncology centres. Intra-arterial and intravitreal chemotherapy have expanded eye salvage in specialist centres, but retinal toxicity, seeding control and fellow-eye surveillance still govern whether salvage remains safe.",
+   "say": "Treatment goals in order are save life, save eye, save vision. Small tumours receive focal therapy: laser photocoagulation, cryotherapy or plaque brachytherapy. Larger intraocular disease uses systemic chemotherapy with focal consolidation, or intra-arterial chemotherapy delivering melphalan through the ophthalmic artery, and intravitreal chemotherapy for vitreous seeds, in specialist ocular oncology centres. Intra-arterial and intravitreal chemotherapy have expanded eye salvage in specialist centres, but retinal toxicity, seeding control and fellow-eye surveillance still govern whether salvage remains safe.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Modality",
+     "Use"
+    ],
+    "rows": [
+     [
+      "Laser or cryotherapy",
+      "Small tumours"
+     ],
+     [
+      "Systemic chemotherapy",
+      "Bilateral or large"
+     ],
+     [
+      "Intra-arterial melphalan",
+      "Eye salvage"
+     ],
+     [
+      "Intravitreal therapy",
+      "Vitreous seed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Enucleation** remains correct for advanced unilateral disease with no visual potential, painful blind eye, or suspicion of extraocular spread, because eye salvage must never compromise survival. Histology after enucleation checks optic nerve margin, choroidal invasion and scleral spread; high-risk features trigger adjuvant chemotherapy. Families need prosthesis support and honest discussion about appearance and vision.",
+   "say": "Enucleation remains correct for advanced unilateral disease with no visual potential, painful blind eye, or suspicion of extraocular spread, because eye salvage must never compromise survival. Histology after enucleation checks optic nerve margin, choroidal invasion and scleral spread; high-risk features trigger adjuvant chemotherapy. Families need prosthesis support and honest discussion about appearance and vision.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Enucleate",
+     "points": [
+      "No visual potential",
+      "Advanced unilateral",
+      "Extraocular concern"
+     ]
+    },
+    "right": {
+     "title": "Salvage eye",
+     "points": [
+      "Visual potential remains",
+      "Disease contained",
+      "Specialist centre care"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**External beam radiotherapy** is now avoided in young children, especially germline carriers, because of orbital growth disturbance and high second malignancy risk, particularly osteosarcoma in the radiation field. It is reserved for extraocular or refractory disease when alternatives fail. This history is a classic examination point linking retinoblastoma, RB1 and later bone sarcoma.",
+   "say": "External beam radiotherapy is now avoided in young children, especially germline carriers, because of orbital growth disturbance and high second malignancy risk, particularly osteosarcoma in the radiation field. It is reserved for extraocular or refractory disease when alternatives fail. This history is a classic examination point linking retinoblastoma, RB1 and later bone sarcoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Avoid EBRT",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Germline RB1",
+      "Second sarcoma risk"
+     ],
+     [
+      "Young orbit",
+      "Growth disturbance"
+     ],
+     [
+      "Alternatives exist",
+      "Chemo, focal therap"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Extraocular or metastatic retinoblastoma needs intensive chemotherapy, sometimes high-dose therapy with stem cell rescue, and radiotherapy. **Cerebrospinal fluid** spread carries a very poor outlook. Early detection through screening of at-risk infants, with serial retinal examinations from birth, is the most effective way to preserve both life and vision in hereditary families. Extraocular disease staging includes MRI, marrow and cerebrospinal fluid assessment, because central nervous system spread carries a very poor outlook and changes therapy intensity.",
+   "say": "Extraocular or metastatic retinoblastoma needs intensive chemotherapy, sometimes high-dose therapy with stem cell rescue, and radiotherapy. Cerebrospinal fluid spread carries a very poor outlook. Early detection through screening of at-risk infants, with serial retinal examinations from birth, is the most effective way to preserve both life and vision in hereditary families. Extraocular disease staging includes MRI, marrow and cerebrospinal fluid assessment, because central nervous system spread carries a very poor outlook and changes therapy intensity.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "At-risk newborn"
+     },
+     {
+      "id": "b",
+      "label": "RB1 testing"
+     },
+     {
+      "id": "c",
+      "label": "Serial retinal exams"
+     },
+     {
+      "id": "d",
+      "label": "Treat tiny tumours focally"
+     },
+     {
+      "id": "e",
+      "label": "Preserve vision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Long-term follow-up covers vision rehabilitation, prosthesis care, second malignancy surveillance in germline carriers, and genetic counselling for siblings and future children. **RB1 testing** of the affected child first, then cascade testing, identifies relatives needing screening and releases non-carriers from repeated examinations under anaesthesia. Psychosocial support matters because treatment spans infancy and affects schooling. Second malignancy surveillance in germline carriers includes prompt imaging of focal bone pain, because osteosarcoma risk rises further after orbital radiotherapy in infancy.",
+   "say": "Long-term follow-up covers vision rehabilitation, prosthesis care, second malignancy surveillance in germline carriers, and genetic counselling for siblings and future children. RB1 testing of the affected child first, then cascade testing, identifies relatives needing screening and releases non-carriers from repeated examinations under anaesthesia. Psychosocial support matters because treatment spans infancy and affects schooling. Second malignancy surveillance in germline carriers includes prompt imaging of focal bone pain, because osteosarcoma risk rises further after orbital radiotherapy in infancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Follow-up",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Vision services",
+      "Learning and safety"
+     ],
+     [
+      "Second cancer watch",
+      "Germline RB1"
+     ],
+     [
+      "Cascade testing",
+      "Screen at-risk relative"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Life, eye, vision: leukocoria in a photograph is an urgent referral, never watchful waiting. Bilateral disease means germline **RB1**, lifelong second cancer risk, avoidance of external beam radiotherapy, and cascade family screening. Eye salvage with intra-arterial melphalan is excellent in specialist hands, but enucleation remains right when vision is gone or extraocular spread is feared.",
+   "say": "Life, eye, vision: leukocoria in a photograph is an urgent referral, never watchful waiting. Bilateral disease means germline RB1, lifelong second cancer risk, avoidance of external beam radiotherapy, and cascade family screening. Eye salvage with intra-arterial melphalan is excellent in specialist hands, but enucleation remains right when vision is gone or extraocular spread is feared.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Decision",
+     "Principle"
+    ],
+    "rows": [
+     [
+      "Leukocoria",
+      "Urgent ophthalmology"
+     ],
+     [
+      "Germline RB1",
+      "Avoid EBRT, screen family"
+     ],
+     [
+      "Blind advanced eye",
+      "Enucleate"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "SIOP (International Society of Paediatric Oncology)",
+  "Children's Oncology Group (COG) retinoblastoma protocols"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "v": 1,
+ "module": "pctvs-coarctation-arch",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Coarctation and aortic arch obstruction in the newborn",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "**Coarctation of the aorta** is a narrowing, usually at the ductal insertion opposite the left subclavian artery, often with arch hypoplasia. In the newborn the duct supplies the lower body, so the baby looks well until the duct closes, then presents with shock, acidosis, weak femoral pulses and differential blood pressures between arms and legs.",
+   "say": "Coarctation of the aorta is a narrowing, usually at the ductal insertion opposite the left subclavian artery, often with arch hypoplasia. In the newborn the duct supplies the lower body, so the baby looks well until the duct closes, then presents with shock, acidosis, weak femoral pulses and differential blood pressures between arms and legs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Weak femoral pulses",
+      "Arch obstruction"
+     ],
+     [
+      "Arm pressure higher",
+      "Gradient across coarctation"
+     ],
+     [
+      "Shock as duct closes",
+      "Lower body ischaemia"
+     ],
+     [
+      "Acidosis, renal failure",
+      "Systemic hypoperfusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prostaglandin** reopens the duct and restores lower body perfusion, converting a crashing neonate into a stabilised surgical candidate. Resuscitation, correction of acidosis and ventilation proceed alongside prostaglandin, but definitive relief is surgical. Prostaglandin is a bridge measured in hours to days, not a treatment, and apnoea is its important side effect in newborns.",
+   "say": "Prostaglandin reopens the duct and restores lower body perfusion, converting a crashing neonate into a stabilised surgical candidate. Resuscitation, correction of acidosis and ventilation proceed alongside prostaglandin, but definitive relief is surgical. Prostaglandin is a bridge measured in hours to days, not a treatment, and apnoea is its important side effect in newborns.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Shocked neonate, weak femorals"
+     },
+     {
+      "id": "b",
+      "label": "Start prostaglandin"
+     },
+     {
+      "id": "c",
+      "label": "Duct reopens, perfusion returns"
+     },
+     {
+      "id": "d",
+      "label": "Correct acidosis"
+     },
+     {
+      "id": "e",
+      "label": "Arch repair surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Associated lesions matter: **bicuspid aortic valve** is common, ventricular septal defect and arch hypoplasia change the operation, and Turner syndrome associates with coarctation. Echo must define arch anatomy segment by segment, because repairing only the discrete shelf while leaving a hypoplastic arch guarantees residual obstruction and later hypertension in the child.",
+   "say": "Associated lesions matter: bicuspid aortic valve is common, ventricular septal defect and arch hypoplasia change the operation, and Turner syndrome associates with coarctation. Echo must define arch anatomy segment by segment, because repairing only the discrete shelf while leaving a hypoplastic arch guarantees residual obstruction and later hypertension in the child.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Association",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "Bicuspid aortic valve",
+      "Lifelong valve follow-up"
+     ],
+     [
+      "Arch hypoplasia",
+      "Extended arch repair"
+     ],
+     [
+      "VSD",
+      "Combined repair plan"
+     ],
+     [
+      "Turner syndrome",
+      "Screen arch and valve"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Neonatal repair is usually **extended end-to-end anastomosis** through left thoracotomy, excising ductal tissue and augmenting the underside of the arch. When arch hypoplasia is severe or intracardiac repair is also needed, median sternotomy with arch reconstruction on bypass is chosen. Residual gradient and recoarctation are watched by arm-leg pressures and echo.",
+   "say": "Neonatal repair is usually extended end-to-end anastomosis through left thoracotomy, excising ductal tissue and augmenting the underside of the arch. When arch hypoplasia is severe or intracardiac repair is also needed, median sternotomy with arch reconstruction on bypass is chosen. Residual gradient and recoarctation are watched by arm-leg pressures and echo.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Thoracotomy repair",
+     "points": [
+      "Discrete coarctation",
+      "Extended end-to-end",
+      "No intracardiac lesion"
+     ]
+    },
+    "right": {
+     "title": "Sternotomy repair",
+     "points": [
+      "Severe arch hypoplasia",
+      "VSD closure too",
+      "Bypass arch reconstruction"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Older children present differently: hypertension, radiofemoral delay, murmur and **rib notching** from intercostal collaterals on chest imaging. In this group transcatheter **stent** implantation is often preferred for discrete native or recurrent coarctation when size allows, while balloon angioplasty suits recoarctation after surgery, especially in smaller children who will outgrow a stent.",
+   "say": "Older children present differently: hypertension, radiofemoral delay, murmur and rib notching from intercostal collaterals on chest imaging. In this group transcatheter stent implantation is often preferred for discrete native or recurrent coarctation when size allows, while balloon angioplasty suits recoarctation after surgery, especially in smaller children who will outgrow a stent.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Age group",
+     "Preferred relief"
+    ],
+    "rows": [
+     [
+      "Newborn shock",
+      "Surgery after prostaglandin"
+     ],
+     [
+      "Older child discrete",
+      "Stent if size allows"
+     ],
+     [
+      "Recoarctation small child",
+      "Balloon angioplasty"
+     ],
+     [
+      "Rib notching",
+      "Chronic collaterals"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Interrupted aortic arch** is complete discontinuity, usually with a large ventricular septal defect, and is duct-dependent for lower body flow. It associates with DiGeorge syndrome and truncus arteriosus. Repair reconstructs arch continuity and closes the VSD in the neonatal period after prostaglandin stabilisation, with attention to left ventricular outflow size in borderline cases.",
+   "say": "Interrupted aortic arch is complete discontinuity, usually with a large ventricular septal defect, and is duct-dependent for lower body flow. It associates with DiGeorge syndrome and truncus arteriosus. Repair reconstructs arch continuity and closes the VSD in the neonatal period after prostaglandin stabilisation, with attention to left ventricular outflow size in borderline cases.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Interrupted arch, VSD"
+     },
+     {
+      "id": "b",
+      "label": "Prostaglandin for lower body"
+     },
+     {
+      "id": "c",
+      "label": "Check DiGeorge association"
+     },
+     {
+      "id": "d",
+      "label": "Reconstruct arch continuity"
+     },
+     {
+      "id": "e",
+      "label": "Close VSD"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Postoperative hypertension and **post-coarctectomy syndrome** with abdominal pain and ileus reflect mesenteric arteritis as pulsatile flow returns to a previously underperfused gut. Blood pressure control, gradual feeding and vigilance for necrotising enterocolitis in sick neonates matter. Spinal cord ischaemia is rare but is the reason clamp time and collateral assessment matter.",
+   "say": "Postoperative hypertension and post-coarctectomy syndrome with abdominal pain and ileus reflect mesenteric arteritis as pulsatile flow returns to a previously underperfused gut. Blood pressure control, gradual feeding and vigilance for necrotising enterocolitis in sick neonates matter. Spinal cord ischaemia is rare but is the reason clamp time and collateral assessment matter.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Post-op issue",
+     "Mechanism"
+    ],
+    "rows": [
+     [
+      "Hypertension",
+      "Baroreceptor resetting"
+     ],
+     [
+      "Abdominal pain, ileus",
+      "Mesenteric arteritis"
+     ],
+     [
+      "Feeding intolerance",
+      "Gut reperfusion"
+     ],
+     [
+      "Rare paraplegia",
+      "Spinal cord ischaemia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Long-term follow-up is lifelong: recoarctation, persistent hypertension, bicuspid valve disease, aortic aneurysm at repair or stent sites and premature coronary disease all occur. Exam trap: a shocked two-week-old with weak femoral pulses is coarctation until proven otherwise, and the first drug is prostaglandin, not inotropes alone, while arranging urgent arch imaging and surgery.",
+   "say": "Long-term follow-up is lifelong: recoarctation, persistent hypertension, bicuspid valve disease, aortic aneurysm at repair or stent sites and premature coronary disease all occur. Exam trap: a shocked two-week-old with weak femoral pulses is coarctation until proven otherwise, and the first drug is prostaglandin, not inotropes alone, while arranging urgent arch imaging and surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late risk",
+     "Surveillance"
+    ],
+    "rows": [
+     [
+      "Recoarctation",
+      "Arm-leg pressures, echo"
+     ],
+     [
+      "Hypertension",
+      "Ambulatory monitoring"
+     ],
+     [
+      "Bicuspid valve",
+      "Echo follow-up"
+     ],
+     [
+      "Aneurysm",
+      "Cross-sectional imaging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Four-limb blood pressure and femoral pulse palpation belong in every newborn and infant examination, because coarctation is missed when only saturation screening is trusted. Saturation screening can be normal in coarctation, especially while ductal flow masks the gradient, while weak femorals and an arm-leg pressure gradient point directly at arch obstruction needing urgent imaging.",
+   "say": "Four-limb blood pressure and femoral pulse palpation belong in every newborn and infant examination, because coarctation is missed when only saturation screening is trusted. Saturation screening can be normal in coarctation, especially while ductal flow masks the gradient, while weak femorals and an arm-leg pressure gradient point directly at arch obstruction needing urgent imaging.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Palpate femoral pulses"
+     },
+     {
+      "id": "b",
+      "label": "Four-limb blood pressures"
+     },
+     {
+      "id": "c",
+      "label": "Gradient or weak pulses"
+     },
+     {
+      "id": "d",
+      "label": "Urgent arch echo"
+     },
+     {
+      "id": "e",
+      "label": "Prostaglandin if shocked"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "2020 ESC Guidelines for the Management of Adult Congenital Heart Disease (coarctation)",
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

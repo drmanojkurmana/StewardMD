@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-thymoma-myasthenia",
+ "subject": "ss-thoracic-surgery",
+ "title": "Thymoma and Myasthenia Gravis",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Thymoma** is a tumour of thymic epithelial cells, commonest in middle-aged adults, often found incidentally on imaging. About a third of patients have **myasthenia gravis**, and others have pure red cell aplasia or hypogammaglobulinaemia. **Thymic carcinoma** is a different, more aggressive cancer with early spread, managed more like other carcinomas than like thymoma.",
+   "say": "Thymoma is a tumour of thymic epithelial cells, commonest in middle-aged adults, often found incidentally on imaging. About a third of patients have myasthenia gravis, and others have pure red cell aplasia or hypogammaglobulinaemia. Thymic carcinoma is a different, more aggressive cancer with early spread, managed more like other carcinomas than like thymoma.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Thymoma",
+     "points": [
+      "Indolent, encapsulated often",
+      "Linked to myasthenia",
+      "Surgery is main treatment"
+     ]
+    },
+    "right": {
+     "title": "Thymic carcinoma",
+     "points": [
+      "Aggressive, early metastasis",
+      "Rarely linked to myasthenia",
+      "Chemoradiation often needed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging uses the **Masaoka-Koga system** and the newer TNM classification. Stage I is encapsulated, stage II invades through the capsule into fat, stage III invades neighbouring organs such as pericardium or lung, and stage IV means pleural or distant spread. **Completeness of resection** and stage together predict survival better than histology alone in most series.",
+   "say": "Staging uses the Masaoka-Koga system and the newer TNM classification. Stage I is encapsulated, stage II invades through the capsule into fat, stage III invades neighbouring organs such as pericardium or lung, and stage IV means pleural or distant spread. Completeness of resection and stage together predict survival better than histology alone in most series.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Masaoka stage",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Stage I",
+      "Encapsulated tumour"
+     ],
+     [
+      "Stage II",
+      "Through capsule into fat"
+     ],
+     [
+      "Stage III",
+      "Invades neighbouring organs"
+     ],
+     [
+      "Stage IV",
+      "Pleural or distant spread"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The operation is **complete thymectomy**: tumour, whole thymus and surrounding fat removed en bloc without breaching the capsule, by sternotomy or minimally invasive approaches in selected cases. **No-touch technique** matters because capsular breach and pleural spillage cause drop metastases years later. Involved pericardium, pleura or lung is resected with the specimen to achieve clear margins.",
+   "say": "The operation is complete thymectomy: tumour, whole thymus and surrounding fat removed en bloc without breaching the capsule, by sternotomy or minimally invasive approaches in selected cases. No-touch technique matters because capsular breach and pleural spillage cause drop metastases years later. Involved pericardium, pleura or lung is resected with the specimen to achieve clear margins.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Median sternotomy or VATS"
+     },
+     {
+      "id": "b",
+      "label": "En bloc thymus and tumour"
+     },
+     {
+      "id": "c",
+      "label": "No capsular breach"
+     },
+     {
+      "id": "d",
+      "label": "Resect involved structures"
+     },
+     {
+      "id": "e",
+      "label": "Mark areas of concern"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Myasthenia gravis** is an autoimmune attack on the acetylcholine receptor, causing fatigable weakness, ptosis and diplopia. **Thymectomy** improves long-term control in acetylcholine-receptor positive generalised disease, with or without thymoma, but benefit builds over months to years. Surgery is elective and planned with neurology; it is never the treatment for an acute myasthenic crisis.",
+   "say": "Myasthenia gravis is an autoimmune attack on the acetylcholine receptor, causing fatigable weakness, ptosis and diplopia. Thymectomy improves long-term control in acetylcholine-receptor positive generalised disease, with or without thymoma, but benefit builds over months to years. Surgery is elective and planned with neurology; it is never the treatment for an acute myasthenic crisis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Myasthenia point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Antibody",
+      "Acetylcholine receptor usually"
+     ],
+     [
+      "Thymectomy benefit",
+      "Months to years, not immediate"
+     ],
+     [
+      "Crisis",
+      "Ventilation, plasma exchange or IVIG"
+     ],
+     [
+      "Planning",
+      "Joint neurology and surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Before thymectomy, myasthenia must be **optimised**: pyridostigmine continued, steroids tapered carefully, and **plasma exchange or intravenous immunoglobulin** used when bulbar or respiratory weakness threatens postoperative ventilation. Lung function and bulbar assessment predict extubation. Drugs that worsen myasthenia, such as aminoglycosides and magnesium, are avoided around the operation wherever possible.",
+   "say": "Before thymectomy, myasthenia must be optimised: pyridostigmine continued, steroids tapered carefully, and plasma exchange or intravenous immunoglobulin used when bulbar or respiratory weakness threatens postoperative ventilation. Lung function and bulbar assessment predict extubation. Drugs that worsen myasthenia, such as aminoglycosides and magnesium, are avoided around the operation wherever possible.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Neurology optimisation"
+     },
+     {
+      "id": "b",
+      "label": "Plasma exchange if weak"
+     },
+     {
+      "id": "c",
+      "label": "Avoid worsening drugs"
+     },
+     {
+      "id": "d",
+      "label": "Thymectomy"
+     },
+     {
+      "id": "e",
+      "label": "HDU monitoring, early extubation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adjuvant radiotherapy** is considered for stage III disease, positive margins or thymic carcinoma, while stage I completely resected thymoma needs no further treatment. **Chemotherapy** with platinum combinations is used for unresectable or metastatic disease and sometimes before surgery to shrink invasive tumours. Decisions balance late radiation harm to heart and lungs against recurrence risk.",
+   "say": "Adjuvant radiotherapy is considered for stage III disease, positive margins or thymic carcinoma, while stage I completely resected thymoma needs no further treatment. Chemotherapy with platinum combinations is used for unresectable or metastatic disease and sometimes before surgery to shrink invasive tumours. Decisions balance late radiation harm to heart and lungs against recurrence risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Adjuvant plan"
+    ],
+    "rows": [
+     [
+      "Stage I, clear margins",
+      "Observation only"
+     ],
+     [
+      "Stage III or positive margin",
+      "Consider radiotherapy"
+     ],
+     [
+      "Unresectable disease",
+      "Platinum chemotherapy"
+     ],
+     [
+      "Thymic carcinoma",
+      "Chemoradiation often"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Recurrence of thymoma is often **pleural drop metastases** appearing many years after surgery, so follow-up imaging continues long term. Selected pleural recurrences are resected, and re-operation can give durable control. New weakness after thymectomy does not mean tumour recurrence; myasthenia can persist or relapse independently and needs neurological management in its own right.",
+   "say": "Recurrence of thymoma is often pleural drop metastases appearing many years after surgery, so follow-up imaging continues long term. Selected pleural recurrences are resected, and re-operation can give durable control. New weakness after thymectomy does not mean tumour recurrence; myasthenia can persist or relapse independently and needs neurological management in its own right.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late event",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "Pleural nodules years later",
+      "Drop metastases, consider resection"
+     ],
+     [
+      "Weakness returns",
+      "Myasthenia relapse, neurology review"
+     ],
+     [
+      "New anterior mass",
+      "Local recurrence until proven otherwise"
+     ],
+     [
+      "Long follow-up",
+      "CT surveillance for years"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Anaesthetic care in myasthenia avoids or minimises **neuromuscular blocking drugs**, using volatile agents and opioids carefully, with sugammadex available if blockade is used. Postoperative **myasthenic crisis** presents with weak cough, falling vital capacity and carbon dioxide retention, needing ventilation and immunotherapy. Cholinergic crisis from excess pyridostigmine is rarer and shows pinpoint pupils and secretions.",
+   "say": "Anaesthetic care in myasthenia avoids or minimises neuromuscular blocking drugs, using volatile agents and opioids carefully, with sugammadex available if blockade is used. Postoperative myasthenic crisis presents with weak cough, falling vital capacity and carbon dioxide retention, needing ventilation and immunotherapy. Cholinergic crisis from excess pyridostigmine is rarer and shows pinpoint pupils and secretions.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Myasthenic crisis",
+     "points": [
+      "Too little acetylcholine effect",
+      "Weak cough, CO2 retention",
+      "Ventilate, plasma exchange"
+     ]
+    },
+    "right": {
+     "title": "Cholinergic crisis",
+     "points": [
+      "Too much pyridostigmine",
+      "Pinpoint pupils, secretions",
+      "Stop drug, atropine"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: thymoma links with myasthenia, pure red cell aplasia and hypogammaglobulinaemia; complete en bloc thymectomy without capsular breach is the operation. Masaoka stage and resection completeness drive prognosis, stage I needs no adjuvant therapy, and thymectomy helps myasthenia over months, never as crisis treatment. Pleural drop recurrence can appear many years later.",
+   "say": "High-yield for the exam: thymoma links with myasthenia, pure red cell aplasia and hypogammaglobulinaemia; complete en bloc thymectomy without capsular breach is the operation. Masaoka stage and resection completeness drive prognosis, stage I needs no adjuvant therapy, and thymectomy helps myasthenia over months, never as crisis treatment. Pleural drop recurrence can appear many years later.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Associated syndromes",
+      "Myasthenia, red cell aplasia"
+     ],
+     [
+      "Operation",
+      "En bloc thymectomy, no breach"
+     ],
+     [
+      "Stage I clear margin",
+      "No adjuvant therapy"
+     ],
+     [
+      "Crisis treatment",
+      "Ventilation, exchange or IVIG"
+     ],
+     [
+      "Late recurrence",
+      "Pleural drop metastases"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Thymomas and Thymic Carcinomas",
+  "International Thymic Malignancy Interest Group staging guidance",
+  "ESTS thymic surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

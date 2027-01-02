@@ -1,0 +1,285 @@
+{
+ "v": 1,
+ "module": "hpb-liver-resection-techniques",
+ "subject": "ss-hpb-surgery",
+ "title": "Liver Resection Techniques",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Safe liver resection rests on three questions: can the tumour be cleared with a margin, will the **future liver remnant** be large and healthy enough, and can inflow, outflow and biliary drainage of the remnant be preserved. Volumetry on CT or MRI measures the remnant, and function tests such as indocyanine green clearance help when the liver is cirrhotic or steatotic.",
+   "say": "Safe liver resection rests on three questions: can the tumour be cleared with a margin, will the future liver remnant be large and healthy enough, and can inflow, outflow and biliary drainage of the remnant be preserved. Volumetry on CT or MRI measures the remnant, and function tests such as indocyanine green clearance help when the liver is cirrhotic or steatotic.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Clear the tumour"
+     },
+     {
+      "id": "b",
+      "label": "Measure future remnant"
+     },
+     {
+      "id": "c",
+      "label": "Test liver function"
+     },
+     {
+      "id": "d",
+      "label": "Preserve inflow and outflow"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A remnant of about **20 to 25 percent** of total liver volume is generally accepted in a healthy liver, rising to about 30 percent after chemotherapy and about 40 percent in cirrhosis. These are guides, not guarantees, because function matters as much as size. Portal vein embolisation can grow a small remnant before resection by diverting portal flow to it.",
+   "say": "A remnant of about 20 to 25 percent of total liver volume is generally accepted in a healthy liver, rising to about 30 percent after chemotherapy and about 40 percent in cirrhosis. These are guides, not guarantees, because function matters as much as size. Portal vein embolisation can grow a small remnant before resection by diverting portal flow to it.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Liver state",
+     "Remnant guide"
+    ],
+    "rows": [
+     [
+      "Healthy liver",
+      "About 20 to 25 percent"
+     ],
+     [
+      "After chemotherapy",
+      "About 30 percent"
+     ],
+     [
+      "Cirrhotic liver",
+      "About 40 percent"
+     ],
+     [
+      "Too small",
+      "Portal vein embolisatio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Portal vein embolisation** occludes portal branches to the side being removed, so the remnant hypertrophies over a few weeks. Growth is checked by repeat volumetry, and inadequate growth warns of poor regenerative capacity and high failure risk. Associating liver partition and portal vein ligation, called ALPPS, grows the remnant faster but carries higher morbidity and is used selectively.",
+   "say": "Portal vein embolisation occludes portal branches to the side being removed, so the remnant hypertrophies over a few weeks. Growth is checked by repeat volumetry, and inadequate growth warns of poor regenerative capacity and high failure risk. Associating liver partition and portal vein ligation, called ALPPS, grows the remnant faster but carries higher morbidity and is used selectively.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Portal vein embolisation",
+     "points": [
+      "Weeks to hypertrophy",
+      "Lower risk approach",
+      "Growth predicts safety"
+     ]
+    },
+    "right": {
+     "title": "ALPPS",
+     "points": [
+      "Faster hypertrophy",
+      "Higher morbidity",
+      "Highly selective use"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Bleeding control during **parenchymal transection** uses inflow occlusion, low central venous pressure anaesthesia, and devices such as ultrasonic aspirators, water jets and staplers. The Pringle manoeuvre clamps the hepatoduodenal ligament to stop inflow, usually in cycles of clamping and release. Selective hemihepatic occlusion limits ischaemia to the side being resected.",
+   "say": "Bleeding control during parenchymal transection uses inflow occlusion, low central venous pressure anaesthesia, and devices such as ultrasonic aspirators, water jets and staplers. The Pringle manoeuvre clamps the hepatoduodenal ligament to stop inflow, usually in cycles of clamping and release. Selective hemihepatic occlusion limits ischaemia to the side being resected.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Technique",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Pringle manoeuvre",
+      "Stop portal and arterial inflow"
+     ],
+     [
+      "Low venous pressure",
+      "Less back-bleeding from veins"
+     ],
+     [
+      "Ultrasonic aspirator",
+      "Skeletonise vessels and ducts"
+     ],
+     [
+      "Staplers",
+      "Divide pedicles and vein"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Anatomical resection removes the tumour-bearing portal territory and is favoured for hepatocellular carcinoma because micrometastases travel in that territory. **Parenchyma-sparing resection** removes the tumour with a margin while saving uninvolved segments, and is favoured for colorectal metastases where repeat resection may be needed. A clear margin matters more than a wide margin once clearance is achieved.",
+   "say": "Anatomical resection removes the tumour-bearing portal territory and is favoured for hepatocellular carcinoma because micrometastases travel in that territory. Parenchyma-sparing resection removes the tumour with a margin while saving uninvolved segments, and is favoured for colorectal metastases where repeat resection may be needed. A clear margin matters more than a wide margin once clearance is achieved.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Anatomical resection",
+     "points": [
+      "Portal territory removed",
+      "Favoured in HCC",
+      "Clears micrometastases"
+     ]
+    },
+    "right": {
+     "title": "Parenchyma-sparing",
+     "points": [
+      "Margin only, save liver",
+      "Favoured in metastases",
+      "Allows repeat resection"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Major resections are named by segments removed. **Right hepatectomy** removes segments 5 to 8, extended right hepatectomy adds segment 4, left hepatectomy removes segments 2 to 4, and left lateral sectionectomy removes segments 2 and 3. Brisbane terminology standardised these names so reports mean the same thing everywhere.",
+   "say": "Major resections are named by segments removed. Right hepatectomy removes segments 5 to 8, extended right hepatectomy adds segment 4, left hepatectomy removes segments 2 to 4, and left lateral sectionectomy removes segments 2 and 3. Brisbane terminology standardised these names so reports mean the same thing everywhere.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Operation",
+     "Segments removed"
+    ],
+    "rows": [
+     [
+      "Right hepatectomy",
+      "5, 6, 7, 8"
+     ],
+     [
+      "Extended right",
+      "4, 5, 6, 7, 8"
+     ],
+     [
+      "Left hepatectomy",
+      "2, 3, 4"
+     ],
+     [
+      "Left lateral sectionectomy",
+      "2 and "
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The feared complications are **post-hepatectomy liver failure**, bile leak and bleeding. Failure is graded by bilirubin and INR on and after day 5 (ISGLS grading; the older 50-50 criteria use bilirubin above 50 micromol/L with prothrombin activity below 50 percent on day 5), and ranges from transient dysfunction to multiorgan failure. Bile leaks are graded by whether they settle with drainage alone or need intervention or relaparotomy.",
+   "say": "The feared complications are post-hepatectomy liver failure, bile leak and bleeding. Failure is graded by bilirubin and INR on and after day 5, the 50-50 criteria idea, and ranges from transient dysfunction to multiorgan failure. Bile leaks are graded by whether they settle with drainage alone or need intervention or relaparotomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Liver failure",
+      "Bilirubin and INR after day 5"
+     ],
+     [
+      "Bile leak",
+      "Drain, intervene or reoperate"
+     ],
+     [
+      "Bleeding",
+      "Early, may need reoperation"
+     ],
+     [
+      "Ascites",
+      "Common in cirrhosi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Patient selection is as important as technique. **Prehabilitation**, nutrition, glycaemic control, stopping smoking and treating anaemia reduce complications after major hepatectomy. Enhanced recovery pathways with early feeding and mobilisation shorten stay. In cirrhosis, even a technically perfect resection can fail if portal hypertension and poor function were underestimated, so assessment must be honest before incision.",
+   "say": "Patient selection is as important as technique. Prehabilitation, nutrition, glycaemic control, stopping smoking and treating anaemia reduce complications after major hepatectomy. Enhanced recovery pathways with early feeding and mobilisation shorten stay. In cirrhosis, even a technically perfect resection can fail if portal hypertension and poor function were underestimated, so assessment must be honest before incision.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Optimise",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Nutrition and exercise",
+      "Fewer complications"
+     ],
+     [
+      "Stop smoking",
+      "Better healing"
+     ],
+     [
+      "Control diabetes",
+      "Less infection"
+     ],
+     [
+      "Honest function test",
+      "Avoid liver failure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Remnant guides are about 20 to 25 percent in healthy liver, 30 percent after chemotherapy and 40 percent in cirrhosis. Portal vein embolisation grows the remnant; ALPPS is faster but riskier. The Pringle manoeuvre occludes inflow at the hepatoduodenal ligament. Anatomical resection suits HCC, parenchyma-sparing suits metastases. Right hepatectomy removes segments 5 to 8.",
+   "say": "High-yield for the exam: Remnant guides are about 20 to 25 percent in healthy liver, 30 percent after chemotherapy and 40 percent in cirrhosis. Portal vein embolisation grows the remnant; ALPPS is faster but riskier. The Pringle manoeuvre occludes inflow at the hepatoduodenal ligament. Anatomical resection suits HCC, parenchyma-sparing suits metastases. Right hepatectomy removes segments 5 to 8.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Healthy remnant",
+      "20 to 25 percent"
+     ],
+     [
+      "Cirrhotic remnant",
+      "About 40 percent"
+     ],
+     [
+      "Grow remnant",
+      "Portal vein embolisation"
+     ],
+     [
+      "Pringle",
+      "Inflow occlusion"
+     ],
+     [
+      "Right hepatectomy",
+      "Segments 5 to 8"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IHPBA consensus on liver resection",
+  "EASL Clinical Practice Guidelines: management of hepatocellular carcinoma"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

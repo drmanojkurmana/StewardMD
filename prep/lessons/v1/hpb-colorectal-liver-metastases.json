@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "module": "hpb-colorectal-liver-metastases",
+ "subject": "ss-hpb-surgery",
+ "title": "Colorectal Liver Metastases",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "The liver is the commonest site of spread from colorectal cancer because portal blood drains the bowel to the liver first. Unlike most metastatic disease, **resection of liver metastases** can cure a meaningful minority, so every patient should be assessed by a hepatobiliary multidisciplinary team before being labelled incurable.",
+   "say": "The liver is the commonest site of spread from colorectal cancer because portal blood drains the bowel to the liver first. Unlike most metastatic disease, resection of liver metastases can cure a meaningful minority, so every patient should be assessed by a hepatobiliary multidisciplinary team before being labelled incurable.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Colorectal cancer"
+     },
+     {
+      "id": "b",
+      "label": "Liver metastases found"
+     },
+     {
+      "id": "c",
+      "label": "HPB multidisciplinary review"
+     },
+     {
+      "id": "d",
+      "label": "Resectable or convertible"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Resectability today is defined by what remains, not by number or size alone. Disease is resectable if all deposits can be cleared with negative margins while leaving an adequate, well-perfused remnant with preserved outflow and biliary drainage. **Bilobar disease**, large size and even limited extrahepatic disease are no longer automatic bars to surgery.",
+   "say": "Resectability today is defined by what remains, not by number or size alone. Disease is resectable if all deposits can be cleared with negative margins while leaving an adequate, well-perfused remnant with preserved outflow and biliary drainage. Bilobar disease, large size and even limited extrahepatic disease are no longer automatic bars to surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Old view",
+     "Modern view"
+    ],
+    "rows": [
+     [
+      "Many deposits",
+      "Still resectable if clearable"
+     ],
+     [
+      "Bilobar spread",
+      "Staged or combined approach"
+     ],
+     [
+      "Large deposit",
+      "Size alone not a bar"
+     ],
+     [
+      "Remnant too small",
+      "Grow it, then resec"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Perioperative chemotherapy** shrinks deposits, tests tumour biology and treats micrometastases. Initially unresectable disease may become resectable after response, called conversion therapy. But prolonged chemotherapy injures the liver, causing steatohepatitis with some agents and sinusoidal injury with oxaliplatin, so surgery is timed once resectability is reached rather than after maximal shrinkage.",
+   "say": "Perioperative chemotherapy shrinks deposits, tests tumour biology and treats micrometastases. Initially unresectable disease may become resectable after response, called conversion therapy. But prolonged chemotherapy injures the liver, causing steatohepatitis with some agents and sinusoidal injury with oxaliplatin, so surgery is timed once resectability is reached rather than after maximal shrinkage.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Chemotherapy benefit",
+     "points": [
+      "Shrinks deposits",
+      "Tests biology",
+      "Treats micrometastases"
+     ]
+    },
+    "right": {
+     "title": "Chemotherapy harm",
+     "points": [
+      "Steatohepatitis risk",
+      "Sinusoidal injury",
+      "Operate when resectable"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Imaging must map every deposit. Contrast CT of chest, abdomen and pelvis stages the disease, and **MRI liver with hepatobiliary contrast** finds small deposits that CT misses, especially after chemotherapy. Disappearing metastases on imaging are a trap: many still harbour viable tumour, so original sites are resected or ablated where feasible.",
+   "say": "Imaging must map every deposit. Contrast CT of chest, abdomen and pelvis stages the disease, and MRI liver with hepatobiliary contrast finds small deposits that CT misses, especially after chemotherapy. Disappearing metastases on imaging are a trap: many still harbour viable tumour, so original sites are resected or ablated where feasible.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Modality",
+     "Role"
+    ],
+    "rows": [
+     [
+      "CT chest abdomen pelvis",
+      "Overall staging"
+     ],
+     [
+      "MRI liver",
+      "Small deposits, post-chemo"
+     ],
+     [
+      "PET-CT",
+      "Selected extrahepatic check"
+     ],
+     [
+      "Intraop ultrasound",
+      "Find occult deposit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery favours **parenchyma-sparing** resections, combining wedge resections and ablation to clear all disease while saving liver for possible repeat resection. A margin of even 1 mm clear is acceptable if truly negative, though wider is better where easy. Ablation suits small deep deposits that would cost too much parenchyma to resect.",
+   "say": "Surgery favours parenchyma-sparing resections, combining wedge resections and ablation to clear all disease while saving liver for possible repeat resection. A margin of even 1 mm clear is acceptable if truly negative, though wider is better where easy. Ablation suits small deep deposits that would cost too much parenchyma to resect.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Map all deposits"
+     },
+     {
+      "id": "b",
+      "label": "Parenchyma-sparing plan"
+     },
+     {
+      "id": "c",
+      "label": "Resect plus ablate"
+     },
+     {
+      "id": "d",
+      "label": "Save liver for repeat"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "When the remnant would be too small, **portal vein embolisation** or staged hepatectomy grows it first. In two-stage hepatectomy, the future remnant is cleared first, portal flow is diverted, and the diseased side is removed after hypertrophy. Failure to grow or progression between stages signals bad biology and spares a futile major resection.",
+   "say": "When the remnant would be too small, portal vein embolisation or staged hepatectomy grows it first. In two-stage hepatectomy, the future remnant is cleared first, portal flow is diverted, and the diseased side is removed after hypertrophy. Failure to grow or progression between stages signals bad biology and spares a futile major resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Strategy",
+     "Sequence"
+    ],
+    "rows": [
+     [
+      "Portal embolisation",
+      "Grow remnant, then resect"
+     ],
+     [
+      "Two-stage hepatectomy",
+      "Clear remnant, divert, resect"
+     ],
+     [
+      "ALPPS variant",
+      "Faster growth, more risk"
+     ],
+     [
+      "Progression between stages",
+      "Stop, systemic therap"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prognosis worsens with node-positive primary, short disease-free interval, many or large deposits and high CEA, captured in clinical risk scores. None of these alone forbids surgery. **Repeat hepatectomy** for recurrence confined to the liver can again offer long survival, which is why saving parenchyma at the first operation matters.",
+   "say": "Prognosis worsens with node-positive primary, short disease-free interval, many or large deposits and high CEA, captured in clinical risk scores. None of these alone forbids surgery. Repeat hepatectomy for recurrence confined to the liver can again offer long survival, which is why saving parenchyma at the first operation matters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk factor",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Node-positive primary",
+      "Worse prognosis"
+     ],
+     [
+      "Short interval",
+      "Worse biology"
+     ],
+     [
+      "Many deposits",
+      "Higher recurrence"
+     ],
+     [
+      "Liver-only recurrence",
+      "Repeat resection possibl"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The primary tumour and liver disease are planned together. **Simultaneous resection** of colon primary and liver deposits suits selected patients with limited liver disease and a straightforward bowel resection. Staged approaches, liver-first or bowel-first, suit heavy liver burden or a symptomatic primary. The sequence is chosen so neither site progresses beyond cure while the other is treated.",
+   "say": "The primary tumour and liver disease are planned together. Simultaneous resection of colon primary and liver deposits suits selected patients with limited liver disease and a straightforward bowel resection. Staged approaches, liver-first or bowel-first, suit heavy liver burden or a symptomatic primary. The sequence is chosen so neither site progresses beyond cure while the other is treated.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sequence",
+     "When"
+    ],
+    "rows": [
+     [
+      "Simultaneous",
+      "Limited liver disease"
+     ],
+     [
+      "Liver-first",
+      "Heavy liver burden"
+     ],
+     [
+      "Bowel-first",
+      "Symptomatic primary"
+     ],
+     [
+      "Chemotherapy between",
+      "Control both sites"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Liver metastases from colorectal cancer are potentially curable by resection. Resectability depends on clearing all disease with an adequate remnant, not deposit count. MRI liver finds small post-chemotherapy deposits. Disappearing metastases often persist histologically. Parenchyma-sparing surgery plus ablation preserves options for repeat resection. Portal vein embolisation grows a small remnant.",
+   "say": "High-yield for the exam: Liver metastases from colorectal cancer are potentially curable by resection. Resectability depends on clearing all disease with an adequate remnant, not deposit count. MRI liver finds small post-chemotherapy deposits. Disappearing metastases often persist histologically. Parenchyma-sparing surgery plus ablation preserves options for repeat resection. Portal vein embolisation grows a small remnant.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Curative option",
+      "Resection of metastases"
+     ],
+     [
+      "Resectability",
+      "Clearance plus remnant"
+     ],
+     [
+      "Best liver imaging",
+      "MRI with hepatobiliary contrast"
+     ],
+     [
+      "Disappearing lesion",
+      "Often still viable"
+     ],
+     [
+      "Save parenchyma",
+      "Repeat resection possible"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Colon Cancer",
+  "ESMO colorectal cancer guidelines",
+  "IHPBA consensus on colorectal liver metastases"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

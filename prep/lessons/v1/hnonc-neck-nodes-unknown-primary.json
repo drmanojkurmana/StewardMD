@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-neck-nodes-unknown-primary",
+  "subject": "ss-head-neck-oncology",
+  "title": "Neck Nodes and Unknown Primary: Find the Source, Treat the Neck",
+  "minutes": 9,
+  "steps": [
+    {
+      "tx": "Neck node levels organise both diagnosis and dissection: level I submental and submandibular, II to IV along the jugular chain, V posterior triangle, VI central compartment. Drainage patterns point to the primary: level I oral cavity, level II oropharynx, level V nasopharynx or scalp, level VI thyroid or larynx. A supraclavicular node may come from below the clavicle.",
+      "say": "Neck node levels organise both diagnosis and dissection: level I submental and submandibular, II to IV along the jugular chain, V posterior triangle, VI central compartment. Drainage patterns point to the primary: level I oral cavity, level II oropharynx, level V nasopharynx or scalp, level VI thyroid or larynx. A supraclavicular node may come from below the clavicle.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Level I",
+            "Oral cavity drainage"
+          ],
+          [
+            "Level II",
+            "Oropharynx drainage"
+          ],
+          [
+            "Level V",
+            "Nasopharynx or scalp"
+          ],
+          [
+            "Supraclavicular",
+            "Below clavicle source"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "A persistent neck lump in an adult is malignancy until proven otherwise, and open biopsy before imaging and endoscopy is a classic error that compromises later neck dissection. Start with examination, flexible nasendoscopy, ultrasound with **fine needle aspiration** or core biopsy, and cross-sectional imaging. Excisional biopsy is reserved for suspected lymphoma after needle sampling fails.",
+      "say": "A persistent neck lump in an adult is malignancy until proven otherwise, and open biopsy before imaging and endoscopy is a classic error that compromises later neck dissection. Start with examination, flexible nasendoscopy, ultrasound with fine needle aspiration or core biopsy, and cross-sectional imaging. Excisional biopsy is reserved for suspected lymphoma after needle sampling fails.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Adult neck lump",
+          "points": [
+            "Cancer until proven",
+            "Open biopsy first: Classic error"
+          ]
+        },
+        "right": {
+          "title": "Needle sampling",
+          "points": [
+            "FNA or core",
+            "Excision: Lymphoma suspicion"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Node morphology matters: round shape, loss of fatty hilum, central necrosis, irregular border suggesting **extranodal extension**, and clustering all favour metastasis over reactive change. Size thresholds vary by level, and a necrotic node in an adult is metastatic squamous cancer until proven otherwise, even when the primary is invisible.",
+      "say": "Node morphology matters: round shape, loss of fatty hilum, central necrosis, irregular border suggesting extranodal extension, and clustering all favour metastasis over reactive change. Size thresholds vary by level, and a necrotic node in an adult is metastatic squamous cancer until proven otherwise, even when the primary is invisible.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Loss of hilum"
+          },
+          {
+            "id": "b",
+            "label": "Central necrosis"
+          },
+          {
+            "id": "c",
+            "label": "Irregular border"
+          },
+          {
+            "id": "d",
+            "label": "Necrotic adult node"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Unknown primary workup uses PET-CT before panendoscopy, because imaging directs biopsies and avoids false positives from instrumentation. Directed biopsies sample nasopharynx, tonsil, base of tongue and pyriform sinus, and **tonsillectomy** finds occult tonsil primaries that imaging misses. p16 and EBV testing on the node point toward oropharynx or nasopharynx respectively.",
+      "say": "Unknown primary workup uses PET-CT before panendoscopy, because imaging directs biopsies and avoids false positives from instrumentation. Directed biopsies sample nasopharynx, tonsil, base of tongue and pyriform sinus, and tonsillectomy finds occult tonsil primaries that imaging misses. p16 and EBV testing on the node point toward oropharynx or nasopharynx respectively.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "PET-CT first",
+            "Before panendoscopy"
+          ],
+          [
+            "Directed biopsies",
+            "Likely sites"
+          ],
+          [
+            "Tonsillectomy",
+            "Finds occult primary"
+          ],
+          [
+            "p16 and EBV",
+            "Site pointers"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Elective neck treatment follows primary site risk: oral cavity levels I to III, oropharynx II to IV, larynx and hypopharynx II to IV, often bilaterally for midline tumours. Selective dissection preserves nerve, vein and muscle. Radical dissection sacrificing all of them is now rare, reserved for bulky disease invading those structures.",
+      "say": "Elective neck treatment follows primary site risk: oral cavity levels I to III, oropharynx II to IV, larynx and hypopharynx II to IV, often bilaterally for midline tumours. Selective dissection preserves nerve, vein and muscle. Radical dissection sacrificing all of them is now rare, reserved for bulky disease invading those structures.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Oral cavity",
+          "points": [
+            "Levels I to III",
+            "Larynx hypopharynx: Levels II to IV"
+          ]
+        },
+        "right": {
+          "title": "Midline tumour",
+          "points": [
+            "Bilateral neck",
+            "Radical dissection: Rare, invasive disease"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "After neck dissection, adjuvant radiotherapy follows multiple nodes, large nodes or adverse primary pathology, and concurrent cisplatin is added for **extranodal extension** or positive margin. A single small node without extranodal spread may need no adjuvant therapy. Shoulder dysfunction from spinal accessory nerve injury is prevented by nerve preservation and physiotherapy.",
+      "say": "After neck dissection, adjuvant radiotherapy follows multiple nodes, large nodes or adverse primary pathology, and concurrent cisplatin is added for extranodal extension or positive margin. A single small node without extranodal spread may need no adjuvant therapy. Shoulder dysfunction from spinal accessory nerve injury is prevented by nerve preservation and physiotherapy.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Extranodal extension"
+          },
+          {
+            "id": "b",
+            "label": "Multiple nodes"
+          },
+          {
+            "id": "c",
+            "label": "Single small node"
+          },
+          {
+            "id": "d",
+            "label": "Accessory nerve"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Truly unknown primary after complete workup is treated by neck dissection, radiotherapy to neck with or without mucosal irradiation, or chemoradiation for advanced nodal disease, guided by p16 and EBV status. Mucosal irradiation of the whole pharyngeal axis controls occult primaries but costs swallowing and thyroid function, so fields are tailored where possible.",
+      "say": "Truly unknown primary after complete workup is treated by neck dissection, radiotherapy to neck with or without mucosal irradiation, or chemoradiation for advanced nodal disease, guided by p16 and EBV status. Mucosal irradiation of the whole pharyngeal axis controls occult primaries but costs swallowing and thyroid function, so fields are tailored where possible.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Unknown primary",
+            "Neck plus mucosa decision"
+          ],
+          [
+            "p16 positive",
+            "Oropharynx fields"
+          ],
+          [
+            "EBV positive",
+            "Nasopharynx fields"
+          ],
+          [
+            "Wide mucosal RT",
+            "Toxicity cost"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Every neck lump pathway protects paired goals: diagnosis before incision, and the option of curative neck dissection afterwards. Needle sampling, imaging and endoscopy in the right order achieve both. When the primary stays unknown, p16 and EBV status tailor mucosal fields so patients are not irradiated from nasopharynx to hypopharynx by default, sparing swallowing and thyroid where evidence allows.",
+      "say": "Every neck lump pathway protects paired goals: diagnosis before incision, and the option of curative neck dissection afterwards. Needle sampling, imaging and endoscopy in the right order achieve both. When the primary stays unknown, p16 and EBV status tailor mucosal fields so patients are not irradiated from nasopharynx to hypopharynx by default, sparing swallowing and thyroid where evidence allows.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Diagnosis before incision",
+          "points": [
+            "Protect dissection",
+            "Right order: Needle image scope"
+          ]
+        },
+        "right": {
+          "title": "Tailored fields",
+          "points": [
+            "p16 EBV guided",
+            "Spare function: Swallow thyroid"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: never open-biopsy an adult neck lump before needle sampling, imaging and endoscopy. Levels predict the primary, PET-CT precedes panendoscopy, tonsillectomy finds occult primaries, p16 points to oropharynx and EBV to nasopharynx, and extranodal extension after dissection mandates adding cisplatin to radiotherapy.",
+      "say": "High-yield for the exam: never open-biopsy an adult neck lump before needle sampling, imaging and endoscopy. Levels predict the primary, PET-CT precedes panendoscopy, tonsillectomy finds occult primaries, p16 points to oropharynx and EBV to nasopharynx, and extranodal extension after dissection mandates adding cisplatin to radiotherapy.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Needle first"
+          },
+          {
+            "id": "b",
+            "label": "PET before scopes"
+          },
+          {
+            "id": "c",
+            "label": "Tonsillectomy"
+          },
+          {
+            "id": "d",
+            "label": "Extranodal extension"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (occult primary)",
+    "ASCO guideline on management of the neck in squamous cell carcinoma",
+    "AJCC Cancer Staging Manual, 8th edition (cervical nodes and unknown primary)"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

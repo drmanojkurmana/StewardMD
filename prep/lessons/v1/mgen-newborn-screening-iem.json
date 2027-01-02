@@ -1,0 +1,265 @@
+{
+  "v": 1,
+  "module": "mgen-newborn-screening-iem",
+  "subject": "ss-medical-genetics",
+  "title": "Newborn Screening and Inborn Errors of Metabolism",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "**Newborn screening** uses a heel-prick blood spot in the first days of life to detect treatable disorders before symptoms cause irreversible harm. Classic targets include congenital hypothyroidism, phenylketonuria, galactosaemia, congenital adrenal hyperplasia, cystic fibrosis, sickle cell disease, and many metabolic disorders by tandem mass spectrometry. Screening is not diagnosis: positive results need urgent confirmatory testing. Timing of sampling, transfusion, and parenteral nutrition all affect results and must be recorded on the screening card.",
+      "say": "Newborn screening uses a heel-prick blood spot in the first days of life to detect treatable disorders before symptoms cause irreversible harm. Classic targets include congenital hypothyroidism, phenylketonuria, galactosaemia, congenital adrenal hyperplasia, cystic fibrosis, sickle cell disease, and many metabolic disorders by tandem mass spectrometry. Screening is not diagnosis: positive results need urgent confirmatory testing. Timing of sampling, transfusion, and parenteral nutrition all affect results and must be recorded on the screening card.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Heel-prick blood spot taken"
+          },
+          {
+            "id": "b",
+            "label": "Screening laboratory analysis"
+          },
+          {
+            "id": "c",
+            "label": "Positive screen flagged urgently"
+          },
+          {
+            "id": "d",
+            "label": "Confirmatory diagnostic testing"
+          },
+          {
+            "id": "e",
+            "label": "Treatment started before harm"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Phenylketonuria** from phenylalanine hydroxylase deficiency causes phenylalanine accumulation and intellectual disability if untreated. Newborn screening and early low-phenylalanine diet with medical foods prevent disability. Maternal phenylketonuria harms the fetus, so women with PKU need strict dietary control before and during pregnancy. Blood phenylalanine monitoring continues lifelong, with sapropterin helping some patients.",
+      "say": "Phenylketonuria from phenylalanine hydroxylase deficiency causes phenylalanine accumulation and intellectual disability if untreated. Newborn screening and early low-phenylalanine diet with medical foods prevent disability. Maternal phenylketonuria harms the fetus, so women with PKU need strict dietary control before and during pregnancy. Blood phenylalanine monitoring continues lifelong, with sapropterin helping some patients.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "PKU point",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Positive newborn screen",
+            "Confirm, start diet urgently"
+          ],
+          [
+            "Childhood management",
+            "Low-phenylalanine diet, monitoring"
+          ],
+          [
+            "Woman planning pregnancy",
+            "Strict control before conception"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Galactosaemia** from GALT deficiency presents after milk feeding with vomiting, jaundice, liver failure, cataracts, and Escherichia coli sepsis. Stop galactose feeds immediately on suspicion while confirming enzyme and genetic testing; do not wait for confirmation in a sick baby. Long-term issues include speech, learning, and ovarian failure despite diet, so follow-up is multidisciplinary.",
+      "say": "Galactosaemia from GALT deficiency presents after milk feeding with vomiting, jaundice, liver failure, cataracts, and Escherichia coli sepsis. Stop galactose feeds immediately on suspicion while confirming enzyme and genetic testing; do not wait for confirmation in a sick baby. Long-term issues include speech, learning, and ovarian failure despite diet, so follow-up is multidisciplinary.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Galactosaemia clue",
+          "Response"
+        ],
+        "rows": [
+          [
+            "Sick baby after milk feeds",
+            "Stop galactose, sepsis workup"
+          ],
+          [
+            "Jaundice, liver failure, cataracts",
+            "Test GALT enzyme and gene"
+          ],
+          [
+            "Long-term follow-up",
+            "Development, speech, ovarian function"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Congenital adrenal hyperplasia**, usually 21-hydroxylase deficiency, causes cortisol and aldosterone deficiency with salt-wasting crisis and virilisation of female infants. Newborn screening measures 17-hydroxyprogesterone, with false positives in preterm or stressed babies. Treatment is hydrocortisone and fludrocortisone with stress dosing education; missed salt-wasting crisis can be fatal in the second week of life.",
+      "say": "Congenital adrenal hyperplasia, usually 21-hydroxylase deficiency, causes cortisol and aldosterone deficiency with salt-wasting crisis and virilisation of female infants. Newborn screening measures 17-hydroxyprogesterone, with false positives in preterm or stressed babies. Treatment is hydrocortisone and fludrocortisone with stress dosing education; missed salt-wasting crisis can be fatal in the second week of life.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "CAH feature",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Virilised female newborn",
+            "Androgen excess before birth"
+          ],
+          [
+            "Salt-wasting crisis",
+            "Aldosterone deficiency, shock risk"
+          ],
+          [
+            "Raised 17-OHP screen",
+            "Confirm, treat without delay if sick"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Medium-chain acyl-CoA dehydrogenase deficiency** impairs fatty acid oxidation, causing hypoketotic hypoglycaemia during fasting or illness, encephalopathy, and sudden death. Screening by acylcarnitine profile and emergency regimens avoiding prolonged fasting, with glucose during illness, prevent crises. Families need written sick-day plans. Similar principles apply across fatty acid oxidation and organic acid disorders.",
+      "say": "Medium-chain acyl-CoA dehydrogenase deficiency impairs fatty acid oxidation, causing hypoketotic hypoglycaemia during fasting or illness, encephalopathy, and sudden death. Screening by acylcarnitine profile and emergency regimens avoiding prolonged fasting, with glucose during illness, prevent crises. Families need written sick-day plans. Similar principles apply across fatty acid oxidation and organic acid disorders.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Well child with MCAD deficiency",
+          "points": [
+            "Normal growth and development",
+            "Avoid prolonged fasting",
+            "Emergency plan carried"
+          ]
+        },
+        "right": {
+          "title": "Ill or fasting child",
+          "points": [
+            "Hypoketotic hypoglycaemia risk",
+            "Give glucose early",
+            "Hospital assessment urgently"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Maple syrup urine disease** from branched-chain ketoacid dehydrogenase deficiency causes leucine accumulation, poor feeding, lethargy, seizures, and sweet-smelling urine in newborns. Emergency treatment removes leucine, stops natural protein briefly, and provides calories to reverse catabolism, with dialysis in severe encephalopathy. Long-term branched-chain amino acid restricted diet needs specialist dietetic supervision.",
+      "say": "Maple syrup urine disease from branched-chain ketoacid dehydrogenase deficiency causes leucine accumulation, poor feeding, lethargy, seizures, and sweet-smelling urine in newborns. Emergency treatment removes leucine, stops natural protein briefly, and provides calories to reverse catabolism, with dialysis in severe encephalopathy. Long-term branched-chain amino acid restricted diet needs specialist dietetic supervision.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "MSUD stage",
+          "Management"
+        ],
+        "rows": [
+          [
+            "Acute encephalopathy",
+            "Stop protein, high calories, remove leucine"
+          ],
+          [
+            "Recovery",
+            "Controlled branched-chain amino acids"
+          ],
+          [
+            "Family counselling",
+            "Recessive, test siblings urgently"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "A sick newborn with unexplained encephalopathy, metabolic acidosis, hyperammonaemia, hypoglycaemia, or liver failure needs an **inborn error workup** alongside sepsis treatment: glucose, blood gas, ammonia, lactate, ketones, liver function, plasma amino acids, urine organic acids, and acylcarnitines. Stop feeds, give intravenous glucose to suppress catabolism, and call metabolic specialists early. Do not give protein loads during crisis.",
+      "say": "A sick newborn with unexplained encephalopathy, metabolic acidosis, hyperammonaemia, hypoglycaemia, or liver failure needs an inborn error workup alongside sepsis treatment: glucose, blood gas, ammonia, lactate, ketones, liver function, plasma amino acids, urine organic acids, and acylcarnitines. Stop feeds, give intravenous glucose to suppress catabolism, and call metabolic specialists early. Do not give protein loads during crisis.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Sick encephalopathic newborn"
+          },
+          {
+            "id": "b",
+            "label": "Check glucose, gas, ammonia"
+          },
+          {
+            "id": "c",
+            "label": "Stop feeds, IV glucose"
+          },
+          {
+            "id": "d",
+            "label": "Send metabolic investigations"
+          },
+          {
+            "id": "e",
+            "label": "Call metabolic specialist early"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Screening programmes balance benefit, false positives, and parental anxiety. Borderline results, preterm birth, transfusion, and parenteral nutrition distort results, so repeat samples are common. Parents need clear explanation that a repeat request usually means an inconclusive sample, not a diagnosis. Confirmed diagnoses trigger cascade testing, reproductive counselling, and written emergency plans for the family. Pearl: update the written emergency regimen as the child grows and changes schools or hospitals, so unfamiliar teams can act without delay.",
+      "say": "Screening programmes balance benefit, false positives, and parental anxiety. Borderline results, preterm birth, transfusion, and parenteral nutrition distort results, so repeat samples are common. Parents need clear explanation that a repeat request usually means an inconclusive sample, not a diagnosis. Confirmed diagnoses trigger cascade testing, reproductive counselling, and written emergency plans for the family. Pearl: update the written emergency regimen as the child grows and changes schools or hospitals, so unfamiliar teams can act without delay.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Screening issue",
+          "Handling"
+        ],
+        "rows": [
+          [
+            "Borderline or preterm result",
+            "Repeat blood spot sample"
+          ],
+          [
+            "Transfusion before sampling",
+            "Repeat after interval advised"
+          ],
+          [
+            "Confirmed diagnosis",
+            "Cascade testing, emergency plan"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ACMG newborn screening guidance",
+    "AAP newborn screening statements",
+    "Recommended Uniform Screening Panel guidance"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

@@ -1,0 +1,838 @@
+{
+ "id": "ss-surgical-gastroenterology",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-medicine",
+ "title": {
+  "en": "Surgical Gastroenterology"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-surgical-gastroenterology-g",
+   "title": {
+    "en": "Surgical Gastroenterology"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "ssg-upper-gi",
+   "title": {
+    "en": "Upper gastrointestinal surgery"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-upper-gi.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-hpb",
+   "title": {
+    "en": "Liver biliary pancreas surgery"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-hpb.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-colorectal",
+   "title": {
+    "en": "Small bowel colorectal anorectal surgery"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-colorectal.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-hernia-emergency",
+   "title": {
+    "en": "Hernia abdominal wall and emergency surgery"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-hernia-emergency.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-oesophageal-anatomy-physiology",
+   "title": {
+    "en": "Surgical Anatomy, Physiology and Motility Workup of the Oesophagus"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-oesophageal-anatomy-physiology.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-gerd-barrett-surgery",
+   "title": {
+    "en": "GERD, Barrett Oesophagus and Antireflux Surgery"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-gerd-barrett-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-achalasia-motility-surgery",
+   "title": {
+    "en": "Achalasia and Spastic Motility Disorders: Myotomy, POEM and Pneumatic Dilation"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-achalasia-motility-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-oesophageal-perforation-caustic",
+   "title": {
+    "en": "Oesophageal Perforation, Caustic Injury and Conduit Reconstruction"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-oesophageal-perforation-caustic.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-oesophageal-cancer-surgery",
+   "title": {
+    "en": "Oesophageal and Junctional Cancer: Staging, Neoadjuvant Therapy and Resection"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-oesophageal-cancer-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-peptic-ulcer-surgery",
+   "title": {
+    "en": "Complicated Peptic Ulcer: Bleeding, Perforation and Obstruction"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-peptic-ulcer-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-gastric-cancer-gist-surgery",
+   "title": {
+    "en": "Gastric Cancer: D2 Gastrectomy, GIST and Gastric Lymphoma"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-gastric-cancer-gist-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-bariatric-surgery",
+   "title": {
+    "en": "Bariatric and Metabolic Surgery: Sleeve, Bypass and Complications"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-bariatric-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-small-bowel-obstruction",
+   "title": {
+    "en": "Small Bowel Obstruction: Adhesions, Workup and Operative Timing"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-small-bowel-obstruction.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-crohns-surgical",
+   "title": {
+    "en": "Crohn Disease Surgery: Strictures, Fistulae and Perianal Disease"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-crohns-surgical.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-ulcerative-colitis-surgery",
+   "title": {
+    "en": "Ulcerative Colitis Surgery: Colectomy, IPAA Pouch and Pouchitis"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-ulcerative-colitis-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-appendicitis-appendiceal-tumours",
+   "title": {
+    "en": "Appendicitis, Interval Surgery and Appendiceal Neoplasms"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-appendicitis-appendiceal-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-colorectal-cancer-surgery",
+   "title": {
+    "en": "Colorectal Cancer Surgery: TME, CME, Margins and Obstruction"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-colorectal-cancer-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-hereditary-polyposis",
+   "title": {
+    "en": "Hereditary Polyposis and Lynch: Prophylactic Surgery and Surveillance"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-hereditary-polyposis.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-diverticular-disease-surgery",
+   "title": {
+    "en": "Diverticular Disease: Hinchey Staging, Hartmann and Elective Resection"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-diverticular-disease-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-anorectal-benign-surgery",
+   "title": {
+    "en": "Benign Anorectal Disease: Piles, Fistula, Fissure and Prolapse"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-anorectal-benign-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-mesenteric-ischaemia",
+   "title": {
+    "en": "Mesenteric Ischaemia: Acute Embolic, NOMI, Venous and Chronic"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-mesenteric-ischaemia.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-liver-anatomy-resection",
+   "title": {
+    "en": "Liver Anatomy, Volumetry and Resection Techniques"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-liver-anatomy-resection.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-liver-trauma",
+   "title": {
+    "en": "Liver Trauma: AAST Grading, Nonoperative Care and Packing"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-liver-trauma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-hydatid-liver",
+   "title": {
+    "en": "Hydatid Disease of the Liver: PAIR, Surgery and Albendazole"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-hydatid-liver.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-liver-abscess",
+   "title": {
+    "en": "Liver Abscess: Pyogenic, Amoebic and Drainage Decisions"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-liver-abscess.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-hcc-surgery",
+   "title": {
+    "en": "Hepatocellular Carcinoma: BCLC, Resection, Transplant and Ablation"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-hcc-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-colorectal-liver-metastases",
+   "title": {
+    "en": "Colorectal Liver Metastases: Resectability, Two-Stage and Parenchymal Sparing"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-colorectal-liver-metastases.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-benign-liver-lesions",
+   "title": {
+    "en": "Benign Liver Lesions: Haemangioma, FNH, Adenoma and Cysts"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-benign-liver-lesions.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-portal-hypertension-surgery",
+   "title": {
+    "en": "Portal Hypertension: Variceal Bleed, TIPS, Shunts and Devascularisation"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-portal-hypertension-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-liver-transplant-basics",
+   "title": {
+    "en": "Liver Transplantation: Indications, Technique and Complications"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-liver-transplant-basics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-gallstone-cholecystectomy",
+   "title": {
+    "en": "Gallstones, Cholecystitis and CBD Stones: Timing and Approach"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-gallstone-cholecystectomy.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-bile-duct-injury",
+   "title": {
+    "en": "Bile Duct Injury: Strasberg Grading, Prevention and Repair"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-bile-duct-injury.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-choledochal-cyst",
+   "title": {
+    "en": "Choledochal Cyst and APBDJ: Excision and Malignancy Risk"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-choledochal-cyst.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-cholangiocarcinoma",
+   "title": {
+    "en": "Cholangiocarcinoma: Perihilar Klatskin, Staging and Resectability"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-cholangiocarcinoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-gallbladder-cancer",
+   "title": {
+    "en": "Gallbladder Cancer: Incidental Disease, Staging and Extended Cholecystectomy"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-gallbladder-cancer.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-benign-biliary-strictures",
+   "title": {
+    "en": "Benign Biliary Strictures, PSC and Recurrent Cholangitis"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-benign-biliary-strictures.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-acute-pancreatitis-surgical",
+   "title": {
+    "en": "Acute Pancreatitis: Necrosis, Step-Up and Compartment Syndrome"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-acute-pancreatitis-surgical.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-chronic-pancreatitis-surgery",
+   "title": {
+    "en": "Chronic Pancreatitis: Drainage, Resection and Pain Surgery"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-chronic-pancreatitis-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-pancreatic-cancer-surgery",
+   "title": {
+    "en": "Pancreatic Ductal Cancer: Resectability, Whipple, RAMPS and Adjuvant Therapy"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-pancreatic-cancer-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-pancreatic-cystic-neoplasms",
+   "title": {
+    "en": "Pancreatic Cystic Neoplasms: IPMN, MCN, SCN and Surveillance"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-pancreatic-cystic-neoplasms.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-pancreatic-net-surgery",
+   "title": {
+    "en": "Pancreatic Neuroendocrine Tumours: Insulinoma, Gastrinoma, MEN1 and Debulking"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-pancreatic-net-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-pancreatic-trauma",
+   "title": {
+    "en": "Pancreatic and Duodenal Trauma: Ductal Injury and Whipple Decisions"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-pancreatic-trauma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-peritoneal-surface-malignancy",
+   "title": {
+    "en": "Peritoneal Surface Malignancy: PCI, CRS and HIPEC"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-peritoneal-surface-malignancy.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-gist-small-bowel-tumours",
+   "title": {
+    "en": "Small Bowel and Retroperitoneal Tumours: GIST, NET and Desmoid"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-gist-small-bowel-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-inguinal-hernia-surgery",
+   "title": {
+    "en": "Inguinal and Femoral Hernia: TEP, TAPP and Chronic Pain"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-inguinal-hernia-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-ventral-incisional-hernia",
+   "title": {
+    "en": "Ventral and Incisional Hernia: Component Separation and Mesh Planes"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-ventral-incisional-hernia.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-acute-abdomen-peritonitis",
+   "title": {
+    "en": "Acute Abdomen and Peritonitis: Perforation, Damage Control and Open Abdomen"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-acute-abdomen-peritonitis.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-gi-bleed-surgical",
+   "title": {
+    "en": "Surgical GI Bleeding: Refractory Ulcer, Dieulafoy and Obscure Bleed"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-gi-bleed-surgical.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-spleen-surgery",
+   "title": {
+    "en": "Spleen: Trauma, ITP, Cysts and OPSI Prevention"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-spleen-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-short-bowel-intestinal-failure",
+   "title": {
+    "en": "Short Bowel and Intestinal Failure: Lengthening, Teduglutide and Transplant"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-short-bowel-intestinal-failure.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-abdominal-trauma",
+   "title": {
+    "en": "Abdominal Trauma: Solid Organs, Hollow Viscus and Retroperitoneum"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-abdominal-trauma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "ssg-eras-nutrition-leak",
+   "title": {
+    "en": "ERAS, Nutrition Access and Anastomotic Leak Management"
+   },
+   "group": "ss-surgical-gastroenterology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/ssg-eras-nutrition-leak.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

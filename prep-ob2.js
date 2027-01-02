@@ -57,15 +57,17 @@
   var TARGET_ID = {
     "Medical Oncology": "ss-medical-oncology", "Cardiology": "ss-cardiology", "Gastroenterology": "ss-gastroenterology", "Nephrology": "ss-nephrology",
     "Neurology": "ss-neurology", "Endocrinology": "ss-endocrinology", "Clinical Haematology": "ss-haematology", "Rheumatology": "ss-rheumatology-immunology",
-    "Surgical Oncology": "ss-surgical-oncology", "GI Surgery": null, "Urology": "ss-urology", "Neurosurgery": "ss-neurosurgery",
+    "Surgical Oncology": "ss-surgical-oncology", "GI Surgery": "ss-surgical-gastroenterology", "Urology": "ss-urology", "Neurosurgery": "ss-neurosurgery",
     "CTVS": "ss-ctvs", "Plastic Surgery": "ss-plastic-surgery", "Paediatric Surgery": "ss-paediatric-surgery", "Neonatology": "ss-neonatology",
     "Paediatric Cardiology": "ss-paediatric-cardiology", "Paediatric Neurology": "ss-paediatric-neurology", "Paediatric Critical Care": "ss-paediatric-critical-care",
-    "Gynaecologic Oncology": "ss-gynaecological-oncology", "Reproductive Medicine": "ss-reproductive-medicine", "Fetal Medicine": null
+    "Gynaecologic Oncology": "ss-gynaecological-oncology", "Reproductive Medicine": "ss-reproductive-medicine", "Fetal Medicine": null, "Medical Genetics": "ss-medical-genetics", "Head and Neck Oncology": "ss-head-neck-oncology",
+    "HPB Surgery": "ss-hpb-surgery", "Thoracic Surgery": "ss-thoracic-surgery", "Paediatric CTVS": "ss-paediatric-ctvs", "Endocrine Surgery": "ss-endocrine-surgery", "Paediatric Hemato Oncology": "ss-paediatric-hemato-oncology"
   };
   function ssTargets(spec) {
-    if (spec === "medicine") return ["Medical Oncology", "Cardiology", "Gastroenterology", "Nephrology", "Neurology", "Endocrinology", "Clinical Haematology", "Rheumatology"];
-    if (spec === "surgery") return ["Surgical Oncology", "GI Surgery", "Urology", "Neurosurgery", "CTVS", "Plastic Surgery", "Paediatric Surgery"];
-    if (spec === "paediatrics") return ["Neonatology", "Paediatric Cardiology", "Paediatric Neurology", "Paediatric Critical Care"];
+    if (spec === "medicine") return ["Medical Oncology", "Cardiology", "Gastroenterology", "Nephrology", "Neurology", "Endocrinology", "Clinical Haematology", "Rheumatology", "Medical Genetics"];
+    if (spec === "surgery") return ["Surgical Oncology", "GI Surgery", "Urology", "Neurosurgery", "CTVS", "Plastic Surgery", "Paediatric Surgery", "HPB Surgery", "Thoracic Surgery", "Endocrine Surgery", "Head and Neck Oncology", "Paediatric CTVS"];
+    if (spec === "paediatrics") return ["Neonatology", "Paediatric Cardiology", "Paediatric Neurology", "Paediatric Critical Care", "Paediatric Hemato Oncology", "Medical Genetics"];
+    if (spec === "ent") return ["Head and Neck Oncology"];
     if (spec === "obg") return ["Gynaecologic Oncology", "Reproductive Medicine", "Fetal Medicine"];
     return ["Medical Oncology", "Surgical Oncology", "Cardiology", "Neurosurgery", "Urology", "Neonatology"];
   }

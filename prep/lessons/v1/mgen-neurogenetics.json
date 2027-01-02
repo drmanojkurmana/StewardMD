@@ -1,0 +1,269 @@
+{
+  "v": 1,
+  "module": "mgen-neurogenetics",
+  "subject": "ss-medical-genetics",
+  "title": "Neurogenetics",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Neurogenetic disorders present as developmental delay, epilepsy, movement disorders, neuropathy, myopathy, or adult neurodegeneration. Pattern of inheritance, age at onset, and associated systemic features narrow causes. **Fragile X syndrome** is the commonest inherited intellectual disability; **Rett syndrome** mainly affects girls with regression after early normal development; chromosomal microarray and exome sequencing diagnose many undiagnosed developmental disorders.",
+      "say": "Neurogenetic disorders present as developmental delay, epilepsy, movement disorders, neuropathy, myopathy, or adult neurodegeneration. Pattern of inheritance, age at onset, and associated systemic features narrow causes. Fragile X syndrome is the commonest inherited intellectual disability; Rett syndrome mainly affects girls with regression after early normal development; chromosomal microarray and exome sequencing diagnose many undiagnosed developmental disorders.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Disorder",
+          "Hallmark"
+        ],
+        "rows": [
+          [
+            "Fragile X",
+            "Intellectual disability, macrocephaly, long face"
+          ],
+          [
+            "Rett syndrome",
+            "Girl, regression, hand stereotypies"
+          ],
+          [
+            "Angelman syndrome",
+            "Severe disability, happy affect, ataxia"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Repeat expansion disorders** include Huntington disease, myotonic dystrophy, fragile X, Friedreich ataxia, and spinocerebellar ataxias. Expansions can lengthen on transmission causing anticipation, and standard exome sequencing misses them, so targeted repeat testing is needed when phenotype suggests them. Premutation carriers may have their own risks, such as fragile X-associated tremor ataxia and primary ovarian insufficiency.",
+      "say": "Repeat expansion disorders include Huntington disease, myotonic dystrophy, fragile X, Friedreich ataxia, and spinocerebellar ataxias. Expansions can lengthen on transmission causing anticipation, and standard exome sequencing misses them, so targeted repeat testing is needed when phenotype suggests them. Premutation carriers may have their own risks, such as fragile X-associated tremor ataxia and primary ovarian insufficiency.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Disorder",
+          "Repeat feature"
+        ],
+        "rows": [
+          [
+            "Huntington disease",
+            "CAG expansion, anticipation"
+          ],
+          [
+            "Fragile X",
+            "CGG expansion, methylation silences FMR1"
+          ],
+          [
+            "Friedreich ataxia",
+            "GAA expansion, recessive inheritance"
+          ],
+          [
+            "Myotonic dystrophy",
+            "CTG expansion, congenital form via mother"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Huntington disease** is autosomal dominant with chorea, psychiatric symptoms, and cognitive decline in mid-adult life from HTT CAG expansion. Predictive testing of asymptomatic adults follows strict protocol with counselling, psychological assessment, and support, because no preventive treatment exists. Testing children predictively is deferred. Symptomatic testing is diagnostic and follows different consent considerations.",
+      "say": "Huntington disease is autosomal dominant with chorea, psychiatric symptoms, and cognitive decline in mid-adult life from HTT CAG expansion. Predictive testing of asymptomatic adults follows strict protocol with counselling, psychological assessment, and support, because no preventive treatment exists. Testing children predictively is deferred. Symptomatic testing is diagnostic and follows different consent considerations.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Adult at risk requests testing"
+          },
+          {
+            "id": "b",
+            "label": "Formal predictive counselling"
+          },
+          {
+            "id": "c",
+            "label": "Psychological assessment and support"
+          },
+          {
+            "id": "d",
+            "label": "Result disclosure with support person"
+          },
+          {
+            "id": "e",
+            "label": "Long-term follow-up arranged"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Hereditary neuropathies such as **Charcot-Marie-Tooth disease** cause distal weakness, wasting, pes cavus, and reduced reflexes. CMT1A from PMP22 duplication is demyelinating with slow conduction; CMT2 forms are axonal. Duplication and reciprocal deletion cause different phenotypes: PMP22 deletion causes hereditary neuropathy with liability to pressure palsies. Genetic testing often replaces nerve biopsy in classic presentations.",
+      "say": "Hereditary neuropathies such as Charcot-Marie-Tooth disease cause distal weakness, wasting, pes cavus, and reduced reflexes. CMT1A from PMP22 duplication is demyelinating with slow conduction; CMT2 forms are axonal. Duplication and reciprocal deletion cause different phenotypes: PMP22 deletion causes hereditary neuropathy with liability to pressure palsies. Genetic testing often replaces nerve biopsy in classic presentations.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "CMT1A, PMP22 duplication",
+          "points": [
+            "Demyelinating neuropathy",
+            "Uniform slow conduction",
+            "Pes cavus, distal wasting"
+          ]
+        },
+        "right": {
+          "title": "HNPP, PMP22 deletion",
+          "points": [
+            "Pressure palsies after compression",
+            "Focal demyelination at entrapment sites",
+            "Often milder between episodes"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Spinal muscular atrophy** from SMN1 loss causes proximal weakness and hypotonia in infants, now treatable with gene therapy and SMN2-splicing drugs when given early. Newborn screening for SMA enables presymptomatic treatment with far better motor outcomes. **Duchenne muscular dystrophy** is X-linked recessive with calf pseudohypertrophy, raised creatine kinase, and cardiomyopathy surveillance needs; carrier females need cardiac follow-up.",
+      "say": "Spinal muscular atrophy from SMN1 loss causes proximal weakness and hypotonia in infants, now treatable with gene therapy and SMN2-splicing drugs when given early. Newborn screening for SMA enables presymptomatic treatment with far better motor outcomes. Duchenne muscular dystrophy is X-linked recessive with calf pseudohypertrophy, raised creatine kinase, and cardiomyopathy surveillance needs; carrier females need cardiac follow-up.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Disorder",
+          "Key point"
+        ],
+        "rows": [
+          [
+            "Spinal muscular atrophy",
+            "SMN1 loss, early treatment transforms outcome"
+          ],
+          [
+            "Duchenne dystrophy",
+            "X-linked, CK raised, heart surveillance"
+          ],
+          [
+            "Myotonic dystrophy",
+            "Myotonia, cataracts, cardiac conduction disease"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Genetic epilepsies include **Dravet syndrome** from SCN1A variants with fever-sensitive prolonged seizures in infancy, where sodium channel blockers may worsen seizures. Gene panels and exome sequencing increasingly guide drug choice, diet, and prognosis in early-onset epilepsy. A genetic diagnosis also ends repeated investigations and informs recurrence risk, even when treatment does not change immediately.",
+      "say": "Genetic epilepsies include Dravet syndrome from SCN1A variants with fever-sensitive prolonged seizures in infancy, where sodium channel blockers may worsen seizures. Gene panels and exome sequencing increasingly guide drug choice, diet, and prognosis in early-onset epilepsy. A genetic diagnosis also ends repeated investigations and informs recurrence risk, even when treatment does not change immediately.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Epilepsy syndrome",
+          "Genetic point"
+        ],
+        "rows": [
+          [
+            "Dravet, SCN1A",
+            "Avoid sodium channel blockers"
+          ],
+          [
+            "GLUT1 deficiency",
+            "Ketogenic diet is treatment"
+          ],
+          [
+            "Early infantile epileptic encephalopathy",
+            "Panel or exome testing indicated"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Adult neurodegeneration has genetic forms: early Alzheimer disease from APP, PSEN1, PSEN2; frontotemporal dementia from C9orf72 repeat expansion also causing motor neuron disease; Parkinson disease from LRRK2 and GBA risk variants. Most cases are multifactorial, so family history pattern decides testing. APOE genotyping is not recommended as a predictive test for Alzheimer disease in asymptomatic people.",
+      "say": "Adult neurodegeneration has genetic forms: early Alzheimer disease from APP, PSEN1, PSEN2; frontotemporal dementia from C9orf72 repeat expansion also causing motor neuron disease; Parkinson disease from LRRK2 and GBA risk variants. Most cases are multifactorial, so family history pattern decides testing. APOE genotyping is not recommended as a predictive test for Alzheimer disease in asymptomatic people.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Condition",
+          "Genetic form"
+        ],
+        "rows": [
+          [
+            "Early Alzheimer disease",
+            "APP, PSEN1, PSEN2 dominant"
+          ],
+          [
+            "Frontotemporal dementia / MND",
+            "C9orf72 repeat expansion"
+          ],
+          [
+            "Parkinson disease",
+            "LRRK2, GBA risk variants"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Neurogenetic counselling handles predictive testing, reproductive options, and family communication with particular care where no treatment exists. Capacity, consent, and psychological readiness matter. Results affect relatives who may not wish to know. Document discussions, offer support organisations, and revisit plans as therapies emerge, since previously untreatable disorders such as SMA now have disease-modifying treatments. Pearl: pair molecular diagnosis with therapy, education, sleep, and behaviour support; families value functional help as much as the gene name.",
+      "say": "Neurogenetic counselling handles predictive testing, reproductive options, and family communication with particular care where no treatment exists. Capacity, consent, and psychological readiness matter. Results affect relatives who may not wish to know. Document discussions, offer support organisations, and revisit plans as therapies emerge, since previously untreatable disorders such as SMA now have disease-modifying treatments. Pearl: pair molecular diagnosis with therapy, education, sleep, and behaviour support; families value functional help as much as the gene name.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Confirm diagnosis genetically"
+          },
+          {
+            "id": "b",
+            "label": "Discuss inheritance and family risks"
+          },
+          {
+            "id": "c",
+            "label": "Offer cascade and predictive pathways"
+          },
+          {
+            "id": "d",
+            "label": "Connect support organisations"
+          },
+          {
+            "id": "e",
+            "label": "Review as therapies emerge"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ACMG practice resources on neurogenetic disorders",
+    "GeneReviews neurogenetics chapters",
+    "AAN practice parameters for genetic testing in neurology"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

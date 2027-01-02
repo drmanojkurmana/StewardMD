@@ -1,0 +1,303 @@
+{
+ "v": 1,
+ "module": "pho-late-effects-survivorship",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Late Effects and Survivorship after Childhood Cancer",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Most children treated for cancer now survive into adulthood, so **late effects** of therapy shape long-term health. Risk depends on cumulative drug doses, radiotherapy fields and doses, surgery, transplant and genetic predisposition. A **treatment summary** recording exposures is the foundation of survivorship care, and risk-based screening follows the Children's Oncology Group long-term follow-up guidelines.",
+   "say": "Most children treated for cancer now survive into adulthood, so late effects of therapy shape long-term health. Risk depends on cumulative drug doses, radiotherapy fields and doses, surgery, transplant and genetic predisposition. A treatment summary recording exposures is the foundation of survivorship care, and risk-based screening follows the Children's Oncology Group long-term follow-up guidelines.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Treatment summary"
+     },
+     {
+      "id": "b",
+      "label": "Exposure inventory"
+     },
+     {
+      "id": "c",
+      "label": "Risk-based screening"
+     },
+     {
+      "id": "d",
+      "label": "Health promotion"
+     },
+     {
+      "id": "e",
+      "label": "Transition to adult care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anthracyclines** such as doxorubicin cause dose-dependent cardiomyopathy that may appear decades later, worsened by chest radiotherapy, hypertension and pregnancy. Screening uses echocardiography at intervals set by cumulative dose and age at exposure. Survivors need blood pressure, lipid, smoking and exercise counselling because modifiable cardiovascular risks multiply treatment-related cardiac injury over a lifetime. Pregnancy after anthracycline exposure warrants preconception echocardiography and cardiology review when cumulative dose was high, because haemodynamic load can unmask subclinical cardiomyopathy.",
+   "say": "Anthracyclines such as doxorubicin cause dose-dependent cardiomyopathy that may appear decades later, worsened by chest radiotherapy, hypertension and pregnancy. Screening uses echocardiography at intervals set by cumulative dose and age at exposure. Survivors need blood pressure, lipid, smoking and exercise counselling because modifiable cardiovascular risks multiply treatment-related cardiac injury over a lifetime. Pregnancy after anthracycline exposure warrants preconception echocardiography and cardiology review when cumulative dose was high, because haemodynamic load can unmask subclinical cardiomyopathy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Exposure",
+     "Late effect"
+    ],
+    "rows": [
+     [
+      "Doxorubicin",
+      "Cardiomyopathy"
+     ],
+     [
+      "Chest RT",
+      "Cardiac, lung, breast"
+     ],
+     [
+      "Neck RT",
+      "Thyroid, second cance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alkylating agents** and radiotherapy cause infertility and second malignancy. Gonadal risk is estimated by cyclophosphamide-equivalent dose and radiation field; puberty, menstrual history and semen analysis guide referral. **Etoposide** and anthracyclines predispose to therapy-related myeloid neoplasms, typically within the first decade, while radiation-induced solid tumours rise steadily with decades of follow-up.",
+   "say": "Alkylating agents and radiotherapy cause infertility and second malignancy. Gonadal risk is estimated by cyclophosphamide-equivalent dose and radiation field; puberty, menstrual history and semen analysis guide referral. Etoposide and anthracyclines predispose to therapy-related myeloid neoplasms, typically within the first decade, while radiation-induced solid tumours rise steadily with decades of follow-up.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Early second cancer",
+     "points": [
+      "Therapy-related AML",
+      "Etoposide linked",
+      "First decade"
+     ]
+    },
+    "right": {
+     "title": "Late second cancer",
+     "points": [
+      "Radiation solid tumours",
+      "Breast, thyroid, sarcoma",
+      "Risk rises with time"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Organ-specific effects to know: **cisplatin** hearing loss and renal impairment, **ifosfamide** proximal tubular dysfunction, **bleomycin** pulmonary fibrosis, **methotrexate** hepatic fibrosis and neurocognitive effects after intrathecal or high-dose therapy, and **steroid** osteonecrosis. Baseline and serial audiology, renal function, liver tests and lung function are scheduled by exposure in follow-up clinics.",
+   "say": "Organ-specific effects to know: cisplatin hearing loss and renal impairment, ifosfamide proximal tubular dysfunction, bleomycin pulmonary fibrosis, methotrexate hepatic fibrosis and neurocognitive effects after intrathecal or high-dose therapy, and steroid osteonecrosis. Baseline and serial audiology, renal function, liver tests and lung function are scheduled by exposure in follow-up clinics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Cisplatin",
+      "Hearing, kidney"
+     ],
+     [
+      "Ifosfamide",
+      "Tubular function"
+     ],
+     [
+      "Bleomycin",
+      "Lung function"
+     ],
+     [
+      "Methotrexate",
+      "Liver, cognitio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Endocrine late effects follow hypothalamic-pituitary irradiation, thyroid irradiation and gonadal injury: growth hormone deficiency, **hypothyroidism**, precocious or delayed puberty, diabetes and metabolic syndrome after total body irradiation. Growth, puberty, thyroid function and glucose are tracked through childhood and adult survivorship, with hormone replacement and bone health assessment, including vitamin D and densitometry where indicated. Bone health assessment, vitamin D, calcium intake and weight-bearing exercise accompany endocrine follow-up, because steroids, irradiation, hypogonadism and inactivity compound fracture risk in survivors.",
+   "say": "Endocrine late effects follow hypothalamic-pituitary irradiation, thyroid irradiation and gonadal injury: growth hormone deficiency, hypothyroidism, precocious or delayed puberty, diabetes and metabolic syndrome after total body irradiation. Growth, puberty, thyroid function and glucose are tracked through childhood and adult survivorship, with hormone replacement and bone health assessment, including vitamin D and densitometry where indicated. Bone health assessment, vitamin D, calcium intake and weight-bearing exercise accompany endocrine follow-up, because steroids, irradiation, hypogonadism and inactivity compound fracture risk in survivors.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Axis",
+     "Check"
+    ],
+    "rows": [
+     [
+      "Growth",
+      "Height velocity, IGF-1"
+     ],
+     [
+      "Thyroid",
+      "TSH, free T4"
+     ],
+     [
+      "Gonadal",
+      "Puberty, hormones"
+     ],
+     [
+      "Metabolic",
+      "Glucose, lipids, B"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Neurocognitive effects are greatest after cranial irradiation in young children, intrathecal methotrexate and brain tumour therapy, affecting processing speed, memory and executive function. Educational assessment and school support plans improve attainment. **Posterior fossa syndrome**, hearing loss and visual impairment compound learning difficulty, so rehabilitation and sensory aids are reviewed at each survivorship visit.",
+   "say": "Neurocognitive effects are greatest after cranial irradiation in young children, intrathecal methotrexate and brain tumour therapy, affecting processing speed, memory and executive function. Educational assessment and school support plans improve attainment. Posterior fossa syndrome, hearing loss and visual impairment compound learning difficulty, so rehabilitation and sensory aids are reviewed at each survivorship visit.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Higher cognitive risk",
+     "points": [
+      "Cranial RT young age",
+      "Brain tumour therapy",
+      "Hearing or vision loss"
+     ]
+    },
+    "right": {
+     "title": "Protective",
+     "points": [
+      "RT avoidance",
+      "School support",
+      "Rehabilitation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Psychosocial late effects include anxiety, depression, post-traumatic stress, altered body image, educational and employment disadvantage and insurance or financial difficulty. Siblings and parents carry their own burden. Survivorship clinics screen mood, fatigue, pain and health behaviours, promote exercise and sun protection, discourage smoking and excess alcohol, and ensure vaccinations are completed after chemotherapy or transplant. Vaccination catch-up after chemotherapy or transplant follows immune recovery schedules, with live vaccines deferred until specialist criteria for immune reconstitution and immunosuppression withdrawal are met.",
+   "say": "Psychosocial late effects include anxiety, depression, post-traumatic stress, altered body image, educational and employment disadvantage and insurance or financial difficulty. Siblings and parents carry their own burden. Survivorship clinics screen mood, fatigue, pain and health behaviours, promote exercise and sun protection, discourage smoking and excess alcohol, and ensure vaccinations are completed after chemotherapy or transplant. Vaccination catch-up after chemotherapy or transplant follows immune recovery schedules, with live vaccines deferred until specialist criteria for immune reconstitution and immunosuppression withdrawal are met.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Domain",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Mood",
+      "Screen and refer"
+     ],
+     [
+      "Fatigue",
+      "Exercise prescription"
+     ],
+     [
+      "Vaccination",
+      "Catch-up schedule"
+     ],
+     [
+      "Smoking",
+      "Cessation suppor"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Transition from paediatric to adult services fails when survivors are lost to follow-up, so shared-care models with a written **survivorship care plan** are recommended. High-risk survivors, such as those after craniospinal or chest radiotherapy or HSCT, need specialist late-effects clinics, while lower-risk survivors may be followed in primary care with clear screening schedules and red-flag advice.",
+   "say": "Transition from paediatric to adult services fails when survivors are lost to follow-up, so shared-care models with a written survivorship care plan are recommended. High-risk survivors, such as those after craniospinal or chest radiotherapy or HSCT, need specialist late-effects clinics, while lower-risk survivors may be followed in primary care with clear screening schedules and red-flag advice.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Paediatric follow-up"
+     },
+     {
+      "id": "b",
+      "label": "Care plan written"
+     },
+     {
+      "id": "c",
+      "label": "Transition visit"
+     },
+     {
+      "id": "d",
+      "label": "Adult shared care"
+     },
+     {
+      "id": "e",
+      "label": "Lifelong screening"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Exposure to screening: match exposure to screening, anthracycline to echocardiography, chest radiotherapy to cardiac, lung and breast surveillance, neck radiotherapy to thyroid checks, cisplatin to audiology and renal function, alkylators to fertility and second malignancy counselling. A written treatment summary and survivorship care plan prevent loss to follow-up at transition to adult services.",
+   "say": "Exposure to screening: match exposure to screening, anthracycline to echocardiography, chest radiotherapy to cardiac, lung and breast surveillance, neck radiotherapy to thyroid checks, cisplatin to audiology and renal function, alkylators to fertility and second malignancy counselling. A written treatment summary and survivorship care plan prevent loss to follow-up at transition to adult services.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Exposure",
+     "Screen"
+    ],
+    "rows": [
+     [
+      "Anthracycline",
+      "Echocardiogram"
+     ],
+     [
+      "Neck RT",
+      "Thyroid function"
+     ],
+     [
+      "Cisplatin",
+      "Audiology, renal"
+     ],
+     [
+      "Alkylators",
+      "Fertility, second cancer"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) Long-Term Follow-Up Guidelines",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

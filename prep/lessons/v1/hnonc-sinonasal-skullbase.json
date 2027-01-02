@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-sinonasal-skullbase",
+  "subject": "ss-head-neck-oncology",
+  "title": "Sinonasal and Skull Base Tumours: Histology Decides",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Sinonasal tumours are rare and histologically diverse: squamous carcinoma, adenocarcinoma, adenoid cystic carcinoma, olfactory neuroblastoma, mucosal melanoma, sinonasal undifferentiated carcinoma and sarcomas. Occupational wood dust exposure is linked with **ethmoid adenocarcinoma**, nickel with squamous cancer. Unilateral nasal obstruction, epistaxis, anosmia or proptosis needs endoscopy and imaging, not reassurance.",
+      "say": "Sinonasal tumours are rare and histologically diverse: squamous carcinoma, adenocarcinoma, adenoid cystic carcinoma, olfactory neuroblastoma, mucosal melanoma, sinonasal undifferentiated carcinoma and sarcomas. Occupational wood dust exposure is linked with ethmoid adenocarcinoma, nickel with squamous cancer. Unilateral nasal obstruction, epistaxis, anosmia or proptosis needs endoscopy and imaging, not reassurance.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Wood dust",
+            "Ethmoid adenocarcinoma"
+          ],
+          [
+            "Nickel exposure",
+            "Squamous cancer"
+          ],
+          [
+            "Unilateral blockage",
+            "Scope and scan"
+          ],
+          [
+            "Proptosis",
+            "Orbit involved"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "CT defines bony erosion of lamina papyracea, cribriform plate and skull base, while **MRI** separates tumour from retained secretions and shows dural, orbital and perineural spread. Biopsy must be planned where vascular tumours or encephalocele are possible. Ophthalmology assessment documents vision before any decision that risks the eye.",
+      "say": "CT defines bony erosion of lamina papyracea, cribriform plate and skull base, while MRI separates tumour from retained secretions and shows dural, orbital and perineural spread. Biopsy must be planned where vascular tumours or encephalocele are possible. Ophthalmology assessment documents vision before any decision that risks the eye.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "CT",
+          "points": [
+            "Bone erosion",
+            "MRI: Dura orbit perineural"
+          ]
+        },
+        "right": {
+          "title": "Vascular lesion",
+          "points": [
+            "Plan biopsy carefully",
+            "Vision check: Before eye-risk surgery"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Maxillary sinus cancer staging turns on invasion of orbit, pterygoid plates, infratemporal fossa, cribriform plate and brain. Ohngren line historically separated favourable anteroinferior from unfavourable posterosuperior tumours. Nodal spread is less common than in oral cancer, so elective neck treatment is selective, mainly for advanced squamous tumours or involved nodes.",
+      "say": "Maxillary sinus cancer staging turns on invasion of orbit, pterygoid plates, infratemporal fossa, cribriform plate and brain. Ohngren line historically separated favourable anteroinferior from unfavourable posterosuperior tumours. Nodal spread is less common than in oral cancer, so elective neck treatment is selective, mainly for advanced squamous tumours or involved nodes.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Orbit invasion"
+          },
+          {
+            "id": "b",
+            "label": "Ohngren line"
+          },
+          {
+            "id": "c",
+            "label": "Nodes uncommon"
+          },
+          {
+            "id": "d",
+            "label": "Brain invasion"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Resectable sinonasal cancer is treated by surgery with clear margins, increasingly by **endoscopic endonasal approaches** for selected tumours, combined with craniofacial resection when dura or brain is involved. Adjuvant radiotherapy follows for advanced stage, close margins or adverse histology. Proton therapy can spare optic structures and brain where available.",
+      "say": "Resectable sinonasal cancer is treated by surgery with clear margins, increasingly by endoscopic endonasal approaches for selected tumours, combined with craniofacial resection when dura or brain is involved. Adjuvant radiotherapy follows for advanced stage, close margins or adverse histology. Proton therapy can spare optic structures and brain where available.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Endoscopic resection",
+            "Selected tumours"
+          ],
+          [
+            "Craniofacial resection",
+            "Dura or brain involved"
+          ],
+          [
+            "Adjuvant RT",
+            "Advanced or close margin"
+          ],
+          [
+            "Protons",
+            "Spare eye and brain"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Olfactory neuroblastoma** arises from olfactory epithelium, can show salt-and-pepper imaging and calcification, and is staged by the Kadish system based on nasal cavity, sinus and beyond-sinus spread. Treatment combines surgery with adjuvant radiotherapy, adding chemotherapy for advanced or high-grade disease. Late recurrence is characteristic, so follow-up is prolonged.",
+      "say": "Olfactory neuroblastoma arises from olfactory epithelium, can show salt-and-pepper imaging and calcification, and is staged by the Kadish system based on nasal cavity, sinus and beyond-sinus spread. Treatment combines surgery with adjuvant radiotherapy, adding chemotherapy for advanced or high-grade disease. Late recurrence is characteristic, so follow-up is prolonged.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Olfactory neuroblastoma",
+          "points": [
+            "Kadish staging",
+            "Calcification: Imaging clue"
+          ]
+        },
+        "right": {
+          "title": "Surgery plus RT",
+          "points": [
+            "Standard pairing",
+            "Late recurrence: Long follow-up"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Sinonasal undifferentiated carcinoma and NUT carcinoma are aggressive, often present advanced, and need multimodality therapy with chemotherapy, surgery and radiotherapy in some sequence. Mucosal melanoma spreads early and benefits from surgery plus adjuvant radiotherapy for local control, with immunotherapy for advanced disease. Histology, not site alone, dictates the plan.",
+      "say": "Sinonasal undifferentiated carcinoma and NUT carcinoma are aggressive, often present advanced, and need multimodality therapy with chemotherapy, surgery and radiotherapy in some sequence. Mucosal melanoma spreads early and benefits from surgery plus adjuvant radiotherapy for local control, with immunotherapy for advanced disease. Histology, not site alone, dictates the plan.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "SNUC and NUT"
+          },
+          {
+            "id": "b",
+            "label": "Mucosal melanoma"
+          },
+          {
+            "id": "c",
+            "label": "Adjuvant RT"
+          },
+          {
+            "id": "d",
+            "label": "Immunotherapy"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Orbital preservation is possible when periorbita is intact or only focally breached, but orbital apex, extraocular muscle or optic nerve invasion usually forces exenteration for clear margins. Skull base reconstruction must seal cerebrospinal fluid, typically with a vascularised nasoseptal flap. Carotid encasement generally makes curative resection impossible.",
+      "say": "Orbital preservation is possible when periorbita is intact or only focally breached, but orbital apex, extraocular muscle or optic nerve invasion usually forces exenteration for clear margins. Skull base reconstruction must seal cerebrospinal fluid, typically with a vascularised nasoseptal flap. Carotid encasement generally makes curative resection impossible.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Periorbita intact",
+            "Save the eye"
+          ],
+          [
+            "Orbital apex invasion",
+            "Exenteration likely"
+          ],
+          [
+            "Nasoseptal flap",
+            "Seals CSF leak"
+          ],
+          [
+            "Carotid encasement",
+            "Unresectable"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Multidisciplinary planning includes neurosurgery, ophthalmology, radiology and pathology because each histology redraws the map: adenoid cystic tracks nerves, melanoma spreads early, olfactory neuroblastoma recurs late. Vision is documented and consented specifically where orbit is at risk. Reconstruction of skull base and orbit is planned with the resection, since cerebrospinal fluid leak and diplopia are preventable harms, not surprises. Dental and prosthetic rehabilitation for maxillary defects is planned before resection begins as well.",
+      "say": "Multidisciplinary planning includes neurosurgery, ophthalmology, radiology and pathology because each histology redraws the map: adenoid cystic tracks nerves, melanoma spreads early, olfactory neuroblastoma recurs late. Vision is documented and consented specifically where orbit is at risk. Reconstruction of skull base and orbit is planned with the resection, since cerebrospinal fluid leak and diplopia are preventable harms, not surprises. Dental and prosthetic rehabilitation for maxillary defects is planned before resection begins as well.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Histology redraws plan",
+          "points": [
+            "Each type differs",
+            "Vision consent: Orbit at risk"
+          ]
+        },
+        "right": {
+          "title": "Skull base repair",
+          "points": [
+            "Planned together",
+            "CSF leak: Preventable harm"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: sinonasal cancer is many diseases, so histology decides treatment. Wood dust means ethmoid adenocarcinoma, CT shows bone and MRI dura and orbit, surgery plus adjuvant radiotherapy is the backbone, olfactory neuroblastoma uses Kadish staging, and orbital apex or carotid invasion limits curative resection.",
+      "say": "High-yield for the exam: sinonasal cancer is many diseases, so histology decides treatment. Wood dust means ethmoid adenocarcinoma, CT shows bone and MRI dura and orbit, surgery plus adjuvant radiotherapy is the backbone, olfactory neuroblastoma uses Kadish staging, and orbital apex or carotid invasion limits curative resection.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Histology first"
+          },
+          {
+            "id": "b",
+            "label": "Wood dust"
+          },
+          {
+            "id": "c",
+            "label": "Kadish"
+          },
+          {
+            "id": "d",
+            "label": "Carotid encasement"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (nasal cavity and paranasal sinuses)",
+    "AJCC Cancer Staging Manual, 8th edition (nasal cavity and paranasal sinuses)",
+    "ESMO Clinical Practice Guideline: Squamous cell carcinoma of the head and neck"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

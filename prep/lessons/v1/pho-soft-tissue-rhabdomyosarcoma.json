@@ -1,0 +1,300 @@
+{
+ "v": 1,
+ "module": "pho-soft-tissue-rhabdomyosarcoma",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Rhabdomyosarcoma and Soft Tissue Sarcomas",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Rhabdomyosarcoma** is the commonest soft tissue sarcoma of childhood, arising from skeletal muscle lineage cells expressing **desmin** and **myogenin**. Sites include head and neck, orbit, genitourinary tract, extremities and trunk. Presentation is a painless enlarging mass, proptosis, nasal obstruction, haematuria, vaginal bleeding or a grape-like vaginal mass in a young girl.",
+   "say": "Rhabdomyosarcoma is the commonest soft tissue sarcoma of childhood, arising from skeletal muscle lineage cells expressing desmin and myogenin. Sites include head and neck, orbit, genitourinary tract, extremities and trunk. Presentation is a painless enlarging mass, proptosis, nasal obstruction, haematuria, vaginal bleeding or a grape-like vaginal mass in a young girl.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Presentation"
+    ],
+    "rows": [
+     [
+      "Orbit",
+      "Proptosis"
+     ],
+     [
+      "Vagina",
+      "Botryoid grape-like mass"
+     ],
+     [
+      "Bladder or prostate",
+      "Haematuria, retention"
+     ],
+     [
+      "Parameningeal",
+      "Cranial nerve pals"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Two main subtypes matter: **embryonal** rhabdomyosarcoma, commoner in younger children and favourable sites, and **alveolar** rhabdomyosarcoma, often extremity or trunk in older children with **PAX3-FOXO1** or **PAX7-FOXO1** fusion. **FOXO1 fusion-positive** alveolar disease carries worse prognosis and intensifies therapy, while fusion-negative alveolar tumours behave more like embryonal disease in modern stratification.",
+   "say": "Two main subtypes matter: embryonal rhabdomyosarcoma, commoner in younger children and favourable sites, and alveolar rhabdomyosarcoma, often extremity or trunk in older children with PAX3-FOXO1 or PAX7-FOXO1 fusion. FOXO1 fusion-positive alveolar disease carries worse prognosis and intensifies therapy, while fusion-negative alveolar tumours behave more like embryonal disease in modern stratification.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Embryonal",
+     "points": [
+      "Younger child",
+      "Head, neck, GU sites",
+      "Botryoid variant"
+     ]
+    },
+    "right": {
+     "title": "Alveolar",
+     "points": [
+      "Older child",
+      "Extremity, trunk",
+      "FOXO1 fusion adverse"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging combines MRI of the primary, CT chest, bone scan or PET, and bone marrow examination in alveolar or metastatic-risk cases. The **IRS grouping** system records surgical resectability and residual disease, while TNM stage records site favourability, size, nodes and metastases. **Parameningeal** tumours with cranial nerve palsy or skull base erosion need cerebrospinal fluid assessment. Bone marrow examination is emphasised in alveolar, FOXO1-positive or metastatic-risk disease, while nodal sampling is especially important in extremity and paratesticular primaries in older boys.",
+   "say": "Staging combines MRI of the primary, CT chest, bone scan or PET, and bone marrow examination in alveolar or metastatic-risk cases. The IRS grouping system records surgical resectability and residual disease, while TNM stage records site favourability, size, nodes and metastases. Parameningeal tumours with cranial nerve palsy or skull base erosion need cerebrospinal fluid assessment. Bone marrow examination is emphasised in alveolar, FOXO1-positive or metastatic-risk disease, while nodal sampling is especially important in extremity and paratesticular primaries in older boys.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Biopsy with fusion testing"
+     },
+     {
+      "id": "b",
+      "label": "MRI primary"
+     },
+     {
+      "id": "c",
+      "label": "Chest and bone staging"
+     },
+     {
+      "id": "d",
+      "label": "Stage and group"
+     },
+     {
+      "id": "e",
+      "label": "Risk assignment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Favourable sites are orbit, non-parameningeal head and neck, and genitourinary non-bladder-prostate; unfavourable sites include parameningeal, extremity, trunk and bladder-prostate. **Orbital** rhabdomyosarcoma has an excellent outlook with chemotherapy and radiotherapy, usually without exenteration. Nodal spread is more common in extremity and alveolar disease and must be sampled or imaged carefully for staging.",
+   "say": "Favourable sites are orbit, non-parameningeal head and neck, and genitourinary non-bladder-prostate; unfavourable sites include parameningeal, extremity, trunk and bladder-prostate. Orbital rhabdomyosarcoma has an excellent outlook with chemotherapy and radiotherapy, usually without exenteration. Nodal spread is more common in extremity and alveolar disease and must be sampled or imaged carefully for staging.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Favourable sites",
+     "points": [
+      "Orbit",
+      "Non-parameningeal head-neck",
+      "GU non-bladder-prostate"
+     ]
+    },
+    "right": {
+     "title": "Unfavourable sites",
+     "points": [
+      "Parameningeal",
+      "Extremity",
+      "Trunk",
+      "Bladder-prostate"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Chemotherapy backbones are **VAC** (vincristine, actinomycin D, cyclophosphamide) in COG practice and **IVA** (ifosfamide, vincristine, actinomycin D) in European practice, intensity by risk group. **Local control** with surgery, radiotherapy or both is essential because chemotherapy alone rarely eradicates the primary. Mutilating surgery is avoided when radiotherapy achieves control with better function.",
+   "say": "Chemotherapy backbones are VAC (vincristine, actinomycin D, cyclophosphamide) in COG practice and IVA (ifosfamide, vincristine, actinomycin D) in European practice, intensity by risk group. Local control with surgery, radiotherapy or both is essential because chemotherapy alone rarely eradicates the primary. Mutilating surgery is avoided when radiotherapy achieves control with better function.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Chemotherapy"
+     },
+     {
+      "id": "b",
+      "label": "Local control decision"
+     },
+     {
+      "id": "c",
+      "label": "Surgery and or RT"
+     },
+     {
+      "id": "d",
+      "label": "Complete chemotherapy"
+     },
+     {
+      "id": "e",
+      "label": "Surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Radiotherapy decisions weigh age and site: orbital and parameningeal tumours often need it, but late effects include growth disturbance, endocrine failure, infertility depending on field, and second malignancy. **Proton therapy** can spare normal tissue in selected sites. Delayed local control beyond protocol timing worsens outcome, so multidisciplinary planning starts at diagnosis, not after chemotherapy ends. Delayed local control beyond protocol timing worsens rhabdomyosarcoma outcome, so radiotherapy or surgery dates are protected in the roadmap rather than fitted around chemotherapy convenience.",
+   "say": "Radiotherapy decisions weigh age and site: orbital and parameningeal tumours often need it, but late effects include growth disturbance, endocrine failure, infertility depending on field, and second malignancy. Proton therapy can spare normal tissue in selected sites. Delayed local control beyond protocol timing worsens outcome, so multidisciplinary planning starts at diagnosis, not after chemotherapy ends. Delayed local control beyond protocol timing worsens rhabdomyosarcoma outcome, so radiotherapy or surgery dates are protected in the roadmap rather than fitted around chemotherapy convenience.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "RT concern",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Growth",
+      "Facial asymmetry"
+     ],
+     [
+      "Endocrine",
+      "Pituitary in field"
+     ],
+     [
+      "Second cancer",
+      "In-field sarcoma"
+     ],
+     [
+      "Fertility",
+      "Pelvic fiel"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Non-rhabdomyosarcoma soft tissue sarcomas include **synovial sarcoma** with SS18-SSX fusion, infantile fibrosarcoma with **ETV6-NTRK3** fusion targetable by TRK inhibitors, and malignant peripheral nerve sheath tumour in neurofibromatosis type 1. These are generally surgery-led diseases where complete resection with clear margins is the dominant prognostic factor, with chemotherapy or radiotherapy by grade and margin.",
+   "say": "Non-rhabdomyosarcoma soft tissue sarcomas include synovial sarcoma with SS18-SSX fusion, infantile fibrosarcoma with ETV6-NTRK3 fusion targetable by TRK inhibitors, and malignant peripheral nerve sheath tumour in neurofibromatosis type 1. These are generally surgery-led diseases where complete resection with clear margins is the dominant prognostic factor, with chemotherapy or radiotherapy by grade and margin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sarcoma",
+     "Hallmark"
+    ],
+    "rows": [
+     [
+      "Synovial",
+      "SS18-SSX fusion"
+     ],
+     [
+      "Infantile fibrosarcoma",
+      "ETV6-NTRK3, TRK inhibitor"
+     ],
+     [
+      "MPNST",
+      "NF1 associatio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Predisposition syndromes include **Li-Fraumeni** (TP53), Beckwith-Wiedemann, Costello, Noonan and DICER1, so family history and examination for syndromic features matter. Relapsed rhabdomyosarcoma has a poor outlook; salvage uses irinotecan-based or other regimens and trials. Survivorship focuses on organ function in the treated field, fertility after alkylators, and second malignancy awareness. Predisposition assessment includes family cancer history and syndromic examination, because DICER1, Li-Fraumeni and RASopathy findings change surveillance for siblings as well as the patient.",
+   "say": "Predisposition syndromes include Li-Fraumeni (TP53), Beckwith-Wiedemann, Costello, Noonan and DICER1, so family history and examination for syndromic features matter. Relapsed rhabdomyosarcoma has a poor outlook; salvage uses irinotecan-based or other regimens and trials. Survivorship focuses on organ function in the treated field, fertility after alkylators, and second malignancy awareness. Predisposition assessment includes family cancer history and syndromic examination, because DICER1, Li-Fraumeni and RASopathy findings change surveillance for siblings as well as the patient.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Gene"
+    ],
+    "rows": [
+     [
+      "Li-Fraumeni",
+      "TP53"
+     ],
+     [
+      "Costello",
+      "HRAS"
+     ],
+     [
+      "DICER1",
+      "DICER1"
+     ],
+     [
+      "Beckwith-Wiedemann",
+      "11p1"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Site, fusion, local control: proptosis in a young child, grape-like vaginal mass, or haematuria with a bladder mass should raise rhabdomyosarcoma, confirmed by desmin, myogenin and **FOXO1 fusion** status. Site favourability, nodal spread and surgical grouping set risk. Local control with surgery or radiotherapy is mandatory, and infantile fibrosarcoma is the TRK-inhibitor success story among other sarcomas.",
+   "say": "Site, fusion, local control: proptosis in a young child, grape-like vaginal mass, or haematuria with a bladder mass should raise rhabdomyosarcoma, confirmed by desmin, myogenin and FOXO1 fusion status. Site favourability, nodal spread and surgical grouping set risk. Local control with surgery or radiotherapy is mandatory, and infantile fibrosarcoma is the TRK-inhibitor success story among other sarcomas.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "FOXO1 positive",
+      "Higher risk"
+     ],
+     [
+      "Orbital site",
+      "Favourable"
+     ],
+     [
+      "ETV6-NTRK3",
+      "TRK inhibitor"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) soft tissue sarcoma protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "v": 1,
+ "module": "thor-oesophageal-thoracic",
+ "subject": "ss-thoracic-surgery",
+ "title": "Thoracic Oesophageal Surgery",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Oesophageal cancer** comes in two main types: **squamous carcinoma** in the upper and middle oesophagus linked to smoking and alcohol, and **adenocarcinoma** in the lower oesophagus arising in Barrett metaplasia from reflux. Progressive dysphagia, weight loss and iron deficiency anaemia are typical, and presentation is often late because the oesophagus distends around early tumours.",
+   "say": "Oesophageal cancer comes in two main types: squamous carcinoma in the upper and middle oesophagus linked to smoking and alcohol, and adenocarcinoma in the lower oesophagus arising in Barrett metaplasia from reflux. Progressive dysphagia, weight loss and iron deficiency anaemia are typical, and presentation is often late because the oesophagus distends around early tumours.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Squamous carcinoma",
+     "points": [
+      "Upper and middle oesophagus",
+      "Smoking and alcohol",
+      "Field change in airway too"
+     ]
+    },
+    "right": {
+     "title": "Adenocarcinoma",
+     "points": [
+      "Lower oesophagus, Barrett segment",
+      "Reflux and obesity",
+      "Junctional tumours common"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging combines **endoscopy with biopsy, CT, PET-CT and endoscopic ultrasound** for wall depth and nodes. PET finds occult metastases that change management, and suspicious distant lesions are biopsied before curative treatment is abandoned. **Bronchoscopy** is added for upper and middle tumours to exclude airway invasion or fistula before resection is planned.",
+   "say": "Staging combines endoscopy with biopsy, CT, PET-CT and endoscopic ultrasound for wall depth and nodes. PET finds occult metastases that change management, and suspicious distant lesions are biopsied before curative treatment is abandoned. Bronchoscopy is added for upper and middle tumours to exclude airway invasion or fistula before resection is planned.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Endoscopy and biopsy"
+     },
+     {
+      "id": "b",
+      "label": "CT and PET-CT staging"
+     },
+     {
+      "id": "c",
+      "label": "Endoscopic ultrasound for depth"
+     },
+     {
+      "id": "d",
+      "label": "Bronchoscopy if upper tumour"
+     },
+     {
+      "id": "e",
+      "label": "Multidisciplinary plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Early mucosal cancer can be removed by **endoscopic mucosal resection or submucosal dissection** in expert centres, preserving the oesophagus. Deeper or node-positive disease needs multimodality treatment: **neoadjuvant chemoradiation or chemotherapy** then surgery, or definitive chemoradiation for squamous cancers and unfit patients. Surgery alone is reserved for very early staged disease.",
+   "say": "Early mucosal cancer can be removed by endoscopic mucosal resection or submucosal dissection in expert centres, preserving the oesophagus. Deeper or node-positive disease needs multimodality treatment: neoadjuvant chemoradiation or chemotherapy then surgery, or definitive chemoradiation for squamous cancers and unfit patients. Surgery alone is reserved for very early staged disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Depth and stage",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Mucosal only",
+      "Endoscopic resection"
+     ],
+     [
+      "Submucosal or nodal",
+      "Neoadjuvant therapy then surgery"
+     ],
+     [
+      "Squamous, unfit",
+      "Definitive chemoradiation"
+     ],
+     [
+      "Metastatic",
+      "Systemic therapy, stent for dysphagia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Oesophagectomy** removes the oesophagus with surrounding nodes and reconstructs with a **gastric conduit** pulled up to neck or chest. Approaches include **Ivor Lewis** (abdomen and right chest), **McKeown** (neck, chest and abdomen) and transhiatal routes, increasingly done minimally invasively. The conduit depends on the right gastroepiploic artery, preserved carefully during gastric mobilisation.",
+   "say": "Oesophagectomy removes the oesophagus with surrounding nodes and reconstructs with a gastric conduit pulled up to neck or chest. Approaches include Ivor Lewis (abdomen and right chest), McKeown (neck, chest and abdomen) and transhiatal routes, increasingly done minimally invasively. The conduit depends on the right gastroepiploic artery, preserved carefully during gastric mobilisation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Approach",
+     "Incisions"
+    ],
+    "rows": [
+     [
+      "Ivor Lewis",
+      "Abdomen plus right chest"
+     ],
+     [
+      "McKeown",
+      "Neck, chest and abdomen"
+     ],
+     [
+      "Transhiatal",
+      "Abdomen plus neck"
+     ],
+     [
+      "Minimally invasive",
+      "Laparoscopy plus thoracoscopy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The feared complication is **anastomotic leak**, presenting with fever, tachycardia, atrial fibrillation and sepsis around day five to seven, with high mortality if missed. Early CT with oral contrast and endoscopy confirm it; treatment ranges from antibiotics and drainage to **endoscopic stent or vacuum therapy** or reoperation for conduit necrosis. New atrial fibrillation after oesophagectomy is leak until proven otherwise.",
+   "say": "The feared complication is anastomotic leak, presenting with fever, tachycardia, atrial fibrillation and sepsis around day five to seven, with high mortality if missed. Early CT with oral contrast and endoscopy confirm it; treatment ranges from antibiotics and drainage to endoscopic stent or vacuum therapy or reoperation for conduit necrosis. New atrial fibrillation after oesophagectomy is leak until proven otherwise.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever and tachycardia day 5 to 7"
+     },
+     {
+      "id": "b",
+      "label": "CT with oral contrast"
+     },
+     {
+      "id": "c",
+      "label": "Endoscopy of anastomosis"
+     },
+     {
+      "id": "d",
+      "label": "Drain, stent or vacuum therapy"
+     },
+     {
+      "id": "e",
+      "label": "Reoperate if conduit dead"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chylothorax** from thoracic duct injury produces milky high-volume drain output rich in triglycerides after feeding starts. Low-output leaks settle with drainage, fat-free diet or parenteral nutrition and octreotide; high-output leaks need **thoracic duct ligation** or embolisation. Many surgeons ligate the duct routinely during resection to prevent this nutritionally draining complication.",
+   "say": "Chylothorax from thoracic duct injury produces milky high-volume drain output rich in triglycerides after feeding starts. Low-output leaks settle with drainage, fat-free diet or parenteral nutrition and octreotide; high-output leaks need thoracic duct ligation or embolisation. Many surgeons ligate the duct routinely during resection to prevent this nutritionally draining complication.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Leak output",
+     "Management"
+    ],
+    "rows": [
+     [
+      "Low volume",
+      "Drain, low-fat diet, octreotide"
+     ],
+     [
+      "High volume persisting",
+      "Duct ligation or embolisation"
+     ],
+     [
+      "Milky drain after feeding",
+      "Check triglycerides"
+     ],
+     [
+      "Prevention",
+      "Routine duct ligation debated"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Benign thoracic oesophageal disease includes **achalasia**, where failed lower sphincter relaxation and aperistalsis cause dysphagia to solids and liquids; treatment is pneumatic dilatation, **Heller myotomy** with fundoplication, or peroral endoscopic myotomy. **Diffuse spasm and jackhammer oesophagus** are diagnosed on high-resolution manometry and treated medically first, with myotomy reserved for refractory cases in specialist centres.",
+   "say": "Benign thoracic oesophageal disease includes achalasia, where failed lower sphincter relaxation and aperistalsis cause dysphagia to solids and liquids; treatment is pneumatic dilatation, Heller myotomy with fundoplication, or peroral endoscopic myotomy. Diffuse spasm and jackhammer oesophagus are diagnosed on high-resolution manometry and treated medically first, with myotomy reserved for refractory cases in specialist centres.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Achalasia",
+     "points": [
+      "Dysphagia solids and liquids",
+      "Bird-beak on barium",
+      "Myotomy or POEM"
+     ]
+    },
+    "right": {
+     "title": "Spastic disorders",
+     "points": [
+      "Chest pain and dysphagia",
+      "Manometry diagnosis",
+      "Drugs first, myotomy last"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Oesophageal perforation** after endoscopy or forceful vomiting (Boerhaave syndrome) leaks saliva and bacteria into mediastinum and pleura, causing sepsis and pleural effusion. Early contained leaks may suit **covered stent or endoscopic vacuum therapy** with drainage; free perforation with sepsis needs urgent surgery to repair, drain widely and feed distally. Delay is the main killer.",
+   "say": "Oesophageal perforation after endoscopy or forceful vomiting (Boerhaave syndrome) leaks saliva and bacteria into mediastinum and pleura, causing sepsis and pleural effusion. Early contained leaks may suit covered stent or endoscopic vacuum therapy with drainage; free perforation with sepsis needs urgent surgery to repair, drain widely and feed distally. Delay is the main killer.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspect perforation, stop oral intake"
+     },
+     {
+      "id": "b",
+      "label": "CT with oral contrast"
+     },
+     {
+      "id": "c",
+      "label": "Antibiotics and drainage"
+     },
+     {
+      "id": "d",
+      "label": "Stent, vacuum therapy or repair"
+     },
+     {
+      "id": "e",
+      "label": "Distal feeding access"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: squamous cancer sits higher with smoking and alcohol, adenocarcinoma rises from Barrett oesophagus, and PET plus endoscopic ultrasound stage before multimodality treatment. The gastric conduit lives on the right gastroepiploic artery, new atrial fibrillation suggests anastomotic leak, milky drain output means thoracic duct injury, and Boerhaave perforation punishes delay.",
+   "say": "High-yield for the exam: squamous cancer sits higher with smoking and alcohol, adenocarcinoma rises from Barrett oesophagus, and PET plus endoscopic ultrasound stage before multimodality treatment. The gastric conduit lives on the right gastroepiploic artery, new atrial fibrillation suggests anastomotic leak, milky drain output means thoracic duct injury, and Boerhaave perforation punishes delay.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Adenocarcinoma origin",
+      "Barrett metaplasia"
+     ],
+     [
+      "Conduit blood supply",
+      "Right gastroepiploic artery"
+     ],
+     [
+      "New atrial fibrillation",
+      "Leak until proven otherwise"
+     ],
+     [
+      "Milky drain",
+      "Chylothorax, duct injury"
+     ],
+     [
+      "Boerhaave",
+      "Urgent source control"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Esophageal and Esophagogastric Junction Cancers",
+  "ESTS guidance on oesophageal surgery",
+  "STS guidance on oesophagectomy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

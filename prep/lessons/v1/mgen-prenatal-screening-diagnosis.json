@@ -1,0 +1,249 @@
+{
+  "v": 1,
+  "module": "mgen-prenatal-screening-diagnosis",
+  "subject": "ss-medical-genetics",
+  "title": "Prenatal Screening and Diagnosis",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "**Screening tests** estimate chance; **diagnostic tests** give a yes or no answer for targeted conditions. Screening includes first-trimester combined testing, second-trimester serum screening, and cell-free DNA screening. Diagnostic tests are chorionic villus sampling and amniocentesis. Every pregnant person should be offered screening and diagnostic options with non-directive counselling, regardless of age, respecting values and decisions.",
+      "say": "Screening tests estimate chance; diagnostic tests give a yes or no answer for targeted conditions. Screening includes first-trimester combined testing, second-trimester serum screening, and cell-free DNA screening. Diagnostic tests are chorionic villus sampling and amniocentesis. Every pregnant person should be offered screening and diagnostic options with non-directive counselling, regardless of age, respecting values and decisions.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Screening tests",
+          "points": [
+            "Estimate chance of condition",
+            "No procedure-related loss risk",
+            "False positives and negatives occur"
+          ]
+        },
+        "right": {
+          "title": "Diagnostic tests",
+          "points": [
+            "Definitive for targeted conditions",
+            "Small procedure-related loss risk",
+            "CVS or amniocentesis sampling"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Cell-free DNA screening**, often called NIPT, analyses placental DNA fragments in maternal blood for trisomies 21, 18, and 13 with high detection and low false-positive rates, but it remains screening. Positive results need diagnostic confirmation before irreversible decisions. Low fetal fraction, vanishing twin, maternal mosaicism, and confined placental mosaicism cause false or failed results. It does not screen for all birth defects.",
+      "say": "Cell-free DNA screening, often called NIPT, analyses placental DNA fragments in maternal blood for trisomies 21, 18, and 13 with high detection and low false-positive rates, but it remains screening. Positive results need diagnostic confirmation before irreversible decisions. Low fetal fraction, vanishing twin, maternal mosaicism, and confined placental mosaicism cause false or failed results. It does not screen for all birth defects.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "NIPT point",
+          "Implication"
+        ],
+        "rows": [
+          [
+            "High detection for trisomy 21",
+            "Still screening, confirm positives"
+          ],
+          [
+            "Low fetal fraction",
+            "No-call result, needs follow-up"
+          ],
+          [
+            "Placental origin of DNA",
+            "Confined placental mosaicism misleads"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**First-trimester combined screening** uses nuchal translucency ultrasound with PAPP-A and free beta-hCG. Increased nuchal translucency also flags cardiac defects and other syndromes even with normal chromosomes, prompting detailed anatomy and fetal echocardiography. **Second-trimester serum screening** adds neural tube defect screening through alpha-fetoprotein, which cell-free DNA does not provide, so ultrasound anatomy scanning remains essential.",
+      "say": "First-trimester combined screening uses nuchal translucency ultrasound with PAPP-A and free beta-hCG. Increased nuchal translucency also flags cardiac defects and other syndromes even with normal chromosomes, prompting detailed anatomy and fetal echocardiography. Second-trimester serum screening adds neural tube defect screening through alpha-fetoprotein, which cell-free DNA does not provide, so ultrasound anatomy scanning remains essential.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Test",
+          "Components",
+          "Also detects"
+        ],
+        "rows": [
+          [
+            "Combined screening",
+            "NT, PAPP-A, free beta-hCG",
+            "Cardiac risk if NT increased"
+          ],
+          [
+            "Serum screening",
+            "AFP and other markers",
+            "Open neural tube defects"
+          ],
+          [
+            "Anatomy ultrasound",
+            "Structural survey",
+            "Major structural anomalies"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Chorionic villus sampling** is performed in late first trimester, usually transabdominal or transcervical, sampling placenta for karyotype, microarray, or targeted testing. **Amniocentesis** is performed from mid-second trimester, sampling amniotic fluid fetal cells. Both carry small procedure-related miscarriage risks, lower in experienced hands. Earlier CVS results allow earlier decisions but placental mosaicism can complicate interpretation.",
+      "say": "Chorionic villus sampling is performed in late first trimester, usually transabdominal or transcervical, sampling placenta for karyotype, microarray, or targeted testing. Amniocentesis is performed from mid-second trimester, sampling amniotic fluid fetal cells. Both carry small procedure-related miscarriage risks, lower in experienced hands. Earlier CVS results allow earlier decisions but placental mosaicism can complicate interpretation.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Chorionic villus sampling",
+          "points": [
+            "Late first trimester timing",
+            "Placental tissue sampled",
+            "Earlier results for decisions"
+          ]
+        },
+        "right": {
+          "title": "Amniocentesis",
+          "points": [
+            "From mid-second trimester",
+            "Amniotic fluid sampled",
+            "Fetal cells, less mosaic confusion"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Indications for diagnostic testing include positive screening, structural anomaly on ultrasound, previous child with chromosome abnormality, parental balanced translocation, and known family single-gene disorder testable prenatally. Microarray is recommended when fetal structural anomalies are present. Pre-test counselling covers possible uncertain variants, turnaround time, and what results would change for the parents, including preparation rather than termination.",
+      "say": "Indications for diagnostic testing include positive screening, structural anomaly on ultrasound, previous child with chromosome abnormality, parental balanced translocation, and known family single-gene disorder testable prenatally. Microarray is recommended when fetal structural anomalies are present. Pre-test counselling covers possible uncertain variants, turnaround time, and what results would change for the parents, including preparation rather than termination.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Screen positive or anomaly seen"
+          },
+          {
+            "id": "b",
+            "label": "Offer diagnostic testing"
+          },
+          {
+            "id": "c",
+            "label": "Counsel risks and possible results"
+          },
+          {
+            "id": "d",
+            "label": "CVS or amniocentesis sampling"
+          },
+          {
+            "id": "e",
+            "label": "Results with specialist follow-up"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Confined placental mosaicism** means abnormal cells are in placenta but not fetus, causing false-positive CVS or cell-free DNA results. Follow-up amniocentesis distinguishes true fetal mosaicism. Similarly, a vanishing twin can shed DNA affecting screening. Discordance between screening, ultrasound, and diagnostic results needs specialist review rather than acting on one result in isolation.",
+      "say": "Confined placental mosaicism means abnormal cells are in placenta but not fetus, causing false-positive CVS or cell-free DNA results. Follow-up amniocentesis distinguishes true fetal mosaicism. Similarly, a vanishing twin can shed DNA affecting screening. Discordance between screening, ultrasound, and diagnostic results needs specialist review rather than acting on one result in isolation.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Discordance cause",
+          "Resolution"
+        ],
+        "rows": [
+          [
+            "Confined placental mosaicism",
+            "Amniocentesis to test fetus"
+          ],
+          [
+            "Vanishing twin DNA",
+            "Diagnostic testing if decisions depend"
+          ],
+          [
+            "Low fetal fraction no-call",
+            "Repeat, ultrasound, or diagnostic offer"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Carrier couples for recessive or X-linked disorders may choose prenatal diagnosis, preimplantation genetic testing, donor gametes, adoption, or conceiving without testing. Non-directive counselling presents options without steering. For some conditions, prenatal diagnosis mainly allows delivery planning and neonatal treatment preparation. Legal limits on termination vary by jurisdiction and gestation, so timely referral matters.",
+      "say": "Carrier couples for recessive or X-linked disorders may choose prenatal diagnosis, preimplantation genetic testing, donor gametes, adoption, or conceiving without testing. Non-directive counselling presents options without steering. For some conditions, prenatal diagnosis mainly allows delivery planning and neonatal treatment preparation. Legal limits on termination vary by jurisdiction and gestation, so timely referral matters.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Option",
+          "Nature"
+        ],
+        "rows": [
+          [
+            "Prenatal diagnosis",
+            "Test pregnancy, decide with results"
+          ],
+          [
+            "PGT",
+            "Test embryos before transfer"
+          ],
+          [
+            "No testing",
+            "Prepare for possible affected child"
+          ],
+          [
+            "Donor gametes",
+            "Avoid transmitting family variant"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Ultrasound findings refine risk beyond screening numbers. Soft markers such as echogenic bowel or choroid plexus cysts modestly modify aneuploidy risk in context, while major anomalies such as cardiac defects, omphalocele, or holoprosencephaly strongly prompt diagnostic testing. Integrated care links fetal medicine, genetics, neonatology, and paediatric surgery so parents hear consistent prognosis and delivery plans. Pearl: record what screening was offered, what parents understood about screening versus diagnosis, and what decisions results would inform.",
+      "say": "Ultrasound findings refine risk beyond screening numbers. Soft markers such as echogenic bowel or choroid plexus cysts modestly modify aneuploidy risk in context, while major anomalies such as cardiac defects, omphalocele, or holoprosencephaly strongly prompt diagnostic testing. Integrated care links fetal medicine, genetics, neonatology, and paediatric surgery so parents hear consistent prognosis and delivery plans. Pearl: record what screening was offered, what parents understood about screening versus diagnosis, and what decisions results would inform.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Ultrasound finding",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Major structural anomaly",
+            "Offer diagnostic testing, microarray"
+          ],
+          [
+            "Isolated soft marker",
+            "Recalculate risk in screening context"
+          ],
+          [
+            "Increased nuchal translucency",
+            "Detailed anatomy, fetal echo, genetics"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ACOG Practice Bulletin on prenatal diagnostic testing",
+    "ACMG practice resources on cell-free DNA screening",
+    "ISPD position statements on prenatal screening"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

@@ -33,18 +33,24 @@
      "label": "Surgical group",
      "feeder": "MS/DNB General Surgery",
      "kind": "surgical",
-     "includes": "Urology, Neurosurgery, Surgical Oncology and 5 more",
+     "includes": "Urology, Neurosurgery, Surgical Oncology and 11 more",
      "subjects": [
       "ss-biostatistics",
       "ss-ctvs",
       "ss-neurosurgery",
       "ss-paediatric-surgery",
       "ss-plastic-surgery",
+      "ss-surgical-gastroenterology",
       "ss-urology",
       "ss-general-surgery",
       "ss-surgical-oncology",
       "ss-ctvs",
-      "ss-vascular-surgery"
+      "ss-vascular-surgery",
+      "ss-hpb-surgery",
+      "ss-thoracic-surgery",
+      "ss-paediatric-ctvs",
+      "ss-endocrine-surgery",
+      "ss-head-neck-oncology"
      ]
     },
     {
@@ -64,10 +70,11 @@
      "label": "Paediatric group",
      "feeder": "MD/DNB Paediatrics",
      "kind": "own",
-     "includes": "Neonatology, Paediatric Cardiology and 6 more",
+     "includes": "Neonatology, Paediatric Cardiology and 8 more",
      "subjects": [
       "ss-biostatistics",
       "ss-paediatric-cardiology",
+      "ss-medical-genetics",
       "ss-neonatology",
       "ss-paediatric-cardiology",
       "ss-paediatric-neurology",
@@ -75,7 +82,8 @@
       "ss-paediatric-nephrology",
       "ss-paediatric-hepatology",
       "ss-paediatric-oncology",
-      "ss-paediatric-critical-care"
+      "ss-paediatric-critical-care",
+      "ss-paediatric-hemato-oncology"
      ]
     },
     {
@@ -178,10 +186,11 @@
      "label": "ENT group",
      "feeder": "MS/DNB ENT",
      "kind": "own",
-     "includes": "Head and Neck Surgery plus Biostatistics",
+     "includes": "Head and Neck Surgery, Head and Neck Oncology plus Biostatistics",
      "subjects": [
       "ss-biostatistics",
-      "ss-head-neck-surgery"
+      "ss-head-neck-surgery",
+      "ss-head-neck-oncology"
      ]
     },
     {

@@ -1,0 +1,306 @@
+{
+ "v": 1,
+ "module": "thor-diaphragm",
+ "subject": "ss-thoracic-surgery",
+ "title": "Diaphragm Surgery",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "The diaphragm is the main muscle of breathing, supplied by the **phrenic nerve** from C3, C4 and C5. Right and left hemidiaphragms dome over liver and stomach. Weakness or paralysis raises the dome, collapses basal lung and causes breathlessness worse lying flat, because abdominal contents push the floppy diaphragm into the chest without gravity helping.",
+   "say": "The diaphragm is the main muscle of breathing, supplied by the phrenic nerve from C3, C4 and C5. Right and left hemidiaphragms dome over liver and stomach. Weakness or paralysis raises the dome, collapses basal lung and causes breathlessness worse lying flat, because abdominal contents push the floppy diaphragm into the chest without gravity helping.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Fact",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Phrenic nerve C3 to C5",
+      "Motor supply to diaphragm"
+     ],
+     [
+      "Worse lying flat",
+      "Orthopnoea of diaphragm weakness"
+     ],
+     [
+      "Raised dome on X-ray",
+      "Paralysis, eventration or hernia"
+     ],
+     [
+      "Sniff test",
+      "Paradoxical movement on fluoroscopy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diaphragmatic paralysis** follows phrenic nerve injury from cardiac or thoracic surgery, tumours, trauma or viral neuritis, and sometimes no cause is found. Ultrasound and fluoroscopic **sniff testing** show paradoxical upward movement on inspiration. Unilateral paralysis is often tolerated; bilateral paralysis causes severe orthopnoea and sleep hypoventilation needing ventilatory support.",
+   "say": "Diaphragmatic paralysis follows phrenic nerve injury from cardiac or thoracic surgery, tumours, trauma or viral neuritis, and sometimes no cause is found. Ultrasound and fluoroscopic sniff testing show paradoxical upward movement on inspiration. Unilateral paralysis is often tolerated; bilateral paralysis causes severe orthopnoea and sleep hypoventilation needing ventilatory support.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Unilateral paralysis",
+     "points": [
+      "Often incidental finding",
+      "Mild exertional dyspnoea",
+      "Observe if asymptomatic"
+     ]
+    },
+    "right": {
+     "title": "Bilateral paralysis",
+     "points": [
+      "Severe orthopnoea",
+      "Sleep hypoventilation",
+      "Ventilatory support needed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Diaphragmatic plication** folds and sutures the floppy diaphragm flat and taut, restoring lung volume and relieving breathlessness in symptomatic unilateral paralysis or eventration. It is done by VATS or thoracotomy, or laparoscopically from below. Plication does not restore nerve function; it stops paradoxical movement so the other muscles and lung can work efficiently.",
+   "say": "Diaphragmatic plication folds and sutures the floppy diaphragm flat and taut, restoring lung volume and relieving breathlessness in symptomatic unilateral paralysis or eventration. It is done by VATS or thoracotomy, or laparoscopically from below. Plication does not restore nerve function; it stops paradoxical movement so the other muscles and lung can work efficiently.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm paradoxical movement"
+     },
+     {
+      "id": "b",
+      "label": "Exclude reversible causes"
+     },
+     {
+      "id": "c",
+      "label": "VATS or open plication"
+     },
+     {
+      "id": "d",
+      "label": "Diaphragm taut and flat"
+     },
+     {
+      "id": "e",
+      "label": "Lung volume improves"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Eventration** is a thinned, stretched diaphragm with intact continuity, congenital or acquired, while **hernia** means a defect with abdominal contents entering the chest. Imaging must separate the two because hernia risks strangulation of stomach or colon. CT with coronal and sagittal views shows the defect, contents and any obstruction or ischaemia needing urgent surgery.",
+   "say": "Eventration is a thinned, stretched diaphragm with intact continuity, congenital or acquired, while hernia means a defect with abdominal contents entering the chest. Imaging must separate the two because hernia risks strangulation of stomach or colon. CT with coronal and sagittal views shows the defect, contents and any obstruction or ischaemia needing urgent surgery.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Eventration",
+     "points": [
+      "Intact but thinned diaphragm",
+      "No defect, no strangulation",
+      "Plication if symptomatic"
+     ]
+    },
+    "right": {
+     "title": "Hernia",
+     "points": [
+      "True defect present",
+      "Bowel or stomach in chest",
+      "Strangulation risk, repair"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Traumatic diaphragmatic rupture** follows blunt abdominal trauma, usually left-sided because the liver protects the right. Stomach, colon or spleen herniate into the chest, sometimes years later with obstruction. A nasogastric tube curling in the chest or bowel gas above the diaphragm on X-ray is diagnostic; repair is abdominal in acute trauma to check other injuries.",
+   "say": "Traumatic diaphragmatic rupture follows blunt abdominal trauma, usually left-sided because the liver protects the right. Stomach, colon or spleen herniate into the chest, sometimes years later with obstruction. A nasogastric tube curling in the chest or bowel gas above the diaphragm on X-ray is diagnostic; repair is abdominal in acute trauma to check other injuries.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Left-sided predominance",
+      "Liver protects right side"
+     ],
+     [
+      "NG tube in chest",
+      "Stomach herniated"
+     ],
+     [
+      "Delayed obstruction years later",
+      "Missed rupture presenting late"
+     ],
+     [
+      "Acute repair route",
+      "Abdomen, check other injuries"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bochdalek hernia** is the posterolateral congenital defect of newborns, usually left-sided, causing respiratory distress as bowel fills the chest and compresses developing lung. **Morgagni hernia** is anterior beside the sternum, often right-sided and presenting later with incidental findings or obstruction. Congenital hernia care is neonatal and paediatric surgical territory with gentle ventilation avoiding bowel distension.",
+   "say": "Bochdalek hernia is the posterolateral congenital defect of newborns, usually left-sided, causing respiratory distress as bowel fills the chest and compresses developing lung. Morgagni hernia is anterior beside the sternum, often right-sided and presenting later with incidental findings or obstruction. Congenital hernia care is neonatal and paediatric surgical territory with gentle ventilation avoiding bowel distension.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bochdalek",
+     "points": [
+      "Posterolateral defect",
+      "Newborn respiratory distress",
+      "Usually left-sided"
+     ]
+    },
+    "right": {
+     "title": "Morgagni",
+     "points": [
+      "Anterior, beside sternum",
+      "Often right-sided",
+      "Later or incidental presentation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Diaphragm is resected with **mesothelioma, thymoma, lung or liver tumours** invading it, and reconstructed with prosthetic mesh or muscle flap to separate chest and abdomen. Large defects reconstructed too tightly raise abdominal pressure; too loose and they bulge. Non-absorbable mesh is standard in clean fields, while biological material or flap suits contaminated reconstruction.",
+   "say": "Diaphragm is resected with mesothelioma, thymoma, lung or liver tumours invading it, and reconstructed with prosthetic mesh or muscle flap to separate chest and abdomen. Large defects reconstructed too tightly raise abdominal pressure; too loose and they bulge. Non-absorbable mesh is standard in clean fields, while biological material or flap suits contaminated reconstruction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Reconstruction"
+    ],
+    "rows": [
+     [
+      "Tumour invasion",
+      "En bloc resection, mesh repair"
+     ],
+     [
+      "Clean field",
+      "Non-absorbable prosthetic mesh"
+     ],
+     [
+      "Contaminated field",
+      "Biological mesh or muscle flap"
+     ],
+     [
+      "Huge defect",
+      "Flap plus mesh combination"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Catamenial and endometriosis-related defects** cause recurrent right pneumothorax, repaired at VATS with pleurodesis and hormonal therapy. **Diaphragmatic endometriosis** nodules are excised with margin and the defect closed primarily or with mesh. Missing the diaphragmatic lesion guarantees recurrence, so the whole diaphragm is inspected in women with recurrent, especially right-sided, spontaneous pneumothorax at surgery.",
+   "say": "Catamenial and endometriosis-related defects cause recurrent right pneumothorax, repaired at VATS with pleurodesis and hormonal therapy. Diaphragmatic endometriosis nodules are excised with margin and the defect closed primarily or with mesh. Missing the diaphragmatic lesion guarantees recurrence, so the whole diaphragm is inspected in women with recurrent, especially right-sided, spontaneous pneumothorax at surgery.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recurrent right pneumothorax"
+     },
+     {
+      "id": "b",
+      "label": "Inspect whole diaphragm at VATS"
+     },
+     {
+      "id": "c",
+      "label": "Excise implants, close defects"
+     },
+     {
+      "id": "d",
+      "label": "Pleurodesis performed"
+     },
+     {
+      "id": "e",
+      "label": "Hormonal suppression follows"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: phrenic supply is C3 to C5, paralysis causes orthopnoea and paradoxical sniff movement, and plication flattens without restoring nerve function. Eventration is intact and thinned, hernia is a true defect with strangulation risk, traumatic rupture is usually left-sided, and Bochdalek is posterolateral in newborns while Morgagni is anterior.",
+   "say": "High-yield for the exam: phrenic supply is C3 to C5, paralysis causes orthopnoea and paradoxical sniff movement, and plication flattens without restoring nerve function. Eventration is intact and thinned, hernia is a true defect with strangulation risk, traumatic rupture is usually left-sided, and Bochdalek is posterolateral in newborns while Morgagni is anterior.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Phrenic roots",
+      "C3, C4, C5"
+     ],
+     [
+      "Plication effect",
+      "Taut diaphragm, no nerve recovery"
+     ],
+     [
+      "Eventration versus hernia",
+      "Intact thinning versus defect"
+     ],
+     [
+      "Traumatic rupture side",
+      "Usually left"
+     ],
+     [
+      "Bochdalek site",
+      "Posterolateral, newborn"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESTS guidance on diaphragmatic surgery",
+  "STS guidance on diaphragm reconstruction",
+  "BTS guidance on diaphragmatic paralysis assessment"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-pleural-empyema-mesothelioma",
+ "subject": "ss-thoracic-surgery",
+ "title": "Pleural Disease: Empyema and Mesothelioma",
+ "minutes": 13,
+ "steps": [
+  {
+   "tx": "**Pleural effusion** is first split into transudate and exudate using **Light criteria**: pleural protein or LDH ratios above set thresholds mark an exudate needing further workup. Ultrasound guides safe aspiration, and fluid is sent for protein, LDH, pH, cytology, Gram stain and culture. A frankly purulent sample is **empyema** and needs drainage, not just antibiotics.",
+   "say": "Pleural effusion is first split into transudate and exudate using Light criteria: pleural protein or LDH ratios above set thresholds mark an exudate needing further workup. Ultrasound guides safe aspiration, and fluid is sent for protein, LDH, pH, cytology, Gram stain and culture. A frankly purulent sample is empyema and needs drainage, not just antibiotics.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ultrasound-guided tap"
+     },
+     {
+      "id": "b",
+      "label": "Protein, LDH, pH, cytology"
+     },
+     {
+      "id": "c",
+      "label": "Apply Light criteria"
+     },
+     {
+      "id": "d",
+      "label": "Pus means drain"
+     },
+     {
+      "id": "e",
+      "label": "Treat the cause"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Parapneumonic effusion** progresses from simple fluid to complicated effusion to organised empyema with a thick peel trapping the lung. A pleural **pH below 7.2**, low glucose, high LDH or positive Gram stain marks complicated disease needing a chest drain. Delay lets fibrin organise into a peel that only surgery can remove.",
+   "say": "Parapneumonic effusion progresses from simple fluid to complicated effusion to organised empyema with a thick peel trapping the lung. A pleural pH below 7.2, low glucose, high LDH or positive Gram stain marks complicated disease needing a chest drain. Delay lets fibrin organise into a peel that only surgery can remove.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Feature"
+    ],
+    "rows": [
+     [
+      "Simple parapneumonic",
+      "Sterile fluid, pH normal"
+     ],
+     [
+      "Complicated",
+      "pH below 7.2, drain needed"
+     ],
+     [
+      "Empyema",
+      "Frank pus in pleural space"
+     ],
+     [
+      "Organised",
+      "Thick peel, trapped lung"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Drainage uses a **small-bore chest drain** under ultrasound with antibiotics covering streptococci and anaerobes. When fluid is loculated and sepsis persists, **intrapleural fibrinolytic plus DNase** breaks septations and thins pus, reducing surgical referral. Failure to improve within days, or a trapped lung, moves the patient to surgery rather than endless drain manipulation.",
+   "say": "Drainage uses a small-bore chest drain under ultrasound with antibiotics covering streptococci and anaerobes. When fluid is loculated and sepsis persists, intrapleural fibrinolytic plus DNase breaks septations and thins pus, reducing surgical referral. Failure to improve within days, or a trapped lung, moves the patient to surgery rather than endless drain manipulation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Antibiotics started"
+     },
+     {
+      "id": "b",
+      "label": "Ultrasound-guided drain"
+     },
+     {
+      "id": "c",
+      "label": "Fibrinolytic plus DNase if loculated"
+     },
+     {
+      "id": "d",
+      "label": "Reassess sepsis and imaging"
+     },
+     {
+      "id": "e",
+      "label": "Surgery if failing"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**VATS decortication** removes the fibrin peel and frees the trapped lung, best done early before the peel turns woody and calcified. Open **decortication** through thoracotomy suits chronic organised empyema. The goal is a fully expanded lung filling the chest, because residual space invites recurrent infection and a persistent bronchopleural fistula.",
+   "say": "VATS decortication removes the fibrin peel and frees the trapped lung, best done early before the peel turns woody and calcified. Open decortication through thoracotomy suits chronic organised empyema. The goal is a fully expanded lung filling the chest, because residual space invites recurrent infection and a persistent bronchopleural fistula.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Early VATS",
+     "points": [
+      "Fibrinous peel",
+      "Less pain, faster recovery",
+      "Lung re-expands well"
+     ]
+    },
+    "right": {
+     "title": "Open decortication",
+     "points": [
+      "Chronic woody peel",
+      "Full access to cavity",
+      "For organised disease"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Chronic empyema with a rigid cavity may need **thoracoplasty**, collapsing ribs to obliterate space, or a muscle flap to fill it, especially with bronchopleural fistula. An **open window thoracostomy** (Eloesser flap) gives long-term drainage in frail patients. These are salvage operations chosen when decortication cannot expand the lung or the patient cannot tolerate major surgery.",
+   "say": "Chronic empyema with a rigid cavity may need thoracoplasty, collapsing ribs to obliterate space, or a muscle flap to fill it, especially with bronchopleural fistula. An open window thoracostomy (Eloesser flap) gives long-term drainage in frail patients. These are salvage operations chosen when decortication cannot expand the lung or the patient cannot tolerate major surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Salvage option",
+     "Use"
+    ],
+    "rows": [
+     [
+      "Muscle flap",
+      "Fill cavity, seal fistula"
+     ],
+     [
+      "Thoracoplasty",
+      "Collapse chest wall into space"
+     ],
+     [
+      "Eloesser window",
+      "Permanent open drainage"
+     ],
+     [
+      "Decortication",
+      "First choice if lung expandable"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malignant pleural mesothelioma** follows asbestos exposure after a latency of decades, presenting with breathlessness, chest pain and effusion. Diagnosis needs **thoracoscopic biopsy** with immunohistochemistry, because cytology alone is often inconclusive. Subtypes are epithelioid, sarcomatoid and biphasic, with sarcomatoid carrying the worst prognosis and rarely benefiting from surgery.",
+   "say": "Malignant pleural mesothelioma follows asbestos exposure after a latency of decades, presenting with breathlessness, chest pain and effusion. Diagnosis needs thoracoscopic biopsy with immunohistochemistry, because cytology alone is often inconclusive. Subtypes are epithelioid, sarcomatoid and biphasic, with sarcomatoid carrying the worst prognosis and rarely benefiting from surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Subtype",
+     "Behaviour"
+    ],
+    "rows": [
+     [
+      "Epithelioid",
+      "Best prognosis, may resect"
+     ],
+     [
+      "Biphasic",
+      "Mixed, intermediate"
+     ],
+     [
+      "Sarcomatoid",
+      "Worst, surgery rarely helps"
+     ],
+     [
+      "Cytology only",
+      "Often inconclusive, biopsy needed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Radical surgery for mesothelioma, **extrapleural pneumonectomy**, removes lung, pleura, diaphragm and pericardium but carries high mortality and no proven survival advantage in trials. **Pleurectomy-decortication** spares the lung and is favoured when surgery is done at all, within multimodality trials. Most patients are treated with **chemotherapy and immunotherapy**, plus pleural palliation for breathlessness.",
+   "say": "Radical surgery for mesothelioma, extrapleural pneumonectomy, removes lung, pleura, diaphragm and pericardium but carries high mortality and no proven survival advantage in trials. Pleurectomy-decortication spares the lung and is favoured when surgery is done at all, within multimodality trials. Most patients are treated with chemotherapy and immunotherapy, plus pleural palliation for breathlessness.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Extrapleural pneumonectomy",
+     "points": [
+      "Lung and pleura removed",
+      "High mortality",
+      "No proven survival gain"
+     ]
+    },
+    "right": {
+     "title": "Pleurectomy-decortication",
+     "points": [
+      "Lung spared",
+      "Lower risk",
+      "Within multimodality care"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Recurrent malignant effusion is palliated by **talc pleurodesis** through a drain or thoracoscope, or an **indwelling pleural catheter** drained at home. Trapped lung that cannot expand will not pleurodese, so a catheter suits it better. Controlling breathlessness, pain and weight loss matters as much as anti-cancer therapy in this incurable disease.",
+   "say": "Recurrent malignant effusion is palliated by talc pleurodesis through a drain or thoracoscope, or an indwelling pleural catheter drained at home. Trapped lung that cannot expand will not pleurodese, so a catheter suits it better. Controlling breathlessness, pain and weight loss matters as much as anti-cancer therapy in this incurable disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Palliation"
+    ],
+    "rows": [
+     [
+      "Lung expands fully",
+      "Talc pleurodesis"
+     ],
+     [
+      "Trapped lung",
+      "Indwelling pleural catheter"
+     ],
+     [
+      "Frail, short prognosis",
+      "Catheter, home drainage"
+     ],
+     [
+      "Severe pain",
+      "Analgesia, consider radiotherapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: pleural pH below 7.2 or frank pus means drain, fibrinolytic plus DNase helps loculated empyema, and early VATS decortication frees the trapped lung before the peel organises. Mesothelioma needs thoracoscopic biopsy, sarcomatoid subtype fares worst, extrapleural pneumonectomy has no proven survival benefit, and trapped lung favours an indwelling catheter over pleurodesis.",
+   "say": "High-yield for the exam: pleural pH below 7.2 or frank pus means drain, fibrinolytic plus DNase helps loculated empyema, and early VATS decortication frees the trapped lung before the peel organises. Mesothelioma needs thoracoscopic biopsy, sarcomatoid subtype fares worst, extrapleural pneumonectomy has no proven survival benefit, and trapped lung favours an indwelling catheter over pleurodesis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Drain threshold",
+      "pH below 7.2 or pus"
+     ],
+     [
+      "Loculated empyema",
+      "Fibrinolytic plus DNase"
+     ],
+     [
+      "Mesothelioma diagnosis",
+      "Thoracoscopic biopsy"
+     ],
+     [
+      "Radical surgery",
+      "No proven survival gain"
+     ],
+     [
+      "Trapped lung",
+      "Indwelling catheter"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BTS Guideline for Pleural Disease",
+  "NCCN Clinical Practice Guidelines: Malignant Pleural Mesothelioma",
+  "ESTS guidance on pleural infection"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

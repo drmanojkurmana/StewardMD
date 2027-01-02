@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-radiotherapy-chemoradiation",
+  "subject": "ss-head-neck-oncology",
+  "title": "Radiotherapy and Chemoradiation: Dose, Organs at Risk, Toxicity",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Radiotherapy cures early larynx, oropharynx and nasopharynx cancers and treats microscopic disease after surgery. Modern **intensity-modulated radiotherapy** sculpts dose around parotids, spinal cord, brainstem and optic structures, reducing dry mouth compared with older parallel-opposed fields. Image guidance daily keeps that sculpted dose on target as tumours and patients shrink.",
+      "say": "Radiotherapy cures early larynx, oropharynx and nasopharynx cancers and treats microscopic disease after surgery. Modern intensity-modulated radiotherapy sculpts dose around parotids, spinal cord, brainstem and optic structures, reducing dry mouth compared with older parallel-opposed fields. Image guidance daily keeps that sculpted dose on target as tumours and patients shrink.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "IMRT",
+            "Sculpts dose"
+          ],
+          [
+            "Parotid sparing",
+            "Less dry mouth"
+          ],
+          [
+            "Image guidance",
+            "Daily accuracy"
+          ],
+          [
+            "Early cancers",
+            "Curative alone"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Definitive treatment for locally advanced squamous cancer commonly combines radiotherapy with concurrent **cisplatin**, the radiosensitiser with proven survival benefit. Fitness assessment covers kidneys, hearing, neuropathy, heart failure and performance status. Weekly or 3-weekly schedules are used; what matters is delivering adequate cumulative cisplatin without breaks in radiotherapy.",
+      "say": "Definitive treatment for locally advanced squamous cancer commonly combines radiotherapy with concurrent cisplatin, the radiosensitiser with proven survival benefit. Fitness assessment covers kidneys, hearing, neuropathy, heart failure and performance status. Weekly or 3-weekly schedules are used; what matters is delivering adequate cumulative cisplatin without breaks in radiotherapy.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Concurrent cisplatin",
+          "points": [
+            "Survival benefit",
+            "Kidney hearing nerve: Fitness checks"
+          ]
+        },
+        "right": {
+          "title": "Cumulative dose",
+          "points": [
+            "Deliver adequately",
+            "RT breaks: Avoid prolongation"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Patients unfit for cisplatin may receive radiotherapy with cetuximab or, in selected cases, carboplatin-based regimens with less certain benefit, accepting that cetuximab is inferior where cisplatin is feasible, especially in HPV-positive oropharynx cancer. Altered fractionation, such as accelerated schedules, improves control where chemotherapy cannot be given, at the cost of more acute mucositis.",
+      "say": "Patients unfit for cisplatin may receive radiotherapy with cetuximab or, in selected cases, carboplatin-based regimens with less certain benefit, accepting that cetuximab is inferior where cisplatin is feasible, especially in HPV-positive oropharynx cancer. Altered fractionation, such as accelerated schedules, improves control where chemotherapy cannot be given, at the cost of more acute mucositis.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Cisplatin unfit"
+          },
+          {
+            "id": "b",
+            "label": "Cetuximab inferior"
+          },
+          {
+            "id": "c",
+            "label": "Accelerated RT"
+          },
+          {
+            "id": "d",
+            "label": "Fractionation"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Postoperative radiotherapy treats adverse pathology, and concurrent cisplatin is added for positive margin or extranodal extension. Target volumes cover tumour bed and at-risk neck levels, with dose escalated to high-risk regions. Starting within a reasonable window after wound healing and finishing without prolongation both influence local control.",
+      "say": "Postoperative radiotherapy treats adverse pathology, and concurrent cisplatin is added for positive margin or extranodal extension. Target volumes cover tumour bed and at-risk neck levels, with dose escalated to high-risk regions. Starting within a reasonable window after wound healing and finishing without prolongation both influence local control.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Postop RT",
+            "Adverse pathology"
+          ],
+          [
+            "Cisplatin added",
+            "Margin or extranodal"
+          ],
+          [
+            "High-risk volume",
+            "Dose escalated"
+          ],
+          [
+            "Package time",
+            "Keep short"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Acute toxicity includes mucositis, dermatitis, taste loss, thick saliva, dysphagia and weight loss, peaking near treatment end. Supportive care, analgesia, oral hygiene, dietitian input and feeding access decisions determine whether patients complete treatment. **Osteoradionecrosis** of mandible is a late risk, reduced by pre-treatment dental extraction of hopeless teeth and fluoride care.",
+      "say": "Acute toxicity includes mucositis, dermatitis, taste loss, thick saliva, dysphagia and weight loss, peaking near treatment end. Supportive care, analgesia, oral hygiene, dietitian input and feeding access decisions determine whether patients complete treatment. Osteoradionecrosis of mandible is a late risk, reduced by pre-treatment dental extraction of hopeless teeth and fluoride care.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Mucositis",
+          "points": [
+            "Peaks at end",
+            "Nutrition support: Completion driver"
+          ]
+        },
+        "right": {
+          "title": "Osteoradionecrosis",
+          "points": [
+            "Mandible late risk",
+            "Dental clearance: Before RT"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Late effects include xerostomia, hypothyroidism, carotid stenosis, hearing loss, trismus, brachial plexopathy and second malignancy, and they shape field design from the start. Swallowing structures are spared where possible because long-term aspiration and feeding tube dependence are major survivorship burdens. Proton therapy reduces integral dose where available for selected sites.",
+      "say": "Late effects include xerostomia, hypothyroidism, carotid stenosis, hearing loss, trismus, brachial plexopathy and second malignancy, and they shape field design from the start. Swallowing structures are spared where possible because long-term aspiration and feeding tube dependence are major survivorship burdens. Proton therapy reduces integral dose where available for selected sites.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Xerostomia"
+          },
+          {
+            "id": "b",
+            "label": "Carotid stenosis"
+          },
+          {
+            "id": "c",
+            "label": "Swallow sparing"
+          },
+          {
+            "id": "d",
+            "label": "Protons"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Re-irradiation for recurrence is possible in selected patients with highly conformal techniques, stereotactic treatment or protons, balancing carotid blowout, fistula and brain or cord injury. Response assessment after chemoradiation uses PET-CT at around twelve weeks for node-positive disease, guiding whether neck dissection is still needed.",
+      "say": "Re-irradiation for recurrence is possible in selected patients with highly conformal techniques, stereotactic treatment or protons, balancing carotid blowout, fistula and brain or cord injury. Response assessment after chemoradiation uses PET-CT at around twelve weeks for node-positive disease, guiding whether neck dissection is still needed.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Re-irradiation",
+            "Selected recurrence"
+          ],
+          [
+            "Carotid blowout",
+            "Key danger"
+          ],
+          [
+            "PET-CT response",
+            "Around 12 weeks"
+          ],
+          [
+            "Neck dissection",
+            "Only if residual"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Quality in chemoradiation is cumulative: accurate target delineation, daily image guidance, adequate cisplatin delivery, no unplanned breaks and aggressive supportive care. Each element alone looks minor, together they decide cure and late function. Organs at risk, especially swallowing structures, parotids, thyroid and carotid, are contoured and constrained from the first plan because late effects cannot be retrofitted. Smoking during treatment reduces efficacy and increases toxicity, so cessation support runs throughout the course.",
+      "say": "Quality in chemoradiation is cumulative: accurate target delineation, daily image guidance, adequate cisplatin delivery, no unplanned breaks and aggressive supportive care. Each element alone looks minor, together they decide cure and late function. Organs at risk, especially swallowing structures, parotids, thyroid and carotid, are contoured and constrained from the first plan because late effects cannot be retrofitted. Smoking during treatment reduces efficacy and increases toxicity, so cessation support runs throughout the course.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Cumulative quality",
+          "points": [
+            "Each element matters",
+            "Cisplatin delivery: Adequate cumulative"
+          ]
+        },
+        "right": {
+          "title": "No breaks",
+          "points": [
+            "Supportive care",
+            "Contour organs: From first plan"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: IMRT spares parotids and cord, concurrent cisplatin is the radiosensitiser that improves survival, cetuximab is only for cisplatin-unfit patients, postoperative cisplatin follows positive margin or extranodal extension, treatment breaks harm control, and PET-CT after chemoradiation decides on neck dissection.",
+      "say": "High-yield for the exam: IMRT spares parotids and cord, concurrent cisplatin is the radiosensitiser that improves survival, cetuximab is only for cisplatin-unfit patients, postoperative cisplatin follows positive margin or extranodal extension, treatment breaks harm control, and PET-CT after chemoradiation decides on neck dissection.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "IMRT"
+          },
+          {
+            "id": "b",
+            "label": "Cisplatin"
+          },
+          {
+            "id": "c",
+            "label": "Breaks"
+          },
+          {
+            "id": "d",
+            "label": "PET-CT"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ASTRO guideline on definitive and postoperative radiotherapy for head and neck cancer",
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers",
+    "ASCO guideline on concurrent chemoradiation in head and neck cancer"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

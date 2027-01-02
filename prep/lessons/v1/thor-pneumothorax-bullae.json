@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-pneumothorax-bullae",
+ "subject": "ss-thoracic-surgery",
+ "title": "Pneumothorax and Bullous Disease",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Primary spontaneous pneumothorax** strikes tall thin young people when a subpleural bleb ruptures, while **secondary pneumothorax** complicates COPD, fibrosis or infection in older patients with little reserve. Sudden pleuritic pain and breathlessness with hyperresonance and absent breath sounds suggest it; a chest X-ray confirms, and CT finds blebs, bullae and underlying lung disease.",
+   "say": "Primary spontaneous pneumothorax strikes tall thin young people when a subpleural bleb ruptures, while secondary pneumothorax complicates COPD, fibrosis or infection in older patients with little reserve. Sudden pleuritic pain and breathlessness with hyperresonance and absent breath sounds suggest it; a chest X-ray confirms, and CT finds blebs, bullae and underlying lung disease.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Primary",
+     "points": [
+      "Tall thin young patient",
+      "Apical bleb rupture",
+      "Lung otherwise healthy"
+     ]
+    },
+    "right": {
+     "title": "Secondary",
+     "points": [
+      "COPD or fibrosis",
+      "Older, low reserve",
+      "Small leak, big symptoms"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Tension pneumothorax** is a clinical diagnosis: severe breathlessness, hypotension, distended neck veins and tracheal deviation away from the affected side. Treatment is immediate **needle decompression** followed by a chest drain, never waiting for an X-ray. The one-way valve leak raises intrathoracic pressure, crushes venous return and kills by obstructive shock if untreated.",
+   "say": "Tension pneumothorax is a clinical diagnosis: severe breathlessness, hypotension, distended neck veins and tracheal deviation away from the affected side. Treatment is immediate needle decompression followed by a chest drain, never waiting for an X-ray. The one-way valve leak raises intrathoracic pressure, crushes venous return and kills by obstructive shock if untreated.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recognise tension clinically"
+     },
+     {
+      "id": "b",
+      "label": "Needle decompression at once"
+     },
+     {
+      "id": "c",
+      "label": "Chest drain follows"
+     },
+     {
+      "id": "d",
+      "label": "Reassess airway and circulation"
+     },
+     {
+      "id": "e",
+      "label": "Image after stabilising"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Small primary pneumothorax without breathlessness can be observed, and **needle aspiration** succeeds in many first episodes. A **chest drain** is needed for large, breathless, secondary or persistent cases, placed in the safe triangle under ultrasound or landmark guidance. Suction is added cautiously for persistent leak, and the drain is never clamped during transfer.",
+   "say": "Small primary pneumothorax without breathlessness can be observed, and needle aspiration succeeds in many first episodes. A chest drain is needed for large, breathless, secondary or persistent cases, placed in the safe triangle under ultrasound or landmark guidance. Suction is added cautiously for persistent leak, and the drain is never clamped during transfer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Management"
+    ],
+    "rows": [
+     [
+      "Small, not breathless",
+      "Observe, safety-net advice"
+     ],
+     [
+      "Large primary, breathless",
+      "Aspiration or drain"
+     ],
+     [
+      "Secondary pneumothorax",
+      "Drain, admit, oxygen carefully"
+     ],
+     [
+      "Tension",
+      "Needle then drain immediately"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery is indicated after **recurrence**, persistent air leak beyond about five days, bilateral pneumothorax, haemopneumothorax, or in high-risk occupations such as pilots and divers. The operation is **VATS bullectomy with pleurodesis**, removing blebs and abrading or resecting pleura so the lung sticks to the chest wall. Recurrence after VATS pleurectomy is low.",
+   "say": "Surgery is indicated after recurrence, persistent air leak beyond about five days, bilateral pneumothorax, haemopneumothorax, or in high-risk occupations such as pilots and divers. The operation is VATS bullectomy with pleurodesis, removing blebs and abrading or resecting pleura so the lung sticks to the chest wall. Recurrence after VATS pleurectomy is low.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recurrence or persistent leak"
+     },
+     {
+      "id": "b",
+      "label": "CT chest for blebs"
+     },
+     {
+      "id": "c",
+      "label": "VATS bullectomy"
+     },
+     {
+      "id": "d",
+      "label": "Pleural abrasion or pleurectomy"
+     },
+     {
+      "id": "e",
+      "label": "Drain until leak stops"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bullous emphysema** forms giant air spaces that compress working lung and cause breathlessness out of proportion to spirometry. **Bullectomy** helps when a bulla occupies a large share of the hemithorax and compresses relatively normal lung. Diffuse emphysema without a target bulla is a different problem, assessed for volume reduction or transplant rather than simple bullectomy.",
+   "say": "Bullous emphysema forms giant air spaces that compress working lung and cause breathlessness out of proportion to spirometry. Bullectomy helps when a bulla occupies a large share of the hemithorax and compresses relatively normal lung. Diffuse emphysema without a target bulla is a different problem, assessed for volume reduction or transplant rather than simple bullectomy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Giant bulla",
+     "points": [
+      "Compresses normal lung",
+      "Bullectomy helps",
+      "Dyspnoea improves"
+     ]
+    },
+    "right": {
+     "title": "Diffuse emphysema",
+     "points": [
+      "No single target",
+      "Volume reduction assessment",
+      "Transplant referral if suitable"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Secondary pneumothorax in **cystic fibrosis, lymphangioleiomyomatosis or Birt-Hogg-Dube syndrome** recurs often and threatens transplant options if pleurodesis is extensive. Decisions balance recurrence prevention against future transplant surgery, so specialist centres advise early. **Chemical pleurodesis** through a drain suits patients unfit for VATS, accepting a higher recurrence rate than surgical pleurectomy.",
+   "say": "Secondary pneumothorax in cystic fibrosis, lymphangioleiomyomatosis or Birt-Hogg-Dube syndrome recurs often and threatens transplant options if pleurodesis is extensive. Decisions balance recurrence prevention against future transplant surgery, so specialist centres advise early. Chemical pleurodesis through a drain suits patients unfit for VATS, accepting a higher recurrence rate than surgical pleurectomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Special situation",
+     "Caution"
+    ],
+    "rows": [
+     [
+      "Cystic fibrosis",
+      "Pleurodesis affects transplant"
+     ],
+     [
+      "Lymphangioleiomyomatosis",
+      "Recurrence common, specialist care"
+     ],
+     [
+      "Unfit for VATS",
+      "Chemical pleurodesis via drain"
+     ],
+     [
+      "Pilot or diver",
+      "Definitive surgery advised"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Catamenial pneumothorax** recurs with menstruation when thoracic endometriosis deposits on diaphragm and pleura bleed and leak air. It is usually right-sided, and VATS finds diaphragmatic fenestrations or endometrial implants. Treatment combines surgical repair, pleurodesis and hormonal suppression, because surgery alone leaves the hormonal driver untouched and recurrence follows the next cycles.",
+   "say": "Catamenial pneumothorax recurs with menstruation when thoracic endometriosis deposits on diaphragm and pleura bleed and leak air. It is usually right-sided, and VATS finds diaphragmatic fenestrations or endometrial implants. Treatment combines surgical repair, pleurodesis and hormonal suppression, because surgery alone leaves the hormonal driver untouched and recurrence follows the next cycles.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Right-sided, with periods",
+      "Suspect catamenial cause"
+     ],
+     [
+      "Diaphragmatic holes at VATS",
+      "Repair plus pleurodesis"
+     ],
+     [
+      "After surgery",
+      "Hormonal suppression"
+     ],
+     [
+      "Recurrence",
+      "Gynaecology and thoracic joint care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After pneumothorax, patients must not **fly** until full resolution is confirmed on imaging and at least a further week has passed, and **scuba diving** is banned for life unless definitive bilateral surgery and normal lung function and CT are documented. Smoking cessation reduces recurrence risk and is the single most useful advice. Written safety-netting tells patients to return at once if breathlessness recurs.",
+   "say": "After pneumothorax, patients must not fly until full resolution is confirmed on imaging and at least a further week has passed, and scuba diving is banned for life unless definitive bilateral surgery and normal lung function and CT are documented. Smoking cessation reduces recurrence risk and is the single most useful advice. Written safety-netting tells patients to return at once if breathlessness recurs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Advice",
+     "Rule"
+    ],
+    "rows": [
+     [
+      "Flying",
+      "Wait for confirmed resolution"
+     ],
+     [
+      "Diving",
+      "Banned unless definitive surgery"
+     ],
+     [
+      "Smoking",
+      "Stop, recurrence risk falls"
+     ],
+     [
+      "Return symptoms",
+      "Seek help immediately"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: tension pneumothorax is treated on clinical grounds with needle decompression then drain, never after imaging. Recurrence, persistent leak over five days, bilateral disease and high-risk jobs push to VATS bullectomy with pleurodesis. Giant bullae compressing normal lung benefit from bullectomy, catamenial disease is right-sided and hormonal, and diving stays banned without definitive surgery.",
+   "say": "High-yield for the exam: tension pneumothorax is treated on clinical grounds with needle decompression then drain, never after imaging. Recurrence, persistent leak over five days, bilateral disease and high-risk jobs push to VATS bullectomy with pleurodesis. Giant bullae compressing normal lung benefit from bullectomy, catamenial disease is right-sided and hormonal, and diving stays banned without definitive surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Tension",
+      "Needle first, no X-ray wait"
+     ],
+     [
+      "Surgery triggers",
+      "Recurrence, leak, bilateral, pilot"
+     ],
+     [
+      "Operation",
+      "VATS bullectomy plus pleurodesis"
+     ],
+     [
+      "Catamenial",
+      "Right side, with menstruation"
+     ],
+     [
+      "Diving",
+      "Banned without definitive surgery"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BTS Guideline for Pleural Disease",
+  "ESTS guidance on pneumothorax surgery",
+  "NCCN and BTS guidance on secondary spontaneous pneumothorax"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

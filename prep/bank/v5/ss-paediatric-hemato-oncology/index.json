@@ -1,0 +1,298 @@
+{
+ "id": "ss-paediatric-hemato-oncology",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-paediatrics",
+ "title": {
+  "en": "Paediatric Hemato Oncology"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-paediatric-hemato-oncology-g",
+   "title": {
+    "en": "Paediatric Hemato Oncology"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "pho-all",
+   "title": {
+    "en": "Acute Lymphoblastic Leukaemia"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-all.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-aml",
+   "title": {
+    "en": "Acute Myeloid Leukaemia"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-aml.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-cml-mpn-mds",
+   "title": {
+    "en": "CML, Myeloproliferative Neoplasms and MDS"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-cml-mpn-mds.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-hodgkin-lymphoma",
+   "title": {
+    "en": "Hodgkin Lymphoma"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-hodgkin-lymphoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-non-hodgkin-lymphoma",
+   "title": {
+    "en": "Non-Hodgkin Lymphoma"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-non-hodgkin-lymphoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-neuroblastoma",
+   "title": {
+    "en": "Neuroblastoma"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-neuroblastoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-wilms-abdominal-tumours",
+   "title": {
+    "en": "Wilms Tumour and Abdominal Tumours"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-wilms-abdominal-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-germ-cell-tumours",
+   "title": {
+    "en": "Germ Cell Tumours"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-germ-cell-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-bone-tumours",
+   "title": {
+    "en": "Bone Tumours: Osteosarcoma and Ewing Sarcoma"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-bone-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-soft-tissue-rhabdomyosarcoma",
+   "title": {
+    "en": "Rhabdomyosarcoma and Soft Tissue Sarcomas"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-soft-tissue-rhabdomyosarcoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-retinoblastoma",
+   "title": {
+    "en": "Retinoblastoma"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-retinoblastoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-cns-tumours",
+   "title": {
+    "en": "Central Nervous System Tumours"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-cns-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-benign-haematology-thalassemia",
+   "title": {
+    "en": "Benign Haematology and Thalassaemia"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-benign-haematology-thalassemia.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-bleeding-clotting-disorders",
+   "title": {
+    "en": "Bleeding and Clotting Disorders"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-bleeding-clotting-disorders.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-hsct-supportive-care",
+   "title": {
+    "en": "HSCT and Supportive Care"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-hsct-supportive-care.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pho-late-effects-survivorship",
+   "title": {
+    "en": "Late Effects and Survivorship"
+   },
+   "group": "ss-paediatric-hemato-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pho-late-effects-survivorship.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

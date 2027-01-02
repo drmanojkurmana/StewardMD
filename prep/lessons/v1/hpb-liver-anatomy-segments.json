@@ -1,0 +1,315 @@
+{
+ "v": 1,
+ "module": "hpb-liver-anatomy-segments",
+ "subject": "ss-hpb-surgery",
+ "title": "Liver Anatomy and Couinaud Segments",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "The **Couinaud system** divides the liver into 8 functional segments, each with its own portal inflow, arterial supply and biliary drainage. This functional division, based on portal branching rather than surface markings, is what makes anatomical resection possible, because a segment can be removed with its pedicle while the rest keeps working.",
+   "say": "The Couinaud system divides the liver into 8 functional segments, each with its own portal inflow, arterial supply and biliary drainage. Segments are numbered clockwise when viewed from the front. This functional division, based on portal branching rather than surface markings, is what makes anatomical resection possible, because a segment can be removed with its pedicle while the rest keeps working.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Segment group",
+     "Segments"
+    ],
+    "rows": [
+     [
+      "Right posterior",
+      "6 and 7"
+     ],
+     [
+      "Right anterior",
+      "5 and 8"
+     ],
+     [
+      "Left medial",
+      "4"
+     ],
+     [
+      "Left lateral",
+      "2 and 3"
+     ],
+     [
+      "Caudate",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Three **hepatic veins** run between segments and drain into the inferior vena cava. The middle hepatic vein lies in the main lobar fissure between segments 4 and 5/8, the right hepatic vein separates anterior from posterior sectors, and the left hepatic vein separates segments 2 and 3 from segment 4. Cantlie line, from gallbladder fossa to vena cava, marks the true midplane.",
+   "say": "Three hepatic veins run between segments and drain into the inferior vena cava. The middle hepatic vein lies in the main lobar fissure between segments 4 and 5/8, the right hepatic vein separates anterior from posterior sectors, and the left hepatic vein separates segments 2 and 3 from segment 4. Cantlie line, from gallbladder fossa to vena cava, marks the true midplane.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Vein",
+     "Plane it marks"
+    ],
+    "rows": [
+     [
+      "Middle hepatic vein",
+      "Between 4 and 5/8"
+     ],
+     [
+      "Right hepatic vein",
+      "Anterior vs posterior sector"
+     ],
+     [
+      "Left hepatic vein",
+      "Between 2/3 and 4"
+     ],
+     [
+      "Cantlie line",
+      "Gallbladder fossa to cav"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **portal vein** forms behind the pancreatic neck from splenic and superior mesenteric veins, then splits into right and left branches at the hilum. The right portal vein is short and divides into anterior and posterior sectoral branches. The left portal vein has a long extrahepatic course, gives branches to segment 4, and ends in the umbilical fissure supplying segments 2 and 3.",
+   "say": "The portal vein forms behind the pancreatic neck from splenic and superior mesenteric veins, then splits into right and left branches at the hilum. The right portal vein is short and divides into anterior and posterior sectoral branches. The left portal vein has a long extrahepatic course, gives branches to segment 4, and ends in the umbilical fissure supplying segments 2 and 3.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Splenic + mesenteric veins"
+     },
+     {
+      "id": "b",
+      "label": "Portal vein behind neck"
+     },
+     {
+      "id": "c",
+      "label": "Right and left branches"
+     },
+     {
+      "id": "d",
+      "label": "Sectoral and segmental pedicles"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **hepatic artery** usually arises from the coeliac trunk as the common hepatic artery, giving the gastroduodenal artery before becoming the proper hepatic artery. Common variants matter in surgery and transplant: a replaced right hepatic artery from the superior mesenteric artery, and a replaced or accessory left hepatic artery from the left gastric artery, each seen in a meaningful minority.",
+   "say": "The hepatic artery usually arises from the coeliac trunk as the common hepatic artery, giving the gastroduodenal artery before becoming the proper hepatic artery. Common variants matter in surgery and transplant: a replaced right hepatic artery from the superior mesenteric artery, and a replaced or accessory left hepatic artery from the left gastric artery, each seen in a meaningful minority.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Standard anatomy",
+     "points": [
+      "Coeliac trunk origin",
+      "Proper hepatic artery",
+      "Right and left branches"
+     ]
+    },
+    "right": {
+     "title": "Common variants",
+     "points": [
+      "Replaced right from SMA",
+      "Replaced left from left gastric",
+      "Accessory branches possible"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Segment 1**, the caudate lobe, is unique. It receives inflow from both right and left portal systems and drains directly into the vena cava through small emissary veins, not through the main hepatic veins. Because of this separate drainage, the caudate can hypertrophy in Budd-Chiari syndrome when the main hepatic veins are blocked, and it must be handled carefully in hilar tumours.",
+   "say": "Segment 1, the caudate lobe, is unique. It receives inflow from both right and left portal systems and drains directly into the vena cava through small emissary veins, not through the main hepatic veins. Because of this separate drainage, the caudate can hypertrophy in Budd-Chiari syndrome when the main hepatic veins are blocked, and it must be handled carefully in hilar tumours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Caudate feature",
+     "Why it matters"
+    ],
+    "rows": [
+     [
+      "Dual portal inflow",
+      "Survives either side loss"
+     ],
+     [
+      "Direct caval drainage",
+      "Hypertrophies in Budd-Chiari"
+     ],
+     [
+      "Wraps the vena cava",
+      "Risk in hilar resection"
+     ],
+     [
+      "Segment 1",
+      "Removed with hilar cancer"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "At the **hilum**, structures run in a predictable order. Within the hepatoduodenal ligament, the portal vein lies posterior, the hepatic artery is anterior and to the left, and the common bile duct is anterior and to the right. The cystic duct, cystic artery and the triangle of Calot are landmarks in gallbladder surgery, and the right hepatic artery usually passes behind the common hepatic duct.",
+   "say": "At the hilum, structures run in a predictable order. Within the hepatoduodenal ligament, the portal vein lies posterior, the hepatic artery is anterior and to the left, and the common bile duct is anterior and to the right. The cystic duct, cystic artery and the triangle of Calot are landmarks in gallbladder surgery, and the right hepatic artery usually passes behind the common hepatic duct.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Structure",
+     "Position in ligament"
+    ],
+    "rows": [
+     [
+      "Portal vein",
+      "Posterior"
+     ],
+     [
+      "Hepatic artery",
+      "Anterior, left"
+     ],
+     [
+      "Common bile duct",
+      "Anterior, right"
+     ],
+     [
+      "Right hepatic artery",
+      "Behind common hepatic duc"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Biliary anatomy** varies more than arterial anatomy. The right posterior sectoral duct may drain into the left hepatic duct or directly into the common hepatic duct, a variant that risks injury or leak if unrecognised during right hepatectomy or living donor surgery. Preoperative MRCP or CT cholangiography maps these variants before major resection or donor hepatectomy.",
+   "say": "Biliary anatomy varies more than arterial anatomy. The right posterior sectoral duct may drain into the left hepatic duct or directly into the common hepatic duct, a variant that risks injury or leak if unrecognised during right hepatectomy or living donor surgery. Preoperative MRCP or CT cholangiography maps these variants before major resection or donor hepatectomy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Map ducts before surgery"
+     },
+     {
+      "id": "b",
+      "label": "MRCP or CT cholangiography"
+     },
+     {
+      "id": "c",
+      "label": "Spot aberrant right duct"
+     },
+     {
+      "id": "d",
+      "label": "Plan transection plane"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In theatre, **intraoperative ultrasound** maps segments, tumours and vessels in real time and often changes the resection plan. Temporary clamping of a segmental pedicle shows its territory by colour change on the liver surface, confirming the transection plane. Knowing inflow, outflow and biliary drainage for each segment lets the surgeon remove disease while protecting the remnant from congestion or bile leak.",
+   "say": "In theatre, intraoperative ultrasound maps segments, tumours and vessels in real time and often changes the resection plan. Temporary clamping of a segmental pedicle shows its territory by colour change on the liver surface, confirming the transection plane. Knowing inflow, outflow and biliary drainage for each segment lets the surgeon remove disease while protecting the remnant from congestion or bile leak.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ultrasound maps segments"
+     },
+     {
+      "id": "b",
+      "label": "Clamp pedicle, see territory"
+     },
+     {
+      "id": "c",
+      "label": "Mark transection plane"
+     },
+     {
+      "id": "d",
+      "label": "Protect remnant drainage"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Couinaud segments are functional units with separate inflow and biliary drainage. The middle hepatic vein marks the plane between segments 4 and 5/8, along Cantlie line. The caudate drains straight to the vena cava and enlarges in Budd-Chiari syndrome. Replaced right hepatic artery comes from the superior mesenteric artery. Aberrant right posterior duct drainage is the classic biliary trap.",
+   "say": "High-yield for the exam: Couinaud segments are functional units with separate inflow and biliary drainage. The middle hepatic vein marks the plane between segments 4 and 5/8, along Cantlie line. The caudate drains straight to the vena cava and enlarges in Budd-Chiari syndrome. Replaced right hepatic artery comes from the superior mesenteric artery. Aberrant right posterior duct drainage is the classic biliary trap.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Couinaud unit",
+      "Own inflow and drainage"
+     ],
+     [
+      "Middle hepatic vein",
+      "Plane of Cantlie line"
+     ],
+     [
+      "Caudate",
+      "Direct caval drainage"
+     ],
+     [
+      "Replaced right artery",
+      "From superior mesenteric"
+     ],
+     [
+      "Aberrant right duct",
+      "Drains to left duct"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IHPBA liver anatomy and terminology consensus",
+  "EASL Clinical Practice Guidelines on liver surgery"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

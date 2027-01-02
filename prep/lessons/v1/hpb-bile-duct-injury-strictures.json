@@ -1,0 +1,322 @@
+{
+ "v": 1,
+ "module": "hpb-bile-duct-injury-strictures",
+ "subject": "ss-hpb-surgery",
+ "title": "Bile Duct Injury and Strictures",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Most bile duct injuries happen during **laparoscopic cholecystectomy**, when the common duct is mistaken for the cystic duct. Prevention rests on the critical view of safety: clear the hepatocystic triangle, see only two structures entering the gallbladder, and show the cystic plate before clipping anything. If the view cannot be achieved, bail out with subtotal cholecystectomy.",
+   "say": "Most bile duct injuries happen during laparoscopic cholecystectomy, when the common duct is mistaken for the cystic duct. Prevention rests on the critical view of safety: clear the hepatocystic triangle, see only two structures entering the gallbladder, and show the cystic plate before clipping anything. If the view cannot be achieved, bail out with subtotal cholecystectomy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Clear the triangle"
+     },
+     {
+      "id": "b",
+      "label": "Two structures only"
+     },
+     {
+      "id": "c",
+      "label": "See cystic plate"
+     },
+     {
+      "id": "d",
+      "label": "Clip only then"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Injuries range from a cystic duct stump leak to complete transection with loss of duct length, classified by **Strasberg type**. Type A is a minor leak, type D a lateral injury, and type E injuries are strictures or transections at increasing heights, E1 to E5. Height and vascular injury decide repair difficulty and long-term outcome.",
+   "say": "Injuries range from a cystic duct stump leak to complete transection with loss of duct length, classified by Strasberg type. Type A is a minor leak, type D a lateral injury, and type E injuries are strictures or transections at increasing heights, E1 to E5. Height and vascular injury decide repair difficulty and long-term outcome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Strasberg type",
+     "Injury"
+    ],
+    "rows": [
+     [
+      "A",
+      "Cystic duct or liver bed leak"
+     ],
+     [
+      "D",
+      "Lateral duct injury"
+     ],
+     [
+      "E1 to E2",
+      "Low transection or stricture"
+     ],
+     [
+      "E3 to E5",
+      "High, at or above confluenc"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "An injury recognised during surgery in stable conditions is best repaired immediately by a hepatobiliary surgeon, usually with **Roux-en-Y hepaticojejunostomy** for major transection. A repair attempted without expertise, or an end-to-end duct repair under tension, usually strictures. If expertise is unavailable, drain widely and refer rather than attempt a doomed repair.",
+   "say": "An injury recognised during surgery in stable conditions is best repaired immediately by a hepatobiliary surgeon, usually with Roux-en-Y hepaticojejunostomy for major transection. A repair attempted without expertise, or an end-to-end duct repair under tension, usually strictures. If expertise is unavailable, drain widely and refer rather than attempt a doomed repair.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Do",
+     "points": [
+      "Call HPB surgeon",
+      "Roux-en-Y hepaticojejunostomy",
+      "Wide drainage if unsure"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Tense end-to-end repair",
+      "Repair beyond expertise",
+      "Clipping blindly for bile"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Injury presenting after surgery shows bile leak, biloma, jaundice or sepsis. First control sepsis and drain collections, define anatomy with MRCP and drain studies, and let inflammation settle. **Definitive repair is delayed** until sepsis is controlled and tissues recover, often weeks later, because early repair in inflamed tissue strictures.",
+   "say": "Injury presenting after surgery shows bile leak, biloma, jaundice or sepsis. First control sepsis and drain collections, define anatomy with MRCP and drain studies, and let inflammation settle. Definitive repair is delayed until sepsis is controlled and tissues recover, often weeks later, because early repair in inflamed tissue strictures.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Control sepsis"
+     },
+     {
+      "id": "b",
+      "label": "Drain bile collection"
+     },
+     {
+      "id": "c",
+      "label": "Map anatomy with MRCP"
+     },
+     {
+      "id": "d",
+      "label": "Delayed definitive repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The standard definitive repair is a wide, tension-free **hepaticojejunostomy** to healthy duct above the injury, mucosa to mucosa, over a Roux limb. The Hepp-Couinaud approach uses the left hepatic duct at the base of segment 4 to get a wide anastomosis in high strictures. Associated right hepatic artery injury worsens outcome and may force hepatectomy in extreme cases.",
+   "say": "The standard definitive repair is a wide, tension-free hepaticojejunostomy to healthy duct above the injury, mucosa to mucosa, over a Roux limb. The Hepp-Couinaud approach uses the left hepatic duct at the base of segment 4 to get a wide anastomosis in high strictures. Associated right hepatic artery injury worsens outcome and may force hepatectomy in extreme cases.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Principle",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Healthy duct above injury",
+      "Avoid stricture"
+     ],
+     [
+      "Wide anastomosis",
+      "Lasting drainage"
+     ],
+     [
+      "No tension",
+      "Healing without leak"
+     ],
+     [
+      "Hepp-Couinaud",
+      "Left duct for high strictur"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Benign biliary strictures also follow chronic pancreatitis, primary sclerosing cholangitis and ischaemia after transplant. A distal stricture from chronic pancreatitis causing jaundice or cholangitis is bypassed with hepaticojejunostomy or choledochoduodenostomy. **Endoscopic stenting** suits selected short strictures but often needs repeated exchanges and fails in complete transection.",
+   "say": "Benign biliary strictures also follow chronic pancreatitis, primary sclerosing cholangitis and ischaemia after transplant. A distal stricture from chronic pancreatitis causing jaundice or cholangitis is bypassed with hepaticojejunostomy or choledochoduodenostomy. Endoscopic stenting suits selected short strictures but often needs repeated exchanges and fails in complete transection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stricture cause",
+     "Usual treatment"
+    ],
+    "rows": [
+     [
+      "Post-cholecystectomy",
+      "Hepaticojejunostomy"
+     ],
+     [
+      "Chronic pancreatitis",
+      "Biliary bypass"
+     ],
+     [
+      "Short, selected",
+      "Endoscopic stent"
+     ],
+     [
+      "Transplant ischaemic",
+      "Dilate, stent, retransplan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Long-term success is judged by freedom from cholangitis, jaundice and reintervention. Recurrent stricture after repair presents with cholangitis and needs imaging and either percutaneous dilatation or revision surgery at a specialist centre. **Secondary biliary cirrhosis** from years of obstruction is the end stage that timely expert repair prevents.",
+   "say": "Long-term success is judged by freedom from cholangitis, jaundice and reintervention. Recurrent stricture after repair presents with cholangitis and needs imaging and either percutaneous dilatation or revision surgery at a specialist centre. Secondary biliary cirrhosis from years of obstruction is the end stage that timely expert repair prevents.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Repair done"
+     },
+     {
+      "id": "b",
+      "label": "Watch for cholangitis"
+     },
+     {
+      "id": "c",
+      "label": "Image if jaundice returns"
+     },
+     {
+      "id": "d",
+      "label": "Dilate or revise early"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Documentation and disclosure matter after injury. The operative note should record anatomy, difficulty and any bile seen, and the patient should be told honestly what happened and what the plan is. **Early referral** to a hepatobiliary centre, before attempted repair or repeated interventions, gives the best long-term result and the lowest stricture rate.",
+   "say": "Documentation and disclosure matter after injury. The operative note should record anatomy, difficulty and any bile seen, and the patient should be told honestly what happened and what the plan is. Early referral to a hepatobiliary centre, before attempted repair or repeated interventions, gives the best long-term result and the lowest stricture rate.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recognise the injury"
+     },
+     {
+      "id": "b",
+      "label": "Tell the patient"
+     },
+     {
+      "id": "c",
+      "label": "Drain, do not improvise"
+     },
+     {
+      "id": "d",
+      "label": "Refer early to HPB centre"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The critical view of safety prevents bile duct injury, and subtotal cholecystectomy is the bailout. Strasberg E injuries are major transections or strictures. Major injury needs Roux-en-Y hepaticojejunostomy by an HPB surgeon. Postoperative injury is drained, mapped and repaired late. Hepp-Couinaud uses the left duct for high strictures.",
+   "say": "High-yield for the exam: The critical view of safety prevents bile duct injury, and subtotal cholecystectomy is the bailout. Strasberg E injuries are major transections or strictures. Major injury needs Roux-en-Y hepaticojejunostomy by an HPB surgeon. Postoperative injury is drained, mapped and repaired late. Hepp-Couinaud uses the left duct for high strictures.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Prevention",
+      "Critical view of safety"
+     ],
+     [
+      "Bailout",
+      "Subtotal cholecystectomy"
+     ],
+     [
+      "Major injury repair",
+      "Hepaticojejunostomy"
+     ],
+     [
+      "Timing if septic",
+      "Drain first, repair late"
+     ],
+     [
+      "High stricture",
+      "Hepp-Couinaud approach"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IHPBA consensus on bile duct injury",
+  "WSES guidelines on bile duct injury",
+  "ESGE biliary stricture guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

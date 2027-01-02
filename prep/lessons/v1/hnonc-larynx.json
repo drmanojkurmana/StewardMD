@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-larynx",
+  "subject": "ss-head-neck-oncology",
+  "title": "Larynx Cancer: Voice Preservation Without Losing Cure",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Laryngeal squamous cancer is divided into **glottic**, supraglottic and subglottic subsites with different behaviour. Glottic tumours cause early hoarseness and spread late because vocal cords have sparse lymphatics. Supraglottic tumours present later with neck nodes and referred ear pain. Persistent hoarseness beyond a few weeks in a smoker mandates laryngoscopy.",
+      "say": "Laryngeal squamous cancer is divided into glottic, supraglottic and subglottic subsites with different behaviour. Glottic tumours cause early hoarseness and spread late because vocal cords have sparse lymphatics. Supraglottic tumours present later with neck nodes and referred ear pain. Persistent hoarseness beyond a few weeks in a smoker mandates laryngoscopy.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Glottic",
+            "Early hoarseness, few nodes"
+          ],
+          [
+            "Supraglottic",
+            "Nodes common"
+          ],
+          [
+            "Subglottic",
+            "Rare, late"
+          ],
+          [
+            "Persistent hoarseness",
+            "Scope the larynx"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Assessment needs flexible nasendoscopy with vocal cord mobility, because an immobile cord implies deep paraglottic invasion and upstages the tumour. CT shows cartilage invasion and extralaryngeal spread; MRI helps where cartilage involvement is equivocal. Biopsy under microlaryngoscopy maps anterior commissure and subglottic extension, which decide laser or partial surgery options.",
+      "say": "Assessment needs flexible nasendoscopy with vocal cord mobility, because an immobile cord implies deep paraglottic invasion and upstages the tumour. CT shows cartilage invasion and extralaryngeal spread; MRI helps where cartilage involvement is equivocal. Biopsy under microlaryngoscopy maps anterior commissure and subglottic extension, which decide laser or partial surgery options.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Cord mobility",
+          "points": [
+            "Deep invasion sign",
+            "CT: Cartilage invasion"
+          ]
+        },
+        "right": {
+          "title": "Anterior commissure",
+          "points": [
+            "Maps resectability",
+            "Subglottic spread: Changes surgery"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Early glottic cancer is cured equally well by **radiotherapy** or transoral laser microsurgery, so voice quality, access, cost and salvage options decide. Voice outcomes overlap and depend on lesion extent and resection depth, while laser gives pathology and preserves radiotherapy for recurrence. Neck treatment is usually unnecessary for early glottic disease without nodes.",
+      "say": "Early glottic cancer is cured equally well by radiotherapy or transoral laser microsurgery, so voice quality, access, cost and salvage options decide. Voice outcomes overlap and depend on lesion extent and resection depth, while laser gives pathology and preserves radiotherapy for recurrence. Neck treatment is usually unnecessary for early glottic disease without nodes.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Early glottic RT"
+          },
+          {
+            "id": "b",
+            "label": "Laser surgery"
+          },
+          {
+            "id": "c",
+            "label": "Control rates"
+          },
+          {
+            "id": "d",
+            "label": "Neck"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Locally advanced disease with a functional larynx is offered **larynx preservation** with concurrent cisplatin chemoradiation, reserving total laryngectomy for salvage. Induction chemotherapy response can select patients for preservation in some protocols. A non-functional, aspirating, cartilage-destroyed larynx gains nothing from preservation and is better removed primarily.",
+      "say": "Locally advanced disease with a functional larynx is offered larynx preservation with concurrent cisplatin chemoradiation, reserving total laryngectomy for salvage. Induction chemotherapy response can select patients for preservation in some protocols. A non-functional, aspirating, cartilage-destroyed larynx gains nothing from preservation and is better removed primarily.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Functional larynx",
+            "Chemoradiation"
+          ],
+          [
+            "Salvage laryngectomy",
+            "For relapse"
+          ],
+          [
+            "Destroyed larynx",
+            "Primary surgery"
+          ],
+          [
+            "Aspiration",
+            "Preservation fails"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Total laryngectomy separates airway from swallowing permanently, with a neck stoma and voice rehabilitation by tracheo-oesophageal prosthesis, electrolarynx or oesophageal speech. Adjuvant radiotherapy follows adverse pathology, with cisplatin added for positive margin or extranodal extension. Pharyngeal closure under tension or prior irradiation raises **pharyngocutaneous fistula** risk.",
+      "say": "Total laryngectomy separates airway from swallowing permanently, with a neck stoma and voice rehabilitation by tracheo-oesophageal prosthesis, electrolarynx or oesophageal speech. Adjuvant radiotherapy follows adverse pathology, with cisplatin added for positive margin or extranodal extension. Pharyngeal closure under tension or prior irradiation raises pharyngocutaneous fistula risk.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Neck stoma",
+          "points": [
+            "Permanent airway",
+            "Voice prosthesis: Main rehabilitation"
+          ]
+        },
+        "right": {
+          "title": "Fistula risk",
+          "points": [
+            "Prior RT, tension",
+            "Adjuvant cisplatin: Margin or extranodal"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Supraglottic cancer needs elective neck treatment even when nodes are impalpable, usually bilateral because drainage crosses midline. Partial laryngectomy options such as supraglottic or vertical partial surgery demand strict selection, good pulmonary reserve and acceptance of temporary aspiration. Conservation surgery in a patient with poor lungs trades cancer control for pneumonia.",
+      "say": "Supraglottic cancer needs elective neck treatment even when nodes are impalpable, usually bilateral because drainage crosses midline. Partial laryngectomy options such as supraglottic or vertical partial surgery demand strict selection, good pulmonary reserve and acceptance of temporary aspiration. Conservation surgery in a patient with poor lungs trades cancer control for pneumonia.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Supraglottic neck"
+          },
+          {
+            "id": "b",
+            "label": "Partial laryngectomy"
+          },
+          {
+            "id": "c",
+            "label": "Poor lungs"
+          },
+          {
+            "id": "d",
+            "label": "Midline drainage"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Airway obstruction at presentation needs urgent securing, ideally tracheostomy under controlled conditions before definitive treatment planning. After chemoradiation, persistent oedema, pain or a non-healing ulcer needs biopsy because salvage surgery works best on early-detected recurrence. Hypothyroidism follows neck irradiation and is checked in follow-up.",
+      "say": "Airway obstruction at presentation needs urgent securing, ideally tracheostomy under controlled conditions before definitive treatment planning. After chemoradiation, persistent oedema, pain or a non-healing ulcer needs biopsy because salvage surgery works best on early-detected recurrence. Hypothyroidism follows neck irradiation and is checked in follow-up.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Obstructed airway",
+            "Secure first"
+          ],
+          [
+            "Persistent ulcer",
+            "Biopsy for relapse"
+          ],
+          [
+            "Salvage window",
+            "Early detection"
+          ],
+          [
+            "Thyroid check",
+            "After neck RT"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Voice outcome depends on tumour site, treatment modality and rehabilitation access, so speech therapy assessment precedes the preservation decision. A patient whose livelihood is voice may accept different trade-offs from one prioritising single-modality treatment. Emergency airway plans are documented for patients under surveillance, because recurrent tumour or post-radiation oedema can obstruct quickly and unfamiliar teams need the history immediately. Smoking cessation and reflux control support healing whichever definitive modality is chosen for cure.",
+      "say": "Voice outcome depends on tumour site, treatment modality and rehabilitation access, so speech therapy assessment precedes the preservation decision. A patient whose livelihood is voice may accept different trade-offs from one prioritising single-modality treatment. Emergency airway plans are documented for patients under surveillance, because recurrent tumour or post-radiation oedema can obstruct quickly and unfamiliar teams need the history immediately. Smoking cessation and reflux control support healing whichever definitive modality is chosen for cure.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Speech assessment",
+          "points": [
+            "Before decision",
+            "Livelihood voice: Trade-offs differ"
+          ]
+        },
+        "right": {
+          "title": "Airway plan",
+          "points": [
+            "Documented",
+            "Oedema risk: Rapid obstruction"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: glottic cancer hoarsens early and rarely spreads to nodes, supraglottic cancer spreads early and needs bilateral neck treatment. Early glottic disease is cured by radiotherapy or laser. Advanced functional larynx gets cisplatin chemoradiation with salvage laryngectomy in reserve, while a destroyed aspirating larynx should be removed.",
+      "say": "High-yield for the exam: glottic cancer hoarsens early and rarely spreads to nodes, supraglottic cancer spreads early and needs bilateral neck treatment. Early glottic disease is cured by radiotherapy or laser. Advanced functional larynx gets cisplatin chemoradiation with salvage laryngectomy in reserve, while a destroyed aspirating larynx should be removed.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Glottic"
+          },
+          {
+            "id": "b",
+            "label": "Supraglottic"
+          },
+          {
+            "id": "c",
+            "label": "Early"
+          },
+          {
+            "id": "d",
+            "label": "Advanced"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (larynx)",
+    "ASCO guideline on larynx preservation strategies",
+    "AJCC Cancer Staging Manual, 8th edition (larynx)"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

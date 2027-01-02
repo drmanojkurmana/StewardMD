@@ -1,0 +1,298 @@
+{
+ "id": "ss-medical-genetics",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-medicine",
+ "title": {
+  "en": "Medical Genetics"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-medical-genetics-g",
+   "title": {
+    "en": "Medical Genetics"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "mgen-inheritance-pedigree",
+   "title": {
+    "en": "Inheritance Patterns and Pedigree Analysis"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-inheritance-pedigree.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-cytogenetics-karyotype",
+   "title": {
+    "en": "Cytogenetics and Karyotyping"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-cytogenetics-karyotype.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-microarray-cnv",
+   "title": {
+    "en": "Chromosomal Microarray and Copy Number Variants"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-microarray-cnv.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-sequencing-variant-interpretation",
+   "title": {
+    "en": "Sequencing and Variant Interpretation"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-sequencing-variant-interpretation.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-cancer-genetics",
+   "title": {
+    "en": "Cancer Genetics and Hereditary Cancer Syndromes"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-cancer-genetics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-prenatal-screening-diagnosis",
+   "title": {
+    "en": "Prenatal Screening and Diagnosis"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-prenatal-screening-diagnosis.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-newborn-screening-iem",
+   "title": {
+    "en": "Newborn Screening and Inborn Errors of Metabolism"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-newborn-screening-iem.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-neurogenetics",
+   "title": {
+    "en": "Neurogenetics"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-neurogenetics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-cardiogenetics",
+   "title": {
+    "en": "Cardiogenetics"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-cardiogenetics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-dysmorphology-skeletal",
+   "title": {
+    "en": "Dysmorphology and Skeletal Dysplasias"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-dysmorphology-skeletal.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-reproductive-pgt",
+   "title": {
+    "en": "Reproductive Genetics and Preimplantation Genetic Testing"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-reproductive-pgt.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-imprinting-epigenetics",
+   "title": {
+    "en": "Imprinting and Epigenetic Disorders"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-imprinting-epigenetics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-mitochondrial",
+   "title": {
+    "en": "Mitochondrial Disorders"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-mitochondrial.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-pharmacogenomics",
+   "title": {
+    "en": "Pharmacogenomics"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-pharmacogenomics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-counselling-ethics-consent",
+   "title": {
+    "en": "Genetic Counselling, Ethics and Consent"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-counselling-ethics-consent.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mgen-population-carrier-screening",
+   "title": {
+    "en": "Population and Carrier Screening"
+   },
+   "group": "ss-medical-genetics-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mgen-population-carrier-screening.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

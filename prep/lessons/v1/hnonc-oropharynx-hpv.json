@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-oropharynx-hpv",
+  "subject": "ss-head-neck-oncology",
+  "title": "HPV-Positive Oropharynx Cancer: Separate Staging, Better Prognosis",
+  "minutes": 9,
+  "steps": [
+    {
+      "tx": "Oropharynx cancer arises in tonsil, base of tongue, soft palate and posterior pharyngeal wall. Distinct diseases share the site: **HPV-driven** cancer in younger non-smokers and tobacco-alcohol cancer in older patients. HPV-positive tumours often present with a small primary and a large cystic neck node, sometimes with the primary barely visible on examination.",
+      "say": "Oropharynx cancer arises in tonsil, base of tongue, soft palate and posterior pharyngeal wall. Distinct diseases share the site: HPV-driven cancer in younger non-smokers and tobacco-alcohol cancer in older patients. HPV-positive tumours often present with a small primary and a large cystic neck node, sometimes with the primary barely visible on examination.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Tonsil and tongue base",
+            "Common subsites"
+          ],
+          [
+            "HPV-driven",
+            "Younger, non-smoker"
+          ],
+          [
+            "Tobacco-driven",
+            "Older, heavier exposure"
+          ],
+          [
+            "Cystic node",
+            "Think HPV primary"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Test every oropharyngeal squamous cancer for **p16 immunohistochemistry** as the HPV surrogate, with confirmatory HPV testing where p16 is equivocal or the result changes trial eligibility. p16 status is not a curiosity: it assigns a completely separate AJCC 8 staging system and predicts markedly better survival stage for stage than HPV-negative disease.",
+      "say": "Test every oropharyngeal squamous cancer for p16 immunohistochemistry as the HPV surrogate, with confirmatory HPV testing where p16 is equivocal or the result changes trial eligibility. p16 status is not a curiosity: it assigns a completely separate AJCC 8 staging system and predicts markedly better survival stage for stage than HPV-negative disease.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "p16 staining",
+          "points": [
+            "HPV surrogate test",
+            "Equivocal p16: Confirm HPV directly"
+          ]
+        },
+        "right": {
+          "title": "AJCC 8",
+          "points": [
+            "Separate staging system",
+            "Prognosis: Better stage for stage"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "In p16-positive staging, nodal category is simplified: ipsilateral nodes up to 6 cm are **N1**, bilateral or contralateral nodes are N2, and only nodes over 6 cm are N3. Extranodal extension does not upstage clinical nodal category here, unlike HPV-negative disease. Many patients once called stage IV are now stage I or II.",
+      "say": "In p16-positive staging, nodal category is simplified: ipsilateral nodes up to 6 cm are N1, bilateral or contralateral nodes are N2, and only nodes over 6 cm are N3. Extranodal extension does not upstage clinical nodal category here, unlike HPV-negative disease. Many patients once called stage IV are now stage I or II.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Ipsilateral up to 6 cm"
+          },
+          {
+            "id": "b",
+            "label": "Bilateral nodes"
+          },
+          {
+            "id": "c",
+            "label": "Node over 6 cm"
+          },
+          {
+            "id": "d",
+            "label": "Extranodal extension"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Early HPV-positive disease can be cured by transoral surgery with neck dissection or by radiotherapy alone, with similar control and different toxicity. **Transoral robotic surgery** suits accessible tonsil and tongue base tumours and gives pathology that may allow reduced adjuvant dose. Choice turns on exposure, margin achievability, nodal burden and patient preference.",
+      "say": "Early HPV-positive disease can be cured by transoral surgery with neck dissection or by radiotherapy alone, with similar control and different toxicity. Transoral robotic surgery suits accessible tonsil and tongue base tumours and gives pathology that may allow reduced adjuvant dose. Choice turns on exposure, margin achievability, nodal burden and patient preference.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Transoral surgery",
+            "Pathology guided adjuvant"
+          ],
+          [
+            "Radiotherapy alone",
+            "Organ preservation"
+          ],
+          [
+            "Robotic access",
+            "Exposure decides"
+          ],
+          [
+            "Toxicity differs",
+            "Preference matters"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Locally advanced HPV-positive cancer is usually treated with concurrent cisplatin chemoradiation, or surgery plus adjuvant therapy in selected resectable cases. De-escalation is attractive because survivors live decades with dry mouth and swallowing problems, but replacing cisplatin with **cetuximab** worsened survival in trials. Dose reduction belongs in trials or carefully selected low-risk protocols.",
+      "say": "Locally advanced HPV-positive cancer is usually treated with concurrent cisplatin chemoradiation, or surgery plus adjuvant therapy in selected resectable cases. De-escalation is attractive because survivors live decades with dry mouth and swallowing problems, but replacing cisplatin with cetuximab worsened survival in trials. Dose reduction belongs in trials or carefully selected low-risk protocols.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Cisplatin chemoradiation",
+          "points": [
+            "Standard advanced",
+            "Cetuximab substitution: Worse survival"
+          ]
+        },
+        "right": {
+          "title": "De-escalation",
+          "points": [
+            "Trial or selected only",
+            "Late toxicity: Decades at stake"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Smoking history still matters inside HPV-positive disease: heavy smokers have worse outcomes and are excluded from many de-escalation approaches. Base of tongue tumours threaten airway and swallowing, so baseline speech and swallow assessment, nutrition and dental care precede treatment. Prophylactic feeding decisions are individualised rather than automatic.",
+      "say": "Smoking history still matters inside HPV-positive disease: heavy smokers have worse outcomes and are excluded from many de-escalation approaches. Base of tongue tumours threaten airway and swallowing, so baseline speech and swallow assessment, nutrition and dental care precede treatment. Prophylactic feeding decisions are individualised rather than automatic.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Heavy smoking"
+          },
+          {
+            "id": "b",
+            "label": "Swallow assessment"
+          },
+          {
+            "id": "c",
+            "label": "Nutrition"
+          },
+          {
+            "id": "d",
+            "label": "Feeding tube"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Recurrence after chemoradiation may still be salvaged by surgery, and distant spread in HPV-positive disease can appear late and at unusual sites. Surveillance therefore continues beyond the early years, with examination and imaging guided by symptoms and initial stage. HPV vaccination prevents future infection but does not treat established cancer.",
+      "say": "Recurrence after chemoradiation may still be salvaged by surgery, and distant spread in HPV-positive disease can appear late and at unusual sites. Surveillance therefore continues beyond the early years, with examination and imaging guided by symptoms and initial stage. HPV vaccination prevents future infection but does not treat established cancer.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Locoregional relapse",
+            "Salvage surgery possible"
+          ],
+          [
+            "Distant spread",
+            "Can be late"
+          ],
+          [
+            "Surveillance",
+            "Long term"
+          ],
+          [
+            "Vaccination",
+            "Prevention, not treatment"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Counselling must separate prognosis from treatment intensity: favourable HPV biology does not license omitting therapy, and de-escalation outside trials risks losing cure for modest toxicity gain. Baseline swallowing, taste, dental health and thyroid function are recorded because survivors live long enough to experience every late effect. Partner concerns are addressed honestly: HPV is common, latency is long, and blame has no place in the consultation.",
+      "say": "Counselling must separate prognosis from treatment intensity: favourable HPV biology does not license omitting therapy, and de-escalation outside trials risks losing cure for modest toxicity gain. Baseline swallowing, taste, dental health and thyroid function are recorded because survivors live long enough to experience every late effect. Partner concerns are addressed honestly: HPV is common, latency is long, and blame has no place in the consultation.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Good prognosis",
+          "points": [
+            "Not no treatment",
+            "De-escalation: Trial context"
+          ]
+        },
+        "right": {
+          "title": "Baseline function",
+          "points": [
+            "Record before therapy",
+            "Partner counselling: No blame"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: test all oropharynx cancers for p16, stage HPV-positive disease separately, and remember ipsilateral nodes up to 6 cm are only N1. Prognosis is better, early disease is cured by transoral surgery or radiotherapy, advanced disease needs cisplatin chemoradiation, and cetuximab substitution is inferior despite lower apparent toxicity.",
+      "say": "High-yield for the exam: test all oropharynx cancers for p16, stage HPV-positive disease separately, and remember ipsilateral nodes up to 6 cm are only N1. Prognosis is better, early disease is cured by transoral surgery or radiotherapy, advanced disease needs cisplatin chemoradiation, and cetuximab substitution is inferior despite lower apparent toxicity.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "p16 test"
+          },
+          {
+            "id": "b",
+            "label": "N1"
+          },
+          {
+            "id": "c",
+            "label": "Early disease"
+          },
+          {
+            "id": "d",
+            "label": "Cetuximab swap"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers",
+    "AJCC Cancer Staging Manual, 8th edition (p16-positive oropharynx)",
+    "ASCO guideline on human papillomavirus testing in head and neck cancer"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

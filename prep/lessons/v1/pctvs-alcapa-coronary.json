@@ -1,0 +1,325 @@
+{
+ "v": 1,
+ "module": "pctvs-alcapa-coronary",
+ "subject": "ss-paediatric-ctvs",
+ "title": "ALCAPA and congenital coronary anomalies",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "**ALCAPA**, anomalous left coronary artery from the pulmonary artery, is the classic coronary steal lesion. In fetal life pulmonary pressure perfuses the left coronary, but after birth pulmonary pressure falls, flow reverses from left coronary into the pulmonary artery, and the left ventricle becomes ischaemic, dilated and failing in early infancy.",
+   "say": "ALCAPA, anomalous left coronary artery from the pulmonary artery, is the classic coronary steal lesion. In fetal life pulmonary pressure perfuses the left coronary, but after birth pulmonary pressure falls, flow reverses from left coronary into the pulmonary artery, and the left ventricle becomes ischaemic, dilated and failing in early infancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Coronary flow"
+    ],
+    "rows": [
+     [
+      "Fetal",
+      "Pulmonary pressure perfuses LCA"
+     ],
+     [
+      "After birth",
+      "Pressure falls, steal begins"
+     ],
+     [
+      "Infancy",
+      "LV ischaemia, dilatation"
+     ],
+     [
+      "Presentation",
+      "Heart failure, mitral leak"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The infant presents with heart failure, poor feeding, sweating, irritability during feeds as angina equivalent, a dilated poorly contracting left ventricle and mitral regurgitation from papillary muscle ischaemia. Echo showing a dilated right coronary, retrograde flow into the pulmonary artery and an echogenic papillary muscle should trigger urgent coronary imaging and surgical referral.",
+   "say": "The infant presents with heart failure, poor feeding, sweating, irritability during feeds as angina equivalent, a dilated poorly contracting left ventricle and mitral regurgitation from papillary muscle ischaemia. Echo showing a dilated right coronary, retrograde flow into the pulmonary artery and an echogenic papillary muscle should trigger urgent coronary imaging and surgical referral.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Failing dilated LV in infant"
+     },
+     {
+      "id": "b",
+      "label": "Echo coronary origins"
+     },
+     {
+      "id": "c",
+      "label": "Retrograde flow to PA"
+     },
+     {
+      "id": "d",
+      "label": "Confirm ALCAPA"
+     },
+     {
+      "id": "e",
+      "label": "Urgent reimplantation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Treatment is surgical restoration of a two-coronary system, usually **direct reimplantation** of the left coronary button into the aorta. Ligation alone is obsolete because it leaves a single coronary system dependent on collaterals. Where direct transfer is impossible, an intrapulmonary tunnel, the Takeuchi procedure, baffles aortic blood to the coronary ostium inside the pulmonary artery.",
+   "say": "Treatment is surgical restoration of a two-coronary system, usually direct reimplantation of the left coronary button into the aorta. Ligation alone is obsolete because it leaves a single coronary system dependent on collaterals. Where direct transfer is impossible, an intrapulmonary tunnel, the Takeuchi procedure, baffles aortic blood to the coronary ostium inside the pulmonary artery.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Direct reimplantation",
+     "points": [
+      "Two-coronary system",
+      "Preferred repair",
+      "Button transfer to aorta"
+     ]
+    },
+    "right": {
+     "title": "Takeuchi tunnel",
+     "points": [
+      "Ostium unreachable",
+      "Baffle inside pulmonary artery",
+      "Risk tunnel leak, stenosis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Mitral regurgitation in ALCAPA is usually secondary to ventricular dilatation and papillary ischaemia and improves as the ventricle recovers after reperfusion, so the valve is often left alone at first operation unless regurgitation is severe and structural. Left ventricular recovery can be remarkable over months once coronary flow is restored in infancy.",
+   "say": "Mitral regurgitation in ALCAPA is usually secondary to ventricular dilatation and papillary ischaemia and improves as the ventricle recovers after reperfusion, so the valve is often left alone at first operation unless regurgitation is severe and structural. Left ventricular recovery can be remarkable over months once coronary flow is restored in infancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Expectation"
+    ],
+    "rows": [
+     [
+      "Mitral regurgitation",
+      "Improves with LV recovery"
+     ],
+     [
+      "LV dysfunction",
+      "Recovers over months"
+     ],
+     [
+      "Severe structural leak",
+      "Repair at operation"
+     ],
+     [
+      "Delay",
+      "Infarction, scar, worse recovery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Postoperative low cardiac output is expected in a ventricle that was ischaemic before repair; inotropes, afterload reduction, ventilation and sometimes **ECMO** support bridge recovery. Failure to wean from bypass should prompt checking coronary button patency and geometry, because a kinked reimplanted coronary will not recover with time and drugs alone.",
+   "say": "Postoperative low cardiac output is expected in a ventricle that was ischaemic before repair; inotropes, afterload reduction, ventilation and sometimes ECMO support bridge recovery. Failure to wean from bypass should prompt checking coronary button patency and geometry, because a kinked reimplanted coronary will not recover with time and drugs alone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Reperfused ischaemic LV"
+     },
+     {
+      "id": "b",
+      "label": "Inotropes, afterload reduction"
+     },
+     {
+      "id": "c",
+      "label": "Consider ECMO bridge"
+     },
+     {
+      "id": "d",
+      "label": "Failure to wean: check button"
+     },
+     {
+      "id": "e",
+      "label": "Echo LV recovery trend"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Adult-type ALCAPA with rich collaterals can present later with angina, arrhythmia or sudden death, and still needs surgical correction. Other congenital coronary anomalies include anomalous right coronary from pulmonary artery, coronary fistulae causing steal and volume overload, and anomalous aortic origin with interarterial course, where exertional ischaemia risk drives specialist decisions about unroofing, reimplantation or observation according to anatomy and symptoms.",
+   "say": "Adult-type ALCAPA with rich collaterals can present later with angina, arrhythmia or sudden death, and still needs surgical correction. Other congenital coronary anomalies include anomalous right coronary from pulmonary artery, coronary fistulae causing steal and volume overload, and anomalous aortic origin with interarterial course, where exertional ischaemia risk drives specialist decisions about unroofing, reimplantation or observation according to anatomy and symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Anomaly",
+     "Risk"
+    ],
+    "rows": [
+     [
+      "ALCAPA adult type",
+      "Angina, sudden death"
+     ],
+     [
+      "Coronary fistula",
+      "Steal, volume overload"
+     ],
+     [
+      "Interarterial course",
+      "Exertional ischaemia"
+     ],
+     [
+      "ARCAPA",
+      "Usually milder, still repair"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Coronary fistulae are closed surgically or by catheter device or coil depending on anatomy, aiming to abolish steal without injuring the parent coronary. Large fistulae with aneurysmal dilatation, symptoms or chamber enlargement warrant closure even if the child seems well, because endocarditis, aneurysm complications and progressive steal are recognised late risks.",
+   "say": "Coronary fistulae are closed surgically or by catheter device or coil depending on anatomy, aiming to abolish steal without injuring the parent coronary. Large fistulae with aneurysmal dilatation, symptoms or chamber enlargement warrant closure even if the child seems well, because endocarditis, aneurysm complications and progressive steal are recognised late risks.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Catheter closure",
+     "points": [
+      "Accessible fistula",
+      "Coil or device",
+      "No bypass needed"
+     ]
+    },
+    "right": {
+     "title": "Surgical closure",
+     "points": [
+      "Large, aneurysmal, multiple",
+      "Direct ligation",
+      "Inspect coronary anatomy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Exam trap: dilated cardiomyopathy in an infant is ALCAPA until coronary origins are proven normal. The sequence is echo the origins, confirm steal, reimplant the left coronary into the aorta urgently, support the recovering ventricle, and expect mitral regurgitation and function to improve. Medical heart failure therapy alone does not fix coronary steal.",
+   "say": "Exam trap: dilated cardiomyopathy in an infant is ALCAPA until coronary origins are proven normal. The sequence is echo the origins, confirm steal, reimplant the left coronary into the aorta urgently, support the recovering ventricle, and expect mitral regurgitation and function to improve. Medical heart failure therapy alone does not fix coronary steal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Dilated LV, infant",
+      "Check coronary origins"
+     ],
+     [
+      "Retrograde PA flow",
+      "ALCAPA confirmed"
+     ],
+     [
+      "Definitive treatment",
+      "Reimplantation to aorta"
+     ],
+     [
+      "Not sufficient",
+      "Diuretics alone"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Recovery surveillance after reimplantation tracks ventricular size and function, mitral regurgitation, coronary patency and scar, because late coronary stenosis at the button can silently re-ischaemise a recovered ventricle. New symptoms, arrhythmia or falling function years later deserve coronary imaging, not reassurance based on an initially successful infant operation alone.",
+   "say": "Recovery surveillance after reimplantation tracks ventricular size and function, mitral regurgitation, coronary patency and scar, because late coronary stenosis at the button can silently re-ischaemise a recovered ventricle. New symptoms, arrhythmia or falling function years later deserve coronary imaging, not reassurance based on an initially successful infant operation alone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Serial echo function"
+     },
+     {
+      "id": "b",
+      "label": "Mitral regurgitation trend"
+     },
+     {
+      "id": "c",
+      "label": "Coronary imaging if symptoms"
+     },
+     {
+      "id": "d",
+      "label": "Scar and rhythm review"
+     },
+     {
+      "id": "e",
+      "label": "Lifelong congenital follow-up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents (congenital coronary anomalies)",
+  "STS Congenital Heart Surgery Database nomenclature"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

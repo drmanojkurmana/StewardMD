@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-tracheal-surgery",
+ "subject": "ss-thoracic-surgery",
+ "title": "Tracheal Surgery",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "The adult trachea is about **11 cm long** with C-shaped cartilage rings, and roughly half its length can be resected with mobilisation manoeuvres. Blood supply arrives segmentally from the sides, so circumferential dissection is limited to the segment being removed. Excessive skeletonising of remaining trachea causes ischaemia, anastomotic breakdown and restenosis after an otherwise good operation.",
+   "say": "The adult trachea is about 11 cm long with C-shaped cartilage rings, and roughly half its length can be resected with mobilisation manoeuvres. Blood supply arrives segmentally from the sides, so circumferential dissection is limited to the segment being removed. Excessive skeletonising of remaining trachea causes ischaemia, anastomotic breakdown and restenosis after an otherwise good operation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Fact",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "Length about 11 cm",
+      "Up to half resectable"
+     ],
+     [
+      "Segmental lateral blood supply",
+      "Limit circumferential dissection"
+     ],
+     [
+      "C-shaped rings",
+      "Membranous posterior wall"
+     ],
+     [
+      "Carina at T4 to T5",
+      "Surgical landmark"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Post-intubation stenosis** follows cuff pressure ischaemia or tracheostomy injury and presents with exertional breathlessness and stridor months later, often mislabelled asthma. **Idiopathic subglottic stenosis** affects women with a short tight narrowing below the cords. Flow-volume loops show fixed upper airway obstruction, and CT plus bronchoscopy define length, site and vocal cord function.",
+   "say": "Post-intubation stenosis follows cuff pressure ischaemia or tracheostomy injury and presents with exertional breathlessness and stridor months later, often mislabelled asthma. Idiopathic subglottic stenosis affects women with a short tight narrowing below the cords. Flow-volume loops show fixed upper airway obstruction, and CT plus bronchoscopy define length, site and vocal cord function.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Post-intubation",
+     "points": [
+      "Cuff or stoma injury",
+      "Stridor months later",
+      "Often misdiagnosed asthma"
+     ]
+    },
+    "right": {
+     "title": "Idiopathic subglottic",
+     "points": [
+      "Women, below vocal cords",
+      "Short tight stenosis",
+      "Recurs after dilatation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Tracheal tumours** are uncommon: squamous carcinoma in smokers and **adenoid cystic carcinoma** growing slowly with submucosal and perineural spread far beyond visible tumour. Carcinoid also occurs. Haemoptysis, wheeze and recurrent pneumonia are typical. Resection with clear margins is the goal, accepting that adenoid cystic margins are often microscopically positive despite wide excision.",
+   "say": "Tracheal tumours are uncommon: squamous carcinoma in smokers and adenoid cystic carcinoma growing slowly with submucosal and perineural spread far beyond visible tumour. Carcinoid also occurs. Haemoptysis, wheeze and recurrent pneumonia are typical. Resection with clear margins is the goal, accepting that adenoid cystic margins are often microscopically positive despite wide excision.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Tumour",
+     "Behaviour"
+    ],
+    "rows": [
+     [
+      "Squamous carcinoma",
+      "Smokers, aggressive"
+     ],
+     [
+      "Adenoid cystic",
+      "Slow, submucosal spread, late relapse"
+     ],
+     [
+      "Carcinoid",
+      "Vascular, may bleed at biopsy"
+     ],
+     [
+      "Benign tumours",
+      "Rare, local excision"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Emergency airway obstruction is secured first: **rigid bronchoscopy** can core out tumour, dilate stenosis and ventilate through the scope. Laser or argon plasma coagulation debulks endoluminal disease as a bridge to definitive surgery or palliation. A tracheostomy through tumour or tight stenosis can make later resection impossible, so airway decisions involve the thoracic surgeon early.",
+   "say": "Emergency airway obstruction is secured first: rigid bronchoscopy can core out tumour, dilate stenosis and ventilate through the scope. Laser or argon plasma coagulation debulks endoluminal disease as a bridge to definitive surgery or palliation. A tracheostomy through tumour or tight stenosis can make later resection impossible, so airway decisions involve the thoracic surgeon early.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stridor and obstruction"
+     },
+     {
+      "id": "b",
+      "label": "Rigid bronchoscopy assessment"
+     },
+     {
+      "id": "c",
+      "label": "Core out or dilate"
+     },
+     {
+      "id": "d",
+      "label": "Stage and plan resection"
+     },
+     {
+      "id": "e",
+      "label": "Definitive surgery or stent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Definitive surgery is **tracheal resection with end-to-end anastomosis**, through a neck incision for upper lesions or sternotomy and thoracotomy for lower ones. Tension is the enemy: neck flexion, suprahyoid or hilar release manoeuvres gain length. Absorbable sutures, precise mucosal apposition and a chin-to-chest stitch protect the anastomosis while it heals.",
+   "say": "Definitive surgery is tracheal resection with end-to-end anastomosis, through a neck incision for upper lesions or sternotomy and thoracotomy for lower ones. Tension is the enemy: neck flexion, suprahyoid or hilar release manoeuvres gain length. Absorbable sutures, precise mucosal apposition and a chin-to-chest stitch protect the anastomosis while it heals.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Resect diseased segment"
+     },
+     {
+      "id": "b",
+      "label": "Release manoeuvres for length"
+     },
+     {
+      "id": "c",
+      "label": "End-to-end anastomosis"
+     },
+     {
+      "id": "d",
+      "label": "Neck flexion maintained"
+     },
+     {
+      "id": "e",
+      "label": "Bronchoscopic check of healing"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carinal resection** removes the carina with one lung or sleeve reconstruction of both bronchi, among the most demanding thoracic operations. Ventilation uses cross-field tubes or jet ventilation, occasionally bypass support. It is offered for selected carinal tumours in specialist centres, balancing real mortality against the otherwise hopeless prognosis of an obstructing carinal cancer.",
+   "say": "Carinal resection removes the carina with one lung or sleeve reconstruction of both bronchi, among the most demanding thoracic operations. Ventilation uses cross-field tubes or jet ventilation, occasionally bypass support. It is offered for selected carinal tumours in specialist centres, balancing real mortality against the otherwise hopeless prognosis of an obstructing carinal cancer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Challenge",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "Ventilating during repair",
+      "Cross-field tube or jet ventilation"
+     ],
+     [
+      "Tension on anastomosis",
+      "Hilar and neck release"
+     ],
+     [
+      "Blood supply",
+      "Minimal circumferential dissection"
+     ],
+     [
+      "Case selection",
+      "Specialist centre only"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tracheo-oesophageal fistula** in adults follows malignancy, prolonged ventilation or surgery, causing cough on swallowing and recurrent aspiration pneumonia. Benign fistula after ventilation is repaired by dividing the fistula, closing both organs and interposing muscle between suture lines. Malignant fistula is palliated with **covered stents** in airway, oesophagus or both to stop soilage.",
+   "say": "Tracheo-oesophageal fistula in adults follows malignancy, prolonged ventilation or surgery, causing cough on swallowing and recurrent aspiration pneumonia. Benign fistula after ventilation is repaired by dividing the fistula, closing both organs and interposing muscle between suture lines. Malignant fistula is palliated with covered stents in airway, oesophagus or both to stop soilage.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Benign fistula",
+     "points": [
+      "Divide and close both sides",
+      "Muscle interposition flap",
+      "Curative intent"
+     ]
+    },
+    "right": {
+     "title": "Malignant fistula",
+     "points": [
+      "Covered airway or oesophageal stent",
+      "Stop aspiration soilage",
+      "Palliative intent"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Airway stents** keep malignant or benign strictures open when surgery is impossible, but silicone stents migrate and block with mucus, while metal stents embed and granulate. Stents are avoided in benign disease that is resectable, because they lengthen the damaged segment and complicate later surgery. Any stent needs bronchoscopic surveillance and humidified air to prevent crusting.",
+   "say": "Airway stents keep malignant or benign strictures open when surgery is impossible, but silicone stents migrate and block with mucus, while metal stents embed and granulate. Stents are avoided in benign disease that is resectable, because they lengthen the damaged segment and complicate later surgery. Any stent needs bronchoscopic surveillance and humidified air to prevent crusting.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stent type",
+     "Problem"
+    ],
+    "rows": [
+     [
+      "Silicone",
+      "Migration, mucus plugging"
+     ],
+     [
+      "Metal covered",
+      "Granulation at ends"
+     ],
+     [
+      "Metal uncovered",
+      "Embeds, hard to remove"
+     ],
+     [
+      "Benign resectable stenosis",
+      "Avoid stent, resect instead"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: post-intubation stenosis mimics asthma with stridor and a fixed obstruction loop, adenoid cystic carcinoma spreads submucosally with late relapse, and about half the trachea can be resected if tension and blood supply are respected. Rigid bronchoscopy secures the obstructed airway, benign fistula gets muscle interposition, and stents are avoided in resectable benign stenosis.",
+   "say": "High-yield for the exam: post-intubation stenosis mimics asthma with stridor and a fixed obstruction loop, adenoid cystic carcinoma spreads submucosally with late relapse, and about half the trachea can be resected if tension and blood supply are respected. Rigid bronchoscopy secures the obstructed airway, benign fistula gets muscle interposition, and stents are avoided in resectable benign stenosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stenosis mimicking asthma",
+      "Post-intubation, stridor"
+     ],
+     [
+      "Submucosal spread tumour",
+      "Adenoid cystic carcinoma"
+     ],
+     [
+      "Resectable length",
+      "About half the trachea"
+     ],
+     [
+      "Benign fistula repair",
+      "Muscle flap between closures"
+     ],
+     [
+      "Stent caution",
+      "Avoid in resectable benign disease"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESTS guidance on tracheal surgery",
+  "STS guidance on airway resection and reconstruction",
+  "BTS guidance on tracheal stenosis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "v": 1,
+ "module": "pctvs-truncus-pa-vsd",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Truncus arteriosus and pulmonary atresia with VSD",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "**Truncus arteriosus** is a single arterial trunk overriding a ventricular septal defect, giving rise to systemic, pulmonary and coronary arteries, with a single truncal valve. As pulmonary resistance falls, the lungs flood and the infant develops heart failure with mild cyanosis. It associates with DiGeorge syndrome and interrupted aortic arch in some children.",
+   "say": "Truncus arteriosus is a single arterial trunk overriding a ventricular septal defect, giving rise to systemic, pulmonary and coronary arteries, with a single truncal valve. As pulmonary resistance falls, the lungs flood and the infant develops heart failure with mild cyanosis. It associates with DiGeorge syndrome and interrupted aortic arch in some children.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Single trunk",
+      "Systemic, pulmonary, coronary"
+     ],
+     [
+      "Overriding VSD",
+      "Both ventricles eject"
+     ],
+     [
+      "Truncal valve",
+      "May leak or narrow"
+     ],
+     [
+      "Association",
+      "DiGeorge, interrupted arch"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Repair in the neonatal period or early infancy separates the pulmonary arteries from the trunk, closes the VSD so the left ventricle ejects into the trunk as neo-aorta, and connects right ventricle to pulmonary arteries with a **conduit**. Delay invites pulmonary vascular disease because the pulmonary arteries see systemic pressure from birth in this lesion.",
+   "say": "Repair in the neonatal period or early infancy separates the pulmonary arteries from the trunk, closes the VSD so the left ventricle ejects into the trunk as neo-aorta, and connects right ventricle to pulmonary arteries with a conduit. Delay invites pulmonary vascular disease because the pulmonary arteries see systemic pressure from birth in this lesion.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Echo trunk and valve"
+     },
+     {
+      "id": "b",
+      "label": "Early repair"
+     },
+     {
+      "id": "c",
+      "label": "Detach pulmonary arteries"
+     },
+     {
+      "id": "d",
+      "label": "Close VSD to neo-aorta"
+     },
+     {
+      "id": "e",
+      "label": "RV to PA conduit"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **truncal valve** decides much of the risk: severe regurgitation or stenosis may need valve repair at the first operation, and a dysplastic quadricuspid valve can fail later. Coronary origins from the trunk must be mapped, because detaching pulmonary arteries near a coronary ostium can injure it and cause myocardial ischaemia after repair.",
+   "say": "The truncal valve decides much of the risk: severe regurgitation or stenosis may need valve repair at the first operation, and a dysplastic quadricuspid valve can fail later. Coronary origins from the trunk must be mapped, because detaching pulmonary arteries near a coronary ostium can injure it and cause myocardial ischaemia after repair.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Competent truncal valve",
+     "points": [
+      "Standard repair",
+      "Conduit is main late issue"
+     ]
+    },
+    "right": {
+     "title": "Dysplastic leaking valve",
+     "points": [
+      "Valve repair at first op",
+      "Higher risk",
+      "Late valve replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The right ventricle to pulmonary artery **conduit** does not grow, so reoperation for conduit stenosis or regurgitation is expected as the child grows. Transcatheter pulmonary valve implantation can defer surgical conduit replacement in suitable sizes. Branch pulmonary artery stenosis at the detachment site is the other recurring target for balloon or stent therapy.",
+   "say": "The right ventricle to pulmonary artery conduit does not grow, so reoperation for conduit stenosis or regurgitation is expected as the child grows. Transcatheter pulmonary valve implantation can defer surgical conduit replacement in suitable sizes. Branch pulmonary artery stenosis at the detachment site is the other recurring target for balloon or stent therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late issue",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "Conduit outgrown",
+      "Replace or transcatheter valve"
+     ],
+     [
+      "Branch PA stenosis",
+      "Balloon or stent"
+     ],
+     [
+      "Truncal valve leak",
+      "Repair or replacement"
+     ],
+     [
+      "Residual VSD",
+      "Close if significant"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pulmonary atresia with VSD** is the extreme of Fallot spectrum: no antegrade pulmonary flow, and lungs supplied by duct or **major aortopulmonary collateral arteries**. The pulmonary arteries may be confluent and duct supplied, or fragmented with each lung segment fed by separate collaterals, which completely changes the surgical plan and timing.",
+   "say": "Pulmonary atresia with VSD is the extreme of Fallot spectrum: no antegrade pulmonary flow, and lungs supplied by duct or major aortopulmonary collateral arteries. The pulmonary arteries may be confluent and duct supplied, or fragmented with each lung segment fed by separate collaterals, which completely changes the surgical plan and timing.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Duct-supplied confluent PAs",
+     "points": [
+      "Central pulmonary arteries",
+      "Shunt then repair if arteries small",
+      "Simpler pathway"
+     ]
+    },
+    "right": {
+     "title": "Collateral-dependent",
+     "points": [
+      "Fragmented supply",
+      "Unifocalisation needed",
+      "Staged complex repair"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Unifocalisation** recruits collateral-supplied lung segments into a central pulmonary circulation, building a vascular bed large enough to accept full cardiac output. Only then is the VSD closed, sometimes with a fenestrated patch if pressures are borderline. Closing the VSD into a tiny pulmonary bed causes right ventricular failure and low output after surgery.",
+   "say": "Unifocalisation recruits collateral-supplied lung segments into a central pulmonary circulation, building a vascular bed large enough to accept full cardiac output. Only then is the VSD closed, sometimes with a fenestrated patch if pressures are borderline. Closing the VSD into a tiny pulmonary bed causes right ventricular failure and low output after surgery.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Map every collateral"
+     },
+     {
+      "id": "b",
+      "label": "Unifocalise segments"
+     },
+     {
+      "id": "c",
+      "label": "Grow central bed"
+     },
+     {
+      "id": "d",
+      "label": "Test pressures"
+     },
+     {
+      "id": "e",
+      "label": "Close VSD when bed adequate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Catheterisation is central in both lesions: define collateral anatomy, segmental supply, pulmonary pressures and conduit or branch stenosis, and intervene with coils, balloons or stents where possible. Dual supply segments, where collaterals duplicate native pulmonary flow, can have collaterals coiled to prevent overcirculation and protect the segment from high pressure.",
+   "say": "Catheterisation is central in both lesions: define collateral anatomy, segmental supply, pulmonary pressures and conduit or branch stenosis, and intervene with coils, balloons or stents where possible. Dual supply segments, where collaterals duplicate native pulmonary flow, can have collaterals coiled to prevent overcirculation and protect the segment from high pressure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cath task",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Map collaterals",
+      "Segmental supply"
+     ],
+     [
+      "Measure pressures",
+      "VSD closure safety"
+     ],
+     [
+      "Coil dual supply",
+      "Prevent overcirculation"
+     ],
+     [
+      "Stent branches",
+      "Relieve stenosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Exam contrast: truncus floods the lungs early and needs neonatal separation with a conduit, while pulmonary atresia with VSD starves the lungs and needs flow recruitment and unifocalisation before VSD closure. Both need lifelong conduit, valve and pulmonary artery surveillance, and both punish delay, one through vascular disease, the other through segment loss.",
+   "say": "Exam contrast: truncus floods the lungs early and needs neonatal separation with a conduit, while pulmonary atresia with VSD starves the lungs and needs flow recruitment and unifocalisation before VSD closure. Both need lifelong conduit, valve and pulmonary artery surveillance, and both punish delay, one through vascular disease, the other through segment loss.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Core problem"
+    ],
+    "rows": [
+     [
+      "Truncus",
+      "Pulmonary flooding, systemic pressure"
+     ],
+     [
+      "PA-VSD",
+      "No antegrade flow, collaterals"
+     ],
+     [
+      "Truncus repair",
+      "Separate, conduit"
+     ],
+     [
+      "PA-VSD repair",
+      "Unifocalise, then close VSD"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Genetic and associated-anomaly screening accompanies both lesions: DiGeorge testing, calcium and immune assessment before transfusion where relevant, airway and renal anomalies, and interrupted arch in truncus. Missing hypocalcaemia or immune deficiency around bypass adds avoidable harm to an already complex neonatal operation, so the checklist is part of surgical safety.",
+   "say": "Genetic and associated-anomaly screening accompanies both lesions: DiGeorge testing, calcium and immune assessment before transfusion where relevant, airway and renal anomalies, and interrupted arch in truncus. Missing hypocalcaemia or immune deficiency around bypass adds avoidable harm to an already complex neonatal operation, so the checklist is part of surgical safety.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Screen",
+     "Why"
+    ],
+    "rows": [
+     [
+      "DiGeorge, calcium",
+      "Bypass and transfusion safety"
+     ],
+     [
+      "Immune status",
+      "Blood product choices"
+     ],
+     [
+      "Interrupted arch",
+      "Changes operation"
+     ],
+     [
+      "Airway, renal",
+      "Anaesthetic planning"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents (truncus arteriosus and pulmonary atresia with VSD)",
+  "STS Congenital Heart Surgery Database nomenclature"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

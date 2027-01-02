@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-oral-cavity",
+  "subject": "ss-head-neck-oncology",
+  "title": "Oral Cavity Cancer: Depth, Margins and the Neck",
+  "minutes": 9,
+  "steps": [
+    {
+      "tx": "Oral cavity cancer is usually **squamous cell carcinoma** linked to tobacco, alcohol, betel nut and poor dentition. A non-healing ulcer, indurated tongue lesion, loose tooth or ill-fitting denture needs biopsy, not repeated antibiotics. Examine the whole mouth, bimanual palpation for tongue and floor of mouth, and every neck level, because field change produces second primaries.",
+      "say": "Oral cavity cancer is usually squamous cell carcinoma linked to tobacco, alcohol, betel nut and poor dentition. A non-healing ulcer, indurated tongue lesion, loose tooth or ill-fitting denture needs biopsy, not repeated antibiotics. Examine the whole mouth, bimanual palpation for tongue and floor of mouth, and every neck level, because field change produces second primaries.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Non-healing ulcer",
+            "Biopsy promptly"
+          ],
+          [
+            "Induration",
+            "Deep invasion likely"
+          ],
+          [
+            "Loose tooth",
+            "Bone involvement check"
+          ],
+          [
+            "Field change",
+            "Look for second primary"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Depth of invasion** now drives T category in AJCC 8, not surface size alone. A small but deeply infiltrative tongue tumour behaves worse than a broad superficial one. Depth predicts nodal spread, so it also decides elective neck treatment. Report depth from the basement membrane of adjacent normal mucosa, not tumour thickness from an exophytic surface.",
+      "say": "Depth of invasion now drives T category in AJCC 8, not surface size alone. A small but deeply infiltrative tongue tumour behaves worse than a broad superficial one. Depth predicts nodal spread, so it also decides elective neck treatment. Report depth from the basement membrane of adjacent normal mucosa, not tumour thickness from an exophytic surface.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Depth of invasion",
+          "points": [
+            "Drives T category",
+            "Surface size alone: Insufficient"
+          ]
+        },
+        "right": {
+          "title": "Deep small tumour",
+          "points": [
+            "Higher nodal risk",
+            "Exophytic surface: Do not measure from it"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Contrast CT shows cortical bone erosion of mandible or maxilla, while **MRI** maps tongue muscle, floor of mouth, neurovascular spread and marrow. PET-CT is reserved for advanced disease, equivocal nodes or distant spread. Dental assessment before surgery or radiotherapy prevents later extractions in irradiated bone, a classic trigger for osteoradionecrosis.",
+      "say": "Contrast CT shows cortical bone erosion of mandible or maxilla, while MRI maps tongue muscle, floor of mouth, neurovascular spread and marrow. PET-CT is reserved for advanced disease, equivocal nodes or distant spread. Dental assessment before surgery or radiotherapy prevents later extractions in irradiated bone, a classic trigger for osteoradionecrosis.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "CT"
+          },
+          {
+            "id": "b",
+            "label": "MRI"
+          },
+          {
+            "id": "c",
+            "label": "PET-CT"
+          },
+          {
+            "id": "d",
+            "label": "Dental review"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Surgery is the mainstay for resectable oral cavity cancer because it gives margin and nodal pathology and preserves radiotherapy for salvage or adverse features. Aim for a clear margin of at least **5 mm** where anatomy allows. Mandible is preserved with marginal resection when only periosteum is threatened, and segmental resection when marrow is invaded.",
+      "say": "Surgery is the mainstay for resectable oral cavity cancer because it gives margin and nodal pathology and preserves radiotherapy for salvage or adverse features. Aim for a clear margin of at least 5 mm where anatomy allows. Mandible is preserved with marginal resection when only periosteum is threatened, and segmental resection when marrow is invaded.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Clear margin",
+            "At least 5 mm aim"
+          ],
+          [
+            "Marginal mandibulectomy",
+            "Periosteum only"
+          ],
+          [
+            "Segmental resection",
+            "Marrow invasion"
+          ],
+          [
+            "Surgery first",
+            "Pathology guides adjuvant"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "The clinically negative neck still harbours occult metastasis often enough that elective treatment is standard for most tumours beyond the smallest superficial lesions. Options are **elective neck dissection** of levels I to III, extended for tongue primaries, or sentinel node biopsy in selected early cases at experienced centres. Observation alone suits only very low-risk lesions.",
+      "say": "The clinically negative neck still harbours occult metastasis often enough that elective treatment is standard for most tumours beyond the smallest superficial lesions. Options are elective neck dissection of levels I to III, extended for tongue primaries, or sentinel node biopsy in selected early cases at experienced centres. Observation alone suits only very low-risk lesions.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Occult nodes",
+          "points": [
+            "Common in oral cancer",
+            "Elective dissection: Levels I to III"
+          ]
+        },
+        "right": {
+          "title": "Tongue primary",
+          "points": [
+            "Consider level IV",
+            "Sentinel biopsy: Selected early cases"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Adjuvant radiotherapy follows adverse pathology such as close or positive margins, perineural or lymphovascular invasion, multiple nodes or advanced T category. **Extranodal extension** and positive margin are the features that justify adding concurrent cisplatin to postoperative radiotherapy. Starting adjuvant treatment without undue delay matters, because prolonged overall treatment time worsens control.",
+      "say": "Adjuvant radiotherapy follows adverse pathology such as close or positive margins, perineural or lymphovascular invasion, multiple nodes or advanced T category. Extranodal extension and positive margin are the features that justify adding concurrent cisplatin to postoperative radiotherapy. Starting adjuvant treatment without undue delay matters, because prolonged overall treatment time worsens control.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Positive margin"
+          },
+          {
+            "id": "b",
+            "label": "Extranodal extension"
+          },
+          {
+            "id": "c",
+            "label": "Perineural invasion"
+          },
+          {
+            "id": "d",
+            "label": "Treatment delay"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Early oral cancer treated by surgery alone has good control, but speech, swallowing and shoulder function decide quality of life. Tongue resection needs reconstruction that preserves mobility, and neck dissection should spare spinal accessory nerve, internal jugular vein and sternocleidomastoid when oncologically safe. Tobacco and alcohol cessation is treatment, not advice, because continued use raises second primary risk.",
+      "say": "Early oral cancer treated by surgery alone has good control, but speech, swallowing and shoulder function decide quality of life. Tongue resection needs reconstruction that preserves mobility, and neck dissection should spare spinal accessory nerve, internal jugular vein and sternocleidomastoid when oncologically safe. Tobacco and alcohol cessation is treatment, not advice, because continued use raises second primary risk.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Tongue mobility",
+            "Speech and swallow"
+          ],
+          [
+            "Nerve sparing",
+            "Shoulder function"
+          ],
+          [
+            "Vein and muscle",
+            "Spare when safe"
+          ],
+          [
+            "Stop tobacco",
+            "Fewer second primaries"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Decision points that change the operation are depth on MRI, bone invasion, midline crossing and nodal extranodal spread. A tumour crossing midline needs both necks addressed, marrow invasion converts marginal to segmental mandibulectomy, and skin involvement through cheek needs folded flap reconstruction. Planning the defect and flap before resection, with dental and nutrition input, prevents an oncologically sound operation failing on wound or adjuvant delay.",
+      "say": "Decision points that change the operation are depth on MRI, bone invasion, midline crossing and nodal extranodal spread. A tumour crossing midline needs both necks addressed, marrow invasion converts marginal to segmental mandibulectomy, and skin involvement through cheek needs folded flap reconstruction. Planning the defect and flap before resection, with dental and nutrition input, prevents an oncologically sound operation failing on wound or adjuvant delay.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Midline crossing",
+          "points": [
+            "Both necks",
+            "Marrow invasion: Segmental resection"
+          ]
+        },
+        "right": {
+          "title": "Cheek through-and-through",
+          "points": [
+            "Folded flap",
+            "Plan defect first: Avoid adjuvant delay"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: depth of invasion, not diameter alone, sets T category and neck policy in oral cavity cancer. MRI maps soft tissue, CT cortical bone. Surgery first, clear margin at least 5 mm, elective neck dissection levels I to III for most, and concurrent cisplatin only for positive margin or extranodal extension after surgery.",
+      "say": "High-yield for the exam: depth of invasion, not diameter alone, sets T category and neck policy in oral cavity cancer. MRI maps soft tissue, CT cortical bone. Surgery first, clear margin at least 5 mm, elective neck dissection levels I to III for most, and concurrent cisplatin only for positive margin or extranodal extension after surgery.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Depth of invasion"
+          },
+          {
+            "id": "b",
+            "label": "Imaging"
+          },
+          {
+            "id": "c",
+            "label": "Margin"
+          },
+          {
+            "id": "d",
+            "label": "Cisplatin trigger"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers",
+    "AJCC Cancer Staging Manual, 8th edition (oral cavity)",
+    "ASCO guideline on management of the neck in squamous cell carcinoma"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

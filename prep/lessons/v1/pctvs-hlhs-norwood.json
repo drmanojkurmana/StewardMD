@@ -1,0 +1,301 @@
+{
+ "v": 1,
+ "module": "pctvs-hlhs-norwood",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Hypoplastic left heart syndrome and the Norwood pathway",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "In **hypoplastic left heart syndrome**, the left ventricle, mitral and aortic valves and ascending aorta are too small to support systemic circulation. The right ventricle pumps to both lungs and, through a patent duct, to the body. When the duct closes the newborn collapses with shock, so prostaglandin and balanced circulation are immediate priorities.",
+   "say": "In hypoplastic left heart syndrome, the left ventricle, mitral and aortic valves and ascending aorta are too small to support systemic circulation. The right ventricle pumps to both lungs and, through a patent duct, to the body. When the duct closes the newborn collapses with shock, so prostaglandin and balanced circulation are immediate priorities.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Structure",
+     "Problem"
+    ],
+    "rows": [
+     [
+      "Left ventricle",
+      "Hypoplastic"
+     ],
+     [
+      "Aortic valve, ascending aorta",
+      "Atretic or tiny"
+     ],
+     [
+      "Right ventricle",
+      "Supports both circulations"
+     ],
+     [
+      "Duct",
+      "Systemic lifeline"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Preoperative management aims for **balanced circulation**: too much pulmonary flow steals from the body causing coronary and gut ischaemia, too little causes profound cyanosis. Avoid hyperoxia and hyperventilation, which drop pulmonary resistance and flood the lungs. A restrictive atrial septum traps pulmonary venous blood and needs urgent septostomy before Norwood surgery.",
+   "say": "Preoperative management aims for balanced circulation: too much pulmonary flow steals from the body causing coronary and gut ischaemia, too little causes profound cyanosis. Avoid hyperoxia and hyperventilation, which drop pulmonary resistance and flood the lungs. A restrictive atrial septum traps pulmonary venous blood and needs urgent septostomy before Norwood surgery.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pulmonary overcirculation",
+     "points": [
+      "High saturation, poor perfusion",
+      "Metabolic acidosis",
+      "Avoid excess oxygen"
+     ]
+    },
+    "right": {
+     "title": "Pulmonary undercirculation",
+     "points": [
+      "Profound cyanosis",
+      "Check duct, atrial septum",
+      "Prostaglandin, septostomy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The **Norwood operation** in the first week reconstructs systemic outflow: the pulmonary root becomes the neo-aorta joined to the hypoplastic ascending aorta and arch, the atrial septum is excised for unobstructed mixing, and pulmonary flow comes from a **modified Blalock-Taussig shunt** or a right ventricle to pulmonary artery Sano conduit.",
+   "say": "The Norwood operation in the first week reconstructs systemic outflow: the pulmonary root becomes the neo-aorta joined to the hypoplastic ascending aorta and arch, the atrial septum is excised for unobstructed mixing, and pulmonary flow comes from a modified Blalock-Taussig shunt or a right ventricle to pulmonary artery Sano conduit.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Prostaglandin, balance flows"
+     },
+     {
+      "id": "b",
+      "label": "Norwood in first week"
+     },
+     {
+      "id": "c",
+      "label": "Neo-aorta from pulmonary root"
+     },
+     {
+      "id": "d",
+      "label": "Excise atrial septum"
+     },
+     {
+      "id": "e",
+      "label": "Shunt or Sano conduit"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Choosing shunt versus **Sano conduit** trades diastolic coronary steal with a systemic shunt against ventriculotomy scar and conduit stenosis with Sano. Either way the interstage period between Norwood and Glenn is the most fragile, with shunt thrombosis, arch obstruction or arrhythmia causing sudden collapse at home, hence home monitoring programmes.",
+   "say": "Choosing shunt versus Sano conduit trades diastolic coronary steal with a systemic shunt against ventriculotomy scar and conduit stenosis with Sano. Either way the interstage period between Norwood and Glenn is the most fragile, with shunt thrombosis, arch obstruction or arrhythmia causing sudden collapse at home, hence home monitoring programmes.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Modified BT shunt",
+     "points": [
+      "Diastolic steal",
+      "Coronary perfusion risk",
+      "No ventriculotomy"
+     ]
+    },
+    "right": {
+     "title": "Sano conduit",
+     "points": [
+      "Ventriculotomy scar",
+      "Conduit stenosis",
+      "Steadier coronary flow"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Interstage surveillance tracks weight gain, saturations and feeding, with low thresholds for echo and catheterisation if saturation falls or growth stalls. Arch obstruction after Norwood raises right ventricular afterload and must be relieved promptly, often by balloon dilation. Parents are taught red flags because interstage deterioration can be sudden and shunt or arch related.",
+   "say": "Interstage surveillance tracks weight gain, saturations and feeding, with low thresholds for echo and catheterisation if saturation falls or growth stalls. Arch obstruction after Norwood raises right ventricular afterload and must be relieved promptly, often by balloon dilation. Parents are taught red flags because interstage deterioration can be sudden and shunt or arch related.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Red flag",
+     "Think"
+    ],
+    "rows": [
+     [
+      "Falling saturation",
+      "Shunt narrowing"
+     ],
+     [
+      "Poor weight gain",
+      "Arch obstruction, failure"
+     ],
+     [
+      "Sudden collapse",
+      "Shunt thrombosis"
+     ],
+     [
+      "Vomiting, irritability",
+      "Low systemic output"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "At mid-infancy the **bidirectional Glenn** replaces the shunt, unloading the right ventricle, and Fontan completion follows in early childhood. Right ventricular function and tricuspid regurgitation decide durability, because this ventricle works at systemic pressure for life. Significant tricuspid regurgitation is repaired when feasible at Glenn or Fontan stages.",
+   "say": "At mid-infancy the bidirectional Glenn replaces the shunt, unloading the right ventricle, and Fontan completion follows in early childhood. Right ventricular function and tricuspid regurgitation decide durability, because this ventricle works at systemic pressure for life. Significant tricuspid regurgitation is repaired when feasible at Glenn or Fontan stages.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Norwood neonatal"
+     },
+     {
+      "id": "b",
+      "label": "Interstage home monitoring"
+     },
+     {
+      "id": "c",
+      "label": "Glenn mid-infancy"
+     },
+     {
+      "id": "d",
+      "label": "Fontan early childhood"
+     },
+     {
+      "id": "e",
+      "label": "Systemic RV surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Alternatives in selected anatomy include **hybrid palliation** with ductal stent and pulmonary artery bands, deferring arch reconstruction to a comprehensive second stage, useful in very low weight or high-risk neonates. Primary transplantation is limited by donor scarcity. Counselling must be honest: this is staged palliation toward Fontan, not a cure.",
+   "say": "Alternatives in selected anatomy include hybrid palliation with ductal stent and pulmonary artery bands, deferring arch reconstruction to a comprehensive second stage, useful in very low weight or high-risk neonates. Primary transplantation is limited by donor scarcity. Counselling must be honest: this is staged palliation toward Fontan, not a cure.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Standard Norwood",
+     "points": [
+      "Arch reconstruction neonatal",
+      "Shunt or Sano",
+      "Proven pathway"
+     ]
+    },
+    "right": {
+     "title": "Hybrid approach",
+     "points": [
+      "Duct stent, PA bands",
+      "Defers arch surgery",
+      "Selected high-risk neonates"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Exam synthesis: duct-dependent systemic circulation with a tiny left heart is HLHS; keep the duct open, balance pulmonary and systemic flow, avoid hyperoxia, then Norwood, Glenn and Fontan. The systemic right ventricle, tricuspid valve, arch and rhythm are lifelong surveillance targets, and failing Fontan physiology eventually raises transplant questions.",
+   "say": "Exam synthesis: duct-dependent systemic circulation with a tiny left heart is HLHS; keep the duct open, balance pulmonary and systemic flow, avoid hyperoxia, then Norwood, Glenn and Fontan. The systemic right ventricle, tricuspid valve, arch and rhythm are lifelong surveillance targets, and failing Fontan physiology eventually raises transplant questions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Question",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "First drug",
+      "Prostaglandin"
+     ],
+     [
+      "Avoid",
+      "Hyperoxia, hyperventilation"
+     ],
+     [
+      "First operation",
+      "Norwood"
+     ],
+     [
+      "Lifelong watch",
+      "Systemic RV, tricuspid, arch"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Family counselling must cover the whole pathway honestly before the first operation: three staged operations, interstage fragility, Fontan physiology with liver and gut consequences, possible transplant, and neurodevelopmental follow-up. Consent for Norwood alone, without that horizon, leaves families unprepared for decisions that arrive quickly between stages in the first year of life.",
+   "say": "Family counselling must cover the whole pathway honestly before the first operation: three staged operations, interstage fragility, Fontan physiology with liver and gut consequences, possible transplant, and neurodevelopmental follow-up. Consent for Norwood alone, without that horizon, leaves families unprepared for decisions that arrive quickly between stages in the first year of life.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Counsel horizon",
+     "Content"
+    ],
+    "rows": [
+     [
+      "Three stages",
+      "Norwood, Glenn, Fontan"
+     ],
+     [
+      "Interstage",
+      "Home monitoring, fragility"
+     ],
+     [
+      "Fontan life",
+      "Liver, gut, exercise limits"
+     ],
+     [
+      "Alternatives",
+      "Hybrid, transplant, comfort care"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA Scientific Statement: Interstage Home Monitoring for Infants With Single Ventricle Heart Disease (2020)",
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

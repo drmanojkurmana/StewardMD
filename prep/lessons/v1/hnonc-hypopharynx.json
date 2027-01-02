@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-hypopharynx",
+  "subject": "ss-head-neck-oncology",
+  "title": "Hypopharynx Cancer: Silent Site, Early Spread",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "The hypopharynx comprises pyriform sinus, postcricoid region and posterior pharyngeal wall. Tumours hide here, so patients present late with dysphagia, referred otalgia, weight loss and neck nodes. Pyriform sinus is the commonest subsite, while postcricoid cancer in women is linked with **Plummer-Vinson syndrome** and iron deficiency in some populations.",
+      "say": "The hypopharynx comprises pyriform sinus, postcricoid region and posterior pharyngeal wall. Tumours hide here, so patients present late with dysphagia, referred otalgia, weight loss and neck nodes. Pyriform sinus is the commonest subsite, while postcricoid cancer in women is linked with Plummer-Vinson syndrome and iron deficiency in some populations.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Pyriform sinus",
+            "Commonest subsite"
+          ],
+          [
+            "Postcricoid",
+            "Iron deficiency link"
+          ],
+          [
+            "Referred otalgia",
+            "Late clue"
+          ],
+          [
+            "Neck nodes",
+            "Frequent at presentation"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Submucosal spread is extensive and skip areas occur, so visible tumour underestimates true extent. Endoscopy under anaesthesia with biopsies, CT or MRI of neck, and PET-CT for advanced disease define resectability and distant spread. Assess nutrition, aspiration and second primaries in oesophagus and lung, which share tobacco and alcohol exposure.",
+      "say": "Submucosal spread is extensive and skip areas occur, so visible tumour underestimates true extent. Endoscopy under anaesthesia with biopsies, CT or MRI of neck, and PET-CT for advanced disease define resectability and distant spread. Assess nutrition, aspiration and second primaries in oesophagus and lung, which share tobacco and alcohol exposure.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Submucosal spread",
+          "points": [
+            "Extent underestimated",
+            "PET-CT: Advanced staging"
+          ]
+        },
+        "right": {
+          "title": "Second primaries",
+          "points": [
+            "Oesophagus and lung",
+            "Nutrition: Assess early"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Early hypopharyngeal cancer is uncommon; when found, radiotherapy or transoral surgery can preserve the larynx. Most patients have locally advanced disease where the choice is **chemoradiation for organ preservation** or total laryngopharyngectomy with reconstruction. Preservation suits a functional larynx without cartilage destruction or a fixed hemilarynx with poor airway.",
+      "say": "Early hypopharyngeal cancer is uncommon; when found, radiotherapy or transoral surgery can preserve the larynx. Most patients have locally advanced disease where the choice is chemoradiation for organ preservation or total laryngopharyngectomy with reconstruction. Preservation suits a functional larynx without cartilage destruction or a fixed hemilarynx with poor airway.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Early disease"
+          },
+          {
+            "id": "b",
+            "label": "Advanced functional"
+          },
+          {
+            "id": "c",
+            "label": "Destroyed larynx"
+          },
+          {
+            "id": "d",
+            "label": "Reconstruction"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Surgery for advanced disease usually means total laryngectomy with partial or total pharyngectomy and bilateral neck dissection, because nodal spread is frequent and often bilateral. Reconstruction uses a free jejunal graft, tubed fasciocutaneous flap or gastric pull-up when oesophagus is involved. Margins are difficult, so adjuvant radiotherapy is commonly required.",
+      "say": "Surgery for advanced disease usually means total laryngectomy with partial or total pharyngectomy and bilateral neck dissection, because nodal spread is frequent and often bilateral. Reconstruction uses a free jejunal graft, tubed fasciocutaneous flap or gastric pull-up when oesophagus is involved. Margins are difficult, so adjuvant radiotherapy is commonly required.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Bilateral neck",
+            "Nodes often both sides"
+          ],
+          [
+            "Free jejunum",
+            "Circumferential defect"
+          ],
+          [
+            "Gastric pull-up",
+            "Oesophagus involved"
+          ],
+          [
+            "Adjuvant RT",
+            "Commonly needed"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Induction chemotherapy with a taxane, cisplatin and fluorouracil regimen can select responders for larynx preservation and treat micrometastases, at the cost of significant toxicity. Concurrent cisplatin chemoradiation is the alternative preservation backbone. Cetuximab with radiotherapy is reserved for patients unfit for cisplatin, accepting inferior control compared with cisplatin-based treatment.",
+      "say": "Induction chemotherapy with a taxane, cisplatin and fluorouracil regimen can select responders for larynx preservation and treat micrometastases, at the cost of significant toxicity. Concurrent cisplatin chemoradiation is the alternative preservation backbone. Cetuximab with radiotherapy is reserved for patients unfit for cisplatin, accepting inferior control compared with cisplatin-based treatment.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Induction TPF",
+          "points": [
+            "Responder selection",
+            "Concurrent cisplatin: Preservation backbone"
+          ]
+        },
+        "right": {
+          "title": "Cetuximab RT",
+          "points": [
+            "Cisplatin unfit only",
+            "Toxicity: TPF is demanding"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Prognosis remains among the worst in head and neck cancer because of late presentation, nodal burden and distant metastasis. That makes honest counselling, feeding access planning and speech rehabilitation central, not optional. A patient who cannot maintain nutrition through chemoradiation needs enteral support decided before treatment starts, not during crisis.",
+      "say": "Prognosis remains among the worst in head and neck cancer because of late presentation, nodal burden and distant metastasis. That makes honest counselling, feeding access planning and speech rehabilitation central, not optional. A patient who cannot maintain nutrition through chemoradiation needs enteral support decided before treatment starts, not during crisis.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Prognosis"
+          },
+          {
+            "id": "b",
+            "label": "Feeding access"
+          },
+          {
+            "id": "c",
+            "label": "Speech rehabilitation"
+          },
+          {
+            "id": "d",
+            "label": "Distant spread"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "After treatment, stricture, aspiration and hypothyroidism complicate survivorship, and recurrence may be submucosal with a normal-looking mucosa. Persistent pain, otalgia or dysphagia after chemoradiation warrants imaging and deep biopsy. Salvage laryngopharyngectomy after irradiation carries high fistula risk and needs vascularised flap reinforcement of the pharyngeal closure.",
+      "say": "After treatment, stricture, aspiration and hypothyroidism complicate survivorship, and recurrence may be submucosal with a normal-looking mucosa. Persistent pain, otalgia or dysphagia after chemoradiation warrants imaging and deep biopsy. Salvage laryngopharyngectomy after irradiation carries high fistula risk and needs vascularised flap reinforcement of the pharyngeal closure.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Stricture",
+            "Late complication"
+          ],
+          [
+            "Submucosal relapse",
+            "Deep biopsy needed"
+          ],
+          [
+            "Salvage fistula",
+            "Flap reinforcement"
+          ],
+          [
+            "Hypothyroidism",
+            "Monitor thyroid"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Because failure is often distant as well as local, staging completeness and honest intent-setting matter more here than in many sites. Patients are told plainly when treatment is curative in intent but high risk, and what salvage would involve if preservation fails. Feeding, speech and palliative teams meet the patient before treatment, not after complications, so support is familiar rather than crisis-driven.",
+      "say": "Because failure is often distant as well as local, staging completeness and honest intent-setting matter more here than in many sites. Patients are told plainly when treatment is curative in intent but high risk, and what salvage would involve if preservation fails. Feeding, speech and palliative teams meet the patient before treatment, not after complications, so support is familiar rather than crisis-driven.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Distant failure",
+          "points": [
+            "Stage completely",
+            "Intent setting: Honest risk"
+          ]
+        },
+        "right": {
+          "title": "Salvage preview",
+          "points": [
+            "Before preservation",
+            "Support teams: Meet early"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: hypopharynx cancer presents late with dysphagia, otalgia and bilateral nodes, spreads submucosally, and carries poor prognosis. Functional advanced disease gets chemoradiation or induction-selected preservation; a destroyed larynx needs laryngopharyngectomy with flap reconstruction and bilateral neck dissection, usually followed by adjuvant radiotherapy.",
+      "say": "High-yield for the exam: hypopharynx cancer presents late with dysphagia, otalgia and bilateral nodes, spreads submucosally, and carries poor prognosis. Functional advanced disease gets chemoradiation or induction-selected preservation; a destroyed larynx needs laryngopharyngectomy with flap reconstruction and bilateral neck dissection, usually followed by adjuvant radiotherapy.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Late presentation"
+          },
+          {
+            "id": "b",
+            "label": "Submucosal spread"
+          },
+          {
+            "id": "c",
+            "label": "Bilateral nodes"
+          },
+          {
+            "id": "d",
+            "label": "Preservation"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (hypopharynx)",
+    "AJCC Cancer Staging Manual, 8th edition (hypopharynx)",
+    "ESMO Clinical Practice Guideline: Squamous cell carcinoma of the head and neck"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

@@ -1,0 +1,307 @@
+{
+ "v": 1,
+ "module": "pctvs-avsd",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Atrioventricular septal defect: complete and partial repair",
+ "minutes": 5,
+ "steps": [
+  {
+   "tx": "**Atrioventricular septal defect** results from failure of endocardial cushion development, giving a common atrioventricular junction with primum atrial and inlet ventricular septal defects and a common atrioventricular valve in the complete form. It is strongly associated with **Down syndrome**, and the large left-to-right shunt causes early heart failure and rapid pulmonary vascular disease if unrepaired.",
+   "say": "Atrioventricular septal defect results from failure of endocardial cushion development, giving a common atrioventricular junction with primum atrial and inlet ventricular septal defects and a common atrioventricular valve in the complete form. It is strongly associated with Down syndrome, and the large left-to-right shunt causes early heart failure and rapid pulmonary vascular disease if unrepaired.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Component",
+     "Complete AVSD"
+    ],
+    "rows": [
+     [
+      "Atrial level",
+      "Primum ASD"
+     ],
+     [
+      "Ventricular level",
+      "Inlet VSD"
+     ],
+     [
+      "Valve",
+      "Common AV valve"
+     ],
+     [
+      "Association",
+      "Down syndrome"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Partial AVSD** has a primum ASD and a cleft left atrioventricular valve but no ventricular shunt, so presentation is later, like a large ASD with mitral regurgitation. **Transitional AVSD** has a small restrictive inlet VSD. The distinction matters because complete AVSD needs repair in early infancy, while partial forms can usually be repaired electively in early childhood before school age.",
+   "say": "Partial AVSD has a primum ASD and a cleft left atrioventricular valve but no ventricular shunt, so presentation is later, like a large ASD with mitral regurgitation. Transitional AVSD has a small restrictive inlet VSD. The distinction matters because complete AVSD needs repair in early infancy, while partial forms can usually be repaired electively in early childhood before school age.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Complete AVSD",
+     "points": [
+      "Common AV valve",
+      "Large VSD component",
+      "Repair in early infancy"
+     ]
+    },
+    "right": {
+     "title": "Partial AVSD",
+     "points": [
+      "Primum ASD, cleft valve",
+      "No ventricular shunt",
+      "Elective early childhood repair"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The **Rastelli classification** describes how the superior bridging leaflet attaches: type A attaches to the septal crest, type B to an anomalous papillary muscle, and type C is free-floating. Balanced versus unbalanced ventricles decide biventricular repair versus single-ventricle palliation. A hypoplastic left or right ventricle that cannot support its circulation must not be forced into a two-ventricle repair.",
+   "say": "The Rastelli classification describes how the superior bridging leaflet attaches: type A attaches to the septal crest, type B to an anomalous papillary muscle, and type C is free-floating. Balanced versus unbalanced ventricles decide biventricular repair versus single-ventricle palliation. A hypoplastic left or right ventricle that cannot support its circulation must not be forced into a two-ventricle repair.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Rastelli type",
+     "Superior bridging leaflet"
+    ],
+    "rows": [
+     [
+      "A",
+      "Attached to septal crest"
+     ],
+     [
+      "B",
+      "Anomalous papillary muscle"
+     ],
+     [
+      "C",
+      "Free-floating"
+     ],
+     [
+      "Unbalanced",
+      "Single-ventricle pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Preoperative care treats heart failure with diuretics and nutrition support, but medical therapy only buys time. Because pulmonary vascular disease develops early, especially in Down syndrome, complete AVSD is usually repaired in early infancy, in the first months of life once heart failure declares itself, rather than waiting for growth. Waiting for growth while pulmonary resistance rises trades a straightforward repair for inoperable Eisenmenger physiology in later childhood.",
+   "say": "Preoperative care treats heart failure with diuretics and nutrition support, but medical therapy only buys time. Because pulmonary vascular disease develops early, especially in Down syndrome, complete AVSD is usually repaired in early infancy, in the first months of life once heart failure declares itself, rather than waiting for growth. Waiting for growth while pulmonary resistance rises trades a straightforward repair for inoperable Eisenmenger physiology in later childhood.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Echo: balance, valve, shunt"
+     },
+     {
+      "id": "b",
+      "label": "Treat failure, feed"
+     },
+     {
+      "id": "c",
+      "label": "Early infancy repair"
+     },
+     {
+      "id": "d",
+      "label": "Avoid pulmonary vascular disease"
+     },
+     {
+      "id": "e",
+      "label": "Echo valve competence"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Repair partitions the common valve into left and right components, closes the VSD and ASD with patches, and repairs the **cleft** in the left atrioventricular valve. Single-patch, two-patch and modified single-patch techniques all aim at the same goals: no residual shunt, a competent left valve without stenosis, and preserved conduction tissue, which is displaced posteroinferiorly in this lesion.",
+   "say": "Repair partitions the common valve into left and right components, closes the VSD and ASD with patches, and repairs the cleft in the left atrioventricular valve. Single-patch, two-patch and modified single-patch techniques all aim at the same goals: no residual shunt, a competent left valve without stenosis, and preserved conduction tissue, which is displaced posteroinferiorly in this lesion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Repair goal",
+     "How"
+    ],
+    "rows": [
+     [
+      "Close VSD",
+      "Patch to septal crest"
+     ],
+     [
+      "Close ASD",
+      "Second patch or same"
+     ],
+     [
+      "Competent left valve",
+      "Cleft closure, leaflet apportion"
+     ],
+     [
+      "Avoid heart block",
+      "Respect displaced node"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The left atrioventricular valve is the weak point after repair. **Regurgitation** from cleft dehiscence, leaflet dysplasia or annular dilatation is the commonest reason for reoperation, while left ventricular outflow tract obstruction from the elongated, narrowed **goose-neck** outflow is the other classic late problem. Both need echo surveillance through childhood and into adult congenital follow-up.",
+   "say": "The left atrioventricular valve is the weak point after repair. Regurgitation from cleft dehiscence, leaflet dysplasia or annular dilatation is the commonest reason for reoperation, while left ventricular outflow tract obstruction from the elongated, narrowed goose-neck outflow is the other classic late problem. Both need echo surveillance through childhood and into adult congenital follow-up.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Left valve regurgitation",
+     "points": [
+      "Cleft dehiscence",
+      "Annular dilatation",
+      "Commonest reoperation cause"
+     ]
+    },
+    "right": {
+     "title": "Outflow obstruction",
+     "points": [
+      "Goose-neck LVOT",
+      "Subaortic narrowing",
+      "Gradient on echo"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Conduction tissue is displaced, so sutures near the coronary sinus and posteroinferior rim risk **complete heart block** needing pacing. Postoperative pulmonary hypertensive crises occur in infants repaired late with high pulmonary pressures; gentle ventilation, oxygen, sedation and inhaled nitric oxide are used to avoid sudden right ventricular failure after bypass in this vulnerable group.",
+   "say": "Conduction tissue is displaced, so sutures near the coronary sinus and posteroinferior rim risk complete heart block needing pacing. Postoperative pulmonary hypertensive crises occur in infants repaired late with high pulmonary pressures; gentle ventilation, oxygen, sedation and inhaled nitric oxide are used to avoid sudden right ventricular failure after bypass in this vulnerable group.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Avoid crisis triggers"
+     },
+     {
+      "id": "b",
+      "label": "Oxygen, sedation, analgesia"
+     },
+     {
+      "id": "c",
+      "label": "Inhaled nitric oxide ready"
+     },
+     {
+      "id": "d",
+      "label": "Watch right ventricle"
+     },
+     {
+      "id": "e",
+      "label": "Check rhythm for block"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Exam synthesis: a Down syndrome infant with heart failure, a primum ASD, inlet VSD and common valve has complete AVSD needing early repair, not prolonged medical therapy. A well older child with primum ASD and cleft mitral valve has partial AVSD. After any repair, the questions are always left valve competence, outflow gradient, residual shunt and rhythm.",
+   "say": "Exam synthesis: a Down syndrome infant with heart failure, a primum ASD, inlet VSD and common valve has complete AVSD needing early repair, not prolonged medical therapy. A well older child with primum ASD and cleft mitral valve has partial AVSD. After any repair, the questions are always left valve competence, outflow gradient, residual shunt and rhythm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Scenario",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Down infant, failure",
+      "Complete AVSD, early repair"
+     ],
+     [
+      "Older child, primum ASD",
+      "Partial AVSD"
+     ],
+     [
+      "Post-repair murmur",
+      "Left valve regurgitation"
+     ],
+     [
+      "Post-repair block",
+      "Displaced conduction tissue"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Counselling families means explaining staged certainty: the septal defects and valve are repaired in one operation, but the left valve may leak again and need later surgery, and rhythm and outflow need lifelong checks. Setting that expectation early prevents a reoperation years later feeling like a failure of the first repair rather than known disease behaviour.",
+   "say": "Counselling families means explaining staged certainty: the septal defects and valve are repaired in one operation, but the left valve may leak again and need later surgery, and rhythm and outflow need lifelong checks. Setting that expectation early prevents a reoperation years later feeling like a failure of the first repair rather than known disease behaviour.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Counsel point",
+     "Message"
+    ],
+    "rows": [
+     [
+      "One operation",
+      "Septum and valve repaired"
+     ],
+     [
+      "Valve may leak again",
+      "Reoperation possible"
+     ],
+     [
+      "Rhythm, outflow",
+      "Lifelong echo checks"
+     ],
+     [
+      "Down syndrome",
+      "Same repair principles"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents (atrioventricular septal defect)",
+  "STS Congenital Heart Surgery Database nomenclature"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-lung-transplant-volume",
+ "subject": "ss-thoracic-surgery",
+ "title": "Lung Transplantation and Volume Reduction",
+ "minutes": 13,
+ "steps": [
+  {
+   "tx": "**Lung transplantation** treats end-stage COPD, interstitial lung disease, cystic fibrosis and pulmonary arterial hypertension when life expectancy without graft is limited and quality of life unacceptable. Referral is early, before frailty and organ damage close the window. **Single lung** suits many COPD and fibrosis patients; **bilateral sequential** grafts are standard for cystic fibrosis and pulmonary hypertension.",
+   "say": "Lung transplantation treats end-stage COPD, interstitial lung disease, cystic fibrosis and pulmonary arterial hypertension when life expectancy without graft is limited and quality of life unacceptable. Referral is early, before frailty and organ damage close the window. Single lung suits many COPD and fibrosis patients; bilateral sequential grafts are standard for cystic fibrosis and pulmonary hypertension.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disease",
+     "Usual graft"
+    ],
+    "rows": [
+     [
+      "COPD or fibrosis",
+      "Single or bilateral"
+     ],
+     [
+      "Cystic fibrosis",
+      "Bilateral, both infected lungs out"
+     ],
+     [
+      "Pulmonary arterial hypertension",
+      "Bilateral usually"
+     ],
+     [
+      "Combined heart-lung",
+      "Rare, Eisenmenger physiology"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Donor lungs are scarce, so allocation balances urgency and expected benefit. **Ex vivo lung perfusion** reconditions marginal donor lungs outside the body, assessing and improving them before implant. Size matching, blood group and infection status matter; cytomegalovirus mismatch is managed with prophylaxis. Donation after circulatory death expands the pool in many programmes.",
+   "say": "Donor lungs are scarce, so allocation balances urgency and expected benefit. Ex vivo lung perfusion reconditions marginal donor lungs outside the body, assessing and improving them before implant. Size matching, blood group and infection status matter; cytomegalovirus mismatch is managed with prophylaxis. Donation after circulatory death expands the pool in many programmes.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Donor lung offered"
+     },
+     {
+      "id": "b",
+      "label": "Size and blood group match"
+     },
+     {
+      "id": "c",
+      "label": "Ex vivo perfusion if marginal"
+     },
+     {
+      "id": "d",
+      "label": "Implant with bronchial anastomosis"
+     },
+     {
+      "id": "e",
+      "label": "Immunosuppression and prophylaxis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The operation implants donor lung with **bronchial, pulmonary artery and atrial cuff anastomoses**, often on cardiopulmonary bypass or ECMO support. **Primary graft dysfunction** is early reperfusion injury with hypoxia and infiltrates in the first days, graded by oxygenation and managed supportively, with ECMO for severe cases. Airway anastomotic ischaemia can cause dehiscence or later stenosis.",
+   "say": "The operation implants donor lung with bronchial, pulmonary artery and atrial cuff anastomoses, often on cardiopulmonary bypass or ECMO support. Primary graft dysfunction is early reperfusion injury with hypoxia and infiltrates in the first days, graded by oxygenation and managed supportively, with ECMO for severe cases. Airway anastomotic ischaemia can cause dehiscence or later stenosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Early problem",
+     "Feature"
+    ],
+    "rows": [
+     [
+      "Primary graft dysfunction",
+      "Hypoxia and infiltrates, first days"
+     ],
+     [
+      "Bronchial dehiscence",
+      "Air leak, mediastinal air, sepsis"
+     ],
+     [
+      "Airway stenosis",
+      "Later narrowing, dilate or stent"
+     ],
+     [
+      "Acute rejection",
+      "Dyspnoea, infiltrates, biopsy proof"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Immunosuppression combines a **calcineurin inhibitor, antimetabolite and steroid**, balancing rejection against infection and kidney injury. **Acute cellular rejection** is diagnosed on transbronchial biopsy and treated with pulsed steroids. Surveillance bronchoscopy with biopsy and spirometry tracks graft health, and a sustained fall in FEV1 triggers search for rejection, infection or chronic dysfunction.",
+   "say": "Immunosuppression combines a calcineurin inhibitor, antimetabolite and steroid, balancing rejection against infection and kidney injury. Acute cellular rejection is diagnosed on transbronchial biopsy and treated with pulsed steroids. Surveillance bronchoscopy with biopsy and spirometry tracks graft health, and a sustained fall in FEV1 triggers search for rejection, infection or chronic dysfunction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug class",
+     "Role and harm"
+    ],
+    "rows": [
+     [
+      "Calcineurin inhibitor",
+      "Prevents rejection, harms kidney"
+     ],
+     [
+      "Antimetabolite",
+      "Mycophenolate, marrow suppression"
+     ],
+     [
+      "Steroid",
+      "Tapered, bone and glucose effects"
+     ],
+     [
+      "Prophylaxis",
+      "CMV, PJP and fungal cover"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chronic lung allograft dysfunction** is the main limit on long-term survival, most often **bronchiolitis obliterans syndrome** with progressive obstructive spirometry from small airway fibrosis. Restrictive forms show shrinking lung volumes and infiltrates. Treatment options are limited: azithromycin helps some, reflux is treated aggressively, and retransplantation is selective. Prevention rests on avoiding repeated injury.",
+   "say": "Chronic lung allograft dysfunction is the main limit on long-term survival, most often bronchiolitis obliterans syndrome with progressive obstructive spirometry from small airway fibrosis. Restrictive forms show shrinking lung volumes and infiltrates. Treatment options are limited: azithromycin helps some, reflux is treated aggressively, and retransplantation is selective. Prevention rests on avoiding repeated injury.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bronchiolitis obliterans",
+     "points": [
+      "Obstructive FEV1 decline",
+      "Small airway fibrosis",
+      "Commonest chronic dysfunction"
+     ]
+    },
+    "right": {
+     "title": "Restrictive dysfunction",
+     "points": [
+      "Falling lung volumes",
+      "Infiltrates and fibrosis",
+      "Worse prognosis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Infection is the other great threat: bacterial pneumonia early, **cytomegalovirus** in mismatched recipients, and invasive **aspergillosis** at the airway anastomosis. Prophylaxis, vaccination before transplant and early bronchoscopy for infiltrates are standard. Post-transplant lymphoproliferative disorder from Epstein-Barr virus needs reduction of immunosuppression and rituximab in many cases.",
+   "say": "Infection is the other great threat: bacterial pneumonia early, cytomegalovirus in mismatched recipients, and invasive aspergillosis at the airway anastomosis. Prophylaxis, vaccination before transplant and early bronchoscopy for infiltrates are standard. Post-transplant lymphoproliferative disorder from Epstein-Barr virus needs reduction of immunosuppression and rituximab in many cases.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Infection",
+     "Timing or clue"
+    ],
+    "rows": [
+     [
+      "Bacterial pneumonia",
+      "Early post-transplant"
+     ],
+     [
+      "Cytomegalovirus",
+      "Donor positive, recipient negative"
+     ],
+     [
+      "Aspergillus",
+      "Airway anastomosis, nodules"
+     ],
+     [
+      "PTLD",
+      "EBV driven, reduce immunosuppression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lung volume reduction surgery** removes the most destroyed emphysematous lung so remaining lung and diaphragm work better. Best results are in **upper-lobe predominant emphysema with low exercise capacity** after rehabilitation. Homogeneous emphysema, very low gas transfer and pulmonary hypertension predict harm. **Endobronchial valves** achieve similar deflation without surgery when collateral ventilation is absent.",
+   "say": "Lung volume reduction surgery removes the most destroyed emphysematous lung so remaining lung and diaphragm work better. Best results are in upper-lobe predominant emphysema with low exercise capacity after rehabilitation. Homogeneous emphysema, very low gas transfer and pulmonary hypertension predict harm. Endobronchial valves achieve similar deflation without surgery when collateral ventilation is absent.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Surgical volume reduction",
+     "points": [
+      "Upper-lobe predominant disease",
+      "Low exercise capacity",
+      "Resect worst lung"
+     ]
+    },
+    "right": {
+     "title": "Endobronchial valves",
+     "points": [
+      "No collateral ventilation",
+      "One-way valves deflate lobe",
+      "Pneumothorax risk after"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Assessment for both transplant and volume reduction includes **spirometry, gas transfer, exercise testing, imaging, echocardiography and rehabilitation**. Smoking must stop permanently, vaccination is updated, and osteoporosis, reflux and coronary disease are treated. Psychosocial support and adherence predict success as surely as physiology, because lifelong medication and surveillance follow transplantation.",
+   "say": "Assessment for both transplant and volume reduction includes spirometry, gas transfer, exercise testing, imaging, echocardiography and rehabilitation. Smoking must stop permanently, vaccination is updated, and osteoporosis, reflux and coronary disease are treated. Psychosocial support and adherence predict success as surely as physiology, because lifelong medication and surveillance follow transplantation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Full lung function and imaging"
+     },
+     {
+      "id": "b",
+      "label": "Exercise and cardiac assessment"
+     },
+     {
+      "id": "c",
+      "label": "Rehabilitation and smoking cessation"
+     },
+     {
+      "id": "d",
+      "label": "Treat reflux and bone disease"
+     },
+     {
+      "id": "e",
+      "label": "Listing or volume reduction decision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: cystic fibrosis needs bilateral grafts, primary graft dysfunction is early reperfusion injury, and chronic dysfunction, usually bronchiolitis obliterans, limits long-term survival. Immunosuppression is calcineurin inhibitor plus antimetabolite plus steroid, CMV mismatch needs prophylaxis, and volume reduction works best in upper-lobe emphysema with low exercise capacity after rehabilitation.",
+   "say": "High-yield for the exam: cystic fibrosis needs bilateral grafts, primary graft dysfunction is early reperfusion injury, and chronic dysfunction, usually bronchiolitis obliterans, limits long-term survival. Immunosuppression is calcineurin inhibitor plus antimetabolite plus steroid, CMV mismatch needs prophylaxis, and volume reduction works best in upper-lobe emphysema with low exercise capacity after rehabilitation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cystic fibrosis graft",
+      "Bilateral sequential"
+     ],
+     [
+      "Early graft injury",
+      "Primary graft dysfunction"
+     ],
+     [
+      "Chronic dysfunction",
+      "Bronchiolitis obliterans syndrome"
+     ],
+     [
+      "Valve requirement",
+      "No collateral ventilation"
+     ],
+     [
+      "Volume reduction best",
+      "Upper-lobe disease, low exercise"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ISHLT guidance on lung transplantation",
+  "ESTS guidance on lung volume reduction surgery",
+  "NCCN and BTS guidance on end-stage lung disease referral"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

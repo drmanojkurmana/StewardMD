@@ -1,0 +1,293 @@
+{
+ "v": 1,
+ "module": "pho-all",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Acute Lymphoblastic Leukaemia in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute lymphoblastic leukaemia** is the commonest childhood cancer and the commonest childhood leukaemia. Most cases are **B-cell precursor ALL**, with T-ALL forming a smaller group that more often presents with a mediastinal mass and high white cell count. Peak incidence is in early childhood, and boys are affected slightly more often than girls overall.",
+   "say": "Acute lymphoblastic leukaemia is the commonest childhood cancer and the commonest childhood leukaemia. Most cases are B-cell precursor ALL, with T-ALL forming a smaller group that more often presents with a mediastinal mass and high white cell count. Peak incidence is in early childhood, and boys are affected slightly more often than girls overall.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Commonest",
+      "Childhood cancer overall"
+     ],
+     [
+      "Usual lineage",
+      "B-cell precursor"
+     ],
+     [
+      "T-ALL clue",
+      "Mediastinal mass, high WCC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Presentation reflects **marrow failure** and tissue infiltration: pallor, bruising, fever, bone pain, limp, lymphadenopathy and hepatosplenomegaly. **Bone pain** may mimic osteomyelitis or juvenile arthritis, and a normal or low white cell count does not exclude leukaemia. Testicular enlargement, cranial nerve palsy or gum hypertrophy point to extramedullary disease needing urgent specialist review.",
+   "say": "Presentation reflects marrow failure and tissue infiltration: pallor, bruising, fever, bone pain, limp, lymphadenopathy and hepatosplenomegaly. Bone pain may mimic osteomyelitis or juvenile arthritis, and a normal or low white cell count does not exclude leukaemia. Testicular enlargement, cranial nerve palsy or gum hypertrophy point to extramedullary disease needing urgent specialist review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Mechanism",
+     "Signs"
+    ],
+    "rows": [
+     [
+      "Marrow failure",
+      "Pallor, bruising, infection"
+     ],
+     [
+      "Infiltration",
+      "Nodes, liver, spleen, testes"
+     ],
+     [
+      "Bone disease",
+      "Pain, limp, refusal to walk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Diagnosis needs **bone marrow morphology**, immunophenotyping by flow cytometry, cytogenetics and molecular studies, plus a diagnostic lumbar puncture once it is safe. **Blasts** with lymphoid markers confirm lineage, while genetics such as **ETV6-RUNX1** fusion or high hyperdiploidy are favourable, and hypodiploidy or **KMT2A** rearrangement in infants is adverse.",
+   "say": "Diagnosis needs bone marrow morphology, immunophenotyping by flow cytometry, cytogenetics and molecular studies, plus a diagnostic lumbar puncture once it is safe. Blasts with lymphoid markers confirm lineage, while genetics such as ETV6-RUNX1 fusion or high hyperdiploidy are favourable, and hypodiploidy or KMT2A rearrangement in infants is adverse.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspect ALL"
+     },
+     {
+      "id": "b",
+      "label": "Blood film and counts"
+     },
+     {
+      "id": "c",
+      "label": "Marrow with flow cytometry"
+     },
+     {
+      "id": "d",
+      "label": "Genetics and CSF staging"
+     },
+     {
+      "id": "e",
+      "label": "Risk group assigned"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Risk stratification combines age, presenting white cell count, genetics, central nervous system status and, most powerfully, **minimal residual disease** measured by flow cytometry or molecular methods after induction. **MRD** persistence identifies children needing treatment intensification or transplant consideration, whereas rapid MRD clearance supports standard therapy and, in some protocols, de-escalation to reduce toxicity. Presenting white cell count and age still matter at diagnosis, but a favourable genetic lesion with poor MRD response is reclassified by response, not by genetics alone.",
+   "say": "Risk stratification combines age, presenting white cell count, genetics, central nervous system status and, most powerfully, minimal residual disease measured by flow cytometry or molecular methods after induction. MRD persistence identifies children needing treatment intensification or transplant consideration, whereas rapid MRD clearance supports standard therapy and, in some protocols, de-escalation to reduce toxicity. Presenting white cell count and age still matter at diagnosis, but a favourable genetic lesion with poor MRD response is reclassified by response, not by genetics alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Favourable features",
+     "points": [
+      "ETV6-RUNX1 fusion",
+      "High hyperdiploidy",
+      "Rapid MRD clearance",
+      "Age in mid-childhood"
+     ]
+    },
+    "right": {
+     "title": "Adverse features",
+     "points": [
+      "Hypodiploidy",
+      "KMT2A in infants",
+      "Persistent MRD",
+      "CNS involvement"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Treatment phases are **induction** to achieve remission, consolidation or intensification, central nervous system directed therapy, and prolonged **maintenance** with daily mercaptopurine and weekly methotrexate. Steroids, vincristine and asparaginase are backbone drugs; anthracyclines are used selectively by risk group. Total therapy usually spans about two to three years depending on protocol and sex.",
+   "say": "Treatment phases are induction to achieve remission, consolidation or intensification, central nervous system directed therapy, and prolonged maintenance with daily mercaptopurine and weekly methotrexate. Steroids, vincristine and asparaginase are backbone drugs; anthracyclines are used selectively by risk group. Total therapy usually spans about two to three years depending on protocol and sex.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Induction"
+     },
+     {
+      "id": "b",
+      "label": "Consolidation"
+     },
+     {
+      "id": "c",
+      "label": "CNS-directed therapy"
+     },
+     {
+      "id": "d",
+      "label": "Maintenance"
+     },
+     {
+      "id": "e",
+      "label": "End of treatment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CNS prophylaxis** with intrathecal chemotherapy is essential because the central nervous system is a sanctuary site. Cranial irradiation is now largely avoided in frontline ALL because of neurocognitive and second malignancy risks, reserved for selected high-risk or relapsed situations. Traumatic lumbar puncture with blasts can worsen outcome, so timing and platelet support matter greatly.",
+   "say": "CNS prophylaxis with intrathecal chemotherapy is essential because the central nervous system is a sanctuary site. Cranial irradiation is now largely avoided in frontline ALL because of neurocognitive and second malignancy risks, reserved for selected high-risk or relapsed situations. Traumatic lumbar puncture with blasts can worsen outcome, so timing and platelet support matter greatly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Why it matters"
+    ],
+    "rows": [
+     [
+      "CNS",
+      "Sanctuary; intrathecal therapy"
+     ],
+     [
+      "Testes",
+      "Sanctuary; examine at relapse"
+     ],
+     [
+      "Marrow MRD",
+      "Guides intensit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Important toxicities include **asparaginase** allergy, pancreatitis and thrombosis, steroid hyperglycaemia and hypertension, vincristine neuropathy and constipation, and methotrexate mucositis or hepatotoxicity. **Tumour lysis syndrome** threatens children with high white cell counts, so hydration, allopurinol or rasburicase and electrolyte monitoring start before or alongside chemotherapy. Febrile neutropenia needs immediate broad-spectrum antibiotics. Asparaginase thrombosis and pancreatitis need opposite instincts: anticoagulate cerebral venous thrombosis with specialist input, but withhold the drug and support the pancreas when enzymes and pain declare pancreatitis.",
+   "say": "Important toxicities include asparaginase allergy, pancreatitis and thrombosis, steroid hyperglycaemia and hypertension, vincristine neuropathy and constipation, and methotrexate mucositis or hepatotoxicity. Tumour lysis syndrome threatens children with high white cell counts, so hydration, allopurinol or rasburicase and electrolyte monitoring start before or alongside chemotherapy. Febrile neutropenia needs immediate broad-spectrum antibiotics. Asparaginase thrombosis and pancreatitis need opposite instincts: anticoagulate cerebral venous thrombosis with specialist input, but withhold the drug and support the pancreas when enzymes and pain declare pancreatitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Key toxicity"
+    ],
+    "rows": [
+     [
+      "Asparaginase",
+      "Allergy, pancreatitis, clot"
+     ],
+     [
+      "Vincristine",
+      "Neuropathy, constipation"
+     ],
+     [
+      "Steroids",
+      "Glucose, blood pressure, mood"
+     ],
+     [
+      "Methotrexate",
+      "Mucositis, liver, kidne"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Relapse may be medullary, central nervous system or testicular, and timing matters: **early marrow relapse** carries a poorer outlook and usually needs intensive salvage, immunotherapy such as blinatumomab or CAR T-cell therapy, and often allogeneic transplant. **Blinatumomab** engages CD19 on blasts, while tisagenlecleucel is a CD19 CAR T-cell option for refractory B-ALL in eligible children. Relapse timing refines salvage: late relapse may be retrieved with chemotherapy and immunotherapy, whereas early marrow relapse usually needs transplant or CAR T-cell consolidation to hold remission.",
+   "say": "Relapse may be medullary, central nervous system or testicular, and timing matters: early marrow relapse carries a poorer outlook and usually needs intensive salvage, immunotherapy such as blinatumomab or CAR T-cell therapy, and often allogeneic transplant. Blinatumomab engages CD19 on blasts, while tisagenlecleucel is a CD19 CAR T-cell option for refractory B-ALL in eligible children. Relapse timing refines salvage: late relapse may be retrieved with chemotherapy and immunotherapy, whereas early marrow relapse usually needs transplant or CAR T-cell consolidation to hold remission.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Relapse site",
+     "points": [
+      "Marrow: systemic salvage",
+      "CNS: intrathecal plus systemic",
+      "Testis: biopsy and systemic"
+     ]
+    },
+    "right": {
+     "title": "Modern salvage",
+     "points": [
+      "Blinatumomab (CD19)",
+      "CAR T-cell therapy",
+      "Allogeneic HSCT"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "In examinations, link the story to the decision: a toddler with bone pain, bruising and lymphadenopathy needs urgent blood film and referral, not reassurance or steroids before diagnosis, because pre-treatment steroids obscure morphology and risk grouping. Favourable genetics and rapid **MRD clearance** de-escalate therapy, while persistent MRD, hypodiploidy or infant KMT2A disease escalates toward immunotherapy and transplant evaluation.",
+   "say": "In examinations, link the story to the decision: a toddler with bone pain, bruising and lymphadenopathy needs urgent blood film and referral, not reassurance or steroids before diagnosis, because pre-treatment steroids obscure morphology and risk grouping. Favourable genetics and rapid MRD clearance de-escalate therapy, while persistent MRD, hypodiploidy or infant KMT2A disease escalates toward immunotherapy and transplant evaluation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Exam trap",
+     "Safe move"
+    ],
+    "rows": [
+     [
+      "Steroids before diagnosis",
+      "Avoid; refer first"
+     ],
+     [
+      "Normal WCC",
+      "Does not exclude ALL"
+     ],
+     [
+      "Persistent MRD",
+      "Intensify therapy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) ALL protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

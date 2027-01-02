@@ -1,0 +1,307 @@
+{
+ "v": 1,
+ "module": "pctvs-ecmo-cardiac",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Cardiac ECMO in children: indications, cannulation and weaning",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "**Extracorporeal membrane oxygenation** supports heart and lungs when conventional therapy fails: post-cardiotomy low cardiac output, failure to wean from bypass, refractory arrhythmia, myocarditis, or as bridge to recovery, decision, transplant or durable device. It buys time; it does not fix anatomy, so a residual surgical lesion must always be excluded first.",
+   "say": "Extracorporeal membrane oxygenation supports heart and lungs when conventional therapy fails: post-cardiotomy low cardiac output, failure to wean from bypass, refractory arrhythmia, myocarditis, or as bridge to recovery, decision, transplant or durable device. It buys time; it does not fix anatomy, so a residual surgical lesion must always be excluded first.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Indication",
+     "Goal"
+    ],
+    "rows": [
+     [
+      "Failure to wean bypass",
+      "Bridge to recovery"
+     ],
+     [
+      "Myocarditis, cardiogenic shock",
+      "Bridge to recovery or device"
+     ],
+     [
+      "Refractory arrhythmia",
+      "Stabilise, treat cause"
+     ],
+     [
+      "Post-arrest",
+      "ECPR in selected cases"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Veno-arterial ECMO** drains venous blood, oxygenates it and returns it to the arterial system, supporting circulation and gas exchange. Veno-venous ECMO supports lungs only and does not help a failing heart. Cardiac ECMO in children is therefore almost always veno-arterial, with flows titrated to perfusion, lactate clearance and ventricular decompression.",
+   "say": "Veno-arterial ECMO drains venous blood, oxygenates it and returns it to the arterial system, supporting circulation and gas exchange. Veno-venous ECMO supports lungs only and does not help a failing heart. Cardiac ECMO in children is therefore almost always veno-arterial, with flows titrated to perfusion, lactate clearance and ventricular decompression.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Veno-arterial",
+     "points": [
+      "Supports heart and lungs",
+      "Arterial return",
+      "Cardiac indications"
+     ]
+    },
+    "right": {
+     "title": "Veno-venous",
+     "points": [
+      "Supports lungs only",
+      "Venous return",
+      "Respiratory failure, heart adequate"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Cannulation in neonates and small infants is usually **central** through the open chest, right atrium to aorta, especially after cardiotomy. Older children may have peripheral neck cannulation, carotid artery and internal jugular vein, or femoral access in larger children. Cannula position and size decide flows and complications, so echo confirmation is routine.",
+   "say": "Cannulation in neonates and small infants is usually central through the open chest, right atrium to aorta, especially after cardiotomy. Older children may have peripheral neck cannulation, carotid artery and internal jugular vein, or femoral access in larger children. Cannula position and size decide flows and complications, so echo confirmation is routine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Patient",
+     "Cannulation"
+    ],
+    "rows": [
+     [
+      "Neonate post-cardiotomy",
+      "Central, atrial to aortic"
+     ],
+     [
+      "Infant, closed chest",
+      "Neck vessels"
+     ],
+     [
+      "Larger child",
+      "Femoral possible"
+     ],
+     [
+      "All",
+      "Echo confirm position"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A distended left ventricle on VA ECMO is dangerous: arterial return raises afterload, the weak ventricle cannot eject, pulmonary oedema and intracardiac thrombus follow. **Left heart decompression** by atrial septostomy, left atrial vent or surgical drain protects lungs and myocardium. Aortic valve opening and pulse pressure are watched as recovery signs.",
+   "say": "A distended left ventricle on VA ECMO is dangerous: arterial return raises afterload, the weak ventricle cannot eject, pulmonary oedema and intracardiac thrombus follow. Left heart decompression by atrial septostomy, left atrial vent or surgical drain protects lungs and myocardium. Aortic valve opening and pulse pressure are watched as recovery signs.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "VA ECMO running"
+     },
+     {
+      "id": "b",
+      "label": "Check LV distension"
+     },
+     {
+      "id": "c",
+      "label": "Vent left atrium if needed"
+     },
+     {
+      "id": "d",
+      "label": "Watch pulse pressure return"
+     },
+     {
+      "id": "e",
+      "label": "Echo recovery daily"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Anticoagulation balances circuit thrombosis against surgical bleeding, guided by clotting tests and platelet and fibrinogen replacement. Bleeding, especially intracranial and surgical site, is the commonest major complication; haemolysis, infection, limb ischaemia with femoral cannulation and circuit failure are others. Regular cranial imaging in neonates and meticulous circuit inspection are standard.",
+   "say": "Anticoagulation balances circuit thrombosis against surgical bleeding, guided by clotting tests and platelet and fibrinogen replacement. Bleeding, especially intracranial and surgical site, is the commonest major complication; haemolysis, infection, limb ischaemia with femoral cannulation and circuit failure are others. Regular cranial imaging in neonates and meticulous circuit inspection are standard.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Watch"
+    ],
+    "rows": [
+     [
+      "Bleeding",
+      "Surgical site, brain"
+     ],
+     [
+      "Thrombosis",
+      "Circuit, intracardiac"
+     ],
+     [
+      "Haemolysis",
+      "Plasma free haemoglobin"
+     ],
+     [
+      "Limb ischaemia",
+      "Femoral cannulation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Daily assessment asks three questions: is the heart recovering, is there a residual lesion, and what is the exit strategy. Echo at reduced flows, lactate, mixed venous saturation and urine output judge recovery. Catheterisation on ECMO can find and sometimes fix residual obstruction or shunt that prevents weaning from support.",
+   "say": "Daily assessment asks three questions: is the heart recovering, is there a residual lesion, and what is the exit strategy. Echo at reduced flows, lactate, mixed venous saturation and urine output judge recovery. Catheterisation on ECMO can find and sometimes fix residual obstruction or shunt that prevents weaning from support.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Daily echo, turn-down trial"
+     },
+     {
+      "id": "b",
+      "label": "Exclude residual lesion"
+     },
+     {
+      "id": "c",
+      "label": "Cath if unexplained"
+     },
+     {
+      "id": "d",
+      "label": "Define exit strategy"
+     },
+     {
+      "id": "e",
+      "label": "Wean, device or transplant"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Weaning reduces flow stepwise while watching blood pressure, filling pressures, echo function and gas exchange; if the heart tolerates minimal flow, cannulae are removed and vessels repaired. Failure to recover within a reasonable window triggers decisions about durable ventricular assist device, transplant listing, or withdrawal if neurological or multiorgan injury is irreversible.",
+   "say": "Weaning reduces flow stepwise while watching blood pressure, filling pressures, echo function and gas exchange; if the heart tolerates minimal flow, cannulae are removed and vessels repaired. Failure to recover within a reasonable window triggers decisions about durable ventricular assist device, transplant listing, or withdrawal if neurological or multiorgan injury is irreversible.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Recovering",
+     "points": [
+      "Tolerates flow reduction",
+      "Pulse pressure, ejection return",
+      "Decannulate"
+     ]
+    },
+    "right": {
+     "title": "Not recovering",
+     "points": [
+      "Residual lesion excluded",
+      "Device or transplant path",
+      "Neurology, organs reviewed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**ECPR**, cannulation during cardiopulmonary resuscitation, suits witnessed in-hospital arrest with a reversible cardiac cause in a centre ready to deploy fast. Exam points: VA supports heart, exclude residual lesion, decompress the left heart, anticoagulate carefully, and always define the exit strategy, because ECMO without a destination only prolongs dying.",
+   "say": "ECPR, cannulation during cardiopulmonary resuscitation, suits witnessed in-hospital arrest with a reversible cardiac cause in a centre ready to deploy fast. Exam points: VA supports heart, exclude residual lesion, decompress the left heart, anticoagulate carefully, and always define the exit strategy, because ECMO without a destination only prolongs dying.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Principle",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "VA for cardiac failure",
+      "Circulatory support"
+     ],
+     [
+      "Exclude residual lesion",
+      "ECMO cannot fix anatomy"
+     ],
+     [
+      "Decompress left heart",
+      "Prevent oedema, thrombus"
+     ],
+     [
+      "Exit strategy",
+      "Recovery, device, transplant"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Family communication on ECMO must be daily and explicit: why support started, what recovery would look like, what complications have occurred, and what decisions arise if the heart does not recover. Parallel planning for device, transplant or withdrawal is honest care, because sudden crisis decisions without prior conversation harm families and teams alike.",
+   "say": "Family communication on ECMO must be daily and explicit: why support started, what recovery would look like, what complications have occurred, and what decisions arise if the heart does not recover. Parallel planning for device, transplant or withdrawal is honest care, because sudden crisis decisions without prior conversation harm families and teams alike.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Daily update",
+     "Content"
+    ],
+    "rows": [
+     [
+      "Why ECMO",
+      "Indication in plain words"
+     ],
+     [
+      "Recovery signs",
+      "Echo, lactate, ejection"
+     ],
+     [
+      "Complications",
+      "Bleeding, neurology, infection"
+     ],
+     [
+      "Exit options",
+      "Wean, device, transplant, withdraw"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ELSO Guidelines for Pediatric Cardiac Failure (2021)",
+  "ELSO Pediatric Extracorporeal Cardiopulmonary Resuscitation Guideline (2021)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

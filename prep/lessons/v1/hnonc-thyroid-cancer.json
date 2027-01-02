@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-thyroid-cancer",
+  "subject": "ss-head-neck-oncology",
+  "title": "Thyroid Cancer: Risk Stratification Over Reflex Treatment",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Differentiated thyroid cancer, papillary and follicular, usually behaves indolently, while medullary cancer arises from C cells and anaplastic cancer is rapidly lethal. Ultrasound risk stratification and **fine needle aspiration** with Bethesda reporting decide which nodules need surgery. Hoarseness, fixation or nodes suggest extrathyroidal spread and change the operation.",
+      "say": "Differentiated thyroid cancer, papillary and follicular, usually behaves indolently, while medullary cancer arises from C cells and anaplastic cancer is rapidly lethal. Ultrasound risk stratification and fine needle aspiration with Bethesda reporting decide which nodules need surgery. Hoarseness, fixation or nodes suggest extrathyroidal spread and change the operation.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Papillary follicular",
+            "Differentiated, indolent"
+          ],
+          [
+            "Medullary",
+            "C-cell origin"
+          ],
+          [
+            "Anaplastic",
+            "Rapidly lethal"
+          ],
+          [
+            "Bethesda report",
+            "Guides surgery"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Papillary cancer spreads to central then lateral neck nodes and is often multifocal. Follicular cancer spreads haematogenously to lung and bone and is diagnosed by capsular or vascular invasion, so cytology cannot separate adenoma from carcinoma. **Oncocytic (Hurthle cell)** carcinoma behaves more aggressively and takes up radioiodine less reliably.",
+      "say": "Papillary cancer spreads to central then lateral neck nodes and is often multifocal. Follicular cancer spreads haematogenously to lung and bone and is diagnosed by capsular or vascular invasion, so cytology cannot separate adenoma from carcinoma. Oncocytic (Hurthle cell) carcinoma behaves more aggressively and takes up radioiodine less reliably.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Papillary",
+          "points": [
+            "Nodal spread",
+            "Follicular: Blood spread lung bone"
+          ]
+        },
+        "right": {
+          "title": "Capsular invasion",
+          "points": [
+            "Follicular diagnosis",
+            "Hurthle cell: Less iodine avid"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Low-risk differentiated cancer may need only **lobectomy**, sparing lifelong thyroxine and reducing surgical risk, while total thyroidectomy suits larger, bilateral, node-positive or high-risk disease and enables radioiodine and thyroglobulin follow-up. Therapeutic neck dissection clears involved compartments; prophylactic central dissection is selective, balancing recurrence against hypoparathyroidism and nerve injury.",
+      "say": "Low-risk differentiated cancer may need only lobectomy, sparing lifelong thyroxine and reducing surgical risk, while total thyroidectomy suits larger, bilateral, node-positive or high-risk disease and enables radioiodine and thyroglobulin follow-up. Therapeutic neck dissection clears involved compartments; prophylactic central dissection is selective, balancing recurrence against hypoparathyroidism and nerve injury.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Low risk"
+          },
+          {
+            "id": "b",
+            "label": "High risk"
+          },
+          {
+            "id": "c",
+            "label": "Involved nodes"
+          },
+          {
+            "id": "d",
+            "label": "Prophylactic central"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Radioiodine is given by recurrence risk, not by habit: it ablates remnant, treats microscopic disease and enables scanning in intermediate and high-risk patients, but adds little in low-risk disease. Preparation uses thyroid hormone withdrawal or recombinant TSH. **Thyroglobulin** after total thyroidectomy and ablation becomes a sensitive tumour marker when antibodies are absent.",
+      "say": "Radioiodine is given by recurrence risk, not by habit: it ablates remnant, treats microscopic disease and enables scanning in intermediate and high-risk patients, but adds little in low-risk disease. Preparation uses thyroid hormone withdrawal or recombinant TSH. Thyroglobulin after total thyroidectomy and ablation becomes a sensitive tumour marker when antibodies are absent.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Radioiodine",
+            "Risk based"
+          ],
+          [
+            "Low risk",
+            "Little benefit"
+          ],
+          [
+            "Recombinant TSH",
+            "Avoids withdrawal"
+          ],
+          [
+            "Thyroglobulin",
+            "Marker after ablation"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "TSH suppression with levothyroxine is titrated to risk and balanced against atrial fibrillation and bone loss, relaxing over time in excellent responders. Dynamic risk stratification reclassifies patients by response to therapy, so initial stage does not dictate lifelong intensity. Ultrasound of neck and thyroglobulin trend together detect structural recurrence.",
+      "say": "TSH suppression with levothyroxine is titrated to risk and balanced against atrial fibrillation and bone loss, relaxing over time in excellent responders. Dynamic risk stratification reclassifies patients by response to therapy, so initial stage does not dictate lifelong intensity. Ultrasound of neck and thyroglobulin trend together detect structural recurrence.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "TSH suppression",
+          "points": [
+            "Risk titrated",
+            "Heart and bone: Suppression harms"
+          ]
+        },
+        "right": {
+          "title": "Dynamic risk",
+          "points": [
+            "Response reclassifies",
+            "Ultrasound plus Tg: Recurrence detection"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Radioiodine-refractory differentiated cancer that progresses is treated with **lenvatinib** or sorafenib, accepting hypertension, diarrhoea and fatigue, or with targeted therapy where BRAF, RET or NTRK alterations exist. Medullary cancer uses calcitonin and CEA markers, RET testing, and vandetanib, cabozantinib or selpercatinib for progressive disease. Germline RET testing identifies MEN2 families.",
+      "say": "Radioiodine-refractory differentiated cancer that progresses is treated with lenvatinib or sorafenib, accepting hypertension, diarrhoea and fatigue, or with targeted therapy where BRAF, RET or NTRK alterations exist. Medullary cancer uses calcitonin and CEA markers, RET testing, and vandetanib, cabozantinib or selpercatinib for progressive disease. Germline RET testing identifies MEN2 families.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Iodine refractory"
+          },
+          {
+            "id": "b",
+            "label": "Medullary markers"
+          },
+          {
+            "id": "c",
+            "label": "RET alteration"
+          },
+          {
+            "id": "d",
+            "label": "Germline RET"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Anaplastic thyroid cancer needs urgent airway assessment, staging and molecular testing, because **BRAF V600E**-mutated disease responds to dabrafenib with trametinib and may become resectable. Multimodality surgery, radiotherapy and systemic therapy are combined where feasible, with early palliative discussion. A rapidly enlarging fixed neck mass in an older patient is anaplastic until proven otherwise.",
+      "say": "Anaplastic thyroid cancer needs urgent airway assessment, staging and molecular testing, because BRAF V600E-mutated disease responds to dabrafenib with trametinib and may become resectable. Multimodality surgery, radiotherapy and systemic therapy are combined where feasible, with early palliative discussion. A rapidly enlarging fixed neck mass in an older patient is anaplastic until proven otherwise.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Rapid fixed mass",
+            "Anaplastic suspect"
+          ],
+          [
+            "Airway first",
+            "Urgent assessment"
+          ],
+          [
+            "BRAF V600E",
+            "Dabrafenib trametinib"
+          ],
+          [
+            "Multimodality",
+            "Surgery RT systemic"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Modern thyroid care is de-escalation where safe: lobectomy for low-risk cancer, selective radioiodine, relaxed TSH targets in excellent responders and active surveillance for selected microcarcinomas. The opposite error also matters, because high-risk, medullary and anaplastic cancers need aggressive multimodality care without delay. Dynamic risk stratification after initial therapy, not the first pathology report alone, sets long-term intensity.",
+      "say": "Modern thyroid care is de-escalation where safe: lobectomy for low-risk cancer, selective radioiodine, relaxed TSH targets in excellent responders and active surveillance for selected microcarcinomas. The opposite error also matters, because high-risk, medullary and anaplastic cancers need aggressive multimodality care without delay. Dynamic risk stratification after initial therapy, not the first pathology report alone, sets long-term intensity.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "De-escalate low risk",
+          "points": [
+            "Lobectomy selective RAI",
+            "Escalate high risk: No delay"
+          ]
+        },
+        "right": {
+          "title": "Dynamic risk",
+          "points": [
+            "Response based",
+            "Microcarcinoma: Surveillance option"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: papillary spreads to nodes, follicular through blood and needs invasion for diagnosis. Low-risk disease gets lobectomy, radioiodine and TSH suppression are risk-based, thyroglobulin monitors after ablation, iodine-refractory disease gets lenvatinib, medullary cancer means calcitonin and RET, and BRAF-mutated anaplastic cancer gets dabrafenib-trametinib.",
+      "say": "High-yield for the exam: papillary spreads to nodes, follicular through blood and needs invasion for diagnosis. Low-risk disease gets lobectomy, radioiodine and TSH suppression are risk-based, thyroglobulin monitors after ablation, iodine-refractory disease gets lenvatinib, medullary cancer means calcitonin and RET, and BRAF-mutated anaplastic cancer gets dabrafenib-trametinib.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Papillary vs follicular"
+          },
+          {
+            "id": "b",
+            "label": "Lobectomy"
+          },
+          {
+            "id": "c",
+            "label": "Thyroglobulin"
+          },
+          {
+            "id": "d",
+            "label": "BRAF anaplastic"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ATA Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+    "NCCN Clinical Practice Guidelines: Thyroid Carcinoma",
+    "ESMO Clinical Practice Guideline: Thyroid cancer"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

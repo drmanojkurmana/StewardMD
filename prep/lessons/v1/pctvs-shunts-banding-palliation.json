@@ -1,0 +1,307 @@
+{
+ "v": 1,
+ "module": "pctvs-shunts-banding-palliation",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Shunts, banding and staged palliation principles",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "Palliation balances pulmonary blood flow when complete repair is impossible or unsafe yet. Too little flow causes cyanosis and needs a systemic-to-pulmonary **shunt** or duct stent; too much flow floods lungs and needs a **pulmonary artery band**. The aim is a protected pulmonary vascular bed and grown pulmonary arteries for later repair.",
+   "say": "Palliation balances pulmonary blood flow when complete repair is impossible or unsafe yet. Too little flow causes cyanosis and needs a systemic-to-pulmonary shunt or duct stent; too much flow floods lungs and needs a pulmonary artery band. The aim is a protected pulmonary vascular bed and grown pulmonary arteries for later repair.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Too little lung flow",
+     "points": [
+      "Cyanosis, duct dependent",
+      "Shunt or duct stent",
+      "Grow pulmonary arteries"
+     ]
+    },
+    "right": {
+     "title": "Too much lung flow",
+     "points": [
+      "Heart failure, flooding",
+      "Pulmonary artery band",
+      "Protect vascular bed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The **modified Blalock-Taussig shunt** connects subclavian or innominate artery to pulmonary artery with a synthetic graft. Size decides flow: too large floods lungs and steals systemic and coronary flow in diastole, too small gives inadequate oxygenation and thromboses. Antiplatelet therapy and saturation monitoring guard against shunt thrombosis after surgery.",
+   "say": "The modified Blalock-Taussig shunt connects subclavian or innominate artery to pulmonary artery with a synthetic graft. Size decides flow: too large floods lungs and steals systemic and coronary flow in diastole, too small gives inadequate oxygenation and thromboses. Antiplatelet therapy and saturation monitoring guard against shunt thrombosis after surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Shunt size",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Too large",
+      "Flooding, diastolic steal"
+     ],
+     [
+      "Too small",
+      "Cyanosis, thrombosis"
+     ],
+     [
+      "Just right",
+      "Balanced saturations"
+     ],
+     [
+      "Protection",
+      "Antiplatelet, monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Shunt thrombosis presents with sudden profound cyanosis, loss of shunt murmur and metabolic acidosis, a surgical emergency. Resuscitation, heparin, echo confirmation and urgent catheter or surgical revision follow; thrombolysis is occasionally considered. A quiet precordium in a previously stable shunted infant should always trigger this thought before attributing collapse to sepsis alone.",
+   "say": "Shunt thrombosis presents with sudden profound cyanosis, loss of shunt murmur and metabolic acidosis, a surgical emergency. Resuscitation, heparin, echo confirmation and urgent catheter or surgical revision follow; thrombolysis is occasionally considered. A quiet precordium in a previously stable shunted infant should always trigger this thought before attributing collapse to sepsis alone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Sudden deep cyanosis"
+     },
+     {
+      "id": "b",
+      "label": "Murmur gone"
+     },
+     {
+      "id": "c",
+      "label": "Heparin, resuscitate"
+     },
+     {
+      "id": "d",
+      "label": "Echo shunt flow"
+     },
+     {
+      "id": "e",
+      "label": "Cath or surgical revision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pulmonary artery banding** narrows the main pulmonary artery to limit flow and pressure to the lungs, protecting the vascular bed in large shunts when the infant is too small or comorbid for complete repair, in single ventricle with overcirculation, or as left ventricular training before late arterial switch. Band tightness is judged by distal pressure, saturation and systemic output together, not one number.",
+   "say": "Pulmonary artery banding narrows the main pulmonary artery to limit flow and pressure to the lungs, protecting the vascular bed in large shunts when the infant is too small or comorbid for complete repair, in single ventricle with overcirculation, or as left ventricular training before late arterial switch. Band tightness is judged by distal pressure, saturation and systemic output together, not one number.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Band indication",
+     "Goal"
+    ],
+    "rows": [
+     [
+      "Infant too small or comorbid for repair",
+      "Protect lungs, grow baby"
+     ],
+     [
+      "Single ventricle overcirculation",
+      "Balance flows"
+     ],
+     [
+      "Late TGA",
+      "Train left ventricle"
+     ],
+     [
+      "Multiple muscular VSDs",
+      "Defer complex closure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Band complications include migration into a branch pulmonary artery causing asymmetric lung protection, erosion, distortion needing reconstruction at repair, and inadequate or excessive tightness as the child grows. Follow-up echo checks gradient, branch flow and ventricular function, and debanding with pulmonary artery reconstruction is planned at definitive repair surgery.",
+   "say": "Band complications include migration into a branch pulmonary artery causing asymmetric lung protection, erosion, distortion needing reconstruction at repair, and inadequate or excessive tightness as the child grows. Follow-up echo checks gradient, branch flow and ventricular function, and debanding with pulmonary artery reconstruction is planned at definitive repair surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Band problem",
+     "Consequence"
+    ],
+    "rows": [
+     [
+      "Migration to branch",
+      "One lung unprotected"
+     ],
+     [
+      "Too tight",
+      "Cyanosis, RV strain"
+     ],
+     [
+      "Too loose",
+      "Continued flooding"
+     ],
+     [
+      "Distortion",
+      "Reconstruction at repair"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ductal stenting** is a catheter alternative to shunt in duct-dependent pulmonary circulation, avoiding thoracotomy or sternotomy in selected anatomy, but duct shape, tortuosity and branch pulmonary artery origin decide suitability. Restenosis from tissue ingrowth may need reintervention before next stage, and antiplatelet therapy is required as with surgical shunts.",
+   "say": "Ductal stenting is a catheter alternative to shunt in duct-dependent pulmonary circulation, avoiding thoracotomy or sternotomy in selected anatomy, but duct shape, tortuosity and branch pulmonary artery origin decide suitability. Restenosis from tissue ingrowth may need reintervention before next stage, and antiplatelet therapy is required as with surgical shunts.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Duct stent",
+     "points": [
+      "No surgical incision",
+      "Selected duct anatomy",
+      "Restenosis possible"
+     ]
+    },
+    "right": {
+     "title": "Surgical shunt",
+     "points": [
+      "Any anatomy",
+      "Thoracotomy or sternotomy",
+      "Thrombosis risk"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Central shunts and right ventricle to pulmonary artery conduits are other flow sources chosen by anatomy, as in Norwood Sano or Fallot with pulmonary atresia rehabilitation. Every palliation must serve the endgame: biventricular repair, Fontan pathway or transplant, and the team revisits that destination at each stage rather than palliating by habit.",
+   "say": "Central shunts and right ventricle to pulmonary artery conduits are other flow sources chosen by anatomy, as in Norwood Sano or Fallot with pulmonary atresia rehabilitation. Every palliation must serve the endgame: biventricular repair, Fontan pathway or transplant, and the team revisits that destination at each stage rather than palliating by habit.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Define endgame first"
+     },
+     {
+      "id": "b",
+      "label": "Choose flow source"
+     },
+     {
+      "id": "c",
+      "label": "Protect pulmonary bed"
+     },
+     {
+      "id": "d",
+      "label": "Surveil saturation, growth"
+     },
+     {
+      "id": "e",
+      "label": "Next stage on time"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Exam synthesis: cyanosis with too little flow gets a shunt or duct stent, flooding with too much gets a band, sudden cyanosis after shunt is thrombosis until proven otherwise, and band migration unprotects one lung. Palliation is a bridge with a named destination, measured by saturations, growth and pulmonary artery development.",
+   "say": "Exam synthesis: cyanosis with too little flow gets a shunt or duct stent, flooding with too much gets a band, sudden cyanosis after shunt is thrombosis until proven otherwise, and band migration unprotects one lung. Palliation is a bridge with a named destination, measured by saturations, growth and pulmonary artery development.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Scenario",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Duct-dependent cyanosis",
+      "Shunt or duct stent"
+     ],
+     [
+      "Pulmonary flooding",
+      "Band"
+     ],
+     [
+      "Sudden cyanosis post-shunt",
+      "Thrombosis"
+     ],
+     [
+      "Bridge principle",
+      "Named destination"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Home monitoring after shunt palliation, with saturation and weight logs and clear return thresholds, mirrors single-ventricle interstage programmes and catches shunt narrowing, infection or feeding failure early. Parents are partners in surveillance because the earliest sign of a failing shunt is often a number trend at home, not a hospital observation.",
+   "say": "Home monitoring after shunt palliation, with saturation and weight logs and clear return thresholds, mirrors single-ventricle interstage programmes and catches shunt narrowing, infection or feeding failure early. Parents are partners in surveillance because the earliest sign of a failing shunt is often a number trend at home, not a hospital observation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Home log",
+     "Warning"
+    ],
+    "rows": [
+     [
+      "Saturation trend",
+      "Falling: shunt narrowing"
+     ],
+     [
+      "Weight trend",
+      "Flat: failure or overcirculation"
+     ],
+     [
+      "Feeding volume",
+      "Dropping: low output"
+     ],
+     [
+      "Fever, irritability",
+      "Infection, shunt endocarditis"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA Scientific Statement: Interstage Home Monitoring for Infants With Single Ventricle Heart Disease (2020)",
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

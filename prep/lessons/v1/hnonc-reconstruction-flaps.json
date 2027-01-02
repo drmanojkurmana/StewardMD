@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-reconstruction-flaps",
+  "subject": "ss-head-neck-oncology",
+  "title": "Reconstruction and Flaps After Head and Neck Ablation",
+  "minutes": 9,
+  "steps": [
+    {
+      "tx": "Reconstruction follows the reconstructive ladder but function, not just closure, is the goal: speech, swallowing, airway protection, oral competence and appearance. Defects are analysed by tissue missing, namely lining, bulk, bone, skin and nerve, and by whether adjuvant radiotherapy is planned, because irradiated tissue heals poorly and flaps must withstand it.",
+      "say": "Reconstruction follows the reconstructive ladder but function, not just closure, is the goal: speech, swallowing, airway protection, oral competence and appearance. Defects are analysed by tissue missing, namely lining, bulk, bone, skin and nerve, and by whether adjuvant radiotherapy is planned, because irradiated tissue heals poorly and flaps must withstand it.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Function first",
+            "Speech swallow airway"
+          ],
+          [
+            "Tissue missing",
+            "Lining bulk bone skin"
+          ],
+          [
+            "Planned radiotherapy",
+            "Flap must withstand"
+          ],
+          [
+            "Closure alone",
+            "Insufficient goal"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Local and regional options still matter: primary closure, skin grafts, nasolabial and forehead flaps for face, and the **pectoralis major myocutaneous flap** as a reliable workhorse, especially for salvage surgery and carotid coverage. Pedicled flaps avoid microsurgery but bring bulk, hair-bearing skin and shoulder morbidity, so they are chosen deliberately, not by default.",
+      "say": "Local and regional options still matter: primary closure, skin grafts, nasolabial and forehead flaps for face, and the pectoralis major myocutaneous flap as a reliable workhorse, especially for salvage surgery and carotid coverage. Pedicled flaps avoid microsurgery but bring bulk, hair-bearing skin and shoulder morbidity, so they are chosen deliberately, not by default.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Forehead flap",
+          "points": [
+            "Nasal reconstruction",
+            "Pectoralis major: Workhorse, carotid cover"
+          ]
+        },
+        "right": {
+          "title": "Salvage surgery",
+          "points": [
+            "Pedicled reliability",
+            "Bulk and hair: Pedicled drawbacks"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Free flaps dominate major defects. The **radial forearm flap** gives thin pliable tissue for tongue and floor of mouth, the **anterolateral thigh flap** gives bulk and skin for large soft tissue defects, and the **fibula flap** gives vascularised bone for mandible with skin paddle and implant potential. Choice matches defect geometry and donor morbidity.",
+      "say": "Free flaps dominate major defects. The radial forearm flap gives thin pliable tissue for tongue and floor of mouth, the anterolateral thigh flap gives bulk and skin for large soft tissue defects, and the fibula flap gives vascularised bone for mandible with skin paddle and implant potential. Choice matches defect geometry and donor morbidity.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Radial forearm"
+          },
+          {
+            "id": "b",
+            "label": "Anterolateral thigh"
+          },
+          {
+            "id": "c",
+            "label": "Fibula"
+          },
+          {
+            "id": "d",
+            "label": "Donor morbidity"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Mandibular reconstruction restores occlusion, chin projection and oral competence; segmental defects, especially anterior arch, need vascularised bone rather than a plate alone, which extrudes through irradiated skin. Dental implants in fibula bone rehabilitate chewing after healing and adjuvant therapy. Maxillary defects use obturator prosthesis or free flap depending on size and dentition.",
+      "say": "Mandibular reconstruction restores occlusion, chin projection and oral competence; segmental defects, especially anterior arch, need vascularised bone rather than a plate alone, which extrudes through irradiated skin. Dental implants in fibula bone rehabilitate chewing after healing and adjuvant therapy. Maxillary defects use obturator prosthesis or free flap depending on size and dentition.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Anterior arch",
+            "Bone essential"
+          ],
+          [
+            "Plate alone",
+            "Extrusion risk"
+          ],
+          [
+            "Dental implants",
+            "Chewing rehabilitation"
+          ],
+          [
+            "Obturator",
+            "Maxillary option"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Tongue reconstruction aims for mobility in partial defects and bulk for total glossectomy, because a tethered tongue cannot articulate or propel a bolus. Floor of mouth flaps must seal the neck from saliva, since a leak infects vessels and threatens carotid blowout. Sensate flaps are described but motor recovery and therapy matter more.",
+      "say": "Tongue reconstruction aims for mobility in partial defects and bulk for total glossectomy, because a tethered tongue cannot articulate or propel a bolus. Floor of mouth flaps must seal the neck from saliva, since a leak infects vessels and threatens carotid blowout. Sensate flaps are described but motor recovery and therapy matter more.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Partial tongue",
+          "points": [
+            "Preserve mobility",
+            "Total glossectomy: Bulk needed"
+          ]
+        },
+        "right": {
+          "title": "Saliva seal",
+          "points": [
+            "Protects vessels",
+            "Speech therapy: Recovery driver"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Free flap monitoring uses colour, capillary refill, temperature and Doppler signals, with implantable Doppler for buried flaps. Venous congestion, the commonest failure mode, shows a purple tense flap with brisk refill and needs immediate return to theatre, because salvage succeeds only within hours. Anticoagulation does not substitute for correcting a kinked pedicle or haematoma.",
+      "say": "Free flap monitoring uses colour, capillary refill, temperature and Doppler signals, with implantable Doppler for buried flaps. Venous congestion, the commonest failure mode, shows a purple tense flap with brisk refill and needs immediate return to theatre, because salvage succeeds only within hours. Anticoagulation does not substitute for correcting a kinked pedicle or haematoma.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Venous congestion"
+          },
+          {
+            "id": "b",
+            "label": "Arterial failure"
+          },
+          {
+            "id": "c",
+            "label": "Buried flap"
+          },
+          {
+            "id": "d",
+            "label": "Salvage window"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Reconstruction must not delay adjuvant radiotherapy, because starting postoperative treatment late worsens control; flap choice and wound care serve that timeline. Prior irradiation, diabetes, smoking and malnutrition raise fistula and flap complications, so optimisation and vascularised tissue over carotid and pharyngeal suture lines are protective. Tracheostomy and feeding access are planned with the flap, not improvised.",
+      "say": "Reconstruction must not delay adjuvant radiotherapy, because starting postoperative treatment late worsens control; flap choice and wound care serve that timeline. Prior irradiation, diabetes, smoking and malnutrition raise fistula and flap complications, so optimisation and vascularised tissue over carotid and pharyngeal suture lines are protective. Tracheostomy and feeding access are planned with the flap, not improvised.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Adjuvant timing",
+            "Do not delay RT"
+          ],
+          [
+            "Prior irradiation",
+            "Fistula risk"
+          ],
+          [
+            "Vascularised cover",
+            "Carotid protection"
+          ],
+          [
+            "Airway feeding",
+            "Plan with flap"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Flap selection is defect analysis, not habit: lining, bulk, bone, skin and nerve deficits are listed, donor morbidity is consented, and a backup flap is named before incision. Vessel quality in irradiated necks is assessed so anastomosis uses healthy recipient vessels. Postoperative monitoring, return-to-theatre thresholds and adjuvant start dates are agreed by surgical, anaesthetic and oncology teams together.",
+      "say": "Flap selection is defect analysis, not habit: lining, bulk, bone, skin and nerve deficits are listed, donor morbidity is consented, and a backup flap is named before incision. Vessel quality in irradiated necks is assessed so anastomosis uses healthy recipient vessels. Postoperative monitoring, return-to-theatre thresholds and adjuvant start dates are agreed by surgical, anaesthetic and oncology teams together.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Defect analysis",
+          "points": [
+            "List tissue missing",
+            "Backup flap: Named pre-op"
+          ]
+        },
+        "right": {
+          "title": "Recipient vessels",
+          "points": [
+            "Assess quality",
+            "Monitoring thresholds: Agreed together"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: radial forearm for thin oral lining, anterolateral thigh for bulk, fibula for mandibular bone, pectoralis major for salvage and carotid cover. Anterior mandible needs vascularised bone, venous congestion needs immediate re-exploration, and reconstruction must heal in time for adjuvant radiotherapy to start without delay.",
+      "say": "High-yield for the exam: radial forearm for thin oral lining, anterolateral thigh for bulk, fibula for mandibular bone, pectoralis major for salvage and carotid cover. Anterior mandible needs vascularised bone, venous congestion needs immediate re-exploration, and reconstruction must heal in time for adjuvant radiotherapy to start without delay.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Radial forearm"
+          },
+          {
+            "id": "b",
+            "label": "ALT flap"
+          },
+          {
+            "id": "c",
+            "label": "Fibula"
+          },
+          {
+            "id": "d",
+            "label": "Congestion"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (reconstructive principles)",
+    "AJCC Cancer Staging Manual, 8th edition (head and neck)",
+    "ASTRO guideline on definitive and postoperative radiotherapy for head and neck cancer"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

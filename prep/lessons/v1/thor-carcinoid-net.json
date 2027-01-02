@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-carcinoid-net",
+ "subject": "ss-thoracic-surgery",
+ "title": "Carcinoid and Neuroendocrine Tumours",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Pulmonary carcinoid** tumours are neuroendocrine cancers split into **typical** and **atypical** types by mitotic count and necrosis. Typical carcinoid grows slowly, rarely spreads and often sits centrally causing wheeze, recurrent pneumonia and haemoptysis. Atypical carcinoid is more aggressive, more often peripheral, and metastasises to nodes and liver far more frequently.",
+   "say": "Pulmonary carcinoid tumours are neuroendocrine cancers split into typical and atypical types by mitotic count and necrosis. Typical carcinoid grows slowly, rarely spreads and often sits centrally causing wheeze, recurrent pneumonia and haemoptysis. Atypical carcinoid is more aggressive, more often peripheral, and metastasises to nodes and liver far more frequently.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Typical carcinoid",
+     "points": [
+      "Slow growth, low mitoses",
+      "Central, wheeze and pneumonia",
+      "Nodes uncommon"
+     ]
+    },
+    "right": {
+     "title": "Atypical carcinoid",
+     "points": [
+      "Necrosis and more mitoses",
+      "Often peripheral",
+      "Nodes and metastases common"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Carcinoids are **vascular tumours** that enhance brightly on CT and can bleed heavily at biopsy, so tissue sampling is planned carefully. **DOTATATE PET-CT** exploiting somatostatin receptors stages disease and finds occult metastases better than FDG PET in typical carcinoid. Bronchoscopy shows a smooth cherry-red endobronchial mass; distal lung damage from obstruction is assessed before resection.",
+   "say": "Carcinoids are vascular tumours that enhance brightly on CT and can bleed heavily at biopsy, so tissue sampling is planned carefully. DOTATATE PET-CT exploiting somatostatin receptors stages disease and finds occult metastases better than FDG PET in typical carcinoid. Bronchoscopy shows a smooth cherry-red endobronchial mass; distal lung damage from obstruction is assessed before resection.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Contrast CT, bright enhancement"
+     },
+     {
+      "id": "b",
+      "label": "DOTATATE PET-CT staging"
+     },
+     {
+      "id": "c",
+      "label": "Bronchoscopy, careful biopsy"
+     },
+     {
+      "id": "d",
+      "label": "Assess distal lung damage"
+     },
+     {
+      "id": "e",
+      "label": "Plan parenchyma-sparing resection"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carcinoid syndrome** with flushing, diarrhoea and wheeze can occur in lung carcinoid even without liver metastases, because pulmonary venous drainage bypasses hepatic first-pass clearance of mediators, unlike midgut tumours. **Ectopic ACTH** causing Cushing syndrome is a classic association, sometimes with an occult small bronchial carcinoid. Chromogranin A is a blood marker used in follow-up of neuroendocrine tumours generally.",
+   "say": "Carcinoid syndrome with flushing, diarrhoea and wheeze can occur in lung carcinoid even without liver metastases, because pulmonary venous drainage bypasses hepatic first-pass clearance of mediators, unlike midgut tumours. Ectopic ACTH causing Cushing syndrome is a classic association, sometimes with an occult small bronchial carcinoid. Chromogranin A is a blood marker used in follow-up of neuroendocrine tumours generally.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Carcinoid syndrome",
+      "Flushing, diarrhoea, can occur without liver spread"
+     ],
+     [
+      "Ectopic ACTH",
+      "Cushing syndrome, occult tumour"
+     ],
+     [
+      "Chromogranin A",
+      "Follow-up marker"
+     ],
+     [
+      "Wheeze unresponsive",
+      "Central tumour, not asthma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery is the main curative treatment and should be **parenchyma-sparing**: sleeve resection or segmentectomy where margins and nodes allow, because typical carcinoid patients live long and need their lung. **Lymph node dissection** is still performed, since nodal spread occurs and changes prognosis. Pure endobronchial typical carcinoid without nodal disease may suit bronchoscopic resection in expert centres.",
+   "say": "Surgery is the main curative treatment and should be parenchyma-sparing: sleeve resection or segmentectomy where margins and nodes allow, because typical carcinoid patients live long and need their lung. Lymph node dissection is still performed, since nodal spread occurs and changes prognosis. Pure endobronchial typical carcinoid without nodal disease may suit bronchoscopic resection in expert centres.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stage with DOTATATE PET"
+     },
+     {
+      "id": "b",
+      "label": "Parenchyma-sparing resection"
+     },
+     {
+      "id": "c",
+      "label": "Sleeve if central tumour"
+     },
+     {
+      "id": "d",
+      "label": "Systematic nodal dissection"
+     },
+     {
+      "id": "e",
+      "label": "Long-term surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Small cell lung cancer** is the high-grade neuroendocrine extreme: rapid growth, early spread, strong smoking link and paraneoplastic syndromes such as SIADH and Lambert-Eaton. Surgery has a tiny role in very early node-negative disease within multimodality care; most patients receive **chemotherapy with immunotherapy**, and limited-stage disease adds thoracic radiotherapy. Prophylactic cranial irradiation is discussed selectively.",
+   "say": "Small cell lung cancer is the high-grade neuroendocrine extreme: rapid growth, early spread, strong smoking link and paraneoplastic syndromes such as SIADH and Lambert-Eaton. Surgery has a tiny role in very early node-negative disease within multimodality care; most patients receive chemotherapy with immunotherapy, and limited-stage disease adds thoracic radiotherapy. Prophylactic cranial irradiation is discussed selectively.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Small cell cancer",
+     "points": [
+      "High grade, rapid, early spread",
+      "Chemo-immunotherapy mainstay",
+      "Surgery rarely, very early only"
+     ]
+    },
+    "right": {
+     "title": "Typical carcinoid",
+     "points": [
+      "Low grade, slow",
+      "Surgery mainstay",
+      "Parenchyma sparing"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Large cell neuroendocrine carcinoma** behaves like small cell cancer despite non-small cell appearance, with poor prognosis and early metastases. Resected early disease receives adjuvant platinum chemotherapy, often small-cell type regimens. Recognising neuroendocrine differentiation on pathology matters because treatment and follow-up intensity differ from ordinary adenocarcinoma or squamous carcinoma of similar stage.",
+   "say": "Large cell neuroendocrine carcinoma behaves like small cell cancer despite non-small cell appearance, with poor prognosis and early metastases. Resected early disease receives adjuvant platinum chemotherapy, often small-cell type regimens. Recognising neuroendocrine differentiation on pathology matters because treatment and follow-up intensity differ from ordinary adenocarcinoma or squamous carcinoma of similar stage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Tumour",
+     "Behaviour"
+    ],
+    "rows": [
+     [
+      "Large cell neuroendocrine",
+      "Aggressive, like small cell"
+     ],
+     [
+      "Atypical carcinoid",
+      "Intermediate grade"
+     ],
+     [
+      "Typical carcinoid",
+      "Low grade, surgical cure common"
+     ],
+     [
+      "Small cell",
+      "Highest grade, systemic disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Metastatic carcinoid is treated with **somatostatin analogues** for syndrome control and growth delay, **peptide receptor radionuclide therapy** using lutetium DOTATATE for receptor-positive progression, and everolimus in selected cases. Liver metastases may be embolised or resected for syndrome control. Chemotherapy has modest activity in typical carcinoid and more in atypical or high-grade tumours.",
+   "say": "Metastatic carcinoid is treated with somatostatin analogues for syndrome control and growth delay, peptide receptor radionuclide therapy using lutetium DOTATATE for receptor-positive progression, and everolimus in selected cases. Liver metastases may be embolised or resected for syndrome control. Chemotherapy has modest activity in typical carcinoid and more in atypical or high-grade tumours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Treatment",
+     "Use"
+    ],
+    "rows": [
+     [
+      "Somatostatin analogues",
+      "Syndrome control, slow growth"
+     ],
+     [
+      "Lutetium DOTATATE PRRT",
+      "Receptor-positive progression"
+     ],
+     [
+      "Everolimus",
+      "Selected progressive disease"
+     ],
+     [
+      "Liver embolisation",
+      "Hormone syndrome control"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Follow-up after carcinoid resection is **long**, because typical carcinoid can recur a decade later, especially with nodal disease. CT surveillance and symptom review continue for years, with DOTATATE imaging when recurrence is suspected. Atypical carcinoid is followed more intensively, closer to other lung cancers, reflecting its higher and earlier relapse pattern.",
+   "say": "Follow-up after carcinoid resection is long, because typical carcinoid can recur a decade later, especially with nodal disease. CT surveillance and symptom review continue for years, with DOTATATE imaging when recurrence is suspected. Atypical carcinoid is followed more intensively, closer to other lung cancers, reflecting its higher and earlier relapse pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Follow-up"
+    ],
+    "rows": [
+     [
+      "Typical, node negative",
+      "Long, low intensity surveillance"
+     ],
+     [
+      "Typical, node positive",
+      "Closer and longer follow-up"
+     ],
+     [
+      "Atypical",
+      "Intensive, like lung cancer"
+     ],
+     [
+      "Suspected recurrence",
+      "DOTATATE PET-CT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: typical carcinoid is central, slow and surgical with parenchyma sparing, atypical is peripheral and node-prone, and DOTATATE PET stages better than FDG in typical disease. Carcinoid syndrome can occur without liver metastases in lung primary, ectopic ACTH points to occult bronchial carcinoid, and small cell cancer is systemic disease where surgery is the rare exception.",
+   "say": "High-yield for the exam: typical carcinoid is central, slow and surgical with parenchyma sparing, atypical is peripheral and node-prone, and DOTATATE PET stages better than FDG in typical disease. Carcinoid syndrome can occur without liver metastases in lung primary, ectopic ACTH points to occult bronchial carcinoid, and small cell cancer is systemic disease where surgery is the rare exception.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Typical versus atypical",
+      "Mitoses and necrosis decide"
+     ],
+     [
+      "Best staging scan",
+      "DOTATATE PET-CT"
+     ],
+     [
+      "Operation principle",
+      "Parenchyma sparing plus nodes"
+     ],
+     [
+      "Ectopic ACTH",
+      "Occult bronchial carcinoid"
+     ],
+     [
+      "Small cell surgery",
+      "Rare, very early only"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Neuroendocrine and Adrenal Tumors",
+  "ESTS guidance on pulmonary carcinoid surgery",
+  "ENETS guidance on lung neuroendocrine tumours"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

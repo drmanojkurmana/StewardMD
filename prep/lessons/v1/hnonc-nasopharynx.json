@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-nasopharynx",
+  "subject": "ss-head-neck-oncology",
+  "title": "Nasopharyngeal Carcinoma: EBV, Radiotherapy and Systemic Therapy",
+  "minutes": 9,
+  "steps": [
+    {
+      "tx": "Nasopharyngeal carcinoma clusters in southern China, Southeast Asia and parts of North Africa, and is driven by **Epstein-Barr virus** with genetic and dietary co-factors such as preserved foods. The non-keratinising type dominates endemic regions. Presentation is often a neck lump from retropharyngeal and level II nodes, nasal obstruction, epistaxis or serous otitis media from eustachian tube blockage.",
+      "say": "Nasopharyngeal carcinoma clusters in southern China, Southeast Asia and parts of North Africa, and is driven by Epstein-Barr virus with genetic and dietary co-factors such as preserved foods. The non-keratinising type dominates endemic regions. Presentation is often a neck lump from retropharyngeal and level II nodes, nasal obstruction, epistaxis or serous otitis media from eustachian tube blockage.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Endemic regions",
+            "EBV driven"
+          ],
+          [
+            "Neck lump",
+            "Common presentation"
+          ],
+          [
+            "Serous otitis",
+            "Eustachian blockage"
+          ],
+          [
+            "Epistaxis",
+            "Nasal symptoms"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Cranial nerve palsies signal skull base invasion, and a lateral rectus palsy with facial pain points to cavernous sinus involvement. Biopsy is taken under endoscopic vision from the fossa of Rosenmuller. Plasma **EBV DNA** supports diagnosis, stratifies risk and later monitors response and relapse, falling with successful treatment and rising before clinical recurrence.",
+      "say": "Cranial nerve palsies signal skull base invasion, and a lateral rectus palsy with facial pain points to cavernous sinus involvement. Biopsy is taken under endoscopic vision from the fossa of Rosenmuller. Plasma EBV DNA supports diagnosis, stratifies risk and later monitors response and relapse, falling with successful treatment and rising before clinical recurrence.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Cranial neuropathy",
+          "points": [
+            "Skull base invasion",
+            "Fossa of Rosenmuller: Biopsy site"
+          ]
+        },
+        "right": {
+          "title": "Plasma EBV DNA",
+          "points": [
+            "Risk and monitoring",
+            "Rising EBV DNA: Relapse warning"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**MRI** of nasopharynx and skull base is the staging backbone, defining parapharyngeal spread, skull base erosion, intracranial extension and retropharyngeal nodes. PET-CT detects distant metastasis, which is commoner here than in other head and neck sites, with bone, lung and liver favoured. Nodal staging uses size, laterality and lower neck extent rather than extranodal extension.",
+      "say": "MRI of nasopharynx and skull base is the staging backbone, defining parapharyngeal spread, skull base erosion, intracranial extension and retropharyngeal nodes. PET-CT detects distant metastasis, which is commoner here than in other head and neck sites, with bone, lung and liver favoured. Nodal staging uses size, laterality and lower neck extent rather than extranodal extension.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "MRI skull base"
+          },
+          {
+            "id": "b",
+            "label": "PET-CT"
+          },
+          {
+            "id": "c",
+            "label": "Bone lung liver"
+          },
+          {
+            "id": "d",
+            "label": "Lower neck nodes"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Surgery has almost no primary role because the nasopharynx sits against skull base and carotid arteries. **Intensity-modulated radiotherapy** is the curative backbone even for early disease, sculpting dose around optic structures, brainstem and parotids. Early stage I disease may receive radiotherapy alone, while node-positive stage II and above generally add concurrent cisplatin.",
+      "say": "Surgery has almost no primary role because the nasopharynx sits against skull base and carotid arteries. Intensity-modulated radiotherapy is the curative backbone even for early disease, sculpting dose around optic structures, brainstem and parotids. Early stage I disease may receive radiotherapy alone, while node-positive stage II and above generally add concurrent cisplatin.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Primary surgery",
+            "Almost no role"
+          ],
+          [
+            "IMRT",
+            "Curative backbone"
+          ],
+          [
+            "Stage I",
+            "RT alone possible"
+          ],
+          [
+            "Stage II plus",
+            "Add cisplatin"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "For locally advanced disease, **induction chemotherapy** with gemcitabine and cisplatin before concurrent chemoradiation improves outcomes and is a standard option, shrinking tumour and treating micrometastases. Adjuvant chemotherapy after chemoradiation is harder to deliver and less favoured when induction has been given. Cisplatin fitness, hearing, kidneys and neuropathy must be assessed before committing.",
+      "say": "For locally advanced disease, induction chemotherapy with gemcitabine and cisplatin before concurrent chemoradiation improves outcomes and is a standard option, shrinking tumour and treating micrometastases. Adjuvant chemotherapy after chemoradiation is harder to deliver and less favoured when induction has been given. Cisplatin fitness, hearing, kidneys and neuropathy must be assessed before committing.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Induction gem-cisplatin",
+          "points": [
+            "Advanced standard",
+            "Concurrent cisplatin: Radiosensitiser"
+          ]
+        },
+        "right": {
+          "title": "Adjuvant chemo",
+          "points": [
+            "Hard to deliver",
+            "Cisplatin fitness: Ear kidney nerve"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Recurrent or metastatic nasopharyngeal carcinoma responds to gemcitabine-cisplatin, and adding a **PD-1 inhibitor** improves progression-free survival in endemic-type disease. Local recurrence confined to nasopharynx may be salvaged by re-irradiation with highly conformal techniques or endoscopic nasopharyngectomy in expert hands, balancing carotid blowout and brain necrosis risks.",
+      "say": "Recurrent or metastatic nasopharyngeal carcinoma responds to gemcitabine-cisplatin, and adding a PD-1 inhibitor improves progression-free survival in endemic-type disease. Local recurrence confined to nasopharynx may be salvaged by re-irradiation with highly conformal techniques or endoscopic nasopharyngectomy in expert hands, balancing carotid blowout and brain necrosis risks.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Metastatic backbone"
+          },
+          {
+            "id": "b",
+            "label": "PD-1 inhibitor"
+          },
+          {
+            "id": "c",
+            "label": "Local salvage"
+          },
+          {
+            "id": "d",
+            "label": "Carotid risk"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Late effects dominate survivorship: dry mouth, dental decay, hypothyroidism, hearing loss, temporal lobe injury and second malignancy. Neck fibrosis and carotid stenosis need monitoring. EBV DNA surveillance complements examination and MRI, and any rising titre prompts imaging rather than immediate treatment without a demonstrable lesion.",
+      "say": "Late effects dominate survivorship: dry mouth, dental decay, hypothyroidism, hearing loss, temporal lobe injury and second malignancy. Neck fibrosis and carotid stenosis need monitoring. EBV DNA surveillance complements examination and MRI, and any rising titre prompts imaging rather than immediate treatment without a demonstrable lesion.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Xerostomia",
+            "Dental risk"
+          ],
+          [
+            "Hypothyroidism",
+            "Check thyroid"
+          ],
+          [
+            "Hearing loss",
+            "Cisplatin and RT"
+          ],
+          [
+            "EBV DNA rise",
+            "Image first"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Treatment planning balances skull base coverage against optic nerve, brainstem and temporal lobe tolerance, so target delineation is a joint radiologist-oncologist exercise on fused MRI. Hearing, renal function and neuropathy baselines decide cisplatin delivery, and dose reductions are planned rather than improvised. Families from endemic regions are offered EBV DNA screening discussion, because early detection converts chemoradiation disease into radiotherapy-alone disease.",
+      "say": "Treatment planning balances skull base coverage against optic nerve, brainstem and temporal lobe tolerance, so target delineation is a joint radiologist-oncologist exercise on fused MRI. Hearing, renal function and neuropathy baselines decide cisplatin delivery, and dose reductions are planned rather than improvised. Families from endemic regions are offered EBV DNA screening discussion, because early detection converts chemoradiation disease into radiotherapy-alone disease.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Fused MRI planning",
+          "points": [
+            "Skull base coverage",
+            "Optic tolerance: Dose constraint"
+          ]
+        },
+        "right": {
+          "title": "Cisplatin baselines",
+          "points": [
+            "Ear kidney nerve",
+            "Family screening: EBV DNA discussion"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: nasopharyngeal carcinoma is EBV-driven, presents with neck nodes and serous otitis, and is staged by MRI plus PET-CT. Radiotherapy, not surgery, cures the primary. Stage I gets RT alone, node-positive higher stages concurrent cisplatin, locally advanced disease induction gemcitabine-cisplatin first, and plasma EBV DNA tracks risk and relapse.",
+      "say": "High-yield for the exam: nasopharyngeal carcinoma is EBV-driven, presents with neck nodes and serous otitis, and is staged by MRI plus PET-CT. Radiotherapy, not surgery, cures the primary. Stage I gets RT alone, node-positive higher stages concurrent cisplatin, locally advanced disease induction gemcitabine-cisplatin first, and plasma EBV DNA tracks risk and relapse.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "EBV"
+          },
+          {
+            "id": "b",
+            "label": "MRI plus PET"
+          },
+          {
+            "id": "c",
+            "label": "IMRT"
+          },
+          {
+            "id": "d",
+            "label": "Induction"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (nasopharynx)",
+    "ESMO-EURACAN Clinical Practice Guideline: Nasopharyngeal carcinoma",
+    "AJCC Cancer Staging Manual, 8th edition (nasopharynx)"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

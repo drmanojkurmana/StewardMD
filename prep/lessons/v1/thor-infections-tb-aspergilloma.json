@@ -1,0 +1,306 @@
+{
+ "v": 1,
+ "module": "thor-infections-tb-aspergilloma",
+ "subject": "ss-thoracic-surgery",
+ "title": "Thoracic Infections: Tuberculosis and Aspergilloma",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Pulmonary tuberculosis** destroys lung with cavitation, fibrosis and bronchiectasis, usually in the upper lobes. Surgery is not primary treatment; **anti-tuberculous chemotherapy** is. Operations are reserved for complications: massive haemoptysis, destroyed lung with recurrent infection, bronchopleural fistula with empyema, or drug-resistant disease with a localised cavity that drugs cannot sterilise.",
+   "say": "Pulmonary tuberculosis destroys lung with cavitation, fibrosis and bronchiectasis, usually in the upper lobes. Surgery is not primary treatment; anti-tuberculous chemotherapy is. Operations are reserved for complications: massive haemoptysis, destroyed lung with recurrent infection, bronchopleural fistula with empyema, or drug-resistant disease with a localised cavity that drugs cannot sterilise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Surgical indication in TB",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Massive haemoptysis",
+      "Bleeding cavity or Rasmussen aneurysm"
+     ],
+     [
+      "Destroyed lung",
+      "Recurrent sepsis, no function"
+     ],
+     [
+      "Bronchopleural fistula",
+      "Empyema and air leak"
+     ],
+     [
+      "Drug-resistant localised disease",
+      "Resect cavity drugs cannot reach"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Preoperative preparation in tuberculosis means **sputum conversion where possible**, nutritional support, and assessment of remaining lung, because resections are often in scarred chests with dense adhesions. **Pneumonectomy for destroyed lung** carries higher fistula and empyema risk than cancer pneumonectomy, so bronchial stump cover with muscle or omentum is routinely added by many surgeons.",
+   "say": "Preoperative preparation in tuberculosis means sputum conversion where possible, nutritional support, and assessment of remaining lung, because resections are often in scarred chests with dense adhesions. Pneumonectomy for destroyed lung carries higher fistula and empyema risk than cancer pneumonectomy, so bronchial stump cover with muscle or omentum is routinely added by many surgeons.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Anti-tuberculous therapy optimised"
+     },
+     {
+      "id": "b",
+      "label": "Sputum and nutrition improved"
+     },
+     {
+      "id": "c",
+      "label": "Assess remaining lung function"
+     },
+     {
+      "id": "d",
+      "label": "Resection with stump cover"
+     },
+     {
+      "id": "e",
+      "label": "Continue drugs after surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Aspergilloma** is a fungus ball growing inside a pre-existing cavity from tuberculosis, sarcoid or bronchiectasis. Patients cough blood, sometimes massively, from vessels in the cavity wall. Imaging shows a mobile intracavitary mass with an **air crescent sign**. Antifungal drugs penetrate the ball poorly, so bleeding aspergilloma in a fit patient is a surgical disease.",
+   "say": "Aspergilloma is a fungus ball growing inside a pre-existing cavity from tuberculosis, sarcoid or bronchiectasis. Patients cough blood, sometimes massively, from vessels in the cavity wall. Imaging shows a mobile intracavitary mass with an air crescent sign. Antifungal drugs penetrate the ball poorly, so bleeding aspergilloma in a fit patient is a surgical disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Air crescent sign",
+      "Fungus ball in cavity"
+     ],
+     [
+      "Mobile mass on imaging",
+      "Ball moves with position"
+     ],
+     [
+      "Haemoptysis",
+      "Cavity wall vessels bleed"
+     ],
+     [
+      "Antifungals alone",
+      "Poor penetration into ball"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lobectomy** for aspergilloma removes ball and cavity together and cures bleeding, but surgery in scarred post-tuberculous lung risks prolonged air leak and empyema. Patients unfit for resection get **bronchial artery embolisation** for bleeding, accepting recurrence as collaterals grow, or intracavitary and systemic antifungal therapy in specialist hands. Massive haemoptysis is managed airway-first.",
+   "say": "Lobectomy for aspergilloma removes ball and cavity together and cures bleeding, but surgery in scarred post-tuberculous lung risks prolonged air leak and empyema. Patients unfit for resection get bronchial artery embolisation for bleeding, accepting recurrence as collaterals grow, or intracavitary and systemic antifungal therapy in specialist hands. Massive haemoptysis is managed airway-first.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Fit patient, bleeding",
+     "points": [
+      "Lobectomy removes cavity and ball",
+      "Definitive cure of bleeding",
+      "Higher leak and empyema risk"
+     ]
+    },
+    "right": {
+     "title": "Unfit patient, bleeding",
+     "points": [
+      "Bronchial artery embolisation",
+      "Recurrence common",
+      "Antifungal support"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Chronic pulmonary aspergillosis** is a slowly progressive cavitary infection in patients with prior lung damage and mild immune impairment, with weight loss, cough and raised Aspergillus IgG. Long-term **oral azole therapy** with drug level and resistance monitoring is mainstay; surgery suits localised disease with bleeding or azole failure. Invasive aspergillosis in neutropenia is a different, rapidly fatal disease.",
+   "say": "Chronic pulmonary aspergillosis is a slowly progressive cavitary infection in patients with prior lung damage and mild immune impairment, with weight loss, cough and raised Aspergillus IgG. Long-term oral azole therapy with drug level and resistance monitoring is mainstay; surgery suits localised disease with bleeding or azole failure. Invasive aspergillosis in neutropenia is a different, rapidly fatal disease.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Chronic pulmonary aspergillosis",
+     "points": [
+      "Months of cavitary progression",
+      "Raised Aspergillus IgG",
+      "Long-term azole therapy"
+     ]
+    },
+    "right": {
+     "title": "Invasive aspergillosis",
+     "points": [
+      "Neutropenic host",
+      "Angioinvasion, rapid spread",
+      "Urgent antifungals, rarely surgery"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Bronchiectasis** with localised disease and recurrent infections or haemoptysis can be resected when medical therapy fails and remaining lung is healthy. Diffuse bronchiectasis, as in cystic fibrosis or ciliary dyskinesia, is not cured by resection and moves towards transplant assessment. Preoperative sputum clearance, antibiotics and physiotherapy reduce postoperative infective complications substantially.",
+   "say": "Bronchiectasis with localised disease and recurrent infections or haemoptysis can be resected when medical therapy fails and remaining lung is healthy. Diffuse bronchiectasis, as in cystic fibrosis or ciliary dyskinesia, is not cured by resection and moves towards transplant assessment. Preoperative sputum clearance, antibiotics and physiotherapy reduce postoperative infective complications substantially.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Surgical role"
+    ],
+    "rows": [
+     [
+      "Localised bronchiectasis",
+      "Resect if symptoms refractory"
+     ],
+     [
+      "Diffuse bronchiectasis",
+      "Medical care, transplant pathway"
+     ],
+     [
+      "Massive haemoptysis",
+      "Embolisation or resection"
+     ],
+     [
+      "Before surgery",
+      "Clear sputum, treat infection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lung abscess** usually responds to antibiotics and drainage through the airway; surgery is for failed medical therapy, suspected cancer within the abscess, or massive haemoptysis. **Hydatid cyst** of lung from Echinococcus must be removed without spillage, using scolicidal protection, because rupture causes anaphylaxis and seeding. Intact cyst delivery with capitonnage of the cavity is the classic operation.",
+   "say": "Lung abscess usually responds to antibiotics and drainage through the airway; surgery is for failed medical therapy, suspected cancer within the abscess, or massive haemoptysis. Hydatid cyst of lung from Echinococcus must be removed without spillage, using scolicidal protection, because rupture causes anaphylaxis and seeding. Intact cyst delivery with capitonnage of the cavity is the classic operation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Lung abscess",
+     "points": [
+      "Antibiotics first",
+      "Surgery if failed or cancer suspected",
+      "Drainage via airway usually"
+     ]
+    },
+    "right": {
+     "title": "Hydatid cyst",
+     "points": [
+      "Remove intact, no spillage",
+      "Scolicidal protection",
+      "Rupture risks anaphylaxis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Massive haemoptysis** management is airway, breathing, circulation: position bleeding side down, secure airway with a large tube, bronchoscopy to localise, then **bronchial artery embolisation** as first definitive control in most centres. Surgery follows when embolisation fails or the lesion, such as aspergilloma, will certainly rebleed. Causes include tuberculosis, aspergilloma, bronchiectasis and cancer.",
+   "say": "Massive haemoptysis management is airway, breathing, circulation: position bleeding side down, secure airway with a large tube, bronchoscopy to localise, then bronchial artery embolisation as first definitive control in most centres. Surgery follows when embolisation fails or the lesion, such as aspergilloma, will certainly rebleed. Causes include tuberculosis, aspergilloma, bronchiectasis and cancer.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Bleeding side down, protect airway"
+     },
+     {
+      "id": "b",
+      "label": "Large-bore tube, suction ready"
+     },
+     {
+      "id": "c",
+      "label": "Bronchoscopy to localise"
+     },
+     {
+      "id": "d",
+      "label": "Bronchial artery embolisation"
+     },
+     {
+      "id": "e",
+      "label": "Surgery if fails or lesion definite"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: tuberculosis surgery treats complications, not the infection itself, and destroyed-lung pneumonectomy needs stump cover. Aspergilloma shows an air crescent, bleeds from cavity vessels and is cured by lobectomy in fit patients, with embolisation for the unfit. Hydatid cysts come out intact without spillage, and massive haemoptysis starts with airway protection and positioning.",
+   "say": "High-yield for the exam: tuberculosis surgery treats complications, not the infection itself, and destroyed-lung pneumonectomy needs stump cover. Aspergilloma shows an air crescent, bleeds from cavity vessels and is cured by lobectomy in fit patients, with embolisation for the unfit. Hydatid cysts come out intact without spillage, and massive haemoptysis starts with airway protection and positioning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "TB surgery role",
+      "Complications only, drugs primary"
+     ],
+     [
+      "Air crescent sign",
+      "Aspergilloma in cavity"
+     ],
+     [
+      "Fit bleeding aspergilloma",
+      "Lobectomy"
+     ],
+     [
+      "Hydatid principle",
+      "Intact removal, no spillage"
+     ],
+     [
+      "Massive haemoptysis first",
+      "Airway, bleeding side down"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BTS guidance on tuberculosis and fungal lung disease",
+  "ESTS guidance on surgery for pulmonary tuberculosis",
+  "NCCN guidance on opportunistic fungal infection"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "v": 1,
+ "module": "pho-hsct-supportive-care",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "HSCT and Supportive Care in Paediatric Oncology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Haematopoietic stem cell transplantation** replaces marrow with donor cells after conditioning, used for high-risk leukaemia, marrow failure, immunodeficiency, haemoglobinopathies and some solid tumours with autologous rescue. Donors may be matched sibling, matched unrelated, haploidentical parent or cord blood. **HLA matching** quality strongly influences graft-versus-host disease, rejection and survival in allogeneic transplantation.",
+   "say": "Haematopoietic stem cell transplantation replaces marrow with donor cells after conditioning, used for high-risk leukaemia, marrow failure, immunodeficiency, haemoglobinopathies and some solid tumours with autologous rescue. Donors may be matched sibling, matched unrelated, haploidentical parent or cord blood. HLA matching quality strongly influences graft-versus-host disease, rejection and survival in allogeneic transplantation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Donor",
+     "Note"
+    ],
+    "rows": [
+     [
+      "Matched sibling",
+      "Preferred if available"
+     ],
+     [
+      "Matched unrelated",
+      "Registry search"
+     ],
+     [
+      "Haploidentical",
+      "Parent donor, modern platforms"
+     ],
+     [
+      "Cord blood",
+      "Ready, slower engraftment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Conditioning regimens use chemotherapy with or without **total body irradiation** to eradicate disease, suppress immunity and make marrow space. **Busulfan** levels are monitored because exposure predicts both efficacy and toxicity. Myeloablative conditioning cures more malignant disease but harms organs and fertility; reduced-intensity regimens suit non-malignant disease and children with comorbidity or heavy prior therapy.",
+   "say": "Conditioning regimens use chemotherapy with or without total body irradiation to eradicate disease, suppress immunity and make marrow space. Busulfan levels are monitored because exposure predicts both efficacy and toxicity. Myeloablative conditioning cures more malignant disease but harms organs and fertility; reduced-intensity regimens suit non-malignant disease and children with comorbidity or heavy prior therapy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Myeloablative",
+     "points": [
+      "Maximum disease kill",
+      "More organ toxicity",
+      "Infertility likely"
+     ]
+    },
+    "right": {
+     "title": "Reduced intensity",
+     "points": [
+      "Less toxicity",
+      "Relies on graft effect",
+      "Non-malignant disease"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Graft-versus-host disease** occurs when donor T cells attack recipient skin, gut and liver acutely, and later cause chronic sclerotic, sicca and lung disease. Prophylaxis uses calcineurin inhibitors with methotrexate, mycophenolate, anti-thymocyte globulin or post-transplant cyclophosphamide by platform. The same alloreactivity gives **graft-versus-leukaemia** effect, so suppressing it completely raises relapse risk.",
+   "say": "Graft-versus-host disease occurs when donor T cells attack recipient skin, gut and liver acutely, and later cause chronic sclerotic, sicca and lung disease. Prophylaxis uses calcineurin inhibitors with methotrexate, mycophenolate, anti-thymocyte globulin or post-transplant cyclophosphamide by platform. The same alloreactivity gives graft-versus-leukaemia effect, so suppressing it completely raises relapse risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Organ",
+     "Acute GVHD"
+    ],
+    "rows": [
+     [
+      "Skin",
+      "Rash"
+     ],
+     [
+      "Gut",
+      "Diarrhoea, pain"
+     ],
+     [
+      "Liver",
+      "Jaundice, cholestasi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Early transplant complications include mucositis, **sinusoidal obstruction syndrome** with painful hepatomegaly, weight gain and jaundice treated with defibrotide, haemorrhagic cystitis from cyclophosphamide or BK virus, and thrombotic microangiopathy. **Engraftment** is marked by neutrophil recovery; graft failure needs urgent donor and chimerism assessment. Fluid balance and daily weights detect sinusoidal obstruction early. Daily weights, strict fluid balance and platelet refractoriness are early sinusoidal obstruction signals, and defibrotide decisions are made before multiorgan dysfunction becomes irreversible.",
+   "say": "Early transplant complications include mucositis, sinusoidal obstruction syndrome with painful hepatomegaly, weight gain and jaundice treated with defibrotide, haemorrhagic cystitis from cyclophosphamide or BK virus, and thrombotic microangiopathy. Engraftment is marked by neutrophil recovery; graft failure needs urgent donor and chimerism assessment. Fluid balance and daily weights detect sinusoidal obstruction early. Daily weights, strict fluid balance and platelet refractoriness are early sinusoidal obstruction signals, and defibrotide decisions are made before multiorgan dysfunction becomes irreversible.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Conditioning"
+     },
+     {
+      "id": "b",
+      "label": "Stem cell infusion"
+     },
+     {
+      "id": "c",
+      "label": "Neutrophil nadir"
+     },
+     {
+      "id": "d",
+      "label": "Engraftment"
+     },
+     {
+      "id": "e",
+      "label": "Immune reconstitution"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Infection prevention layers **antibacterial, antifungal and antiviral prophylaxis**, Pneumocystis prophylaxis with co-trimoxazole, immunoglobulin replacement in selected patients, and revaccination after transplant. **Cytomegalovirus** monitoring with pre-emptive therapy, and letermovir prophylaxis in some settings, prevents pneumonitis and colitis. Blood products are irradiated and leucodepleted to prevent transfusion-associated graft-versus-host disease, which is usually fatal.",
+   "say": "Infection prevention layers antibacterial, antifungal and antiviral prophylaxis, Pneumocystis prophylaxis with co-trimoxazole, immunoglobulin replacement in selected patients, and revaccination after transplant. Cytomegalovirus monitoring with pre-emptive therapy, and letermovir prophylaxis in some settings, prevents pneumonitis and colitis. Blood products are irradiated and leucodepleted to prevent transfusion-associated graft-versus-host disease, which is usually fatal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Prophylaxis",
+     "Target"
+    ],
+    "rows": [
+     [
+      "Co-trimoxazole",
+      "Pneumocystis"
+     ],
+     [
+      "Antifungal",
+      "Aspergillus, Candida"
+     ],
+     [
+      "CMV monitoring",
+      "Pre-emptive therapy"
+     ],
+     [
+      "Irradiated blood",
+      "TA-GVHD preventio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Febrile neutropenia** in any child on chemotherapy is an emergency: cultures, then immediate broad-spectrum antibiotics covering Pseudomonas, with antifungal escalation for persistent fever. Risk stratification identifies the few low-risk children suitable for oral or early-discharge pathways, but hypotension, mucositis, pneumonia or acute myeloid leukaemia therapy keeps the child inpatient on intravenous treatment. Persistent fever during neutropenia triggers antifungal escalation and imaging for invasive mould disease, while hypotension at presentation bypasses low-risk pathways entirely and mandates immediate resuscitation.",
+   "say": "Febrile neutropenia in any child on chemotherapy is an emergency: cultures, then immediate broad-spectrum antibiotics covering Pseudomonas, with antifungal escalation for persistent fever. Risk stratification identifies the few low-risk children suitable for oral or early-discharge pathways, but hypotension, mucositis, pneumonia or acute myeloid leukaemia therapy keeps the child inpatient on intravenous treatment. Persistent fever during neutropenia triggers antifungal escalation and imaging for invasive mould disease, while hypotension at presentation bypasses low-risk pathways entirely and mandates immediate resuscitation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever and neutropenia"
+     },
+     {
+      "id": "b",
+      "label": "Cultures and lactate"
+     },
+     {
+      "id": "c",
+      "label": "Immediate antibiotics"
+     },
+     {
+      "id": "d",
+      "label": "Reassess at 48 hours"
+     },
+     {
+      "id": "e",
+      "label": "Add antifungal if persistent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Supportive care also covers **tumour lysis** prevention, antiemetics, pain control, nutrition, central line care and transfusion thresholds. **Granulocyte colony-stimulating factor** shortens neutropenia in selected regimens. Fertility preservation, including sperm banking in postpubertal boys and ovarian tissue cryopreservation in girls at specialist centres, is discussed before gonadotoxic conditioning or alkylator-heavy chemotherapy begins. Mucositis care bundles combine graded analgesia, mouth care, nutrition support and infection surveillance, because barrier injury during neutropenia drives sepsis, malnutrition and treatment delay together.",
+   "say": "Supportive care also covers tumour lysis prevention, antiemetics, pain control, nutrition, central line care and transfusion thresholds. Granulocyte colony-stimulating factor shortens neutropenia in selected regimens. Fertility preservation, including sperm banking in postpubertal boys and ovarian tissue cryopreservation in girls at specialist centres, is discussed before gonadotoxic conditioning or alkylator-heavy chemotherapy begins. Mucositis care bundles combine graded analgesia, mouth care, nutrition support and infection surveillance, because barrier injury during neutropenia drives sepsis, malnutrition and treatment delay together.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Support",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Antiemetics",
+      "Ondansetron based"
+     ],
+     [
+      "Transfusion",
+      "Leucodepleted, irradiated"
+     ],
+     [
+      "Fertility",
+      "Discuss before therapy"
+     ],
+     [
+      "Nutrition",
+      "Dietitian, enteral firs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Psychosocial and schooling support, sibling care and financial toxicity assessment are part of quality paediatric oncology. **Palliative care** integrates alongside curative therapy for symptom control and decision support, not only at end of life. Advance care planning conversations, honest prognostic discussion and bereavement support complete the service that families judge long after treatment ends.",
+   "say": "Psychosocial and schooling support, sibling care and financial toxicity assessment are part of quality paediatric oncology. Palliative care integrates alongside curative therapy for symptom control and decision support, not only at end of life. Advance care planning conversations, honest prognostic discussion and bereavement support complete the service that families judge long after treatment ends.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Curative focus",
+     "points": [
+      "Disease control",
+      "Toxicity management",
+      "Rehabilitation"
+     ]
+    },
+    "right": {
+     "title": "Palliative integration",
+     "points": [
+      "Symptom control",
+      "Decision support",
+      "Family care"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Supportive-care reflexes: fever in neutropenia means cultures and immediate anti-pseudomonal antibiotics, never waiting for counts to recover. Painful hepatomegaly with weight gain after conditioning means sinusoidal obstruction and defibrotide. Irradiated blood prevents transfusion-associated GVHD, co-trimoxazole prevents Pneumocystis, and fertility discussion must happen before conditioning, not after engraftment when options have closed.",
+   "say": "Supportive-care reflexes: fever in neutropenia means cultures and immediate anti-pseudomonal antibiotics, never waiting for counts to recover. Painful hepatomegaly with weight gain after conditioning means sinusoidal obstruction and defibrotide. Irradiated blood prevents transfusion-associated GVHD, co-trimoxazole prevents Pneumocystis, and fertility discussion must happen before conditioning, not after engraftment when options have closed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Scenario",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Febrile neutropenia",
+      "Immediate antibiotics"
+     ],
+     [
+      "Weight gain, tender liver",
+      "Defibrotide pathway"
+     ],
+     [
+      "Before conditioning",
+      "Fertility discussion"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ASH (American Society of Hematology)",
+  "Children's Oncology Group (COG) supportive care"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

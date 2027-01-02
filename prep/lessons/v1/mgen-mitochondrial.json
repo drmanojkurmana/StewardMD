@@ -1,0 +1,269 @@
+{
+  "v": 1,
+  "module": "mgen-mitochondrial",
+  "subject": "ss-medical-genetics",
+  "title": "Mitochondrial Disorders",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Mitochondria generate energy through oxidative phosphorylation, so mitochondrial disorders hit high-energy organs: brain, muscle, retina, cochlea, heart, liver, kidney, and endocrine glands. **Mitochondrial DNA** is maternally inherited, present in many copies per cell, and variants coexist with normal copies as **heteroplasmy**. Severity depends on variant load and tissue threshold, explaining variable family phenotypes.",
+      "say": "Mitochondria generate energy through oxidative phosphorylation, so mitochondrial disorders hit high-energy organs: brain, muscle, retina, cochlea, heart, liver, kidney, and endocrine glands. Mitochondrial DNA is maternally inherited, present in many copies per cell, and variants coexist with normal copies as heteroplasmy. Severity depends on variant load and tissue threshold, explaining variable family phenotypes.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Concept",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Heteroplasmy",
+            "Mixture of normal and variant mtDNA"
+          ],
+          [
+            "Threshold effect",
+            "Symptoms when variant load exceeds tissue capacity"
+          ],
+          [
+            "Maternal inheritance",
+            "Children inherit mtDNA from mother only"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Classic syndromes include **MELAS** with stroke-like episodes, lactic acidosis, seizures, and diabetes; **MERRF** with myoclonic epilepsy and ragged-red fibres; **Leigh syndrome** with brainstem and basal ganglia lesions in childhood; **Leber hereditary optic neuropathy** with subacute visual loss in young men; and **Kearns-Sayre syndrome** with ophthalmoplegia, pigmentary retinopathy, and cardiac conduction disease.",
+      "say": "Classic syndromes include MELAS with stroke-like episodes, lactic acidosis, seizures, and diabetes; MERRF with myoclonic epilepsy and ragged-red fibres; Leigh syndrome with brainstem and basal ganglia lesions in childhood; Leber hereditary optic neuropathy with subacute visual loss in young men; and Kearns-Sayre syndrome with ophthalmoplegia, pigmentary retinopathy, and cardiac conduction disease.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Syndrome",
+          "Hallmarks"
+        ],
+        "rows": [
+          [
+            "MELAS",
+            "Stroke-like episodes, lactic acidosis, diabetes"
+          ],
+          [
+            "MERRF",
+            "Myoclonic epilepsy, ragged-red fibres"
+          ],
+          [
+            "Leigh syndrome",
+            "Brainstem lesions, developmental regression"
+          ],
+          [
+            "LHON",
+            "Subacute painless visual loss, young men"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Nuclear genes also cause mitochondrial disease through respiratory chain subunits, assembly factors, and mtDNA maintenance genes such as POLG. These follow Mendelian inheritance, often recessive, unlike mtDNA maternal inheritance. POLG disease combines epilepsy, liver failure, ataxia, and ophthalmoplegia, and valproate can precipitate fatal liver failure, so drug avoidance counselling is lifesaving in suspected POLG disease.",
+      "say": "Nuclear genes also cause mitochondrial disease through respiratory chain subunits, assembly factors, and mtDNA maintenance genes such as POLG. These follow Mendelian inheritance, often recessive, unlike mtDNA maternal inheritance. POLG disease combines epilepsy, liver failure, ataxia, and ophthalmoplegia, and valproate can precipitate fatal liver failure, so drug avoidance counselling is lifesaving in suspected POLG disease.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "mtDNA variants",
+          "points": [
+            "Maternal inheritance pattern",
+            "Heteroplasmy, variable severity",
+            "All children of affected mother at risk"
+          ]
+        },
+        "right": {
+          "title": "Nuclear mitochondrial genes",
+          "points": [
+            "Mendelian dominant or recessive",
+            "No heteroplasmy in nuclear DNA",
+            "POLG: avoid valproate"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Diagnosis combines phenotype, lactate, imaging, and genetics. Blood mtDNA testing may miss variants at low heteroplasmy or tissue-limited deletions, so urinary sediment, buccal cells, or muscle may be needed. **Single large mtDNA deletions** cause Kearns-Sayre and Pearson syndromes and are usually sporadic. Genome sequencing increasingly detects both mtDNA and nuclear causes in one pathway.",
+      "say": "Diagnosis combines phenotype, lactate, imaging, and genetics. Blood mtDNA testing may miss variants at low heteroplasmy or tissue-limited deletions, so urinary sediment, buccal cells, or muscle may be needed. Single large mtDNA deletions cause Kearns-Sayre and Pearson syndromes and are usually sporadic. Genome sequencing increasingly detects both mtDNA and nuclear causes in one pathway.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Multisystem high-energy organ disease"
+          },
+          {
+            "id": "b",
+            "label": "Check lactate, imaging, pedigree"
+          },
+          {
+            "id": "c",
+            "label": "mtDNA and nuclear gene testing"
+          },
+          {
+            "id": "d",
+            "label": "Consider tissue heteroplasmy limits"
+          },
+          {
+            "id": "e",
+            "label": "Multidisciplinary surveillance plan"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Inheritance counselling is distinctive: affected mothers pass mtDNA variants to all children with unpredictable severity from heteroplasmy segregation and bottleneck effects; affected fathers pass mtDNA to essentially no children. Prenatal and preimplantation testing can measure variant load but predict phenotype imperfectly, since tissue distribution differs. Donor egg and mitochondrial replacement raise separate ethical and legal frameworks.",
+      "say": "Inheritance counselling is distinctive: affected mothers pass mtDNA variants to all children with unpredictable severity from heteroplasmy segregation and bottleneck effects; affected fathers pass mtDNA to essentially no children. Prenatal and preimplantation testing can measure variant load but predict phenotype imperfectly, since tissue distribution differs. Donor egg and mitochondrial replacement raise separate ethical and legal frameworks.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Parent affected",
+          "Children risk"
+        ],
+        "rows": [
+          [
+            "Mother with mtDNA variant",
+            "All children inherit, severity variable"
+          ],
+          [
+            "Father with mtDNA variant",
+            "Children essentially do not inherit"
+          ],
+          [
+            "Nuclear recessive cause",
+            "25 percent sibling recurrence risk"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Management is supportive and anticipatory: diabetes, hearing, vision, cardiac conduction, renal, and endocrine surveillance; physiotherapy and nutrition; seizure and migraine treatment avoiding mitochondrial toxins where possible. Metformin caution in lactic acidosis risk, aminoglycoside deafness with specific mtDNA variants, and anaesthetic planning need specialist input. No curative therapy exists for most mitochondrial disorders, so honest prognosis matters.",
+      "say": "Management is supportive and anticipatory: diabetes, hearing, vision, cardiac conduction, renal, and endocrine surveillance; physiotherapy and nutrition; seizure and migraine treatment avoiding mitochondrial toxins where possible. Metformin caution in lactic acidosis risk, aminoglycoside deafness with specific mtDNA variants, and anaesthetic planning need specialist input. No curative therapy exists for most mitochondrial disorders, so honest prognosis matters.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Surveillance area",
+          "Why"
+        ],
+        "rows": [
+          [
+            "Cardiac conduction",
+            "Heart block in Kearns-Sayre syndrome"
+          ],
+          [
+            "Hearing and vision",
+            "Sensorineural loss, retinopathy, optic atrophy"
+          ],
+          [
+            "Diabetes screening",
+            "Pancreatic beta cell energy failure"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Red flags in children include developmental regression, stroke-like episodes not fitting vascular territories, unexplained lactic acidosis, ophthalmoplegia, ptosis, exercise intolerance, and multisystem disease crossing specialty boundaries. In adults, diabetes with deafness, chronic progressive external ophthalmoplegia, and maternal family clustering suggest mtDNA disease. Family history must ask specifically about maternal relatives' deafness, diabetes, migraine, and early deaths.",
+      "say": "Red flags in children include developmental regression, stroke-like episodes not fitting vascular territories, unexplained lactic acidosis, ophthalmoplegia, ptosis, exercise intolerance, and multisystem disease crossing specialty boundaries. In adults, diabetes with deafness, chronic progressive external ophthalmoplegia, and maternal family clustering suggest mtDNA disease. Family history must ask specifically about maternal relatives' deafness, diabetes, migraine, and early deaths.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Red flag",
+          "Suggests"
+        ],
+        "rows": [
+          [
+            "Stroke-like episode, young patient",
+            "MELAS until proven otherwise"
+          ],
+          [
+            "Diabetes plus sensorineural deafness",
+            "Maternally inherited diabetes and deafness"
+          ],
+          [
+            "Ptosis, ophthalmoplegia, heart block",
+            "Kearns-Sayre, single mtDNA deletion"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Aminoglycoside-induced deafness from the m.1555A>G mtDNA variant is preventable by testing before aminoglycoside use in at-risk families and avoiding the drug in carriers. Similarly, valproate avoidance in POLG disease and caution with metformin, linezolid, and other mitochondrial toxins show pharmacogenetic overlap. Alert cards and family cascade testing translate mitochondrial diagnosis into concrete harm prevention. Pearl: update drug-avoidance alerts, vaccination, and anaesthetic plans at each review, because new organ involvement appears years after diagnosis.",
+      "say": "Aminoglycoside-induced deafness from the m.1555A>G mtDNA variant is preventable by testing before aminoglycoside use in at-risk families and avoiding the drug in carriers. Similarly, valproate avoidance in POLG disease and caution with metformin, linezolid, and other mitochondrial toxins show pharmacogenetic overlap. Alert cards and family cascade testing translate mitochondrial diagnosis into concrete harm prevention. Pearl: update drug-avoidance alerts, vaccination, and anaesthetic plans at each review, because new organ involvement appears years after diagnosis.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Mitochondrial diagnosis confirmed"
+          },
+          {
+            "id": "b",
+            "label": "List drugs to avoid"
+          },
+          {
+            "id": "c",
+            "label": "Alert card for patient and family"
+          },
+          {
+            "id": "d",
+            "label": "Cascade test maternal relatives"
+          },
+          {
+            "id": "e",
+            "label": "Surveillance across organ systems"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ACMG practice resources on mitochondrial disease",
+    "GeneReviews mitochondrial disorder chapters",
+    "Mitochondrial Medicine Society consensus guidance"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

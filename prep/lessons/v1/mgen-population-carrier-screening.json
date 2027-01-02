@@ -1,0 +1,265 @@
+{
+  "v": 1,
+  "module": "mgen-population-carrier-screening",
+  "subject": "ss-medical-genetics",
+  "title": "Population and Carrier Screening",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "**Carrier screening** identifies healthy people carrying recessive or X-linked variants before or during pregnancy, so couples can make informed reproductive choices. Screening is offered ideally **preconception**, when options are widest, and early in pregnancy otherwise. A negative screen reduces but does not eliminate carrier risk, because panels detect most but not all variants in each gene.",
+      "say": "Carrier screening identifies healthy people carrying recessive or X-linked variants before or during pregnancy, so couples can make informed reproductive choices. Screening is offered ideally preconception, when options are widest, and early in pregnancy otherwise. A negative screen reduces but does not eliminate carrier risk, because panels detect most but not all variants in each gene.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Offer carrier screening preconception"
+          },
+          {
+            "id": "b",
+            "label": "Test one or both partners"
+          },
+          {
+            "id": "c",
+            "label": "If both carriers, counsel 25 percent risk"
+          },
+          {
+            "id": "d",
+            "label": "Discuss PGT, prenatal, donor options"
+          },
+          {
+            "id": "e",
+            "label": "Document residual risk after negatives"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Expanded carrier panels test many recessive conditions across ancestries, moving beyond ancestry-targeted screening that missed carriers in mixed or misreported ancestry. ACMG recommends tiered panels based on carrier frequency and severity, with counselling capacity for positive results. Bigger is not automatically better: very rare, mild, or poorly understood conditions generate anxiety and uncertain variants without clear reproductive benefit.",
+      "say": "Expanded carrier panels test many recessive conditions across ancestries, moving beyond ancestry-targeted screening that missed carriers in mixed or misreported ancestry. ACMG recommends tiered panels based on carrier frequency and severity, with counselling capacity for positive results. Bigger is not automatically better: very rare, mild, or poorly understood conditions generate anxiety and uncertain variants without clear reproductive benefit.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Panel design point",
+          "Rationale"
+        ],
+        "rows": [
+          [
+            "Carrier frequency threshold",
+            "Yield justifies population screening"
+          ],
+          [
+            "Severe childhood conditions",
+            "Reproductive decisions are meaningful"
+          ],
+          [
+            "Variant interpretation quality",
+            "Avoid uncertain results in screening"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Classic targeted programmes include **Tay-Sachs** carrier screening in Ashkenazi Jewish communities, which drastically reduced affected births through education and reproductive options; **beta thalassaemia** screening in Mediterranean, Middle Eastern, and South Asian populations; and **cystic fibrosis** carrier screening offered broadly. Community engagement, education, and non-coercive access explain programme success more than technology alone.",
+      "say": "Classic targeted programmes include Tay-Sachs carrier screening in Ashkenazi Jewish communities, which drastically reduced affected births through education and reproductive options; beta thalassaemia screening in Mediterranean, Middle Eastern, and South Asian populations; and cystic fibrosis carrier screening offered broadly. Community engagement, education, and non-coercive access explain programme success more than technology alone.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Programme",
+          "Population and condition"
+        ],
+        "rows": [
+          [
+            "Tay-Sachs screening",
+            "Ashkenazi Jewish community education model"
+          ],
+          [
+            "Thalassaemia screening",
+            "Mediterranean, Middle Eastern, South Asian programmes"
+          ],
+          [
+            "Cystic fibrosis screening",
+            "Broad offer before or during pregnancy"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Testing strategy matters: **sequential screening** tests one partner first and the other only if positive, saving cost but delaying answers in pregnancy; **simultaneous couple screening** tests both at once when time is short. For X-linked conditions such as fragile X and Duchenne, female carrier status drives risk. Results need partner follow-up completion, not just proband reporting.",
+      "say": "Testing strategy matters: sequential screening tests one partner first and the other only if positive, saving cost but delaying answers in pregnancy; simultaneous couple screening tests both at once when time is short. For X-linked conditions such as fragile X and Duchenne, female carrier status drives risk. Results need partner follow-up completion, not just proband reporting.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Sequential screening",
+          "points": [
+            "One partner tested first",
+            "Cheaper if first result negative",
+            "Slower, anxiety while waiting"
+          ]
+        },
+        "right": {
+          "title": "Simultaneous screening",
+          "points": [
+            "Both partners tested together",
+            "Faster couple risk answer",
+            "Preferred in ongoing pregnancy"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Residual risk counselling is essential: a negative cystic fibrosis screen in a person whose partner is a carrier still leaves small affected-child risk from undetected variants. Detection rates vary by ancestry and variant spectrum. Family history of a specific disorder needs targeted testing for family variants, not population panels alone, because panels may miss private family mutations.",
+      "say": "Residual risk counselling is essential: a negative cystic fibrosis screen in a person whose partner is a carrier still leaves small affected-child risk from undetected variants. Detection rates vary by ancestry and variant spectrum. Family history of a specific disorder needs targeted testing for family variants, not population panels alone, because panels may miss private family mutations.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Situation",
+          "Counselling"
+        ],
+        "rows": [
+          [
+            "Negative screen, carrier partner",
+            "Residual risk remains, quantify honestly"
+          ],
+          [
+            "Known family variant",
+            "Targeted testing, not panel alone"
+          ],
+          [
+            "Ancestry with lower detection",
+            "Residual risk higher, explain limits"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Carrier results have implications beyond reproduction: some carriers have health risks, such as GBA carriers and Parkinson risk, BRCA2 carriers who also face cancer risk, or manifesting female carriers in X-linked disease. Screening consent should mention possible personal health findings. Cascade testing of siblings and relatives extends benefit, since carrier status clusters in families.",
+      "say": "Carrier results have implications beyond reproduction: some carriers have health risks, such as GBA carriers and Parkinson risk, BRCA2 carriers who also face cancer risk, or manifesting female carriers in X-linked disease. Screening consent should mention possible personal health findings. Cascade testing of siblings and relatives extends benefit, since carrier status clusters in families.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Carrier finding",
+          "Personal implication"
+        ],
+        "rows": [
+          [
+            "Female DMD carrier",
+            "Cardiomyopathy surveillance needed"
+          ],
+          [
+            "GBA carrier",
+            "Raised Parkinson disease risk"
+          ],
+          [
+            "ATM or BRCA heterozygote",
+            "Cancer surveillance discussions"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Population screening ethics require voluntary informed choice, education before testing, protection from discrimination and stigmatisation, and equitable access. Programmes must avoid coercive targets about affected births; success is informed reproductive choice, including choosing to continue affected pregnancies with preparation. Community consultation shapes acceptable conditions, messaging, and delivery models for each population served.",
+      "say": "Population screening ethics require voluntary informed choice, education before testing, protection from discrimination and stigmatisation, and equitable access. Programmes must avoid coercive targets about affected births; success is informed reproductive choice, including choosing to continue affected pregnancies with preparation. Community consultation shapes acceptable conditions, messaging, and delivery models for each population served.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Community engagement first"
+          },
+          {
+            "id": "b",
+            "label": "Education and voluntary consent"
+          },
+          {
+            "id": "c",
+            "label": "Accessible screening offer"
+          },
+          {
+            "id": "d",
+            "label": "Counselling for carrier couples"
+          },
+          {
+            "id": "e",
+            "label": "Audit equity and outcomes"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Newborn screening, carrier screening, and prenatal screening answer different questions and must not be confused. Carrier screening assesses reproductive risk in healthy adults; prenatal screening assesses fetal chromosome chance; newborn screening detects treatable disease in babies. A couple with negative carrier screening still needs routine prenatal and newborn pathways, and vice versa. Pearl: audit partner follow-up completion and time to counselling, not just uptake; identifying carriers without supported choices delivers anxiety without benefit.",
+      "say": "Newborn screening, carrier screening, and prenatal screening answer different questions and must not be confused. Carrier screening assesses reproductive risk in healthy adults; prenatal screening assesses fetal chromosome chance; newborn screening detects treatable disease in babies. A couple with negative carrier screening still needs routine prenatal and newborn pathways, and vice versa. Pearl: audit partner follow-up completion and time to counselling, not just uptake; identifying carriers without supported choices delivers anxiety without benefit.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Screening type",
+          "Question answered"
+        ],
+        "rows": [
+          [
+            "Carrier screening",
+            "Are we at risk of affected child?"
+          ],
+          [
+            "Prenatal screening",
+            "Chance fetus has chromosome condition?"
+          ],
+          [
+            "Newborn screening",
+            "Does baby have treatable disorder now?"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ACMG practice resource on carrier screening",
+    "ACOG Committee Opinion on carrier screening",
+    "ESHG recommendations on population carrier screening"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

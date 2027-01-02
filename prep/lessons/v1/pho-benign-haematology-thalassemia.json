@@ -1,0 +1,267 @@
+{
+ "v": 1,
+ "module": "pho-benign-haematology-thalassemia",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Benign Haematology and Thalassaemia",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Beta thalassaemia** results from reduced or absent beta globin chain production, causing ineffective erythropoiesis, haemolysis and iron loading. **Thalassaemia major** presents in infancy as fetal haemoglobin falls, with pallor, poor growth, hepatosplenomegaly and bone expansion from marrow hyperplasia. **Thalassaemia intermedia** is milder and transfusion independent or occasionally transfused, with later complications. Modern terminology separates transfusion-dependent from non-transfusion-dependent thalassaemia, because transfusion burden, iron loading and complications follow that distinction better than the older major and intermedia labels alone.",
+   "say": "Beta thalassaemia results from reduced or absent beta globin chain production, causing ineffective erythropoiesis, haemolysis and iron loading. Thalassaemia major presents in infancy as fetal haemoglobin falls, with pallor, poor growth, hepatosplenomegaly and bone expansion from marrow hyperplasia. Thalassaemia intermedia is milder and transfusion independent or occasionally transfused, with later complications. Modern terminology separates transfusion-dependent from non-transfusion-dependent thalassaemia, because transfusion burden, iron loading and complications follow that distinction better than the older major and intermedia labels alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Thalassaemia major",
+     "points": [
+      "Infancy presentation",
+      "Regular transfusions",
+      "Iron overload risk"
+     ]
+    },
+    "right": {
+     "title": "Intermedia",
+     "points": [
+      "Later presentation",
+      "Occasional transfusion",
+      "Splenomegaly, bone change"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Diagnosis uses blood count with microcytic anaemia, haemoglobin analysis showing absent or reduced **HbA** with raised **HbF**, and molecular testing. **Beta thalassaemia trait** shows microcytosis with raised **HbA2** and mild or no anaemia, and must not be mistaken for iron deficiency. Partner testing and genetic counselling prevent affected births in high-prevalence communities.",
+   "say": "Diagnosis uses blood count with microcytic anaemia, haemoglobin analysis showing absent or reduced HbA with raised HbF, and molecular testing. Beta thalassaemia trait shows microcytosis with raised HbA2 and mild or no anaemia, and must not be mistaken for iron deficiency. Partner testing and genetic counselling prevent affected births in high-prevalence communities.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "High HbA2, microcytosis",
+      "Beta trait"
+     ],
+     [
+      "Absent HbA, high HbF",
+      "Beta major"
+     ],
+     [
+      "Low ferritin, microcytosis",
+      "Iron deficienc"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Regular **transfusion** in thalassaemia major suppresses ineffective erythropoiesis, supports growth and prevents bone deformity, using leucodepleted, phenotypically matched red cells to reduce alloimmunisation. Every transfusion adds iron the body cannot excrete, so **iron chelation** with deferoxamine, deferiprone or deferasirox is lifelong, monitored by ferritin trends and MRI liver and cardiac iron measurement.",
+   "say": "Regular transfusion in thalassaemia major suppresses ineffective erythropoiesis, supports growth and prevents bone deformity, using leucodepleted, phenotypically matched red cells to reduce alloimmunisation. Every transfusion adds iron the body cannot excrete, so iron chelation with deferoxamine, deferiprone or deferasirox is lifelong, monitored by ferritin trends and MRI liver and cardiac iron measurement.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm diagnosis"
+     },
+     {
+      "id": "b",
+      "label": "Regular transfusion"
+     },
+     {
+      "id": "c",
+      "label": "Start chelation"
+     },
+     {
+      "id": "d",
+      "label": "MRI iron monitoring"
+     },
+     {
+      "id": "e",
+      "label": "Endocrine surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Iron overload damages heart, liver and endocrine glands: **cardiomyopathy** is the leading killer, with diabetes, hypothyroidism, hypoparathyroidism and hypogonadism also common. **Cardiac MRI T2 star** detects myocardial iron before failure. Chelator toxicities need monitoring: deferiprone can cause agranulocytosis, deferasirox renal and hepatic effects, deferoxamine eye and ear toxicity at high dose. Chelator choice is individualised: deferiprone penetrates cardiac iron well but needs neutrophil monitoring, deferasirox is once daily with renal and hepatic checks, and deferoxamine remains valuable in severe cardiac loading.",
+   "say": "Iron overload damages heart, liver and endocrine glands: cardiomyopathy is the leading killer, with diabetes, hypothyroidism, hypoparathyroidism and hypogonadism also common. Cardiac MRI T2 star detects myocardial iron before failure. Chelator toxicities need monitoring: deferiprone can cause agranulocytosis, deferasirox renal and hepatic effects, deferoxamine eye and ear toxicity at high dose. Chelator choice is individualised: deferiprone penetrates cardiac iron well but needs neutrophil monitoring, deferasirox is once daily with renal and hepatic checks, and deferoxamine remains valuable in severe cardiac loading.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Chelator",
+     "Watch"
+    ],
+    "rows": [
+     [
+      "Deferiprone",
+      "Neutrophil count"
+     ],
+     [
+      "Deferasirox",
+      "Kidney, liver"
+     ],
+     [
+      "Deferoxamine",
+      "Eyes, ears, growt"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alpha thalassaemia** ranges from silent carrier to **HbH disease** with haemolytic anaemia and splenomegaly, and **Hb Bart hydrops fetalis** when all alpha genes are deleted, usually fatal without intrauterine transfusion. Alpha trait gives microcytosis with normal HbA2, distinguishing it from beta trait. Deletions are commoner than point mutations in alpha thalassaemia genetics.",
+   "say": "Alpha thalassaemia ranges from silent carrier to HbH disease with haemolytic anaemia and splenomegaly, and Hb Bart hydrops fetalis when all alpha genes are deleted, usually fatal without intrauterine transfusion. Alpha trait gives microcytosis with normal HbA2, distinguishing it from beta trait. Deletions are commoner than point mutations in alpha thalassaemia genetics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Alpha state",
+     "Genes lost"
+    ],
+    "rows": [
+     [
+      "Silent carrier",
+      "One"
+     ],
+     [
+      "Trait",
+      "Two"
+     ],
+     [
+      "HbH disease",
+      "Three"
+     ],
+     [
+      "Hydrops fetalis",
+      "Fou"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Curative options for transfusion-dependent thalassaemia are **allogeneic HSCT**, best with a matched sibling donor before iron damage accumulates, and autologous **gene therapy** adding a functional beta globin gene to the child's own stem cells. **Luspatercept** reduces transfusion burden in some patients by improving late erythropoiesis. Splenectomy is now selective because of infection and thrombosis risks. Gene therapy and genome-editing approaches require specialist centre assessment, adequate organ function and long-term follow-up, and they do not remove iron already deposited in heart or liver.",
+   "say": "Curative options for transfusion-dependent thalassaemia are allogeneic HSCT, best with a matched sibling donor before iron damage accumulates, and autologous gene therapy adding a functional beta globin gene to the child's own stem cells. Luspatercept reduces transfusion burden in some patients by improving late erythropoiesis. Splenectomy is now selective because of infection and thrombosis risks. Gene therapy and genome-editing approaches require specialist centre assessment, adequate organ function and long-term follow-up, and they do not remove iron already deposited in heart or liver.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "HSCT",
+     "points": [
+      "Curative",
+      "Matched donor best",
+      "Graft versus host risk"
+     ]
+    },
+    "right": {
+     "title": "Gene therapy",
+     "points": [
+      "Own stem cells",
+      "No donor needed",
+      "Long-term data maturing"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Other benign haematology essentials: **iron deficiency** from diet, blood loss or hookworm needs cause-finding, not just iron; **hereditary spherocytosis** gives haemolysis, splenomegaly, gallstones and raised MCHC with osmotic fragility or eosin-5-maleimide binding testing; **G6PD deficiency** causes oxidative haemolysis after drugs, fava beans or infection, with bite cells and Heinz bodies.",
+   "say": "Other benign haematology essentials: iron deficiency from diet, blood loss or hookworm needs cause-finding, not just iron; hereditary spherocytosis gives haemolysis, splenomegaly, gallstones and raised MCHC with osmotic fragility or eosin-5-maleimide binding testing; G6PD deficiency causes oxidative haemolysis after drugs, fava beans or infection, with bite cells and Heinz bodies.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Spherocytosis",
+      "Spherocytes, high MCHC"
+     ],
+     [
+      "G6PD deficiency",
+      "Bite cells, trigger"
+     ],
+     [
+      "Iron deficiency",
+      "Low ferritin, pic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Marrow failure syndromes include **aplastic anaemia** with pancytopenia and hypocellular marrow treated by immunosuppression or HSCT, **Fanconi anaemia** with congenital anomalies and chromosome breakage, and **Diamond-Blackfan anaemia** with pure red cell aplasia, raised fetal haemoglobin and ribosomal protein gene mutations. Any child with marrow failure needs germline and predisposition assessment before transplant.",
+   "say": "Marrow failure syndromes include aplastic anaemia with pancytopenia and hypocellular marrow treated by immunosuppression or HSCT, Fanconi anaemia with congenital anomalies and chromosome breakage, and Diamond-Blackfan anaemia with pure red cell aplasia, raised fetal haemoglobin and ribosomal protein gene mutations. Any child with marrow failure needs germline and predisposition assessment before transplant.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Aplastic anaemia",
+     "points": [
+      "All lineages low",
+      "Hypocellular marrow",
+      "IST or HSCT"
+     ]
+    },
+    "right": {
+     "title": "Diamond-Blackfan",
+     "points": [
+      "Red cells only",
+      "Infancy, anomalies",
+      "Steroid responsive sometimes"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Pattern to retain: microcytosis with raised **HbA2** is beta trait, microcytosis with normal HbA2 and haemolysis suggests alpha thalassaemia or another cause, and low ferritin proves iron deficiency. Transfusion without chelation trades anaemia for cardiac iron, so MRI T2 star and chelator toxicity monitoring are core answers. Test partners before pregnancy in endemic communities.",
+   "say": "Pattern to retain: microcytosis with raised HbA2 is beta trait, microcytosis with normal HbA2 and haemolysis suggests alpha thalassaemia or another cause, and low ferritin proves iron deficiency. Transfusion without chelation trades anaemia for cardiac iron, so MRI T2 star and chelator toxicity monitoring are core answers. Test partners before pregnancy in endemic communities.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Microcytosis",
+     "Test"
+    ],
+    "rows": [
+     [
+      "High HbA2",
+      "Beta trait"
+     ],
+     [
+      "Normal HbA2",
+      "Alpha trait possible"
+     ],
+     [
+      "Low ferritin",
+      "Iron deficiency"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Thalassaemia International Federation (TIF)",
+  "ASH (American Society of Hematology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

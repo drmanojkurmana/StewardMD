@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "endsurg-adrenal-incidentaloma",
+ "subject": "ss-endocrine-surgery",
+ "title": "Adrenal Incidentaloma",
+ "minutes": 6,
+ "steps": [
+  {
+   "tx": "An **adrenal incidentaloma** is an adrenal mass found on imaging done for another reason. Two questions decide management: is it malignant, and is it hormonally active? Most are benign non-functioning adenomas, but size, imaging phenotype, growth and hormone excess identify the minority needing surgery. Ask about hypertension, diabetes, weight change, spells and steroid use.",
+   "say": "An adrenal incidentaloma is an adrenal mass found on imaging done for another reason. Two questions decide management: is it malignant, and is it hormonally active? Most are benign non-functioning adenomas, but size, imaging phenotype, growth and hormone excess identify the minority needing surgery. Ask about hypertension, diabetes, weight change, spells and steroid use.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Two questions",
+      "Cancer? Hormones?"
+     ],
+     [
+      "Most lesions",
+      "Benign adenomas"
+     ],
+     [
+      "History",
+      "BP, spells, steroids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging phenotype** separates benign adenoma from suspicious lesions. A homogeneous lesion measuring 10 Hounsfield units or less on unenhanced CT is a lipid-rich benign adenoma and needs no further imaging for malignancy, regardless of size. Inhomogeneous lesions, higher attenuation, necrosis or invasion need multidisciplinary characterisation; washout CT or chemical-shift MRI can support adenoma but does not override a suspicious phenotype.",
+   "say": "Imaging phenotype separates benign adenoma from suspicious lesions. A homogeneous lesion measuring 10 Hounsfield units or less on unenhanced CT is a lipid-rich benign adenoma and needs no further imaging for malignancy, regardless of size. Inhomogeneous lesions, higher attenuation, necrosis or invasion need multidisciplinary characterisation; washout CT or chemical-shift MRI can support adenoma but does not override a suspicious phenotype.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "HU 10 or less, homogeneous",
+      "Benign, no imaging"
+     ],
+     [
+      "Over 4 cm, inhomogeneous",
+      "Surgery usually favoured"
+     ],
+     [
+      "Necrosis, invasion",
+      "Suspicious"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Every incidentaloma needs a **1 mg overnight dexamethasone suppression test** for autonomous cortisol secretion, with cortisol at or below 1.8 micrograms per dL excluding it. Plasma or urinary metanephrines are required when imaging is not typical of a benign adenoma, and aldosterone-renin ratio when hypertensive or hypokalaemic. Sex hormones and DHEAS are added with virilisation or suspected carcinoma, and exogenous steroids are excluded first.",
+   "say": "Every incidentaloma needs a 1 mg overnight dexamethasone suppression test for autonomous cortisol secretion, with cortisol at or below 1.8 micrograms per dL excluding it. Plasma or urinary metanephrines are required when imaging is not typical of a benign adenoma, and aldosterone-renin ratio when hypertensive or hypokalaemic. Sex hormones and DHEAS are added with virilisation or suspected carcinoma, and exogenous steroids are excluded first.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Cortisol",
+      "1 mg DST for all"
+     ],
+     [
+      "Phaeo",
+      "Metanephrines if not typical adenoma"
+     ],
+     [
+      "Aldosterone",
+      "ARR if hypertensive"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Size and phenotype together** stratify malignancy risk. Lesions over 4 cm that are inhomogeneous or measure over 20 HU carry sufficiently high risk that surgery is usually favoured after multidisciplinary discussion. Growth of more than 20 percent and at least 5 mm on follow-up also prompts resection. Overtly functioning tumours are generally removed regardless of size, while mild cortisol secretion is individualised.",
+   "say": "Size and phenotype together stratify malignancy risk. Lesions over 4 cm that are inhomogeneous or measure over 20 HU carry sufficiently high risk that surgery is usually favoured after multidisciplinary discussion. Growth of more than 20 percent and at least 5 mm on follow-up also prompts resection. Overtly functioning tumours are generally removed regardless of size, while mild cortisol secretion is individualised.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Under 4 cm",
+      "Usually benign"
+     ],
+     [
+      "Over 6 cm",
+      "Resect if fit"
+     ],
+     [
+      "Growth trigger",
+      "20 percent, 5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mild autonomous cortisol secretion** means cortisol above 1.8 micrograms per dL (50 nmol per L) after dexamethasone, without overt Cushing features and with ACTH independence. It links to hypertension, diabetes, osteoporosis and cardiovascular risk. Surgery is considered when cortisol excess is confirmed and comorbidities are plausibly related, especially in younger patients; otherwise treat comorbidities and monitor.",
+   "say": "Mild autonomous cortisol secretion means cortisol above 1.8 micrograms per dL (50 nmol per L) after dexamethasone, without overt Cushing features and with ACTH independence. It links to hypertension, diabetes, osteoporosis and cardiovascular risk. Surgery is considered when cortisol excess is confirmed and comorbidities are plausibly related, especially in younger patients; otherwise treat comorbidities and monitor.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "MACS",
+      "Non-suppression, no stigmata"
+     ],
+     [
+      "Risks",
+      "HTN, DM, bone loss"
+     ],
+     [
+      "Surgery",
+      "If comorbidity linked"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adrenal biopsy** has a narrow role: suspected metastasis, infection or lymphoma when the result changes management, and only after phaeochromocytoma is biochemically excluded. Biopsy cannot reliably distinguish adenoma from adrenocortical carcinoma and risks seeding, bleeding and hypertensive crisis. A unilateral incidentaloma in a patient with known cancer is often still a benign adenoma.",
+   "say": "Adrenal biopsy has a narrow role: suspected metastasis, infection or lymphoma when the result changes management, and only after phaeochromocytoma is biochemically excluded. Biopsy cannot reliably distinguish adenoma from adrenocortical carcinoma and risks seeding, bleeding and hypertensive crisis. A unilateral incidentaloma in a patient with known cancer is often still a benign adenoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Biopsy role",
+      "Metastasis, infection"
+     ],
+     [
+      "Before biopsy",
+      "Exclude phaeo"
+     ],
+     [
+      "Cannot separate",
+      "Adenoma vs ACC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Laparoscopic adrenalectomy** is standard for most benign and functioning tumours, by transperitoneal or retroperitoneal approach. Open resection is favoured for large tumours, suspected adrenocortical carcinoma or invasion, to achieve en bloc removal without capsular breach. Bilateral incidentalomas need assessment for bilateral hyperplasia, metastases, haemorrhage, infection and primary adrenal insufficiency.",
+   "say": "Laparoscopic adrenalectomy is standard for most benign and functioning tumours, by transperitoneal or retroperitoneal approach. Open resection is favoured for large tumours, suspected adrenocortical carcinoma or invasion, to achieve en bloc removal without capsular breach. Bilateral incidentalomas need assessment for bilateral hyperplasia, metastases, haemorrhage, infection and primary adrenal insufficiency.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Standard",
+      "Laparoscopic"
+     ],
+     [
+      "Suspected ACC",
+      "Open en bloc"
+     ],
+     [
+      "Bilateral",
+      "Think insufficiency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Follow-up is tailored: homogeneous lipid-rich, hormone-silent adenomas need **no routine imaging or repeat hormonal testing**, while indeterminate lesions get repeat imaging at 6 to 12 months. Counsel that new hypertension, diabetes, weight gain or spells should trigger reassessment. Document size, attenuation and hormone results clearly so future scans are compared with the baseline.",
+   "say": "Follow-up is tailored: homogeneous lipid-rich, hormone-silent adenomas need no routine imaging or repeat hormonal testing, while indeterminate lesions get repeat imaging at 6 to 12 months. Counsel that new hypertension, diabetes, weight gain or spells should trigger reassessment. Document size, attenuation and hormone results clearly so future scans are compared with the baseline.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Lipid-rich, silent",
+      "Discharge"
+     ],
+     [
+      "Indeterminate",
+      "Repeat 6-12 months"
+     ],
+     [
+      "New symptoms",
+      "Reassess hormones"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In summary, every adrenal incidentaloma needs two answers: **is it malignant, and is it functioning?** A homogeneous lesion at 10 HU or less with normal hormones allows discharge, while inhomogeneous, growing or hormone-secreting lesions need multidisciplinary assessment and often surgery. Screen cortisol in all, metanephrines unless the phenotype is typically benign, reserve biopsy for metastasis questions after excluding phaeochromocytoma, and use open en bloc resection for suspected carcinoma.",
+   "say": "In summary, every adrenal incidentaloma needs two answers: is it malignant, and is it functioning? A homogeneous lesion at 10 HU or less with normal hormones allows discharge, while inhomogeneous, growing or hormone-secreting lesions need multidisciplinary assessment and often surgery. Screen cortisol in all, metanephrines unless the phenotype is typically benign, reserve biopsy for metastasis questions after excluding phaeochromocytoma, and use open en bloc resection for suspected carcinoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Question one",
+      "Malignant?"
+     ],
+     [
+      "Question two",
+      "Functioning?"
+     ],
+     [
+      "Biopsy",
+      "Narrow role only"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESE/ENSAT 2023 Adrenal Incidentaloma Guideline",
+  "AACE/AAES 2009 Adrenal Incidentaloma Guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

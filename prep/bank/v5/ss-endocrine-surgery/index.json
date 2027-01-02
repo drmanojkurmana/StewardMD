@@ -1,0 +1,298 @@
+{
+ "id": "ss-endocrine-surgery",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-surgery",
+ "title": {
+  "en": "Endocrine Surgery"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-endocrine-surgery-g",
+   "title": {
+    "en": "Endocrine Surgery"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "endsurg-thyroid-nodule-cancer",
+   "title": {
+    "en": "Thyroid Nodule and Thyroid Cancer"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-thyroid-nodule-cancer.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-toxic-goitre-graves",
+   "title": {
+    "en": "Toxic Goitre and Graves Disease"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-toxic-goitre-graves.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-thyroidectomy-rln-complications",
+   "title": {
+    "en": "Thyroidectomy, Recurrent Laryngeal Nerve and Complications"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-thyroidectomy-rln-complications.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-primary-hyperparathyroidism",
+   "title": {
+    "en": "Primary Hyperparathyroidism"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-primary-hyperparathyroidism.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-secondary-tertiary-parathyroid",
+   "title": {
+    "en": "Secondary and Tertiary Hyperparathyroidism"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-secondary-tertiary-parathyroid.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-adrenal-incidentaloma",
+   "title": {
+    "en": "Adrenal Incidentaloma"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-adrenal-incidentaloma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-pheochromocytoma-paraganglioma",
+   "title": {
+    "en": "Phaeochromocytoma and Paraganglioma"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-pheochromocytoma-paraganglioma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-cushing-conn-adrenal",
+   "title": {
+    "en": "Cushing Syndrome and Conn Syndrome: Adrenal Causes"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-cushing-conn-adrenal.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-adrenocortical-cancer",
+   "title": {
+    "en": "Adrenocortical Carcinoma"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-adrenocortical-cancer.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-insulinoma-pancreatic-net",
+   "title": {
+    "en": "Insulinoma and Pancreatic Neuroendocrine Tumours"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-insulinoma-pancreatic-net.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-gep-net-surgery",
+   "title": {
+    "en": "Gastroenteropancreatic Neuroendocrine Tumour Surgery"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-gep-net-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-men-hereditary-syndromes",
+   "title": {
+    "en": "MEN and Hereditary Endocrine Syndromes"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-men-hereditary-syndromes.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-neuroendocrine-liver-metastases",
+   "title": {
+    "en": "Neuroendocrine Liver Metastases"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-neuroendocrine-liver-metastases.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-pituitary-transsphenoidal",
+   "title": {
+    "en": "Pituitary Tumours and Transsphenoidal Surgery"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-pituitary-transsphenoidal.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-reoperative-neck-central",
+   "title": {
+    "en": "Reoperative Neck and Central Compartment Surgery"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-reoperative-neck-central.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "endsurg-intraop-pth-nerve-monitoring",
+   "title": {
+    "en": "Intraoperative PTH and Nerve Monitoring"
+   },
+   "group": "ss-endocrine-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/endsurg-intraop-pth-nerve-monitoring.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

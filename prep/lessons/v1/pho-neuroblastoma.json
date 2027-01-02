@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "module": "pho-neuroblastoma",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Neuroblastoma",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Neuroblastoma** arises from sympathetic nervous tissue, most often the adrenal medulla or paraspinal ganglia, and is the commonest extracranial solid tumour of early childhood. Presentation includes an abdominal mass crossing the midline, bone pain, fever, weight loss, **periorbital ecchymosis** from orbital metastases, and sometimes hypertension from catecholamine secretion or renal vessel compression.",
+   "say": "Neuroblastoma arises from sympathetic nervous tissue, most often the adrenal medulla or paraspinal ganglia, and is the commonest extracranial solid tumour of early childhood. Presentation includes an abdominal mass crossing the midline, bone pain, fever, weight loss, periorbital ecchymosis from orbital metastases, and sometimes hypertension from catecholamine secretion or renal vessel compression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Adrenal",
+      "Abdominal mass"
+     ],
+     [
+      "Paraspinal",
+      "Cord compression"
+     ],
+     [
+      "Orbit",
+      "Raccoon eyes"
+     ],
+     [
+      "Bone",
+      "Pain, lim"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Tumour markers **urinary catecholamines** (VMA and HVA) are raised in most cases, and **MIBG scintigraphy** images MIBG-avid disease for staging and response. Diagnosis is by biopsy with histology, **MYCN** status, ploidy and segmental chromosomal aberrations. **MYCN amplification** is the single most powerful adverse biological marker and places the child in high-risk therapy.",
+   "say": "Tumour markers urinary catecholamines (VMA and HVA) are raised in most cases, and MIBG scintigraphy images MIBG-avid disease for staging and response. Diagnosis is by biopsy with histology, MYCN status, ploidy and segmental chromosomal aberrations. MYCN amplification is the single most powerful adverse biological marker and places the child in high-risk therapy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Mass suspected"
+     },
+     {
+      "id": "b",
+      "label": "Urine catecholamines"
+     },
+     {
+      "id": "c",
+      "label": "Imaging and MIBG"
+     },
+     {
+      "id": "d",
+      "label": "Biopsy with MYCN"
+     },
+     {
+      "id": "e",
+      "label": "Risk group"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Risk grouping uses the **International Neuroblastoma Risk Group** system: age, stage, histology, MYCN, ploidy and chromosome 11q status. **Stage MS** disease in infants, with metastases limited to skin, liver and marrow, may regress spontaneously and is observed or treated lightly unless organ compromise, such as massive hepatomegaly causing respiratory distress, forces intervention. Image-defined risk factors on cross-sectional imaging predict surgical resectability and separate localised tumours suitable for primary surgery from those needing biopsy and chemotherapy first.",
+   "say": "Risk grouping uses the International Neuroblastoma Risk Group system: age, stage, histology, MYCN, ploidy and chromosome 11q status. Stage MS disease in infants, with metastases limited to skin, liver and marrow, may regress spontaneously and is observed or treated lightly unless organ compromise, such as massive hepatomegaly causing respiratory distress, forces intervention. Image-defined risk factors on cross-sectional imaging predict surgical resectability and separate localised tumours suitable for primary surgery from those needing biopsy and chemotherapy first.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Favourable",
+     "points": [
+      "Infant, stage MS",
+      "MYCN not amplified",
+      "Hyperdiploid tumour"
+     ]
+    },
+    "right": {
+     "title": "Adverse",
+     "points": [
+      "MYCN amplified",
+      "11q aberration",
+      "Older child, metastatic",
+      "Unfavourable histology"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Paraneoplastic syndromes matter in examinations: **opsoclonus-myoclonus-ataxia** with dancing eyes and jerky movements, usually with favourable-biology tumours but lasting neurodevelopmental sequelae, and secretory diarrhoea from vasoactive intestinal peptide. **Horner syndrome** suggests a cervical or thoracic primary. Cord compression from paraspinal tumour is an emergency needing steroids, imaging and urgent oncology input.",
+   "say": "Paraneoplastic syndromes matter in examinations: opsoclonus-myoclonus-ataxia with dancing eyes and jerky movements, usually with favourable-biology tumours but lasting neurodevelopmental sequelae, and secretory diarrhoea from vasoactive intestinal peptide. Horner syndrome suggests a cervical or thoracic primary. Cord compression from paraspinal tumour is an emergency needing steroids, imaging and urgent oncology input.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Association"
+    ],
+    "rows": [
+     [
+      "Opsoclonus-myoclonus",
+      "Favourable biology, poor neurology"
+     ],
+     [
+      "VIP diarrhoea",
+      "Secretory, electrolyte loss"
+     ],
+     [
+      "Horner syndrome",
+      "Neck or chest primar"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Low and intermediate risk disease is treated with surgery and limited chemotherapy, and some localised infant tumours are observed. **High-risk** therapy is multimodal: intensive induction chemotherapy, surgical resection, **high-dose chemotherapy with autologous stem cell rescue**, radiotherapy to the primary site, then maintenance immunotherapy. Each phase carries substantial toxicity, so treatment belongs in specialist centres.",
+   "say": "Low and intermediate risk disease is treated with surgery and limited chemotherapy, and some localised infant tumours are observed. High-risk therapy is multimodal: intensive induction chemotherapy, surgical resection, high-dose chemotherapy with autologous stem cell rescue, radiotherapy to the primary site, then maintenance immunotherapy. Each phase carries substantial toxicity, so treatment belongs in specialist centres.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Induction chemotherapy"
+     },
+     {
+      "id": "b",
+      "label": "Surgery"
+     },
+     {
+      "id": "c",
+      "label": "High-dose therapy and rescue"
+     },
+     {
+      "id": "d",
+      "label": "Radiotherapy"
+     },
+     {
+      "id": "e",
+      "label": "Immunotherapy maintenance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Maintenance for high-risk disease uses **anti-GD2 antibody** dinutuximab with cytokines in some regimens plus **isotretinoin** to promote differentiation. Dinutuximab causes significant neuropathic pain and capillary leak, needing premedication and monitoring. **Iodine-131 MIBG therapy** is an option for MIBG-avid relapsed or refractory disease, and ALK inhibitors help tumours with **ALK** mutations. Dinutuximab regimens differ by region and cytokine use, but neuropathic pain premedication, capillary leak monitoring and isotretinoin differentiation therapy remain common maintenance elements.",
+   "say": "Maintenance for high-risk disease uses anti-GD2 antibody dinutuximab with cytokines in some regimens plus isotretinoin to promote differentiation. Dinutuximab causes significant neuropathic pain and capillary leak, needing premedication and monitoring. Iodine-131 MIBG therapy is an option for MIBG-avid relapsed or refractory disease, and ALK inhibitors help tumours with ALK mutations. Dinutuximab regimens differ by region and cytokine use, but neuropathic pain premedication, capillary leak monitoring and isotretinoin differentiation therapy remain common maintenance elements.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Agent",
+     "Key issue"
+    ],
+    "rows": [
+     [
+      "Dinutuximab",
+      "Pain, capillary leak"
+     ],
+     [
+      "Isotretinoin",
+      "Dry skin, lipids"
+     ],
+     [
+      "131I-MIBG",
+      "Marrow, thyroid"
+     ],
+     [
+      "ALK inhibitor",
+      "ALK-mutated tumour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgical principles differ from Wilms tumour: neuroblastoma often encases vessels and crosses the midline, so upfront complete resection is frequently unsafe and biopsy plus chemotherapy comes first. Image-defined risk factors on cross-sectional imaging predict resectability. **Calcification** within an adrenal mass in a young child strongly favours neuroblastoma over Wilms tumour in differential diagnosis questions.",
+   "say": "Surgical principles differ from Wilms tumour: neuroblastoma often encases vessels and crosses the midline, so upfront complete resection is frequently unsafe and biopsy plus chemotherapy comes first. Image-defined risk factors on cross-sectional imaging predict resectability. Calcification within an adrenal mass in a young child strongly favours neuroblastoma over Wilms tumour in differential diagnosis questions.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Neuroblastoma",
+     "points": [
+      "Calcification common",
+      "Crosses midline",
+      "Encases vessels",
+      "Catecholamines raised"
+     ]
+    },
+    "right": {
+     "title": "Wilms tumour",
+     "points": [
+      "Rarely calcified",
+      "Displaces vessels",
+      "Haematuria more typical",
+      "Lung metastases"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Late effects after high-risk therapy include hearing loss from platinum agents, renal impairment, hypothyroidism after MIBG, infertility and second malignancy. Relapsed high-risk neuroblastoma remains difficult; trials of immunotherapy, MIBG and targeted agents are central. Families need honest counselling that biology, especially **MYCN** and response to induction, drives prognosis more than tumour size alone. Hearing loss after platinum therapy affects speech, schooling and later employment, so audiology surveillance and classroom support continue long after high-risk therapy itself has finished.",
+   "say": "Late effects after high-risk therapy include hearing loss from platinum agents, renal impairment, hypothyroidism after MIBG, infertility and second malignancy. Relapsed high-risk neuroblastoma remains difficult; trials of immunotherapy, MIBG and targeted agents are central. Families need honest counselling that biology, especially MYCN and response to induction, drives prognosis more than tumour size alone. Hearing loss after platinum therapy affects speech, schooling and later employment, so audiology surveillance and classroom support continue long after high-risk therapy itself has finished.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late effect",
+     "Cause"
+    ],
+    "rows": [
+     [
+      "Hearing loss",
+      "Cisplatin"
+     ],
+     [
+      "Hypothyroidism",
+      "MIBG or neck RT"
+     ],
+     [
+      "Renal injury",
+      "Platinum, ifosfamide"
+     ],
+     [
+      "Second cancer",
+      "Alkylators, R"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Biology drives intensity: an adrenal mass with calcification, raised catecholamines and raccoon eyes is neuroblastoma, and **MYCN** status drives risk more than size. Infant stage MS disease may regress, while MYCN-amplified metastatic disease needs the full high-risk pathway ending in anti-GD2 immunotherapy. Opsoclonus-myoclonus signals favourable biology but threatens long-term neurodevelopment.",
+   "say": "Biology drives intensity: an adrenal mass with calcification, raised catecholamines and raccoon eyes is neuroblastoma, and MYCN status drives risk more than size. Infant stage MS disease may regress, while MYCN-amplified metastatic disease needs the full high-risk pathway ending in anti-GD2 immunotherapy. Opsoclonus-myoclonus signals favourable biology but threatens long-term neurodevelopment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "MYCN amplified",
+      "High-risk therapy"
+     ],
+     [
+      "Stage MS infant",
+      "Observe or light therapy"
+     ],
+     [
+      "Opsoclonus",
+      "Neurology follow-up"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) neuroblastoma protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

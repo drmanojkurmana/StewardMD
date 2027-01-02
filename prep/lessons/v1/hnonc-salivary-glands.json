@@ -1,0 +1,290 @@
+{
+  "v": 1,
+  "module": "hnonc-salivary-glands",
+  "subject": "ss-head-neck-oncology",
+  "title": "Salivary Gland Cancer: Nerve, Grade and Histology",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Most parotid tumours are benign, while a higher proportion of submandibular and minor salivary tumours are malignant. Pain, rapid growth, facial nerve weakness, skin fixation or nodes suggest cancer. Fine needle aspiration or core biopsy guides planning, but a parotid lump is never enucleated, because breaching a pleomorphic adenoma seeds recurrence.",
+      "say": "Most parotid tumours are benign, while a higher proportion of submandibular and minor salivary tumours are malignant. Pain, rapid growth, facial nerve weakness, skin fixation or nodes suggest cancer. Fine needle aspiration or core biopsy guides planning, but a parotid lump is never enucleated, because breaching a pleomorphic adenoma seeds recurrence.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Parotid lump",
+            "Mostly benign"
+          ],
+          [
+            "Facial weakness",
+            "Malignancy clue"
+          ],
+          [
+            "Minor salivary",
+            "More often malignant"
+          ],
+          [
+            "Never enucleate",
+            "Seeds recurrence"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Mucoepidermoid carcinoma** is the commonest malignant salivary tumour, graded low to high with very different behaviour. **Adenoid cystic carcinoma** grows along nerves, recurs late and metastasises to lung, yet patients live years with disease. Acinic cell carcinoma is usually indolent, while salivary duct carcinoma is aggressive and often HER2-positive.",
+      "say": "Mucoepidermoid carcinoma is the commonest malignant salivary tumour, graded low to high with very different behaviour. Adenoid cystic carcinoma grows along nerves, recurs late and metastasises to lung, yet patients live years with disease. Acinic cell carcinoma is usually indolent, while salivary duct carcinoma is aggressive and often HER2-positive.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Mucoepidermoid",
+          "points": [
+            "Commonest malignant",
+            "Adenoid cystic: Perineural, late lung spread"
+          ]
+        },
+        "right": {
+          "title": "Acinic cell",
+          "points": [
+            "Indolent",
+            "Salivary duct: Aggressive, HER2 often"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "MRI maps deep lobe extent, facial nerve plane and perineural spread toward skull base, especially in adenoid cystic carcinoma. CT helps with bone and calcification. PET-CT is for high-grade or advanced tumours. Baseline facial nerve function is documented before surgery because postoperative weakness must be judged against it.",
+      "say": "MRI maps deep lobe extent, facial nerve plane and perineural spread toward skull base, especially in adenoid cystic carcinoma. CT helps with bone and calcification. PET-CT is for high-grade or advanced tumours. Baseline facial nerve function is documented before surgery because postoperative weakness must be judged against it.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "MRI"
+          },
+          {
+            "id": "b",
+            "label": "Perineural spread"
+          },
+          {
+            "id": "c",
+            "label": "PET-CT"
+          },
+          {
+            "id": "d",
+            "label": "Facial baseline"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Surgery is the mainstay: superficial or total parotidectomy with facial nerve preservation unless the nerve is invaded, in which case involved segments are sacrificed and grafted. Elective neck dissection suits high-grade, advanced or node-positive tumours. Submandibular gland cancer needs gland excision with level I clearance and attention to lingual and hypoglossal nerves.",
+      "say": "Surgery is the mainstay: superficial or total parotidectomy with facial nerve preservation unless the nerve is invaded, in which case involved segments are sacrificed and grafted. Elective neck dissection suits high-grade, advanced or node-positive tumours. Submandibular gland cancer needs gland excision with level I clearance and attention to lingual and hypoglossal nerves.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Nerve preservation",
+            "Unless invaded"
+          ],
+          [
+            "Invaded nerve",
+            "Sacrifice and graft"
+          ],
+          [
+            "High grade",
+            "Elective neck dissection"
+          ],
+          [
+            "Submandibular",
+            "Level I clearance"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Adjuvant radiotherapy is indicated for high grade, advanced stage, close or positive margins, perineural invasion and node-positive disease. **Proton or carbon-ion therapy** may help unresectable adenoid cystic carcinoma at specialised centres, though evidence is largely observational. Concurrent chemotherapy with adjuvant radiotherapy is not standard for salivary cancer outside trials, unlike mucosal squamous cancer.",
+      "say": "Adjuvant radiotherapy is indicated for high grade, advanced stage, close or positive margins, perineural invasion and node-positive disease. Proton or carbon-ion therapy may help unresectable adenoid cystic carcinoma at specialised centres, though evidence is largely observational. Concurrent chemotherapy with adjuvant radiotherapy is not standard for salivary cancer outside trials, unlike mucosal squamous cancer.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Adjuvant RT",
+          "points": [
+            "Adverse features",
+            "Particle therapy: Unresectable adenoid cystic"
+          ]
+        },
+        "right": {
+          "title": "Concurrent chemo",
+          "points": [
+            "Not standard",
+            "Perineural invasion: RT trigger"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Recurrent or metastatic disease is treated by histology and molecular profile: androgen deprivation or HER2-directed therapy for salivary duct carcinoma, **NTRK inhibitors** for secretory carcinoma with NTRK fusion, and chemotherapy or trials for adenoid cystic carcinoma, where responses are modest. Watching indolent asymptomatic metastases is often wiser than immediate chemotherapy.",
+      "say": "Recurrent or metastatic disease is treated by histology and molecular profile: androgen deprivation or HER2-directed therapy for salivary duct carcinoma, NTRK inhibitors for secretory carcinoma with NTRK fusion, and chemotherapy or trials for adenoid cystic carcinoma, where responses are modest. Watching indolent asymptomatic metastases is often wiser than immediate chemotherapy.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Salivary duct"
+          },
+          {
+            "id": "b",
+            "label": "Secretory carcinoma"
+          },
+          {
+            "id": "c",
+            "label": "Adenoid cystic mets"
+          },
+          {
+            "id": "d",
+            "label": "Chemotherapy"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Late recurrence defines adenoid cystic carcinoma, so surveillance extends well beyond the usual early years, including chest imaging. Frey syndrome, gustatory sweating after parotidectomy, and first-bite syndrome after parapharyngeal surgery are counselling points. Facial rehabilitation and eye protection matter when nerve sacrifice occurs.",
+      "say": "Late recurrence defines adenoid cystic carcinoma, so surveillance extends well beyond the usual early years, including chest imaging. Frey syndrome, gustatory sweating after parotidectomy, and first-bite syndrome after parapharyngeal surgery are counselling points. Facial rehabilitation and eye protection matter when nerve sacrifice occurs.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Late recurrence",
+            "Decades possible"
+          ],
+          [
+            "Chest imaging",
+            "Lung metastases"
+          ],
+          [
+            "Frey syndrome",
+            "Gustatory sweating"
+          ],
+          [
+            "Eye protection",
+            "Nerve sacrifice"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Grade and histology together set intensity: low-grade completely excised tumours are observed, high-grade or node-positive tumours receive radiotherapy and neck treatment, and adenoid cystic carcinoma is followed for decades. Molecular testing is sent on advanced disease early because HER2, androgen receptor and NTRK results open systemic options. Facial nerve outcomes are consented explicitly, including eye care if sacrifice becomes necessary. Baseline photographs and nerve function records make postoperative change measurable rather than impressionistic.",
+      "say": "Grade and histology together set intensity: low-grade completely excised tumours are observed, high-grade or node-positive tumours receive radiotherapy and neck treatment, and adenoid cystic carcinoma is followed for decades. Molecular testing is sent on advanced disease early because HER2, androgen receptor and NTRK results open systemic options. Facial nerve outcomes are consented explicitly, including eye care if sacrifice becomes necessary. Baseline photographs and nerve function records make postoperative change measurable rather than impressionistic.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Grade sets intensity",
+          "points": [
+            "Observe versus RT",
+            "Decades follow-up: Adenoid cystic"
+          ]
+        },
+        "right": {
+          "title": "Molecular testing",
+          "points": [
+            "Advanced disease",
+            "Facial consent: Eye care plan"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: facial weakness means malignant parotid tumour until proven otherwise. Mucoepidermoid is commonest malignant, adenoid cystic tracks nerves and recurs late in lung, surgery preserves an uninvolved facial nerve, adjuvant radiotherapy covers adverse features, and molecular targets such as HER2 and NTRK guide metastatic therapy.",
+      "say": "High-yield for the exam: facial weakness means malignant parotid tumour until proven otherwise. Mucoepidermoid is commonest malignant, adenoid cystic tracks nerves and recurs late in lung, surgery preserves an uninvolved facial nerve, adjuvant radiotherapy covers adverse features, and molecular targets such as HER2 and NTRK guide metastatic therapy.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Facial weakness"
+          },
+          {
+            "id": "b",
+            "label": "Adenoid cystic"
+          },
+          {
+            "id": "c",
+            "label": "Nerve handling"
+          },
+          {
+            "id": "d",
+            "label": "Targets"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (salivary gland tumours)",
+    "ASCO guideline on management of salivary gland malignancies",
+    "AJCC Cancer Staging Manual, 8th edition (major salivary glands)"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
+  }
+}

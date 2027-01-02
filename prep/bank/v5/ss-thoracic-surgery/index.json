@@ -1,0 +1,298 @@
+{
+ "id": "ss-thoracic-surgery",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-surgery",
+ "title": {
+  "en": "Thoracic Surgery"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-thoracic-surgery-g",
+   "title": {
+    "en": "Thoracic Surgery"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "thor-lung-cancer-staging",
+   "title": {
+    "en": "Lung Cancer Staging and Resectability"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-lung-cancer-staging.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-lung-resection-vats",
+   "title": {
+    "en": "Lung Resection and VATS"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-lung-resection-vats.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-mediastinal-tumours",
+   "title": {
+    "en": "Mediastinal Tumours"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-mediastinal-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-thymoma-myasthenia",
+   "title": {
+    "en": "Thymoma and Myasthenia Gravis"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-thymoma-myasthenia.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-pleural-empyema-mesothelioma",
+   "title": {
+    "en": "Pleural Disease: Empyema and Mesothelioma"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-pleural-empyema-mesothelioma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-pneumothorax-bullae",
+   "title": {
+    "en": "Pneumothorax and Bullous Disease"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-pneumothorax-bullae.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-chest-wall-reconstruction",
+   "title": {
+    "en": "Chest Wall Tumours and Reconstruction"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-chest-wall-reconstruction.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-tracheal-surgery",
+   "title": {
+    "en": "Tracheal Surgery"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-tracheal-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-oesophageal-thoracic",
+   "title": {
+    "en": "Thoracic Oesophageal Surgery"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-oesophageal-thoracic.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-diaphragm",
+   "title": {
+    "en": "Diaphragm Surgery"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-diaphragm.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-lung-transplant-volume",
+   "title": {
+    "en": "Lung Transplantation and Volume Reduction"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-lung-transplant-volume.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-thoracic-trauma",
+   "title": {
+    "en": "Thoracic Trauma"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-thoracic-trauma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-infections-tb-aspergilloma",
+   "title": {
+    "en": "Thoracic Infections: Tuberculosis and Aspergilloma"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-infections-tb-aspergilloma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-carcinoid-net",
+   "title": {
+    "en": "Carcinoid and Neuroendocrine Tumours"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-carcinoid-net.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-pectus-deformity",
+   "title": {
+    "en": "Pectus and Chest Wall Deformity"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-pectus-deformity.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "thor-perioperative-air-leak",
+   "title": {
+    "en": "Perioperative Care and Air Leak"
+   },
+   "group": "ss-thoracic-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/thor-perioperative-air-leak.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

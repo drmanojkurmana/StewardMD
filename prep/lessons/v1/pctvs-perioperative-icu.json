@@ -1,0 +1,349 @@
+{
+ "v": 1,
+ "module": "pctvs-perioperative-icu",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Perioperative cardiac ICU: low output, crises and rhythm",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "After congenital heart surgery the central problem is **low cardiac output syndrome**, peaking in the first postoperative night as myocardial stunning, capillary leak and vasodilation combine. Tachycardia, cool peripheries, oliguria, rising lactate and low mixed venous saturation declare it before blood pressure falls, because children defend pressure until late in shock.",
+   "say": "After congenital heart surgery the central problem is low cardiac output syndrome, peaking in the first postoperative night as myocardial stunning, capillary leak and vasodilation combine. Tachycardia, cool peripheries, oliguria, rising lactate and low mixed venous saturation declare it before blood pressure falls, because children defend pressure until late in shock.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Tachycardia, cool limbs",
+      "Low output compensating"
+     ],
+     [
+      "Oliguria",
+      "Renal hypoperfusion"
+     ],
+     [
+      "Rising lactate",
+      "Tissue oxygen debt"
+     ],
+     [
+      "Normal blood pressure",
+      "Does not exclude shock"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Management optimises preload, contractility, afterload, rhythm and oxygen delivery together: careful fluid, inotropes such as milrinone or adrenaline by physiology, afterload reduction when pressure allows, correction of calcium, glucose and temperature, and treatment of anaemia. Residual lesions, tamponade and pneumothorax must be excluded by echo and examination when output stays poor.",
+   "say": "Management optimises preload, contractility, afterload, rhythm and oxygen delivery together: careful fluid, inotropes such as milrinone or adrenaline by physiology, afterload reduction when pressure allows, correction of calcium, glucose and temperature, and treatment of anaemia. Residual lesions, tamponade and pneumothorax must be excluded by echo and examination when output stays poor.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recognise low output"
+     },
+     {
+      "id": "b",
+      "label": "Optimise preload, calcium"
+     },
+     {
+      "id": "c",
+      "label": "Inotrope by physiology"
+     },
+     {
+      "id": "d",
+      "label": "Echo residual lesion, tamponade"
+     },
+     {
+      "id": "e",
+      "label": "Reassess lactate, urine"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pulmonary hypertensive crisis** after repair of large shunts causes sudden right ventricular failure, systemic hypotension and desaturation. Triggers are hypoxia, acidosis, pain, suctioning and agitation. Treatment is oxygen, ventilation that avoids hypoxia and acidosis (brief hyperventilation only as a rescue), deep sedation and analgesia, inhaled **nitric oxide**, and supporting systemic pressure so the right coronary stays perfused during crisis.",
+   "say": "Pulmonary hypertensive crisis after repair of large shunts causes sudden right ventricular failure, systemic hypotension and desaturation. Triggers are hypoxia, acidosis, pain, suctioning and agitation. Treatment is oxygen, ventilation that avoids hypoxia and acidosis (brief hyperventilation only as a rescue), deep sedation and analgesia, inhaled nitric oxide, and supporting systemic pressure so the right coronary stays perfused during crisis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Trigger",
+     "Avoid or treat"
+    ],
+    "rows": [
+     [
+      "Hypoxia, acidosis",
+      "Oxygenate, ventilate"
+     ],
+     [
+      "Pain, suctioning",
+      "Sedate, pre-oxygenate"
+     ],
+     [
+      "Crisis hypotension",
+      "Vasopressor, nitric oxide"
+     ],
+     [
+      "Right ventricle",
+      "Protect coronary perfusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Junctional ectopic tachycardia** is the classic early postoperative arrhythmia, especially after VSD, Fallot and AVSD repair near conduction tissue. Loss of atrial kick drops output badly. Avoiding hyperthermia, correcting electrolytes, reducing catecholamines, amiodarone or procainamide, and overdrive pacing to restore atrioventricular synchrony are the stepwise responses in cardiac intensive care.",
+   "say": "Junctional ectopic tachycardia is the classic early postoperative arrhythmia, especially after VSD, Fallot and AVSD repair near conduction tissue. Loss of atrial kick drops output badly. Avoiding hyperthermia, correcting electrolytes, reducing catecholamines, amiodarone or procainamide, and overdrive pacing to restore atrioventricular synchrony are the stepwise responses in cardiac intensive care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fast narrow rhythm, low output"
+     },
+     {
+      "id": "b",
+      "label": "Cool, correct electrolytes"
+     },
+     {
+      "id": "c",
+      "label": "Reduce catecholamines"
+     },
+     {
+      "id": "d",
+      "label": "Antiarrhythmic drug"
+     },
+     {
+      "id": "e",
+      "label": "Overdrive pacing synchrony"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complete **heart block** after surgery near the conduction axis needs temporary pacing wires placed at operation; if block persists beyond the early recovery window, permanent pacemaker implantation is considered. Pacing mode and rate are chosen to restore atrioventricular synchrony, because infants depend heavily on rate and atrial kick for cardiac output.",
+   "say": "Complete heart block after surgery near the conduction axis needs temporary pacing wires placed at operation; if block persists beyond the early recovery window, permanent pacemaker implantation is considered. Pacing mode and rate are chosen to restore atrioventricular synchrony, because infants depend heavily on rate and atrial kick for cardiac output.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Temporary pacing",
+     "points": [
+      "Wires placed at surgery",
+      "Block may recover",
+      "Bridge days"
+     ]
+    },
+    "right": {
+     "title": "Permanent pacemaker",
+     "points": [
+      "Persistent complete block",
+      "No recovery in window",
+      "Lifelong device follow-up"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Ventilation strategy follows physiology: after Fontan or Glenn, early extubation and low intrathoracic pressure help passive pulmonary flow; after large shunt repair with pulmonary hypertension, gentle ventilation avoiding hypoxia and acidosis protects the right ventricle. In single-ventricle shunt physiology, excess oxygen floods lungs and steals systemic flow, so saturation targets are lesion specific.",
+   "say": "Ventilation strategy follows physiology: after Fontan or Glenn, early extubation and low intrathoracic pressure help passive pulmonary flow; after large shunt repair with pulmonary hypertension, gentle ventilation avoiding hypoxia and acidosis protects the right ventricle. In single-ventricle shunt physiology, excess oxygen floods lungs and steals systemic flow, so saturation targets are lesion specific.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Physiology",
+     "Ventilation aim"
+    ],
+    "rows": [
+     [
+      "Glenn, Fontan",
+      "Early extubation, low pressure"
+     ],
+     [
+      "Pulmonary hypertension",
+      "Avoid hypoxia, acidosis"
+     ],
+     [
+      "Shunt single ventricle",
+      "Avoid hyperoxia steal"
+     ],
+     [
+      "Biventricular repair",
+      "Standard lung protection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Bleeding, tamponade and open chest management are surgical ICU skills: drain output, haemoglobin and clotting guide transfusion, sudden hypotension with equalised pressures suggests tamponade needing reopening, and delayed sternal closure accommodates oedematous hearts after long bypass. Chest reopening at the bedside in extremis is a rehearsed team response, not improvisation.",
+   "say": "Bleeding, tamponade and open chest management are surgical ICU skills: drain output, haemoglobin and clotting guide transfusion, sudden hypotension with equalised pressures suggests tamponade needing reopening, and delayed sternal closure accommodates oedematous hearts after long bypass. Chest reopening at the bedside in extremis is a rehearsed team response, not improvisation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Heavy drain loss"
+     },
+     {
+      "id": "b",
+      "label": "Replace blood, clotting factors"
+     },
+     {
+      "id": "c",
+      "label": "Sudden collapse: tamponade"
+     },
+     {
+      "id": "d",
+      "label": "Reopen chest if indicated"
+     },
+     {
+      "id": "e",
+      "label": "Delayed closure when oedema settles"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Nutrition, infection prevention, delirium-aware sedation, physiotherapy and family presence complete recovery care. Exam synthesis: children hide shock behind normal pressure, low output peaks the first night, crises need oxygen, sedation and nitric oxide, junctional tachycardia needs temperature and electrolyte control plus restored synchrony, and any stalled recovery demands echo for residual lesion or tamponade.",
+   "say": "Nutrition, infection prevention, delirium-aware sedation, physiotherapy and family presence complete recovery care. Exam synthesis: children hide shock behind normal pressure, low output peaks the first night, crises need oxygen, sedation and nitric oxide, junctional tachycardia needs temperature and electrolyte control plus restored synchrony, and any stalled recovery demands echo for residual lesion or tamponade.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Trap",
+     "Truth"
+    ],
+    "rows": [
+     [
+      "Normal pressure",
+      "Shock still possible"
+     ],
+     [
+      "Stalled recovery",
+      "Echo residual lesion"
+     ],
+     [
+      "Desaturation crisis",
+      "Pulmonary hypertension"
+     ],
+     [
+      "Fast rhythm low output",
+      "Junctional tachycardia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Handover quality is a safety intervention in cardiac intensive care: lesion, operation, residual concerns, rhythm, pacing settings, saturation targets, crisis plan and reopening thresholds must be explicit every shift. Most postoperative disasters are physiology evolving faster than recognition, and a team that shares the same mental model recognises deviation hours earlier.",
+   "say": "Handover quality is a safety intervention in cardiac intensive care: lesion, operation, residual concerns, rhythm, pacing settings, saturation targets, crisis plan and reopening thresholds must be explicit every shift. Most postoperative disasters are physiology evolving faster than recognition, and a team that shares the same mental model recognises deviation hours earlier.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Lesion and operation"
+     },
+     {
+      "id": "b",
+      "label": "Residual concerns"
+     },
+     {
+      "id": "c",
+      "label": "Targets: saturation, pressure"
+     },
+     {
+      "id": "d",
+      "label": "Rhythm and pacing plan"
+     },
+     {
+      "id": "e",
+      "label": "Escalation thresholds shared"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents (postoperative cardiac intensive care)",
+  "ELSO Guidelines for Pediatric Cardiac Failure (2021)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "v": 1,
+ "module": "thor-lung-cancer-staging",
+ "subject": "ss-thoracic-surgery",
+ "title": "Lung Cancer Staging and Resectability",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Non-small cell lung cancer** is staged with the **TNM system**, where T describes the primary tumour, N the lymph nodes and M distant spread. Size cut points at 1, 2, 3, 4, 5 and 7 cm separate the T categories, and invasion of nearby structures can raise the T category even when the tumour is small.",
+   "say": "Non-small cell lung cancer is staged with the TNM system, where T describes the primary tumour, N the lymph nodes and M distant spread. Size cut points at 1, 2, 3, 4, 5 and 7 cm separate the T categories, and invasion of nearby structures can raise the T category even when the tumour is small.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "T category",
+     "Size or feature"
+    ],
+    "rows": [
+     [
+      "T1a to T1c",
+      "Up to 3 cm, in 1 cm steps"
+     ],
+     [
+      "T2a and T2b",
+      "Over 3 to 5 cm"
+     ],
+     [
+      "T3",
+      "Over 5 to 7 cm, or chest wall invasion"
+     ],
+     [
+      "T4",
+      "Over 7 cm, or mediastinal invasion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nodal status** drives resectability more than size alone. **N1** nodes sit inside the lung and hilum on the same side, **N2** nodes are mediastinal on the same side, and **N3** nodes are across the midline or above the collarbone. The ninth edition splits N2 into single-station **N2a** and multi-station **N2b** disease.",
+   "say": "Nodal status drives resectability more than size alone. N1 nodes sit inside the lung and hilum on the same side, N2 nodes are mediastinal on the same side, and N3 nodes are across the midline or above the collarbone. The ninth edition splits N2 into single-station N2a and multi-station N2b disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Node category",
+     "Site"
+    ],
+    "rows": [
+     [
+      "N1",
+      "Ipsilateral hilar and intrapulmonary"
+     ],
+     [
+      "N2a",
+      "Single ipsilateral mediastinal station"
+     ],
+     [
+      "N2b",
+      "Multiple ipsilateral mediastinal stations"
+     ],
+     [
+      "N3",
+      "Contralateral or supraclavicular"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Every patient being considered for curative treatment needs a **contrast CT of chest and upper abdomen** plus **PET-CT** to look for nodal and distant spread. PET-positive nodes or a single suspicious distant site must be **confirmed by biopsy** before curative surgery is denied, because infection and inflammation also light up on PET scans.",
+   "say": "Every patient being considered for curative treatment needs a contrast CT of chest and upper abdomen plus PET-CT to look for nodal and distant spread. PET-positive nodes or a single suspicious distant site must be confirmed by biopsy before curative surgery is denied, because infection and inflammation also light up on PET scans.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Contrast CT chest"
+     },
+     {
+      "id": "b",
+      "label": "PET-CT whole body"
+     },
+     {
+      "id": "c",
+      "label": "Biopsy suspicious nodes"
+     },
+     {
+      "id": "d",
+      "label": "Brain MRI if high risk"
+     },
+     {
+      "id": "e",
+      "label": "Multidisciplinary decision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**EBUS-guided needle aspiration** through the airway is the first test for mediastinal nodes because it samples stations 2, 4, 7, 10 and 11 without incisions. If EBUS is negative but suspicion stays high, **mediastinoscopy** remains the reference standard, while stations 5 and 6 in the aortopulmonary window need a left-sided approach such as **VATS** or anterior mediastinotomy.",
+   "say": "EBUS-guided needle aspiration through the airway is the first test for mediastinal nodes because it samples stations 2, 4, 7, 10 and 11 without incisions. If EBUS is negative but suspicion stays high, mediastinoscopy remains the reference standard, while stations 5 and 6 in the aortopulmonary window need a left-sided approach such as VATS or anterior mediastinotomy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "EBUS first",
+     "points": [
+      "Stations 2, 4, 7, 10, 11",
+      "No incision, day case",
+      "High yield when nodes enlarged"
+     ]
+    },
+    "right": {
+     "title": "Mediastinoscopy",
+     "points": [
+      "Reference standard test",
+      "Used after negative EBUS",
+      "Stations 2, 4 and 7"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Tissue diagnosis must include **molecular testing** in advanced non-squamous cancer, covering **EGFR, ALK, ROS1, BRAF, MET, RET, KRAS and NTRK**, plus **PD-L1** expression. These results decide targeted tablets or immunotherapy, so a small biopsy that only says cancer is no longer enough; enough tissue must be obtained at the first procedure whenever safely possible.",
+   "say": "Tissue diagnosis must include molecular testing in advanced non-squamous cancer, covering EGFR, ALK, ROS1, BRAF, MET, RET, KRAS and NTRK, plus PD-L1 expression. These results decide targeted tablets or immunotherapy, so a small biopsy that only says cancer is no longer enough; enough tissue must be obtained at the first procedure whenever safely possible.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Why it matters"
+    ],
+    "rows": [
+     [
+      "EGFR and ALK",
+      "Targeted tablet therapy"
+     ],
+     [
+      "PD-L1 expression",
+      "Predicts immunotherapy benefit"
+     ],
+     [
+      "KRAS and others",
+      "Newer targeted options"
+     ],
+     [
+      "Enough tissue first time",
+      "Avoids repeat biopsy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stage I** disease is usually treated with surgery first in fit patients, **stage II and resectable stage III** disease increasingly receives perioperative systemic therapy around surgery, and all stage III disease needs combined treatment planned by a multidisciplinary team. Bulky multi-station N2 or N3 disease is usually treated with **chemoradiation** rather than surgery, and **stage IV** disease with distant spread is treated with systemic therapy, not resection of the primary tumour.",
+   "say": "Stage I disease is usually treated with surgery first in fit patients, stage II and resectable stage III disease increasingly receives perioperative systemic therapy around surgery, and all stage III disease needs combined treatment planned by a multidisciplinary team. Bulky multi-station N2 or N3 disease is usually treated with chemoradiation rather than surgery, and stage IV disease with distant spread is treated with systemic therapy, not resection of the primary tumour.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Usual approach"
+    ],
+    "rows": [
+     [
+      "Stage I to II",
+      "Surgery first if fit"
+     ],
+     [
+      "Stage III, resectable",
+      "Combined multimodality plan"
+     ],
+     [
+      "Bulky N2 or N3",
+      "Chemoradiation"
+     ],
+     [
+      "Stage IV",
+      "Systemic therapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neoadjuvant chemo-immunotherapy** before surgery improves outcomes in resectable stage IB to IIIA disease and is now standard for many patients. After resection, **adjuvant osimertinib** is used for EGFR-mutated tumours and **adjuvant immunotherapy** for selected PD-L1 positive tumours, so the operation is one part of a longer treatment plan, not the whole treatment.",
+   "say": "Neoadjuvant chemo-immunotherapy before surgery improves outcomes in resectable stage IB to IIIA disease and is now standard for many patients. After resection, adjuvant osimertinib is used for EGFR-mutated tumours and adjuvant immunotherapy for selected PD-L1 positive tumours, so the operation is one part of a longer treatment plan, not the whole treatment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stage and biopsy"
+     },
+     {
+      "id": "b",
+      "label": "Neoadjuvant chemo-immunotherapy"
+     },
+     {
+      "id": "c",
+      "label": "Resection with nodal clearance"
+     },
+     {
+      "id": "d",
+      "label": "Adjuvant targeted or immune therapy"
+     },
+     {
+      "id": "e",
+      "label": "Surveillance imaging"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Fitness for resection is judged with **spirometry and gas transfer**, then predicted postoperative values. When predicted postoperative **FEV1 and DLCO** are both above about 60 percent, risk is low; below about 30 percent, risk is high and **exercise testing** with peak oxygen uptake helps decide. Cardiac risk, smoking cessation and frailty matter as much as the numbers.",
+   "say": "Fitness for resection is judged with spirometry and gas transfer, then predicted postoperative values. When predicted postoperative FEV1 and DLCO are both above about 60 percent, risk is low; below about 30 percent, risk is high and exercise testing with peak oxygen uptake helps decide. Cardiac risk, smoking cessation and frailty matter as much as the numbers.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Predicted postoperative value",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "FEV1 and DLCO over 60 percent",
+      "Low risk for resection"
+     ],
+     [
+      "Between 30 and 60 percent",
+      "Exercise testing advised"
+     ],
+     [
+      "Under 30 percent",
+      "High risk, careful selection"
+     ],
+     [
+      "Peak VO2 very low",
+      "Surgery usually avoided"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: T categories turn on size cut points and invasion, N2 is now split into single-station N2a and multi-station N2b, and PET findings that would deny curative surgery need biopsy proof. EBUS is the first nodal test, mediastinoscopy the reference standard, and stations 5 and 6 need a left-sided approach. Molecular testing and PD-L1 decide modern drug therapy.",
+   "say": "High-yield for the exam: T categories turn on size cut points and invasion, N2 is now split into single-station N2a and multi-station N2b, and PET findings that would deny curative surgery need biopsy proof. EBUS is the first nodal test, mediastinoscopy the reference standard, and stations 5 and 6 need a left-sided approach. Molecular testing and PD-L1 decide modern drug therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "N2a versus N2b",
+      "Single versus multi-station"
+     ],
+     [
+      "PET-positive node",
+      "Biopsy before denying surgery"
+     ],
+     [
+      "First nodal test",
+      "EBUS-guided aspiration"
+     ],
+     [
+      "Stations 5 and 6",
+      "Left VATS or anterior approach"
+     ],
+     [
+      "Stage III bulky N2",
+      "Chemoradiation, not surgery"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Non-Small Cell Lung Cancer",
+  "IASLC TNM Classification of Lung Cancer, 9th edition",
+  "ESTS guidelines for preoperative mediastinal lymph node staging"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
