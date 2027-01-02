@@ -160,6 +160,9 @@
   }
   function toast(m) { try { if (window.toast) window.toast(m); } catch (e) {} }
   function uid() { try { return (window.SMD_AUTH && SMD_AUTH.currentUser && SMD_AUTH.currentUser.uid) || null; } catch (e) { return null; } }
+  /* "male", "female", or "" when the doctor has not chosen. Nothing is written for them: the app already treats an
+   * unset gender as Male (boss-cele.js SMD_GENDER), which is all the owner's "Male when not chosen" rule needs. */
+  function genderOf(d) { var g = d && d.gender; return g === "female" || g === "male" ? g : ""; }
   /* Save through the server (POST /api/auth/save-profile) with the signed-in user's token. Resolves true
    * on success. Bounded at 15 s: CapacitorHttp ignores AbortController. */
   function saveViaServer(d) {
@@ -173,7 +176,7 @@
           var rk = roleKey(d.role);
           return fetch((window.SMD_API_BASE || "") + "/api/auth/save-profile", {
             method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
-            body: JSON.stringify({ role: rk, gender: d.gender === "female" ? "female" : "male", name: d.name, phone: d.phone, state: d.state, city: d.city, hospital: d.hospital, degree: d.degree, speciality: d.speciality })
+            body: JSON.stringify({ role: rk, gender: genderOf(d), name: d.name, phone: d.phone, state: d.state, city: d.city, hospital: d.hospital, degree: d.degree, speciality: d.speciality })
           });
         }).then(function (r) { end(!!(r && r.ok)); }).catch(function () { end(false); });
       } catch (e) { end(false); }
@@ -233,7 +236,7 @@
     { key: "role", label: "I am a", kind: "choice", opts: ROLE_LABELS, ph: "Choose your role", req: true, title: "What best describes you?" },
     { key: "name", label: "Full name", kind: "text", ph: "Dr Jane Doe", req: true },
     /* Owner 2026-11-11: Male or Female, Male when not chosen. Only picks which doctor plays the "You are the boss"
-       celebration; never blocks Save. */
+       celebration; never blocks Save. 2027-01-02: nothing is shown as chosen until the doctor taps one. */
     { key: "gender", label: "Gender", kind: "seg", opts: [["male", "Male"], ["female", "Female"]] },
     { key: "phone", label: "Phone number", kind: "tel", ph: "10-digit mobile number", req: true },
     { key: "state", label: "State / UT", kind: "state", ph: "Choose your state" },
@@ -265,25 +268,61 @@
     st.textContent = [
       "#" + ROOT_ID + "{position:fixed;inset:0;z-index:17000;display:none;align-items:flex-end;justify-content:center;box-sizing:border-box;padding-bottom:var(--pfs-kb,0px);background:rgba(15,23,42,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:padding-bottom .2s cubic-bezier(.2,.8,.2,1)}",
       "#" + ROOT_ID + ".on{display:flex}",
-      "#" + ROOT_ID + " .pfs-card{width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--hpanel,#fff);color:var(--hink,#0f172a);border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -8px 40px -8px rgba(15,23,42,.4);font-family:var(--hfont,-apple-system,'Segoe UI',Roboto,system-ui,sans-serif)}",
-      "#" + ROOT_ID + " .pfs-t{font:800 18px/1.25 var(--hfont,system-ui);margin:2px 0 4px}",
-      "#" + ROOT_ID + " .pfs-s{font:500 13px/1.45 var(--hfont,system-ui);color:var(--hmut,#64748b);margin:0 0 14px}",
-      "#" + ROOT_ID + " .pfs-f{margin:0 0 12px}",
-      "#" + ROOT_ID + " .pfs-l{display:block;font:700 11.5px/1 var(--hfont,system-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--hmut,#64748b);margin:0 0 6px}",
-      "#" + ROOT_ID + " .pfs-in,#" + ROOT_ID + " .pfs-pick{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--hbd,#e2e8f0);border-radius:12px;font:600 16px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a);text-align:left;min-height:46px}",
+      "#" + ROOT_ID + " .pfs-card{width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--hpanel,#fff);color:var(--hink,#0f172a);border-radius:20px 20px 0 0;padding:18px 16px calc(var(--sai-bottom,env(safe-area-inset-bottom,0px)) + 18px);box-shadow:0 -8px 40px -8px rgba(15,23,42,.4);font-family:var(--v3-font,-apple-system,'Segoe UI',Roboto,system-ui,sans-serif)}",
+      "#" + ROOT_ID + " .pfs-t{font:800 18px/1.25 var(--v3-font,system-ui);margin:2px 0 4px}",
+      "#" + ROOT_ID + " .pfs-s{font:500 13px/1.45 var(--v3-font,system-ui);color:var(--hmut,#64748b);margin:0 0 14px}",
+      /* THE FORM (owner, 2027-01-02, Android: "Can't scroll and worst UI"). Title and Save stay put and only the
+       * middle scrolls, so Save is always on screen: over the home bar, and over the keyboard. Nine identical boxes
+       * became three short groups: who you are, where you work, your training. */
+      "#" + ROOT_ID + " .pfs-card{box-sizing:border-box;max-height:min(92vh,calc(100vh - var(--sai-top,env(safe-area-inset-top,0px)) - 12px));max-height:min(92dvh,calc(100dvh - var(--sai-top,env(safe-area-inset-top,0px)) - 12px))}",
+      "#" + ROOT_ID + " .pfs-card.pfs-form{display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:24px 24px 0 0;background:var(--v3-bg,#f8fafc);color:var(--v3-ink,#0f172a)}",
+      "#" + ROOT_ID + " .pfs-head{flex:0 0 auto;padding:20px 16px 12px}",
+      "#" + ROOT_ID + " .pfs-form .pfs-t{font-size:22px;line-height:28px;margin:0 0 4px}",
+      "#" + ROOT_ID + " .pfs-form .pfs-s{font-size:14px;line-height:20px;color:var(--v3-muted,#64748b);margin:0}",
+      "#" + ROOT_ID + " .pfs-prog{display:flex;align-items:center;gap:12px;margin-top:12px;font:600 13px/16px var(--v3-font,system-ui);color:var(--v3-muted,#64748b)}",
+      "#" + ROOT_ID + " .pfs-prog i{flex:1;height:4px;border-radius:999px;overflow:hidden;background:var(--v3-border,#e2e8f0)}",
+      "#" + ROOT_ID + " .pfs-prog i b{display:block;height:100%;width:0;border-radius:999px;background:var(--v3-primary,#0f766e);transition:width .25s cubic-bezier(.2,.8,.2,1)}",
+      "#" + ROOT_ID + " .pfs-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:4px 16px 20px}",
+      "#" + ROOT_ID + " .pfs-gh{margin:16px 4px 8px;font:700 13px/16px var(--v3-font,system-ui);color:var(--v3-muted,#64748b)}",
+      "#" + ROOT_ID + " .pfs-col:first-child>.pfs-gh:first-child{margin-top:4px}",
+      "#" + ROOT_ID + " .pfs-group{border:1px solid var(--v3-border,#e2e8f0);border-radius:16px;background:var(--v3-panel,#fff);overflow:hidden}",
+      "#" + ROOT_ID + " .pfs-group .pfs-f+.pfs-f{border-top:1px solid var(--v3-border,#e2e8f0)}",
+      "#" + ROOT_ID + " .pfs-row{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px}",
+      "#" + ROOT_ID + " .pfs-l{flex:0 0 112px;font:500 14px/18px var(--v3-font,system-ui);color:var(--v3-muted,#64748b)}",
+      "#" + ROOT_ID + " .pfs-in,#" + ROOT_ID + " .pfs-pick{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--hbd,#e2e8f0);border-radius:12px;font:600 16px var(--v3-font,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a);text-align:left;min-height:48px}",
+      "#" + ROOT_ID + " .pfs-row .pfs-in,#" + ROOT_ID + " .pfs-row .pfs-pick{flex:1 1 0;width:auto;min-width:0;min-height:50px;margin:0;padding:14px 0;border:0;border-radius:0;outline:0;box-shadow:none;background:transparent;color:var(--v3-ink,#0f172a);font-size:16px;line-height:22px;-webkit-appearance:none;appearance:none}",
       "#" + ROOT_ID + " .pfs-pick{cursor:pointer}",
-      "#" + ROOT_ID + " .pfs-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(15,23,42,.06)}",
-      "#" + ROOT_ID + " .pfs-seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font:700 14px var(--hfont,system-ui);color:var(--hmut,#64748b);cursor:pointer}",
-      "#" + ROOT_ID + " .pfs-seg button.on{background:var(--hpanel,#fff);color:var(--hink,#0f172a);box-shadow:0 1px 3px rgba(0,0,0,.14)}",
-      "body.dark #" + ROOT_ID + " .pfs-seg{background:#0b1220}body.dark #" + ROOT_ID + " .pfs-seg button{color:#9fb0c6}body.dark #" + ROOT_ID + " .pfs-seg button.on{background:#1e2b43;color:#f2f6fb}",
-      "#" + ROOT_ID + " .pfs-pick.unset{color:var(--hmut,#94a3b8);font-weight:500}",
-      "#" + ROOT_ID + " .pfs-err{font:600 11.5px var(--hfont,system-ui);color:#b91c1c;margin-top:5px;display:none}",
-      "#" + ROOT_ID + " .pfs-f.bad .pfs-in,#" + ROOT_ID + " .pfs-f.bad .pfs-pick{border-color:#b91c1c}",
+      /* a row that opens a list: the arrow says so, and the whole row is the button */
+      "#" + ROOT_ID + " .pfs-row .pfs-pick{padding-right:24px}",
+      "#" + ROOT_ID + " .pfs-row .pfs-pick::before{content:'';position:absolute;inset:0}",
+      "#" + ROOT_ID + " .pfs-row .pfs-pick::after{content:'';position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--v3-muted,#64748b);border-width:2px 2px 0 0;transform:rotate(45deg)}",
+      "#" + ROOT_ID + " .pfs-row:has(.pfs-pick:active),#" + ROOT_ID + " .pfs-role:active{background:var(--v3-panel-2,#f1f5f9)}",
+      "#" + ROOT_ID + " .pfs-row:focus-within{box-shadow:inset 0 0 0 2px var(--v3-primary,#0f766e);border-radius:15px}",
+      "#" + ROOT_ID + " .pfs-in::placeholder,#" + ROOT_ID + " .pfs-pick.unset{color:var(--v3-muted,#64748b);font-weight:500;opacity:1}",
+      /* who you are: four choices on the form itself, no list to open */
+      "#" + ROOT_ID + " .pfs-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
+      "#" + ROOT_ID + " .pfs-role{min-height:52px;padding:8px 12px;border:1px solid var(--v3-border,#e2e8f0);border-radius:12px;background:var(--v3-panel,#fff);color:var(--v3-ink,#0f172a);font:600 14px/18px var(--v3-font,system-ui);text-align:left;cursor:pointer}",
+      "#" + ROOT_ID + " .pfs-role.on{border-color:var(--v3-primary,#0f766e);box-shadow:inset 0 0 0 1px var(--v3-primary,#0f766e);background:var(--v3-primary-soft,#ccfbf1)}",
+      "#" + ROOT_ID + " .pfs-seg{flex:1 1 0;display:flex;gap:4px;padding:4px;margin-right:-8px;border-radius:12px;background:var(--v3-panel-2,#f1f5f9)}",
+      "#" + ROOT_ID + " .pfs-seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font:600 14px var(--v3-font,system-ui);color:var(--v3-muted,#64748b);cursor:pointer}",
+      "#" + ROOT_ID + " .pfs-seg button.on{background:var(--v3-primary,#0f766e);color:#fff}",
+      "#" + ROOT_ID + " .pfs-err{font:600 13px/18px var(--v3-font,system-ui);color:#b91c1c;display:none}",
+      "#" + ROOT_ID + " .pfs-row+.pfs-err{padding:0 16px 12px 140px;margin-top:-6px}",
+      "#" + ROOT_ID + " .pfs-roles+.pfs-err{margin:8px 4px 0}",
       "#" + ROOT_ID + " .pfs-f.bad .pfs-err{display:block}",
+      "#" + ROOT_ID + " .pfs-f.bad .pfs-role{border-color:#b91c1c}",
       "#" + ROOT_ID + " .pfs-acts{display:flex;gap:10px;margin-top:16px}",
-      "#" + ROOT_ID + " .pfs-btn{flex:1;border:0;border-radius:12px;padding:13px;font:700 14px var(--hfont,system-ui);cursor:pointer;min-height:48px}",
-      "#" + ROOT_ID + " .pfs-save{background:var(--hp,#0f766e);color:#fff}",
-      "#" + ROOT_ID + " .pfs-later{background:none;border:1px solid var(--hbd,#e2e8f0);color:var(--hmut,#64748b);flex:0 0 34%}",
+      "#" + ROOT_ID + " .pfs-form>.pfs-acts{flex:0 0 auto;gap:12px;margin:0;padding:12px 16px max(16px,calc(8px + var(--sai-bottom,env(safe-area-inset-bottom,0px))));border-top:1px solid var(--v3-border,#e2e8f0);background:var(--v3-bg,#f8fafc)}",
+      "#" + ROOT_ID + ".kb .pfs-form>.pfs-acts{padding-bottom:12px}",
+      "#" + ROOT_ID + " .pfs-btn{flex:1;border:0;border-radius:12px;padding:13px;font:700 16px/22px var(--v3-font,system-ui);cursor:pointer;min-height:50px}",
+      "#" + ROOT_ID + " .pfs-save{background:var(--v3-primary,#0f766e);color:#fff}",
+      "#" + ROOT_ID + " .pfs-save:disabled{opacity:.6}",
+      "#" + ROOT_ID + " .pfs-later{background:none;border:1px solid var(--v3-border,#e2e8f0);color:var(--v3-ink,#0f172a);flex:0 0 112px}",
+      /* keyboard up, or a very short screen: give the room to the fields */
+      "#" + ROOT_ID + ".kb .pfs-form .pfs-s,#" + ROOT_ID + ".kb .pfs-prog{display:none}",
+      "#" + ROOT_ID + ".kb .pfs-head{padding:12px 16px 4px}",
+      "@media (max-height:560px){#" + ROOT_ID + " .pfs-form .pfs-s,#" + ROOT_ID + " .pfs-prog{display:none}#" + ROOT_ID + " .pfs-head{padding:12px 16px 4px}}",
+      "@media (max-width:350px){#" + ROOT_ID + " .pfs-l{flex-basis:92px}#" + ROOT_ID + " .pfs-row+.pfs-err{padding-left:120px}}",
       "#" + ROOT_ID + " .pfs-list{max-height:52vh;overflow:auto;-webkit-overflow-scrolling:touch;margin-top:8px}",
       /* THE PICKER SHEET, with the keyboard up (owner, screenshot: "cant scroll and cant see
        * option"). Two faults, both of them here. (a) 52vh is a slice of the LAYOUT viewport,
@@ -295,33 +334,40 @@
       "#" + ROOT_ID + " .pfs-card.pfs-choose{display:flex;flex-direction:column;overflow:hidden;min-height:0}",
       "#" + ROOT_ID + " .pfs-card.pfs-choose>.pfs-t," + "#" + ROOT_ID + " .pfs-card.pfs-choose>.pfs-s," + "#" + ROOT_ID + " .pfs-card.pfs-choose>.pfs-in," + "#" + ROOT_ID + " .pfs-card.pfs-choose>.pfs-acts{flex:0 0 auto}",
       "#" + ROOT_ID + " .pfs-card.pfs-choose>.pfs-list{flex:1 1 auto;min-height:0;max-height:none}",
-      "#" + ROOT_ID + ".kb .pfs-card{max-height:100%}",
+      "#" + ROOT_ID + ".kb .pfs-card{max-height:calc(100% - max(var(--sai-top,env(safe-area-inset-top,0px)),8px))}",
       "#" + ROOT_ID + ".kb .pfs-s{margin-bottom:8px}",
-      "#" + ROOT_ID + " .pfs-opt{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--hbd,#e2e8f0);background:none;padding:12px 4px;cursor:pointer;min-height:46px}",
-      "#" + ROOT_ID + " .pfs-opt b{display:block;font:600 13.5px var(--hfont,system-ui);color:var(--hink,#0f172a)}",
-      "#" + ROOT_ID + " .pfs-opt span{display:block;font:500 11px var(--hfont,system-ui);color:var(--hmut,#64748b)}",
+      "#" + ROOT_ID + " .pfs-opt{display:block;position:relative;width:100%;text-align:left;border:0;border-top:1px solid var(--hbd,#e2e8f0);background:none;padding:12px 36px 12px 4px;cursor:pointer;min-height:48px}",
+      "#" + ROOT_ID + " .pfs-opt.on::after{content:'';position:absolute;right:12px;top:50%;width:7px;height:13px;margin-top:-9px;border:solid var(--v3-primary,#0f766e);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}",
+      "#" + ROOT_ID + " .pfs-opt b{display:block;font:600 16px/22px var(--v3-font,system-ui);color:var(--hink,#0f172a)}",
+      "#" + ROOT_ID + " .pfs-opt span{display:block;font:500 13px/18px var(--v3-font,system-ui);color:var(--hmut,#64748b)}",
       "#" + ROOT_ID + " .pfs-opt:active{background:rgba(15,23,42,.05)}",
-      "#" + ROOT_ID + " .pfs-none{padding:14px 4px;font:500 12.5px/1.5 var(--hfont,system-ui);color:var(--hmut,#64748b)}",
-      "#" + ROOT_ID + " .pfs-hint{font:500 11.5px/1.5 var(--hfont,system-ui);color:var(--hmut,#64748b);margin:8px 2px 0}",
+      "#" + ROOT_ID + " .pfs-none{padding:14px 4px;font:500 12.5px/1.5 var(--v3-font,system-ui);color:var(--hmut,#64748b)}",
+      "#" + ROOT_ID + " .pfs-hint{font:500 11.5px/1.5 var(--v3-font,system-ui);color:var(--hmut,#64748b);margin:8px 2px 0}",
       "#" + ROOT_ID + " .pfs-use{margin-top:10px;width:100%}",
       /* DARK MODE. Reported from a device: the degree and speciality pickers showed bright
        * separator lines and NO TEXT. The rows set their colour from --hink / --hmut, which are the
        * LIGHT theme's near-black on a card this block had already repainted #111b2e, so every label
        * was black on black while the --hbd borders stayed light. Every colour inside the sheet is
        * restated here; none of them may be left to inherit a light-theme token. */
-      "body.dark #" + ROOT_ID + " .pfs-card{background:#111b2e;color:#e7edf5}",
-      "body.dark #" + ROOT_ID + " .pfs-in,body.dark #" + ROOT_ID + " .pfs-pick{background:#0b1220;color:#e7edf5;border-color:#1e2b43}",
-      "body.dark #" + ROOT_ID + " .pfs-in::placeholder{color:#8797ad}",
-      "body.dark #" + ROOT_ID + " .pfs-pick.unset{color:#8797ad}",
-      "body.dark #" + ROOT_ID + " .pfs-t{color:#f2f6fb}",
-      "body.dark #" + ROOT_ID + " .pfs-s,body.dark #" + ROOT_ID + " .pfs-l{color:#9fb0c6}",
-      "body.dark #" + ROOT_ID + " .pfs-opt{border-top-color:#1e2b43}",
-      "body.dark #" + ROOT_ID + " .pfs-opt b{color:#e7edf5}",
-      "body.dark #" + ROOT_ID + " .pfs-opt span{color:#9fb0c6}",
-      "body.dark #" + ROOT_ID + " .pfs-opt:active{background:#16223a}",
-      "body.dark #" + ROOT_ID + " .pfs-later{border-color:#1e2b43;color:#9fb0c6}",
-      "body.dark #" + ROOT_ID + " .pfs-none{color:#9fb0c6}",
-      "body.dark #" + ROOT_ID + " .pfs-hint{color:#8797ad}"
+      "body.dark #" + ROOT_ID + " .pfs-card{background:var(--v3-panel,#111b2e);color:var(--v3-ink,#e7edf5)}",
+      "body.dark #" + ROOT_ID + " .pfs-card.pfs-form,body.dark #" + ROOT_ID + " .pfs-form>.pfs-acts{background:var(--v3-panel,#111b2e)}",
+      "body.dark #" + ROOT_ID + " .pfs-group,body.dark #" + ROOT_ID + " .pfs-role{background:var(--v3-panel-2,#0f1a2b)}",
+      "body.dark #" + ROOT_ID + " .pfs-role.on{background:var(--v3-primary-soft,#0c2e2a)}",
+      "body.dark #" + ROOT_ID + " .pfs-seg{background:var(--v3-panel,#111b2e)}",
+      "body.dark #" + ROOT_ID + " .pfs-in,body.dark #" + ROOT_ID + " .pfs-pick{background:var(--v3-panel-2,#0b1220);color:var(--v3-ink,#e7edf5);border-color:var(--v3-border,#1e2b43)}",
+      "body.dark #" + ROOT_ID + " .pfs-row .pfs-in,body.dark #" + ROOT_ID + " .pfs-row .pfs-pick{background:transparent}",
+      "body.dark #" + ROOT_ID + " .pfs-in::placeholder{color:var(--v3-muted,#8797ad)}",
+      "body.dark #" + ROOT_ID + " .pfs-row .pfs-pick.unset{color:var(--v3-muted,#8797ad)}",
+      "body.dark #" + ROOT_ID + " .pfs-t{color:var(--v3-ink,#f2f6fb)}",
+      "body.dark #" + ROOT_ID + " .pfs-s,body.dark #" + ROOT_ID + " .pfs-l{color:var(--v3-muted,#9fb0c6)}",
+      "body.dark #" + ROOT_ID + " .pfs-opt{border-top-color:var(--v3-border,#1e2b43)}",
+      "body.dark #" + ROOT_ID + " .pfs-opt b{color:var(--v3-ink,#e7edf5)}",
+      "body.dark #" + ROOT_ID + " .pfs-opt span{color:var(--v3-muted,#9fb0c6)}",
+      "body.dark #" + ROOT_ID + " .pfs-opt:active{background:var(--v3-panel-2,#16223a)}",
+      "body.dark #" + ROOT_ID + " .pfs-later{border-color:var(--v3-border,#1e2b43);color:var(--v3-ink,#e7edf5)}",
+      "body.dark #" + ROOT_ID + " .pfs-none{color:var(--v3-muted,#9fb0c6)}",
+      "body.dark #" + ROOT_ID + " .pfs-hint{color:var(--v3-muted,#8797ad)}",
+      "body.dark #" + ROOT_ID + " .pfs-err{color:#ff9b95}body.dark #" + ROOT_ID + " .pfs-f.bad .pfs-role{border-color:#ff9b95}"
     ].join("\n");
     (document.head || document.documentElement).appendChild(st);
   }
@@ -381,7 +427,7 @@
   function close() { var el = document.getElementById(ROOT_ID); if (el) { el.classList.remove("on"); el.innerHTML = ""; } unbindViewport(); }
 
   /* A searchable chooser rendered INSIDE our own overlay, so it never fights the app's sheet. */
-  function chooser(title, items, current, onPick, onCancel, sub) {
+  function chooser(title, items, current, onPick, onCancel, sub, isHospital) {
     var el = root(); el.classList.add("on");
     /* An option is EITHER a plain string ("MBBS") or an object ({name, sub}). Reading it.sub off a
      * string is the legacy String.prototype.sub trap: that native method is TRUTHY, so `it.sub || ""`
@@ -401,7 +447,7 @@
       }
       var out = hits.map(function (it) {
         var name = optName(it), sub = optSub(it);
-        return '<button type="button" class="pfs-opt" data-v="' + esc(name) + '"><b>' + esc(name) + "</b>" +
+        return '<button type="button" class="pfs-opt' + (name === current ? " on" : "") + '" data-v="' + esc(name) + '"><b>' + esc(name) + "</b>" +
           (sub ? "<span>" + esc(sub) + "</span>" : "") + "</button>";
       }).join("");
       /* NOBODY IS BLOCKED BY A LIST SOMEBODY ELSE WROTE. No bundled directory holds every hospital
@@ -413,7 +459,7 @@
       }
       if (q) {
         out += '<button type="button" class="pfs-btn pfs-save pfs-use" data-custom="1">Use &ldquo;' + esc(q) + '&rdquo;</button>' +
-          '<div class="pfs-hint">Your hospital is added to the directory on this device, so you only type it once.</div>';
+          (isHospital ? '<div class="pfs-hint">Your hospital is added to the directory on this device, so you only type it once.</div>' : "");
       }
       return out;
     }
@@ -509,46 +555,100 @@
     });
   }
 
+  // Where the form was scrolled to, so a trip to a list comes back to the same row and not to the top.
+  var _formTop = 0;
+  function phoneOk(v) { return String(v || "").replace(/\D/g, "").length >= 7; }
+  function stillNeeded() {
+    var bad = missing(draft);
+    if (!phoneOk(draft.phone) && bad.indexOf("phone") < 0) bad.push("phone");
+    return bad;
+  }
+  function showProgress(el) {
+    var total = missing({ role: draft.role }).length + (roleKey(draft.role) ? 1 : 0), done = Math.max(0, total - stillNeeded().length);
+    var bar = el.querySelector(".pfs-prog b"), txt = el.querySelector("#pfsDone");
+    if (bar) bar.style.width = Math.round(done / total * 100) + "%";
+    if (txt) txt.textContent = done + " of " + total + " done";
+  }
+
   function form(force) {
     var el = root(); el.classList.add("on");
     bindViewport();
-    var need = missing(draft);
-    el.innerHTML = '<div class="pfs-card">' +
-      '<div class="pfs-t">Complete your profile</div>' +
-      '<p class="pfs-s">StewardMD uses these to personalise your workspace and to show colleagues who you are. They are stored on your account, never shared publicly.</p>' +
-      FIELDS.map(function (f) {
-        var v = draft[f.key] || "";
-        var ctl;
-        if (f.kind === "seg") {
-          var gv = v === "female" ? "female" : "male";
-          ctl = '<div class="pfs-seg" role="radiogroup" aria-label="' + esc(f.label) + '">' + f.opts.map(function (o) {
-            return '<button type="button" role="radio" aria-checked="' + (gv === o[0]) + '" class="' + (gv === o[0] ? "on" : "") + '" data-seg="' + f.key + '" data-v="' + o[0] + '">' + esc(o[1]) + "</button>";
-          }).join("") + "</div>";
-        } else if (f.kind === "tel") {
-          ctl = '<input class="pfs-in" data-k="' + f.key + '" type="tel" inputmode="numeric" autocomplete="tel" placeholder="' + esc(f.ph) + '" value="' + esc(v) + '">';
-        } else if (f.kind === "text") {
-          ctl = '<input class="pfs-in" data-k="' + f.key + '" type="text" autocomplete="name" placeholder="' + esc(f.ph) + '" value="' + esc(v) + '">';
-        } else {
-          ctl = '<button type="button" class="pfs-pick' + (v ? "" : " unset") + '" data-pick="' + f.key + '">' + esc(v || f.ph) + "</button>";
-        }
-        return '<div class="pfs-f" data-f="' + f.key + '"><label class="pfs-l">' + esc(f.label) + "</label>" + ctl +
-          '<div class="pfs-err">' + (f.key === "phone" ? "Enter a valid phone number."
-            : f.key === "name" ? "Enter your name."
-            : f.key === "hospital" ? "Choose your hospital, or type its name."
-            : "Please choose one.") + "</div></div>";
-      }).join("") +
-      (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()
-        ? '<div class="pfs-f" data-f="referralCode"><label class="pfs-l" for="pfsRefCode">Invite code (optional)</label>' +
-          '<input id="pfsRefCode" class="pfs-in" data-k="referralCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="8-character code" value="' + esc(draft.referralCode || "") + '">' +
-          '<div class="pfs-hint">If a colleague shared an invite code, enter it here. Both of you get 30 days of Pro once your phone and registration are verified.</div></div>'
-        : "") +
+    var trainee = isTraineeRole(draft.role);
+    function field(key) {
+      var f = FIELDS.filter(function (x) { return x.key === key; })[0], v = draft[key] || "", id = "pfs_" + key;
+      var err = '<div class="pfs-err" id="' + id + '_e">' + (key === "phone" ? "Enter a valid phone number."
+        : key === "name" ? "Enter your name."
+        : key === "hospital" ? "Choose your hospital, or type its name."
+        : "Please choose one.") + "</div>";
+      if (key === "role") {
+        return '<div class="pfs-f" data-f="role"><div class="pfs-roles" role="radiogroup" aria-label="' + esc(f.label) + '">' + ROLE_OPTS.map(function (r) {
+          var on = roleKey(v) === r.key;
+          return '<button type="button" role="radio" aria-checked="' + on + '" class="pfs-role' + (on ? " on" : "") + '" data-role-tile="' + r.key + '">' + esc(r.label) + "</button>";
+        }).join("") + "</div>" + err + "</div>";
+      }
+      var ctl;
+      if (f.kind === "seg") {
+        ctl = '<div class="pfs-seg" role="radiogroup" aria-labelledby="' + id + '_l">' + f.opts.map(function (o) {
+          return '<button type="button" role="radio" aria-checked="' + (v === o[0]) + '" class="' + (v === o[0] ? "on" : "") + '" data-seg="' + f.key + '" data-v="' + o[0] + '">' + esc(o[1]) + "</button>";
+        }).join("") + "</div>";
+      } else if (f.kind === "tel") {
+        ctl = '<input class="pfs-in" id="' + id + '" data-k="' + f.key + '" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="' + esc(f.ph) + '" value="' + esc(v) + '">';
+      } else if (f.kind === "text") {
+        ctl = '<input class="pfs-in" id="' + id + '" data-k="' + f.key + '" type="text" autocomplete="name" enterkeyhint="next" placeholder="' + esc(f.ph) + '" value="' + esc(v) + '">';
+      } else {
+        ctl = '<button type="button" id="' + id + '" aria-labelledby="' + id + '_l ' + id + '" class="pfs-pick' + (v ? "" : " unset") + '" data-pick="' + f.key + '">' + esc(v || (!f.req || (trainee && key !== "hospital") ? "Optional" : "Choose")) + "</button>";
+      }
+      return '<div class="pfs-f" data-f="' + f.key + '"><div class="pfs-row"><label class="pfs-l" id="' + id + '_l"' + (f.kind === "seg" ? "" : ' for="' + id + '"') + ">" + esc(f.label) + "</label>" + ctl + "</div>" + err + "</div>";
+    }
+    function group(title, keys) {
+      return '<div class="pfs-gh">' + title + '</div><div class="pfs-group">' + keys.map(field).join("") + "</div>";
+    }
+    var invite = window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()
+      ? '<div class="pfs-gh">Invite code (optional)</div><div class="pfs-group"><div class="pfs-f" data-f="referralCode"><div class="pfs-row"><label class="pfs-l" for="pfsRefCode">Code</label>' +
+        '<input id="pfsRefCode" class="pfs-in" data-k="referralCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" maxlength="12" placeholder="8 characters" value="' + esc(draft.referralCode || "") + '"></div></div></div>' +
+        '<div class="pfs-hint">If a colleague shared an invite code, enter it here. Both of you get 30 days of Pro once your phone and registration are verified.</div>'
+      : "";
+    el.innerHTML = '<div class="pfs-card pfs-form">' +
+      '<div class="pfs-head"><div class="pfs-t">Complete your profile</div>' +
+        '<p class="pfs-s">Personalises your workspace and shows colleagues who you are. Stored on your account, never shared publicly.</p>' +
+        '<div class="pfs-prog"><i aria-hidden="true"><b></b></i><span id="pfsDone"></span></div></div>' +
+      '<div class="pfs-scroll">' +
+        '<div class="pfs-col"><div class="pfs-gh">I am a</div>' + field("role") + group("About you", ["name", "gender", "phone"]) + "</div>" +
+        '<div class="pfs-col">' + group("Where you work", ["state", "city", "hospital"]) + group("Your training", ["degree", "speciality"]) + invite + "</div>" +
+      "</div>" +
       '<div class="pfs-acts">' +
         '<button type="button" class="pfs-btn pfs-later" id="pfsLater">Later</button>' +
         '<button type="button" class="pfs-btn pfs-save" id="pfsSave">Save</button>' +
       "</div></div>";
+    var sc = el.querySelector(".pfs-scroll");
+    sc.scrollTop = _formTop;
+    sc.addEventListener("scroll", function () { _formTop = sc.scrollTop; }, { passive: true });
+    showProgress(el);
+    function touched(key) {
+      showProgress(el);
+      var row = el.querySelector('.pfs-f.bad[data-f="' + key + '"]');
+      if (row && stillNeeded().indexOf(key) < 0) row.classList.remove("bad");
+    }
 
     el.querySelectorAll("[data-k]").forEach(function (i) {
-      i.addEventListener("input", function () { draft[i.getAttribute("data-k")] = i.value; });
+      i.addEventListener("input", function () { draft[i.getAttribute("data-k")] = i.value; touched(i.getAttribute("data-k")); });
+      i.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var next = i.getAttribute("data-k") === "name" ? el.querySelector('[data-k="phone"]') : null;
+        if (next) next.focus(); else i.blur();
+      });
+      // Android shrinks the page for the keyboard: once it has, bring the box being typed in back into view.
+      i.addEventListener("focus", function () { setTimeout(function () { try { if (document.activeElement === i) i.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 350); });
+    });
+    el.querySelectorAll("[data-role-tile]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        draft.role = roleLabel(b.getAttribute("data-role-tile"));
+        _formTop = sc.scrollTop;
+        form(force);                       // a student or an intern is not asked for a degree: those rows turn optional
+        var again = el.querySelector('[data-role-tile="' + b.getAttribute("data-role-tile") + '"]');
+        try { if (again) again.focus({ preventScroll: true }); } catch (e) {}
+      });
     });
     el.querySelectorAll("[data-seg]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -597,7 +697,7 @@
               }
             }
             form(force);
-          }, function () { form(force); }, sub);
+          }, function () { form(force); }, sub, f.kind === "hospital");
         });
       });
     });
@@ -620,12 +720,16 @@
     el.querySelector("#pfsSave").addEventListener("click", function () {
       // Read the live inputs first: a typed phone may not have fired input on some keyboards.
       el.querySelectorAll("[data-k]").forEach(function (i) { draft[i.getAttribute("data-k")] = String(i.value || "").trim(); });
-      var bad = missing(draft);
-      if (String(draft.phone || "").replace(/\D/g, "").length < 7 && bad.indexOf("phone") < 0) bad.push("phone");
+      var bad = stillNeeded();
       el.querySelectorAll(".pfs-f").forEach(function (f) { f.classList.toggle("bad", bad.indexOf(f.getAttribute("data-f")) >= 0); });
-      if (bad.length) return;
-      if (draft.gender !== "female") draft.gender = "male";
-      try { if (window.SMD_GENDER) SMD_GENDER.set(draft.gender); else localStorage.setItem("smd_gender", draft.gender); } catch (e) {}
+      if (bad.length) {
+        // Go to the first one that is missing: it can be above or below what is on screen.
+        var first = el.querySelector(".pfs-f.bad");
+        try { first.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        toast(bad.length === 1 ? "One thing left to fill in." : bad.length + " things left to fill in.");
+        return;
+      }
+      if (genderOf(draft)) try { if (window.SMD_GENDER) SMD_GENDER.set(draft.gender); else localStorage.setItem("smd_gender", draft.gender); } catch (e) {}
       var btn = el.querySelector("#pfsSave"); btn.disabled = true; btn.textContent = "Saving…";
       ensureRef(function (ref, why) {
       if (!ref) {
@@ -647,14 +751,15 @@
        * either path is one profile. profileComplete is what email-auth's own prompt checks. */
       var rk = roleKey(draft.role);
       try { if (rk && window.SMD_ROLE) SMD_ROLE.set(rk); } catch (e) {}
-      Promise.race([
-      ref.set({
-        role: rk, gender: draft.gender === "female" ? "female" : "male",
+      var out = {
+        role: rk,
         name: draft.name || "", phone: draft.phone || "",
         state: draft.state || "", city: draft.city || "",
         hospital: draft.hospital || "", degree: draft.degree || "", speciality: draft.speciality || "",
         profileComplete: true, updatedAt: Date.now()
-      }, { merge: true }), new Promise(function (_, rej) { setTimeout(function () { rej({ code: "sdk-timeout" }); }, 8000); })])
+      };
+      if (genderOf(draft)) out.gender = genderOf(draft);
+      Promise.race([ref.set(out, { merge: true }), new Promise(function (_, rej) { setTimeout(function () { rej({ code: "sdk-timeout" }); }, 8000); })])
         .then(finishSaved)
         .catch(function () {
           // The SDK write failed or hung: the server writes the same document.
@@ -672,6 +777,7 @@
    * deferred first-run path: if the doctor has opened another screen while the profile was loading,
    * drop this prompt instead of landing on top of it. */
   function open(guard) {
+    _formTop = 0;
     function show() { if (guard && appBusy()) return; form(true); }
     ensureRef(function (ref) {
       if (!ref) { draft = {}; show(); return; }

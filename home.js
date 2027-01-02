@@ -1578,6 +1578,10 @@
       // #sbDrawer/#sbMenu already stops scroll chaining; this only cancels drags on the
       // non-scrolling backdrop while the drawer is open.
       var block = function (e) {
+        // Only touches on the menu itself or its dimmed backdrop. Anything open on top of the menu (Complete your
+        // profile, Verify your number, a dialog) scrolls by itself: this used to cancel every drag on those too, so a
+        // form longer than the screen was stuck and its Save could not be reached (owner, Android, 2027-01-02).
+        if (e.target && e.target.closest && !e.target.closest("#sbDrawer,#sbBackdrop")) return;
         var sc = e.target && e.target.closest ? e.target.closest("#sbMenu") : null;
         if (sc && sc.scrollHeight > sc.clientHeight + 1) return;   // real, scrollable menu → allow native scroll
         try { e.preventDefault(); } catch (x) {}                   // else block (background / short menu / header)
