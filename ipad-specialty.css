@@ -160,8 +160,6 @@
   html.smd-tablet .am-root .am-scroll > .am-hero { grid-column: auto; }
   /* Tokos hub: the big title starts on the same line as the page under it. */
   html.smd-tablet .tok-root.tok-root .sp-hubtitle { padding-left: max(12px, calc((100vw - 960px) / 2 - 16px)); }
-  /* Specialty Kits: a date and time box takes two places (one cut the time off). */
-  html.smd-tablet .kit .kit-grid > .kit-field:not(.wide):has(input[type="datetime-local"]) { grid-column: span 2; }
   /* Code Blue sheets (display settings, code sheet review): centred instead of sitting on the bottom edge. */
   html.smd-tablet .cb-sheet-ov.cb-sheet-ov { align-items: center; }
   html.smd-tablet #cbpRoot#cbpRoot { align-items: center; padding: 24px; box-sizing: border-box; }
