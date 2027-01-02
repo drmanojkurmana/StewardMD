@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 
 const APP = process.env.APP, OUT = process.env.OUT, MODE = process.env.MODE || 'phone-light';
 const [SIZE, THEME] = [MODE.slice(0, MODE.lastIndexOf('-')), MODE.slice(MODE.lastIndexOf('-') + 1)];
-const SIZES = { phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20], iminil: [1133, 744, 24, 20], iprol: [1366, 1024, 24, 20] };
+const SIZES = { android: [411, 923, 48, 24], phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20], iminil: [1133, 744, 24, 20], iprol: [1366, 1024, 24, 20] };
 const [W, H, ST, SB] = SIZES[SIZE]; const DARK = THEME === 'dark';
 const DEPTH = +(process.env.DEPTH || 2), CAP = +(process.env.CAP || 36), DPR = +(process.env.DPR || 1), WORKERS = +(process.env.WORKERS || 4);
 const BUDGET = +(process.env.BUDGET || 900) * 1000, T0 = Date.now();

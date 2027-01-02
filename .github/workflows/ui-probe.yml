@@ -1,0 +1,44 @@
+name: UI probe (temporary harness)
+on:
+  push:
+    branches: [ui-fix-harness]
+    paths: [crawl/probe.json]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { cfg: "${{ steps.c.outputs.cfg }}", matrix: "${{ steps.c.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          echo "cfg=$(jq -c . crawl/probe.json)" >> $GITHUB_OUTPUT
+          echo "matrix=$(jq -c '{r: .refs}' crawl/probe.json)" >> $GITHUB_OUTPUT
+  probe:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { path: app, ref: "${{ matrix.r.ref }}" }
+      - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
+      - run: |
+          cd h; for m in ${{ join(fromJSON(needs.plan.outputs.cfg).modes, ' ') }}; do timeout 600 env DPR=2 PROBE=$PWD/crawl/${{ fromJSON(needs.plan.outputs.cfg).probe }} ACTS=home APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.r.tag }}/$m MODE=$m node crawl/crawl.mjs & while [ $(jobs -r | wc -l) -ge 3 ]; do sleep 1; done; done; wait
+      - name: Put the pictures on their own branch (not app code)
+        if: always()
+        env: { URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", B: "${{ fromJSON(needs.plan.outputs.cfg).out }}" }
+        run: |
+          git config --global user.name "ui-crawl"; git config --global user.email "ui-crawl@users.noreply.github.com"
+          for i in $(seq 1 25); do
+            rm -rf p
+            if git clone -q --depth 1 -b "$B" "$URL" p 2>/dev/null; then :; else mkdir p && git -C p init -q -b "$B"; fi
+            cp -r out/. p/ && cd p && git add -A && git commit -qm "[CF-Pages-Skip] touch pictures (temporary, not app code)"
+            if git push -q "$URL" HEAD:refs/heads/$B; then exit 0; fi
+            cd .. ; sleep $((RANDOM % 6 + 2))
+          done; exit 1
