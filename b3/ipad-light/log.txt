@@ -1,0 +1,118 @@
+BASE {"calculators":"#mcOverlay","drugs":"#dbOverlay","syndromes":"#sbrefOverlay","interactions":"#miOverlay","antibiogram":"#abgOverlay","dosecalc":"#doseCalc","adultref":"#adultRef","electrolytes":"#eceOverlay","insulin":"#insulinRoot","icu":"#icuRoot","queue":"#smdQueue","ward":"#ghisPanel","docs":"#smdDocs","speckit":"#smdKit","search":"#usPanel","icdsearch":"#icdOverlay","govschemes":"#gsOverlay","ophthalmos":"#smdOphthalmos","guidelines":"#sbrefOverlay","atlas":"#smdAtlas","tokos":"#smdTokos","endolab":"#smdEndolab","anatomotion":"#amRoot","psyche":"#smdPsyche","acctools":"#smdAcc","osteon":"#smdOsteon","prep":"#smdPrep","neuron":"#smdNeuron","otos":"#smdOtos","narke":"page","kardiox":"#xaGate","oncohome":"#smdOncoHome","staging":"#smdOncoStaging","prescription":"#rxSheet","oncotree":"#smdOncoTree","neo":"#neoHub","research":"#researchMD","clinix":"#clinixRoot","pglog":"#pglogRoot","surgx":"#surgxRoot","cme":"#cmeRoot","askai":"#maikSheet","thorex":"#xaGate","codeblue":"#cblRoot","sknx":"#xaGate","startcase":"page","settings":"#sbrSettings","reasoning":"#hvScrim","cases":"#myCasesPanel","kxinbox":"#smdShare","review":"#smdReview","followcare":".fc-ov","dictate":"#maikSheet","maitri":".fc-ov"}
+interactions (#miOverlay) opened over neo (#neoHub): front is #neoHub
+calculators (#mcOverlay) opened over neo (#neoHub): front is #neoHub
+antibiogram (#abgOverlay) opened over neo (#neoHub): front is #neoHub
+electrolytes (#eceOverlay) opened over neo (#neoHub): front is #neoHub
+icu (#icuRoot) opened over neo (#neoHub): front is #neoHub
+search (#usPanel) opened over neo (#neoHub): front is #neoHub
+icdsearch (#icdOverlay) opened over neo (#neoHub): front is #neoHub
+atlas (#smdAtlas) opened over neo (#neoHub): front is #neoHub
+prep (#smdPrep) opened over neo (#neoHub): front is #neoHub
+oncohome (#smdOncoHome) opened over neo (#neoHub): front is #neoHub
+askai (#maikSheet) opened over neo (#neoHub): front is #neoHub
+sknx (#xaGate) opened over neo (#neoHub): front is #neoHub
+thorex (#xaGate) opened over neo (#neoHub): front is #neoHub
+reasoning (#hvScrim) opened over neo (#neoHub): front is #neoHub
+cases (#myCasesPanel) opened over neo (#neoHub): front is #neoHub
+followcare (.fc-ov) opened over neo (#neoHub): front is #neoHub
+dictate (#maikSheet) opened over neo (#neoHub): front is #neoHub
+maitri (.fc-ov) opened over neo (#neoHub): front is #neoHub
+calculators (#mcOverlay) opened over insulin (#insulinRoot): front is #insulinRoot
+drugs (#dbOverlay) opened over insulin (#insulinRoot): front is #insulinRoot
+interactions (#miOverlay) opened over insulin (#insulinRoot): front is #insulinRoot
+antibiogram (#abgOverlay) opened over insulin (#insulinRoot): front is #insulinRoot
+electrolytes (#eceOverlay) opened over insulin (#insulinRoot): front is #insulinRoot
+search (#usPanel) opened over insulin (#insulinRoot): front is #insulinRoot
+icdsearch (#icdOverlay) opened over insulin (#insulinRoot): front is #insulinRoot
+atlas (#smdAtlas) opened over insulin (#insulinRoot): front is #insulinRoot
+tokos (#smdTokos) opened over insulin (#insulinRoot): front is #phvRoot
+acctools (#smdAcc) opened over insulin (#insulinRoot): front is #insulinRoot
+prep (#smdPrep) opened over insulin (#insulinRoot): front is #insulinRoot
+oncohome (#smdOncoHome) opened over insulin (#insulinRoot): front is #phvRoot
+cme (#cmeRoot) opened over insulin (#insulinRoot): front is #insulinRoot
+askai (#maikSheet) opened over insulin (#insulinRoot): front is #insulinRoot
+sknx (#xaGate) opened over insulin (#insulinRoot): front is #insulinRoot
+reasoning (#hvScrim) opened over insulin (#insulinRoot): front is #insulinRoot
+cases (#myCasesPanel) opened over insulin (#insulinRoot): front is #insulinRoot
+dictate (#maikSheet) opened over insulin (#insulinRoot): front is #insulinRoot
+calculators (#mcOverlay) opened over pglog (#pglogRoot): front is #pglogRoot
+interactions (#miOverlay) opened over pglog (#pglogRoot): front is #phvRoot
+drugs (#dbOverlay) opened over pglog (#pglogRoot): front is #pglogRoot
+antibiogram (#abgOverlay) opened over pglog (#pglogRoot): front is #pglogRoot
+electrolytes (#eceOverlay) opened over pglog (#pglogRoot): front is #pglogRoot
+search (#usPanel) opened over pglog (#pglogRoot): front is #pglogRoot
+icdsearch (#icdOverlay) opened over pglog (#pglogRoot): front is #pglogRoot
+atlas (#smdAtlas) opened over pglog (#pglogRoot): front is #pglogRoot
+osteon (#smdOsteon) opened over pglog (#pglogRoot): front is #pglogRoot
+prep (#smdPrep) opened over pglog (#pglogRoot): front is #pglogRoot
+neuron (#smdNeuron) opened over pglog (#pglogRoot): front is #pglogRoot
+oncohome (#smdOncoHome) opened over pglog (#pglogRoot): front is #pglogRoot
+askai (#maikSheet) opened over pglog (#pglogRoot): front is #pglogRoot
+reasoning (#hvScrim) opened over pglog (#pglogRoot): front is #pglogRoot
+cases (#myCasesPanel) opened over pglog (#pglogRoot): front is #pglogRoot
+dictate (#maikSheet) opened over pglog (#pglogRoot): front is #pglogRoot
+interactions (#miOverlay) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+ward (#ghisPanel) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+docs (#smdDocs) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+anatomotion (#amRoot) opened over syndromes (#sbrefOverlay): front is page
+acctools (#smdAcc) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+kardiox (#xaGate) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+oncotree (#smdOncoTree) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+ERR syndromes>askai Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR syndromes>sknx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+codeblue (#cblRoot) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+thorex (#xaGate) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+ERR syndromes>dictate Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR syndromes>kxinbox Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+cases (#myCasesPanel) opened over syndromes (#sbrefOverlay): front is #sbrefOverlay
+ERR syndromes>followcare Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>syndromes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+calculators (#mcOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>interactions Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+drugs (#dbOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>dosecalc Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+antibiogram (#abgOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>electrolytes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+adultref (#adultRef) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>icu Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+insulin (#insulinRoot) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>docs Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ward (#ghisPanel) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>search Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+queue (#smdQueue) opened over settings (#sbrSettings): front is #sbrSettings
+speckit (#smdKit) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>govschemes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+guidelines (#sbrefOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+icdsearch (#icdOverlay) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>ophthalmos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>tokos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+atlas (#smdAtlas) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>prep Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+endolab (#smdEndolab) opened over settings (#sbrSettings): front is #sbrSettings
+anatomotion (#amRoot) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>osteon Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+psyche (#smdPsyche) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>otos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>kardiox Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+neuron (#smdNeuron) opened over settings (#sbrSettings): front is #sbrSettings
+acctools (#smdAcc) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>oncotree Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+oncohome (#smdOncoHome) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>askai Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+staging (#smdOncoStaging) opened over settings (#sbrSettings): front is #sbrSettings
+prescription (#rxSheet) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>research Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+neo (#neoHub) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>surgx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR settings>cme Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+pglog (#pglogRoot) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>sknx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+codeblue (#cblRoot) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>cases Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+reasoning (#hvScrim) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>review Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+kxinbox (#smdShare) opened over settings (#sbrSettings): front is #sbrSettings
+ERR settings>maitri Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+followcare (.fc-ov) opened over settings (#sbrSettings): front is #sbrSettings
+dictate (#maikSheet) opened over settings (#sbrSettings): front is #sbrSettings
+bad 88
