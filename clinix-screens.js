@@ -4163,14 +4163,30 @@
    * shim never arrived (offline, or not deployed yet), so swap to the hand-off card rather than
    * leaving a black rectangle. */
   var _ytWired = false, _ytTimers = {};
+  /* The iPad layout zooms the page; WebKit then draws a framed page wider than its box and cuts its right side off.
+   * The frame undoes the zoom and is sized in px (same rule as prep-medigram-media.js). */
+  function fitYt() {
+    var l = document.querySelectorAll("#clinixRoot .cx-embed-frame iframe");
+    for (var i = 0; i < l.length; i++) {
+      var f = l[i], b = f.parentNode, z = 0, n, v;
+      try { z = b.currentCSSZoom || 0; } catch (e) {}
+      if (!z) { z = 1; for (n = b; n && n.nodeType === 1; n = n.parentElement) { v = parseFloat(getComputedStyle(n).zoom); if (v > 0) z *= v; } }
+      var off = Math.abs(z - 1) < 0.01;
+      f.style.zoom = off ? "" : String(1 / z);
+      f.style.width = off ? "" : b.clientWidth * z + "px";
+      f.style.height = off ? "" : b.clientHeight * z + "px";
+    }
+  }
   function watchYt(vid) {
     if (!_ytWired) {
       _ytWired = true;
+      try { window.addEventListener("resize", fitYt); } catch (er0) {}
       try {
         window.addEventListener("message", function (e) {
           var d = e && e.data;
           if (!d || d.clinixYt !== true || !d.v) return;
           state.ytOk[d.v] = true;
+          fitYt();
           if (_ytTimers[d.v]) { clearTimeout(_ytTimers[d.v]); delete _ytTimers[d.v]; }
         });
       } catch (er) {}
