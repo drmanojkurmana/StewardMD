@@ -496,7 +496,7 @@
       '<button type="button" class="db-search-cancel" id="dbSearchCancel">Cancel</button></div>' +
       '<div class="db-stats"><div class="db-stat-main"><b id="dbCount" data-count="0" aria-label="Indian brand count loading">—</b><span>Indian brands · live count</span></div>' +
       '<div><b data-count="' + ward.length + '">' + (ward.length ? ward.length.toLocaleString("en-IN") : "\u2014") + '</b><span>Ward shortlist</span></div>' +
-      '<div><b data-count="' + Object.keys(groups).length + '">' + (Object.keys(groups).length ? Object.keys(groups).length.toLocaleString("en-IN") : "\u2014") + '</b><span>Drug groups · full monograph library in search</span></div></div></section>' +
+      '<div><b data-count="' + Object.keys(groups).length + '">' + (Object.keys(groups).length ? Object.keys(groups).length.toLocaleString("en-IN") : "\u2014") + '</b><span>Drug groups</span></div></div></section>' +
       '<div class="db-note"><span class="db-note-dot" aria-hidden="true"></span>⚠ Adult dosing only. Child, pregnancy, severe kidney/liver disease: patient check stops standard dosing.</div>' +
       ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? '<div id="dbShelf"' + (q2.length >= MINLEN ? ' hidden' : '') + '>' + SMD_MONO_PLUS.shelfHTML() + '</div>' : '') +
       '<div id="dbResults" class="db-results"></div>';
@@ -1907,6 +1907,8 @@
       ".db-hero{margin:-14px -14px 0;padding:calc(env(safe-area-inset-top) + 6px) 20px 16px;background:linear-gradient(180deg,var(--db-wash1) 0%,var(--db-wash2) 46%,transparent 100%);animation:dbLiv .55s cubic-bezier(.22,1,.36,1) both}",
       ".db-hero-top{display:flex;align-items:center;gap:12px;margin:0}",
       ".db-rx-logo{width:54px;height:50px;object-fit:contain;flex:none}",
+      // Dark mode: the deep indigo accent as TEXT was nearly invisible on black, so words and icons take a light tint of it.
+      "body:is(.dark,.v3-dark) .db-liv2 :is(.db-lede em,.db-sec-l,.db-hero-search .db-search-ic),body:is(.dark,.v3-dark) .db-liv2 .db-stats .db-stat-main b{color:color-mix(in srgb,var(--db-acc) 38%,#fff)}body:is(.dark,.v3-dark) .db-rx-logo{filter:brightness(1.7)}",
       "html body #dbOverlay#dbOverlay.db-float.db-hub .db-top{display:none!important}",
       "html body #dbOverlay#dbOverlay.db-float.db-hub .db-body{padding-top:6px!important;-webkit-mask-image:none;mask-image:none}",
       ".db-hero-x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px rgba(30,27,75,.12),0 0 0 1px rgba(30,27,75,.06);color:var(--ink,#171321);cursor:pointer}",
@@ -1918,7 +1920,7 @@
       ".db-hero-search .db-search{height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.7);background:#fff;font-size:15.5px;box-shadow:0 10px 28px rgba(30,27,75,.14)}",
       ".db-hero-search .db-search:focus{border-color:var(--db-acc);box-shadow:0 0 0 3px var(--db-soft),0 10px 28px rgba(30,27,75,.14)}",
       ".db-hero-search .db-search-ic{color:var(--db-acc);left:16px;width:20px;height:20px}",
-      ".db-stats{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:10px;margin:14px 0 2px}",
+      ".db-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 2px}",
       ".db-stats div{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:18px;padding:13px 12px;animation:dbLiv .55s cubic-bezier(.22,1,.36,1) both;box-shadow:0 4px 14px rgba(30,27,75,.06)}",
       ".db-stats div:nth-child(2){animation-delay:60ms}.db-stats div:nth-child(3){animation-delay:120ms}",
       ".db-stats b{display:block;font:300 25px/1.08 var(--sans,system-ui);color:var(--ink,#171321);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}",

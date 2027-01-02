@@ -935,7 +935,8 @@ body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic { background: #1
 body.dark #surgxRoot .sgx-mic.rec, body.v3-dark #surgxRoot .sgx-mic.rec { background: var(--sgx-bad); }
 #surgxRoot .sgx-sticky .stat b { white-space: nowrap; }
 #surgxRoot .sgx-sticky .sgx-btn { padding: 12px 16px; }
-@media (max-width: 380px) { #surgxRoot .sgx-sticky .stat { font-size: 12px; } #surgxRoot .sgx-sticky .sgx-btn { padding: 12px 14px; font-size: 14px; } }
+/* "7 required fields missing" ran under the Save button on a phone: a little smaller, and it wraps rather than overprints. */
+@media (max-width: 480px) { #surgxRoot .sgx-sticky .stat { font-size: 12px; } #surgxRoot .sgx-sticky .stat b { white-space: normal; text-wrap: balance; } #surgxRoot .sgx-sticky .sgx-btn { padding: 12px 13px; font-size: 14px; } }
 
 /* SF typography: optical sizes (Text ≤19, Display ≥20), tracking tightest at Body 17. */
 #surgxRoot {
@@ -1097,3 +1098,6 @@ body.dark #surgxRoot .sgx-fieldmic, body.v3-dark #surgxRoot .sgx-fieldmic { back
 @media (prefers-reduced-motion: reduce) {
   #surgxRoot .sgx-liv { animation: none; }
 }
+
+/* The note label sits outside the grouped card, where a borderless box is invisible: it gets the card's own ground. */
+#surgxRoot#surgxRoot .sgx-notewrap .sgx-fld:not(.sgx-notesec .sgx-fld) > input { background: var(--sgx-grouped-card); border-radius: 12px; padding: 12px 16px; min-height: 48px; }

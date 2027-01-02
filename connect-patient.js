@@ -144,7 +144,7 @@
 
   // ---- UI ----------------------------------------------------------------------------------------
   function close() { var o = document.getElementById("smdConnectPtOverlay"); if (o && o.parentNode) o.parentNode.removeChild(o); }
-  function msg(k, t) { var m = document.getElementById("cptMsg"); if (m) { m.textContent = t || ""; m.style.color = k === "err" ? "#e5484d" : k === "warn" ? "#d9a441" : "var(--slate,#9bb0c2)"; } }
+  function msg(k, t) { var m = document.getElementById("cptMsg"); if (m) { m.textContent = t || ""; m.style.color = k === "err" ? "#e5484d" : k === "warn" ? (/(^| )(v3-)?dark( |$)/.test(document.body.className) ? "#d9a441" : "#8a5a00") : "var(--slate,#9bb0c2)"; } }
 
   function open(preTenant, prePatient, preConn, preName) {
     // The ICU dashboard and the medication list may still be lazy stubs; start loading them so a sync or

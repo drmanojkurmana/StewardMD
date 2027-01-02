@@ -334,7 +334,7 @@
       "#hsToast.out{opacity:0;transform:translateY(-12px)}",
       "@keyframes hsIn{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}",
       "#hsToast .hs-t-ic{width:36px;height:36px;border-radius:12px;background:#2fc4b0;color:#06201c;display:flex;align-items:center;justify-content:center;flex:0 0 auto}#hsToast .hs-t-ic svg{width:20px;height:20px}",
-      "#hsToast .hs-t-m{flex:1;min-width:0}#hsToast b{display:block;font:800 14px/1.3 inherit}#hsToast .hs-t-m span{display:block;font:500 13px/1.35 inherit;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      "#hsToast .hs-t-m{flex:1;min-width:0}#hsToast b{display:block;font-family:inherit;font-weight:800;font-size:14px;line-height:1.3}#hsToast .hs-t-m span{display:block;font-family:inherit;font-weight:500;font-size:13px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       "@media (prefers-reduced-motion:reduce){#" + R + " .bg-card{animation:none}}"
     ].join("\n");
     document.head.appendChild(st);

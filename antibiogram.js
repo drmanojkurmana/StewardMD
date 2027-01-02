@@ -2211,6 +2211,8 @@
       ".abg-pro .abg-dossier-alert-title,body.dark .abg-pro .abg-dossier-alert-title,.abg-pro .abg-sum-pathogen-intrinsic,body.dark .abg-pro .abg-sum-pathogen-intrinsic{color:var(--red,#ab1c2c)}.abg-pro .abg-dossier-alert-text,body.dark .abg-pro .abg-dossier-alert-text{color:var(--ink)}",
       ".abg-pro .abg-know-more-hero,.abg-pro .abg-dossier-hero-btn,.abg-pro .abg-cell-btn-dossier,.abg-pro .abg-cell-btn-drug{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:8px;font:600 13.5px var(--f);min-height:42px}",
       ".abg-pro .abg-know-more-hero{background:var(--tl);border-color:var(--tl);color:#fff}",
+      // Dark mode: --tl is a pale blue there, and white on it could not be read.
+      "body:is(.dark,.v3-dark) .abg-pro .abg-know-more-hero{color:#0b1420}",
       ".abg-pro .abg-know-more-hero:active,.abg-pro .abg-dossier-hero-btn:active,.abg-pro .abg-cell-btn-dossier:active,.abg-pro .abg-cell-btn-drug:active{transform:none;filter:none;opacity:.8}",
       ".abg-pro .abg-dossier-btn-isolate{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;font:600 13.5px var(--f)}.abg-pro .abg-dossier-btn-done{background:var(--tl);border-radius:8px;font:600 13.5px var(--f)}",
       ".abg-pro .abg-multi-molecules{border-radius:8px}.abg-pro .abg-multi-btn{border-radius:6px;color:var(--ink)}",
@@ -2335,6 +2337,10 @@
       ".abg-cell-sym .abg-mk{width:15px;height:15px;vertical-align:middle}.abg-pro .abg-cell.no .abg-mk{width:13px;height:13px}",
       /* The app-wide appearance styles (appearance.css, data-appearance) turn every tab into its own glass
          tile. In the redesign the tabs are one segmented control: only the selected segment is raised. */
+      "html[data-appearance] #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{background:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      // These are underline tabs: the gliding key is the underline, not a grey blob behind the word.
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs>.smd-glide-pill{background:none!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs>.smd-glide-pill::after{inset:auto 0 0 0;height:2px;background:var(--ink);border-radius:2px}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
     ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "") + (window.BC_UI ? window.BC_UI.css : "");

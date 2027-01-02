@@ -2778,7 +2778,8 @@ html #icuRoot#icuRoot .icu-adddata{
 }
 
 /* ---- Scroll stack: 16px screen margin, 12px card gap ---- */
-html #icuRoot#icuRoot .icu-scroll{
+/* The v2 screens carry their own full-width header inside the scroller, so they keep zero side padding. */
+html #icuRoot#icuRoot .icu-scroll:not(.icu-v2-scroll){
   padding:var(--smd-space-12) var(--smd-margin-screen) calc(96px + env(safe-area-inset-bottom,0px));
 }
 html #icuRoot#icuRoot .icu-wrap{ gap:var(--smd-card-gap); }
@@ -3235,8 +3236,11 @@ html body #smdOncoTree#smdOncoTree .ot-picker-h{ margin:0 0 var(--smd-space-8); 
 html body #smdOncoTree#smdOncoTree .ot-picker-sub{
   margin:0 0 var(--smd-space-12); font-size:15px; line-height:22px;
 }
+/* Sticky block: its ground runs edge to edge, its contents keep the 16px margin of the cards below. */
 html body #smdOncoTree#smdOncoTree .ot-picker-controls{
-  padding:var(--smd-space-4) 0 var(--smd-space-12); margin-bottom:var(--smd-space-8);
+  margin:0 calc(-1 * var(--smd-margin-screen)) var(--smd-space-8);
+  padding:var(--smd-space-4) var(--smd-margin-screen) var(--smd-space-12);
+  box-sizing:border-box; width:calc(100% + 2 * var(--smd-margin-screen)); max-width:none;
 }
 html body #smdOncoTree#smdOncoTree .ot-search-box{
   height:var(--smd-touch); padding:0 var(--smd-space-12); gap:var(--smd-space-8);
@@ -3950,7 +3954,7 @@ html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-maitri-section{
   font-size:15px; line-height:20px;
 }
 
-/* BEST SMDUI P15 — CliniX (#clinixRoot, .cx-*/.cxh-*/.cxhs-*).
+/* BEST SMDUI P15 — CliniX (#clinixRoot, .cx-* / .cxh-* / .cxhs-*).
    Measurement only: spacing/radius/type/touch. No colour/background/shadow.
    Audit (clinix.css+clinix-habit.css+clinix-sounds.css, 1404 rules):
    351 off-scale spacing values (pad14 x74, pad10 x39, gap10 x32, mar14 x22),
@@ -4128,11 +4132,12 @@ html body #surgxRoot#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn,
 html body #surgxRoot#surgxRoot .sgx-previewcard .sgx-btn{ min-height:var(--smd-touch); padding:0 var(--smd-space-20); font-size:15px; line-height:20px; }
 
 /* Forms: field gap 16, label gap 8, input 48/r12/16px type */
-html body #surgxRoot#surgxRoot .sgx-fld{ margin-bottom:var(--smd-space-16); }
+html body #surgxRoot#surgxRoot .sgx-fld:not(.sgx-notesec .sgx-fld){ margin-bottom:var(--smd-space-16); }
 html body #surgxRoot#surgxRoot .sgx-fld label{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); font-size:13px; line-height:16px; }
 html body #surgxRoot#surgxRoot .sgx-fld .help{ margin:var(--smd-space-4) 0; font-size:13px; line-height:18px; }
-html body #surgxRoot#surgxRoot .sgx-fld input,
-html body #surgxRoot#surgxRoot .sgx-fld textarea{
+/* (the note editor's fields are borderless rows of one joined card: they keep their own padding, see below) */
+html body #surgxRoot#surgxRoot .sgx-fld input:not(.sgx-notewrap input),
+html body #surgxRoot#surgxRoot .sgx-fld textarea:not(.sgx-notewrap textarea){
   min-height:var(--smd-touch); padding:var(--smd-space-12);
   border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
 }
@@ -4145,7 +4150,7 @@ html body #surgxRoot#surgxRoot .sgx-notesec .sgx-fld:only-of-type{ border-radius
 html body #surgxRoot#surgxRoot .sgx-notewrap .sgx-chip{ min-height:var(--smd-touch); padding:0 var(--smd-space-16); }
 html body #surgxRoot#surgxRoot .sgx-state .sgx-btn{ margin-top:var(--smd-space-16); }
 
-/* BEST SMDUI P17 — Settings/More (#sbrSettings .sv2-*/.sbr-* + #sbMenu drawer).
+/* BEST SMDUI P17 — Settings/More (#sbrSettings .sv2-* / .sbr-* + #sbMenu drawer).
    Measurement only. Audit (settings-ui.css+settings-v2.css 671 rules +
    sidebar-redesign.js injectCSS 213 rules): known 131 off-scale spacing /
    37 radii; recount 181+52 spacing values, 38+13 radii, 458 !important
@@ -4327,8 +4332,8 @@ html body #hvSheet#hvSheet .sup-back{ min-height:var(--smd-touch); padding:0 var
      H. Paywall #proPay (pro-paywall.js) — INLINE styles in JS, so only
         id-targeted !important measurement overrides can reach it; treat
         as provisional until inline styles move to a stylesheet.
-   Deliberately NOT in this section (see LONGTAIL.md): atlas (.atlas-*/
-   .a3d-* canvas stage), endolab (.edl-*/.ev-* sim stage), dictate
+   Deliberately NOT in this section (see LONGTAIL.md): atlas (.atlas-* /
+   .a3d-* canvas stage), endolab (.edl-* / .ev-* sim stage), dictate
    (mic → MaiK), clinic/billing (separate page + staff auth), cases
    (app.js shell), colleagues content (login-gated; shell is in B).
    ===================================================================== */
@@ -4547,6 +4552,8 @@ html #pglogRoot .pgl-hbtn, html #cmeRoot .cme-hbtn{
   min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
   border-radius:var(--smd-radius-inner,12px);
 }
+/* A header button that carries words is as wide as its words. */
+html #cmeRoot .cme-hbtn.cme-hbtn-pri{ width:auto; white-space:nowrap; padding:0 var(--smd-space-16,16px); }
 html #pglogRoot .pgl-htitle, html #cmeRoot .cme-htitle{ font-size:17px; line-height:22px; }
 html #pglogRoot .pgl-hsub, html #cmeRoot .cme-hsub{ font-size:13px; line-height:18px; }
 html #pglogRoot .pgl-wrap, html #cmeRoot .cme-wrap{
@@ -4658,7 +4665,9 @@ html #ntfOverlay .mu-bar-t{ font-size:17px; line-height:22px; }
 html #ntfOverlay .mu-scroll{
   padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) calc(var(--smd-space-32,32px) + env(safe-area-inset-bottom,0px));
 }
-html #ntfOverlay .mu-chips, html #ntfOverlay .mu-filters{ gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) 0 var(--smd-space-12,12px); }
+/* The row bleeds to the screen edge so the chips can scroll under it: the first chip keeps the 16px margin itself. */
+html #ntfOverlay .mu-filters{ gap:var(--smd-chip-gap,8px); padding:0; }
+html #ntfOverlay .mu-chips{ gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) var(--smd-space-8,8px) var(--smd-space-12,12px) var(--smd-margin-screen,16px); }
 html #ntfOverlay .mu-chip{
   min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
   border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px;
@@ -4952,3 +4961,39 @@ html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-r
   border-radius:0 !important; outline:0 !important;
 }
 html body #miOverlay#miOverlay .ml-rows{ border-top:1px solid var(--ddi-line) !important; }
+
+/* =====================================================================
+   VARIANTS KEEP THEIR OWN SPACING (owner 2027-01-02: "Many places ui is broken")
+   The measurement rules above use a doubled id, so they also beat the modules' own variant rules: full-bleed
+   screens got side gaps, joined lists came apart and small icon buttons were stretched. Each variant gets its own
+   value back here. :where() keeps these no stronger than the rule they answer, so nav-bar clearance still wins.
+   Guard: test/best-smdui-variants.test.mjs.
+   ===================================================================== */
+/* PrepNucleus: welcome steps, NoteBook reader and swipe feed draw edge to edge. */
+html body #smdPrep#smdPrep.pn-root .pn-body:where(.o2-app,.pv-feed){ padding:0; }
+html body #smdPrep#smdPrep.pn-root .pn-body:where(.st-body){ padding:0; gap:0; }
+html body #smdPrep#smdPrep.pn-root .pn-body:where(.pc-pgbody){ padding-bottom:0; }
+/* The sticky Next bar under an explanation sits on the bottom edge. */
+html body #smdPrep#smdPrep.pn-root .pn-run:has(> .pn-qw > .pn-fb + .pn-navrow){ padding-bottom:0; }
+html body #smdPrep#smdPrep.pn-root .pn-home > .pn-strip > .pn-row.pn-pl{ min-height:0; padding:0 0 13px; }
+html body #smdPrep#smdPrep.pn-root .pn-in:where(.pn-t2search){ padding:0; }
+html body #smdPrep#smdPrep.pn-root .pn-t2ctx .pn-link{ min-height:0; padding:0; font-size:inherit; line-height:inherit; }
+html body #smdPrep#smdPrep.pn-root .pn-sheet:where(.pa-chat){ gap:0; padding:6px 16px calc(10px + env(safe-area-inset-bottom,0px)); }
+/* OncoTree guideline navigator: the canvas owns the whole scroller. */
+html body #smdOncoTree#smdOncoTree .ot-scroll:where(.ot-scroll-nav){ padding:0; }
+/* CliniX figure grid: the grid gap is the only space between figures. */
+html body #clinixRoot#clinixRoot .cx-media:where(.cx-redraw-fig){ margin:0; }
+/* SurgX: rows that follow each other are one grouped list with hairlines, as surgx.css draws them. */
+html body #surgxRoot#surgxRoot .sgx-row:has(+ .sgx-row),
+html body #surgxRoot#surgxRoot .sgx-sec:has(+ .sgx-sec){ margin-bottom:0; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+html body #surgxRoot#surgxRoot .sgx-row + .sgx-row,
+html body #surgxRoot#surgxRoot .sgx-sec + .sgx-sec{ border-top-left-radius:0; border-top-right-radius:0; }
+/* ResearchMD: the remove (x) button is a 48px icon, not a text pill. */
+html #researchMD#researchMD :is(.rmd-projects-screen,.rmd-p2-screen,.rmd-banner,.rmd-modal-footer) .rmd-btn.rmd-strobe-rm-btn{ padding:0; }
+/* PrepNucleus: a text box for several lines is not a one-line field. */
+html body #smdPrep#smdPrep.pn-root textarea.pn-in{ min-height:88px; padding-top:12px; padding-bottom:12px; }
+html body #smdPrep#smdPrep.pn-root textarea.pn-in.px-ta{ min-height:140px; }
+/* CliniX: section headings in the student look are sentence-case headings, not 12px labels. */
+html body #clinixRoot#clinixRoot.cx-pn .cx-sec-h{ font-size:17px; line-height:22px; }
+/* Settings: room for the search pill that floats at the bottom (it covered half of "About and legal"). */
+html body #sbrSettings#sbrSettings.sv2.sv2-apple .sv2-root .sv2-body{ padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
