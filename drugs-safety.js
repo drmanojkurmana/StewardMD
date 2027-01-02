@@ -28,17 +28,25 @@
   }
   function coverage(rules) {
     var list = Array.isArray(rules) ? rules : ((rules && rules.rules) || []);
-    var active = list.filter(function (r) { return r && r.active !== false && r.status !== "inactive"; });
+    // Count only rules that can actually fire: dead taxonomy duplicate rules
+    // (epc:* subjects, stripped by the engine) never counted as coverage.
+    var active = list.filter(function (r) {
+      if (!r || r.active === false || r.status === "inactive") return false;
+      return !(r.subjects || []).some(function (s) { return s.kind === "class" && String(s.value).indexOf("epc:") === 0; });
+    });
     var high = active.filter(function (r) { return /contraindicated|major|critical|high/i.test(String(r.severity || "")); });
-    function signed(r) { return !!(r && (r.signedBy || r.reviewer || r.signOff)); }
+    function signed(r) { return !!(r && (r.signoffStatus === "signed" || r.signoffStatus === "grandfathered" || r.signedBy || r.reviewer || r.signOff)); }
     function sourced(r) { return !!(r && (r.source || r.sourceId || r.sourceUrl || (r.sources && r.sources.length))); }
+    var cov = (!Array.isArray(rules) && rules && rules.coverage) || {};
     return { total: list.length, active: active.length, high: high.length,
       highSigned: high.filter(signed).length, highUnsigned: high.filter(function (r) { return !signed(r); }).length,
-      sourced: active.filter(sourced).length };
+      sourced: active.filter(sourced).length,
+      classifiedGenerics: cov.classifiedGenerics || null, genericsListed: cov.genericsListed || null };
   }
   function coverageText(c) {
     if (!c || !c.active) return "Interaction coverage unknown. Absence of a finding is not safety.";
-    return "Checked against " + c.active + " active interaction rules" +
+    return "Checked against " + c.active + " firing interaction rules" +
+      (c.classifiedGenerics ? " covering " + c.classifiedGenerics + " classified medicines" : "") +
       (c.highUnsigned ? " (" + c.highUnsigned + " high-severity rules awaiting clinician sign-off)" : "") +
       ". No matching rule is not a guarantee of safety.";
   }
