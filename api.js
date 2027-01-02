@@ -832,8 +832,8 @@
   }
   /* The figure registry (prep/figures/figures.json) loads async, so on a cold open it is
    * usually not ready when the header renders and a drug that HAS an animated mechanism
-   * silently shows no Play card. Re-check once it is ready and insert the same card above
-   * the monograph. Generic: no per-drug exceptions, every figured drug benefits. */
+   * silently shows no Play card. Re-check once it is ready and insert the same card into
+   * its slot below the monograph (owner 2027-01-02: pictures always last). */
   function figCardLate(d) {
     var F = window.SMD_FIG;
     if (!F || typeof F.ready !== "function") return;
@@ -843,9 +843,9 @@
       var host = detailHost(); if (!host || host.querySelector(".db-fig")) return;
       var html = figButtons(figMatches({ composition: name, "class": cls, action_class: act }));
       if (!html) return;
-      var mono = host.querySelector("#dbMono");
-      var tmp = document.createElement("div"); tmp.innerHTML = html;
-      while (tmp.firstChild) host.insertBefore(tmp.firstChild, mono);
+      var slot = host.querySelector("#dbFigs");
+      if (!slot) return;
+      slot.innerHTML = html;
       wireFigButtons(host);
     });
   }
@@ -1123,15 +1123,16 @@
         ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? SMD_MONO_PLUS.headHTML(d.composition) : '') + '</div>' +
       nppaCeilingHTML(d.ceilingPrice) +
       (d.habit_forming ? '<div class="db-hf">Habit forming: <b>' + esc(d.habit_forming) + '</b></div>' : '') +
-      figCard(d) +
-      '<div id="dbMono" class="db-mono"><div class="db-soon">Loading prescribing details…</div></div>';
+      '<div id="dbMono" class="db-mono"><div class="db-soon">Loading prescribing details…</div></div>' +
+      // Owner 2027-01-02: pictures and animations always last, never above the main parts.
+      '<div id="dbFigs">' + figCard(d) + '</div>';
     if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) { try { SMD_MONO_PLUS.pushRecent(d.composition); } catch (e) {} }
     wireFigButtons(b);
     figCardLate(d);
     // Shared pictures and animations for this drug and its class, from the one Image Library bank (owner 2026-11-23).
     if (window.SMD_IMGLIB && SMD_IMGLIB.strip) {
-      var monoHost = b.querySelector("#dbMono"), nm = d.composition;
-      SMD_IMGLIB.strip(b, [d.composition, cls, d["class"]], { before: monoHost }).then(function () {
+      var nm = d.composition;
+      SMD_IMGLIB.strip(b, [d.composition, cls, d["class"]]).then(function () {
         if (!st.info || st.info.composition !== nm) { var s0 = b.querySelector(":scope > .igl-strip"); if (s0) s0.remove(); }
       });
     }
