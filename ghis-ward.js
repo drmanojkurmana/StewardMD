@@ -2265,7 +2265,7 @@
       // iPad turned upright with a patient open: the drawer stops being the right pane and covers the list from the list's
       // own top again, so a list that was scrolled down left the patient's header above the screen (see openLab).
       var _ghisWide = window.innerWidth >= 1000;
-      window.addEventListener('resize', function() {
+      if (window.addEventListener) window.addEventListener('resize', function() {
         var wide = window.innerWidth >= 1000, was = _ghisWide; _ghisWide = wide;
         if (!was || wide) return;
         var dr = document.getElementById('ghisLabDrawer'), wd = document.getElementById('ghisWard');
