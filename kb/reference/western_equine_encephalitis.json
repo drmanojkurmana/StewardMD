@@ -1,0 +1,173 @@
+{
+  "id": "western_equine_encephalitis",
+  "name": "Western equine encephalitis",
+  "hyTerms": [
+    "IgM antibody in blood or spinal fluid",
+    "Neutralising antibody test",
+    "Call the public health laboratory",
+    "Eastern equine encephalitis",
+    "West Nile virus disease",
+    "St Louis encephalitis",
+    "Herpes simplex encephalitis",
+    "Supportive hospital care",
+    "Pain relief, antiemetics and fluids",
+    "Watch for raised brain pressure, fits and an unsafe airway",
+    "Avoid mosquito bites"
+  ],
+  "aliases": [
+    "WEE",
+    "western equine encephalitis virus infection"
+  ],
+  "class": "infective",
+  "system": "Neurology / Infection",
+  "specialty": "Infection / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical features, diagnosis, and treatment of western equine encephalitis, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mosquito-borne virus of the Americas that can inflame the brain",
+      "Ranges from no symptoms to severe encephalitis",
+      "Fever, chills, weakness and muscle aches come 5 to 10 days after the bite",
+      "Children of 2 years and under and adults over 60 have the worst illness",
+      "Argentina and Uruguay had an outbreak from late 2023 to April 2024"
+    ],
+    "pathophysiology": "An alphavirus spread by Culex mosquitoes in North America and Aedes mosquitoes in South America.",
+    "additionalDifferentials": [
+      "Eastern equine encephalitis",
+      "West Nile virus disease",
+      "St Louis encephalitis",
+      "Herpes simplex encephalitis"
+    ],
+    "additionalInvestigations": [
+      "IgM antibody in blood or spinal fluid: Supports it",
+      "Neutralising antibody test: Confirms a positive IgM",
+      "Call the public health laboratory: Testing goes through it"
+    ],
+    "redFlags": [
+      "Drowsiness or coma",
+      "Fits",
+      "Signs of raised pressure in the brain"
+    ],
+    "prognosis": "About 3 to 15 percent of patients die, mostly older adults. Young children are the most likely to have lasting disability. Tiredness, headache, irritability and tremor are common afterwards.",
+    "pitfalls": [
+      "Accepting a positive IgM without the confirming test"
+    ],
+    "management": [
+      "Supportive hospital care: No specific treatment",
+      "Pain relief, antiemetics and fluids: Headache and vomiting",
+      "Watch for raised brain pressure, fits and an unsafe airway: Encephalitis",
+      "Avoid mosquito bites: No human vaccine"
+    ],
+    "references": [
+      "CDC. Clinical features, diagnosis, and treatment of western equine encephalitis, 2026. https://www.cdc.gov/wee/hcp/clinical-diagnosis-treatment/index.html"
+    ],
+    "crossLinks": [
+      "west_nile_virus",
+      "st_louis_encephalitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical features, diagnosis, and treatment of western equine encephalitis, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/wee/hcp/clinical-diagnosis-treatment/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "western_equine_encephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "IgM antibody in blood or spinal fluid",
+          "cells": [
+            {
+              "text": "Supports it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neutralising antibody test",
+          "cells": [
+            {
+              "text": "Confirms a positive IgM"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Call the public health laboratory",
+          "cells": [
+            {
+              "text": "Testing goes through it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "western_equine_encephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive hospital care",
+          "cells": [
+            {
+              "text": "No specific treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief, antiemetics and fluids",
+          "cells": [
+            {
+              "text": "Headache and vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for raised brain pressure, fits and an unsafe airway",
+          "cells": [
+            {
+              "text": "Encephalitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid mosquito bites",
+          "cells": [
+            {
+              "text": "No human vaccine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

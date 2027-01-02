@@ -1,0 +1,186 @@
+{
+  "id": "olfactory_groove_meningioma",
+  "name": "Olfactory groove meningioma",
+  "hyTerms": [
+    "MRI with contrast",
+    "CT of the skull base",
+    "Smell, sight and visual field tests",
+    "Cognitive test",
+    "Planum sphenoidale or tuberculum sellae meningioma",
+    "Esthesioneuroblastoma",
+    "Frontal glioma",
+    "Brain metastasis",
+    "Dementia or depression",
+    "Surgical removal",
+    "Radiotherapy",
+    "Watch for spinal fluid leak from the nose",
+    "Anti-seizure medicine"
+  ],
+  "aliases": [
+    "anterior skull base meningioma",
+    "frontal tumour with loss of smell"
+  ],
+  "class": "non_infective",
+  "system": "Neurosurgery / Oncology",
+  "specialty": "Neurosurgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Elbadry A, et al. Giant olfactory groove meningiomas: a case series demonstrating the surgical management and functional outcomes. Asian Journal of Neurosurgery, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow benign tumour in the midline under the frontal lobes",
+      "About 1 in 10 meningiomas",
+      "Loss of smell in about 8 in 10 people with very large tumours",
+      "Often presents late with apathy, memory trouble, confusion, headache or failing sight",
+      "Low mood, apathy or confusion may be the main sign"
+    ],
+    "pathophysiology": "It grows from the lining over the cribriform plate. The frontal lobes give way, so it can be very large before it is found.",
+    "additionalDifferentials": [
+      "Planum sphenoidale or tuberculum sellae meningioma",
+      "Esthesioneuroblastoma",
+      "Frontal glioma",
+      "Brain metastasis",
+      "Dementia or depression"
+    ],
+    "additionalInvestigations": [
+      "MRI with contrast: Size, swelling, and contact with optic nerves and frontal arteries",
+      "CT of the skull base: Thickened bone; spread into the ethmoid sinuses",
+      "Smell, sight and visual field tests: Before and after treatment",
+      "Cognitive test: Baseline"
+    ],
+    "redFlags": [
+      "Falling vision",
+      "Fits",
+      "One pale and one swollen optic disc (Foster Kennedy syndrome)"
+    ],
+    "prognosis": "In one series of 71 very large tumours, most could be removed almost completely, thinking improved over a year, and about 4 percent died within a month.",
+    "pitfalls": [
+      "Not scanning a slow change in personality or memory",
+      "Not testing smell"
+    ],
+    "management": [
+      "Surgical removal: Large or symptomatic tumours; the route depends on size and spread",
+      "Radiotherapy: Tumour left behind or come back",
+      "Watch for spinal fluid leak from the nose: After surgery",
+      "Anti-seizure medicine: If there are fits"
+    ],
+    "references": [
+      "Elbadry A, et al. Giant olfactory groove meningiomas: a case series demonstrating the surgical management and functional outcomes. Asian Journal of Neurosurgery, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11875711/"
+    ],
+    "crossLinks": [
+      "meningioma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Elbadry A, et al. Giant olfactory groove meningiomas: a case series demonstrating the surgical management and functional outcomes. Asian Journal of Neurosurgery, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11875711/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "olfactory_groove_meningioma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI with contrast",
+          "cells": [
+            {
+              "text": "Size, swelling, and contact with optic nerves and frontal arteries"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of the skull base",
+          "cells": [
+            {
+              "text": "Thickened bone; spread into the ethmoid sinuses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Smell, sight and visual field tests",
+          "cells": [
+            {
+              "text": "Before and after treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive test",
+          "cells": [
+            {
+              "text": "Baseline"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "olfactory_groove_meningioma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgical removal",
+          "cells": [
+            {
+              "text": "Large or symptomatic tumours; the route depends on size and spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Tumour left behind or come back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for spinal fluid leak from the nose",
+          "cells": [
+            {
+              "text": "After surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-seizure medicine",
+          "cells": [
+            {
+              "text": "If there are fits"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

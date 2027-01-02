@@ -1,0 +1,194 @@
+{
+  "id": "hdr_syndrome",
+  "name": "Hypoparathyroidism, deafness and renal dysplasia (HDR) syndrome",
+  "hyTerms": [
+    "Calcium, phosphate, magnesium and parathyroid hormone",
+    "Hearing test",
+    "Kidney ultrasound, urine and kidney function",
+    "GATA3 testing, including for deletions",
+    "Hypoparathyroidism from CASR gene changes",
+    "DiGeorge syndrome",
+    "Alport syndrome",
+    "Calcium into a vein",
+    "Calcium and active vitamin D by mouth",
+    "Hearing aids",
+    "Yearly kidney ultrasound and nephrology follow-up",
+    "Family screening"
+  ],
+  "aliases": [
+    "HDR syndrome",
+    "Barakat syndrome",
+    "GATA3 deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Endocrinology / Genetics",
+  "specialty": "Endocrinology / Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Joseph ADD, et al. Hypoparathyroidism, sensorineural deafness and renal disease (Barakat syndrome) caused by a reduced gene dosage in GATA3. BMC Endocrine Disorders, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Low parathyroid hormone, nerve deafness in both ears and kidney disease",
+      "About 6 in 10 patients have all three; nearly 3 in 10 have only the hormone and hearing problems",
+      "Deafness is the most constant sign, starts early and slowly gets worse",
+      "Think of it when low calcium comes with deafness or kidney disease",
+      "Signs vary widely within one family"
+    ],
+    "pathophysiology": "One working copy of the GATA3 gene is not enough for normal parathyroid glands, inner ears and kidneys. Inheritance is autosomal dominant.",
+    "additionalDifferentials": [
+      "Hypoparathyroidism from CASR gene changes",
+      "DiGeorge syndrome",
+      "Alport syndrome"
+    ],
+    "additionalInvestigations": [
+      "Calcium, phosphate, magnesium and parathyroid hormone: Low calcium with low or undetectable hormone",
+      "Hearing test: Sensorineural loss in both ears, worse for high notes",
+      "Kidney ultrasound, urine and kidney function: Small, absent or cystic kidneys, reflux, protein or blood in urine",
+      "GATA3 testing, including for deletions: Confirms it, though some patients have no change found"
+    ],
+    "redFlags": [
+      "Tetany or fits from low calcium",
+      "Falling kidney function"
+    ],
+    "prognosis": "Depends mainly on the kidneys. Many develop chronic kidney failure, and some need dialysis or a transplant.",
+    "pitfalls": [
+      "Putting fits down to epilepsy without a calcium level",
+      "Not testing hearing and kidneys in hypoparathyroidism",
+      "Not screening relatives"
+    ],
+    "management": [
+      "Calcium into a vein: Severe symptoms of low calcium",
+      "Calcium and active vitamin D by mouth: Long term, with blood checks",
+      "Hearing aids: Hearing loss",
+      "Yearly kidney ultrasound and nephrology follow-up: All patients",
+      "Family screening: Dominant inheritance"
+    ],
+    "references": [
+      "Joseph ADD, et al. Hypoparathyroidism, sensorineural deafness and renal disease (Barakat syndrome) caused by a reduced gene dosage in GATA3. BMC Endocrine Disorders, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6816161/"
+    ],
+    "crossLinks": [
+      "hypoparathyroidism"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Joseph ADD, et al. Hypoparathyroidism, sensorineural deafness and renal disease (Barakat syndrome) caused by a reduced gene dosage in GATA3. BMC Endocrine Disorders, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6816161/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hdr_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Calcium, phosphate, magnesium and parathyroid hormone",
+          "cells": [
+            {
+              "text": "Low calcium with low or undetectable hormone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "Sensorineural loss in both ears, worse for high notes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney ultrasound, urine and kidney function",
+          "cells": [
+            {
+              "text": "Small, absent or cystic kidneys, reflux, protein or blood in urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "GATA3 testing, including for deletions",
+          "cells": [
+            {
+              "text": "Confirms it, though some patients have no change found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hdr_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Calcium into a vein",
+          "cells": [
+            {
+              "text": "Severe symptoms of low calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and active vitamin D by mouth",
+          "cells": [
+            {
+              "text": "Long term, with blood checks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing aids",
+          "cells": [
+            {
+              "text": "Hearing loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Yearly kidney ultrasound and nephrology follow-up",
+          "cells": [
+            {
+              "text": "All patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family screening",
+          "cells": [
+            {
+              "text": "Dominant inheritance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

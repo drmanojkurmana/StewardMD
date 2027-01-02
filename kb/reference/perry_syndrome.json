@@ -1,0 +1,228 @@
+{
+  "id": "perry_syndrome",
+  "name": "Perry syndrome",
+  "hyTerms": [
+    "Family history",
+    "DCTN1 gene test",
+    "MRI of the brain",
+    "Dopamine transporter scan",
+    "Breathing assessment, awake and asleep",
+    "Parkinson disease",
+    "Progressive supranuclear palsy",
+    "Frontotemporal dementia",
+    "Levodopa",
+    "Breathing support",
+    "Nutrition support",
+    "Treat depression",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Perry disease",
+    "inherited parkinsonism with hypoventilation"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tsuboi Y, et al. Perry disease: concept of a new disease and clinical diagnostic criteria. Journal of Movement Disorders, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inherited parkinsonism with four signs: parkinsonism, apathy or depression, weight loss and weak breathing drive",
+      "Starts at about 49 years on average, from 35 to 70",
+      "Low mood or apathy often comes first; breathing trouble comes late",
+      "Only about a third have all four signs at diagnosis",
+      "Respiratory failure or pneumonia is the usual cause of death, and some die suddenly"
+    ],
+    "pathophysiology": "Autosomal dominant changes in the DCTN1 gene affect transport inside nerve cells. TDP-43 protein builds up in the brainstem and basal ganglia.",
+    "additionalDifferentials": [
+      "Parkinson disease: Usually later onset, slower and less symmetrical",
+      "Progressive supranuclear palsy",
+      "Frontotemporal dementia"
+    ],
+    "additionalInvestigations": [
+      "Family history: Early parkinsonism, depression, or sudden or breathing-related death",
+      "DCTN1 gene test: Confirms it",
+      "MRI of the brain: Normal, or shrinkage of frontal and temporal lobes or midbrain",
+      "Dopamine transporter scan: Low uptake",
+      "Breathing assessment, awake and asleep: Weak breathing drive, once heart and lung disease are excluded"
+    ],
+    "redFlags": [
+      "Breathlessness, or slow or shallow breathing in sleep",
+      "Fast weight loss"
+    ],
+    "prognosis": "Average survival is about 5 to 6 years from onset. No treatment is known to slow it.",
+    "pitfalls": [
+      "Treating depression and weight loss without noticing early parkinsonism",
+      "Not asking about breathing at night"
+    ],
+    "management": [
+      "Levodopa: Often helps early, but the benefit fades and movement side effects come early",
+      "Breathing support: Hypoventilation; a diaphragm pacemaker has been tried in one patient",
+      "Nutrition support: Weight loss",
+      "Treat depression: Common early sign",
+      "Genetic counselling: For the family"
+    ],
+    "references": [
+      "Tsuboi Y, et al. Perry disease: concept of a new disease and clinical diagnostic criteria. Journal of Movement Disorders, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7840237/",
+      "Mishima T, et al. Perry disease: bench to bedside circulation and a team approach. Biomedicines, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10813069/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tsuboi Y, et al. Perry disease: concept of a new disease and clinical diagnostic criteria. Journal of Movement Disorders, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7840237/"
+    },
+    {
+      "id": "c2",
+      "label": "Mishima T, et al. Perry disease: bench to bedside circulation and a team approach. Biomedicines, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10813069/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "perry_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Family history",
+          "cells": [
+            {
+              "text": "Early parkinsonism, depression, or sudden or breathing-related death"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DCTN1 gene test",
+          "cells": [
+            {
+              "text": "Confirms it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the brain",
+          "cells": [
+            {
+              "text": "Normal, or shrinkage of frontal and temporal lobes or midbrain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dopamine transporter scan",
+          "cells": [
+            {
+              "text": "Low uptake"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing assessment, awake and asleep",
+          "cells": [
+            {
+              "text": "Weak breathing drive, once heart and lung disease are excluded"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "perry_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Parkinson disease",
+          "cells": [
+            {
+              "text": "Usually later onset, slower and less symmetrical"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "perry_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Levodopa",
+          "cells": [
+            {
+              "text": "Often helps early, but the benefit fades and movement side effects come early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing support",
+          "cells": [
+            {
+              "text": "Hypoventilation; a diaphragm pacemaker has been tried in one patient"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Nutrition support",
+          "cells": [
+            {
+              "text": "Weight loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat depression",
+          "cells": [
+            {
+              "text": "Common early sign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "For the family"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

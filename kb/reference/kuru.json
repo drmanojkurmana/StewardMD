@@ -1,0 +1,147 @@
+{
+  "id": "kuru",
+  "name": "Kuru",
+  "hyTerms": [
+    "Clinical picture and place of origin",
+    "Spinal fluid tests",
+    "Brain examination after death",
+    "Creutzfeldt-Jakob disease",
+    "Spinocerebellar ataxia",
+    "Alcohol-related cerebellar degeneration",
+    "Supportive and palliative care",
+    "Prevent pressure sores and chest infection"
+  ],
+  "aliases": [
+    "prion disease of Papua New Guinea",
+    "laughing sickness"
+  ],
+  "class": "infective",
+  "system": "Infection / Neurology",
+  "specialty": "Neurology / Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MSD Manual Professional. Kuru, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Prion disease of Papua New Guinea, thought to have spread by eating the dead at funerals",
+      "The practice ended in the 1950s, but 11 cases appeared from 1996 to 2004",
+      "Incubation can be longer than 50 years",
+      "Starts with unsteadiness and a tremor like shivering",
+      "Movement problems such as jerks and writhing come before dementia"
+    ],
+    "pathophysiology": "Misfolded prion protein builds up in the brain, most of all in the cerebellum.",
+    "additionalDifferentials": [
+      "Creutzfeldt-Jakob disease",
+      "Spinocerebellar ataxia",
+      "Alcohol-related cerebellar degeneration"
+    ],
+    "additionalInvestigations": [
+      "Clinical picture and place of origin: Main basis for diagnosis",
+      "Spinal fluid tests: Do not seem to help",
+      "Brain examination after death: Prion protein plaques, densest in the cerebellum"
+    ],
+    "redFlags": [
+      "Trouble swallowing or pneumonia",
+      "Pressure sores"
+    ],
+    "prognosis": "Death usually comes within 2 years of the first symptom, often from pneumonia or infected pressure sores.",
+    "pitfalls": [
+      "Ruling it out because exposure was decades ago"
+    ],
+    "management": [
+      "Supportive and palliative care: No treatment changes the course",
+      "Prevent pressure sores and chest infection: Common causes of death"
+    ],
+    "references": [
+      "MSD Manual Professional. Kuru, 2026. https://www.msdmanuals.com/professional/neurologic-disorders/prion-diseases/kuru"
+    ],
+    "crossLinks": [
+      "prion_diseases"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MSD Manual Professional. Kuru, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/neurologic-disorders/prion-diseases/kuru"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kuru-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical picture and place of origin",
+          "cells": [
+            {
+              "text": "Main basis for diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal fluid tests",
+          "cells": [
+            {
+              "text": "Do not seem to help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain examination after death",
+          "cells": [
+            {
+              "text": "Prion protein plaques, densest in the cerebellum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kuru-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive and palliative care",
+          "cells": [
+            {
+              "text": "No treatment changes the course"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevent pressure sores and chest infection",
+          "cells": [
+            {
+              "text": "Common causes of death"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "stiff_skin_syndrome",
+  "name": "Stiff skin syndrome",
+  "hyTerms": [
+    "Deep skin biopsy",
+    "CRP, ESR and autoantibodies",
+    "FBN1 gene test",
+    "Joint examination",
+    "Localised scleroderma (morphoea)",
+    "Systemic sclerosis",
+    "Eosinophilic fasciitis",
+    "Connective tissue naevus",
+    "Physiotherapy",
+    "Mycophenolate or losartan",
+    "Regular follow-up"
+  ],
+  "aliases": [
+    "congenital fascial dystrophy",
+    "hard skin in a child without inflammation"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Genetics",
+  "specialty": "Dermatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zhang C, et al. The clinical phenotypes and therapeutic strategies for stiff skin syndrome: a case series with literature review. Orphanet Journal of Rare Diseases, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rock-hard thick skin in a young child, most often over the thighs and buttocks",
+      "Starts at about 2 years on average, but diagnosis is often years late",
+      "Extra hair is seen over the skin in about half",
+      "Joints may become stiff, in about a third",
+      "No Raynaud phenomenon, and inner organs are rarely involved",
+      "Often mistaken for localised scleroderma"
+    ],
+    "pathophysiology": "Thick collagen builds up in the dermis without inflammation. Some children with the widespread form have a change in the FBN1 gene; the one-area form is not thought to come from a single gene.",
+    "additionalDifferentials": [
+      "Localised scleroderma (morphoea): Inflammation on biopsy",
+      "Systemic sclerosis: Raynaud phenomenon, antibodies and organ disease",
+      "Eosinophilic fasciitis",
+      "Connective tissue naevus"
+    ],
+    "additionalInvestigations": [
+      "Deep skin biopsy: Thick collagen trapping fat cells, extra mucin and little or no inflammation",
+      "CRP, ESR and autoantibodies: Usually normal",
+      "FBN1 gene test: Most useful in the widespread form",
+      "Joint examination: Repeat at each visit"
+    ],
+    "redFlags": [
+      "Joint losing movement",
+      "Widespread hard skin or arm involvement, which carry more risk of fixed joints"
+    ],
+    "prognosis": "More than half stay stable, and about a quarter spread or worsen. Established hardening does not fully reverse.",
+    "pitfalls": [
+      "Treating it as localised scleroderma without a deep skin biopsy"
+    ],
+    "management": [
+      "Physiotherapy: Mainstay, to keep joints moving",
+      "Mycophenolate or losartan: Helped some patients in small reports; specialist use",
+      "Regular follow-up: Range of movement and spread"
+    ],
+    "references": [
+      "Zhang C, et al. The clinical phenotypes and therapeutic strategies for stiff skin syndrome: a case series with literature review. Orphanet Journal of Rare Diseases, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12186426/"
+    ],
+    "crossLinks": [
+      "morphea",
+      "systemic_sclerosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zhang C, et al. The clinical phenotypes and therapeutic strategies for stiff skin syndrome: a case series with literature review. Orphanet Journal of Rare Diseases, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186426/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "stiff_skin_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Deep skin biopsy",
+          "cells": [
+            {
+              "text": "Thick collagen trapping fat cells, extra mucin and little or no inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CRP, ESR and autoantibodies",
+          "cells": [
+            {
+              "text": "Usually normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FBN1 gene test",
+          "cells": [
+            {
+              "text": "Most useful in the widespread form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Joint examination",
+          "cells": [
+            {
+              "text": "Repeat at each visit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stiff_skin_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Localised scleroderma (morphoea)",
+          "cells": [
+            {
+              "text": "Inflammation on biopsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Systemic sclerosis",
+          "cells": [
+            {
+              "text": "Raynaud phenomenon, antibodies and organ disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "stiff_skin_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Physiotherapy",
+          "cells": [
+            {
+              "text": "Mainstay, to keep joints moving"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mycophenolate or losartan",
+          "cells": [
+            {
+              "text": "Helped some patients in small reports; specialist use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular follow-up",
+          "cells": [
+            {
+              "text": "Range of movement and spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "lown_ganong_levine_syndrome",
+  "name": "Lown-Ganong-Levine syndrome",
+  "hyTerms": [
+    "12-lead ECG",
+    "ECG during an attack",
+    "Holter or week-long monitor",
+    "Potassium, calcium, magnesium and thyroid tests",
+    "Echocardiogram and electrophysiology study",
+    "Wolff-Parkinson-White syndrome",
+    "Normal variant",
+    "Supraventricular tachycardia from another cause",
+    "Cardiology referral",
+    "Beta-blocker or verapamil, not both",
+    "Digoxin",
+    "Catheter ablation",
+    "Plan anaesthesia with cardiology"
+  ],
+  "aliases": [
+    "LGL syndrome",
+    "short PR with normal QRS",
+    "enhanced AV nodal conduction"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Patient.info. Lown-Ganong-Levine syndrome, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short PR interval, normal QRS with no delta wave, and attacks of fast regular heartbeat",
+      "A short PR without attacks is probably a normal variant, not this syndrome",
+      "Whether it is a separate disease is disputed; another cause is often found",
+      "Attacks usually start in early adult life and become fewer with age"
+    ],
+    "pathophysiology": "Impulses reach the bundle of His without the usual delay in the AV node. No extra pathway has been proved, unlike Wolff-Parkinson-White syndrome.",
+    "additionalDifferentials": [
+      "Wolff-Parkinson-White syndrome: Delta wave",
+      "Normal variant: Short PR, no attacks",
+      "Supraventricular tachycardia from another cause"
+    ],
+    "additionalInvestigations": [
+      "12-lead ECG: PR 120 ms or less, normal QRS, no delta wave",
+      "ECG during an attack: Supraventricular tachycardia, often about 200 a minute",
+      "Holter or week-long monitor: Catches attacks; ask for a symptom diary",
+      "Potassium, calcium, magnesium and thyroid tests: Other triggers",
+      "Echocardiogram and electrophysiology study: Underlying cause and risk"
+    ],
+    "redFlags": [
+      "Chest pain, faintness or breathlessness during an attack",
+      "Known heart disease with attacks"
+    ],
+    "prognosis": "Usually benign and controlled with medicines. Ventricular fibrillation and sudden death are unusual.",
+    "pitfalls": [
+      "Labelling every short PR as this syndrome",
+      "Giving verapamil with a beta-blocker, which risks complete heart block",
+      "No cardiac plan before an operation"
+    ],
+    "management": [
+      "Cardiology referral: To confirm the diagnosis",
+      "Beta-blocker or verapamil, not both: Slows conduction through the AV node",
+      "Digoxin: Has been used in pregnancy",
+      "Catheter ablation: Attacks that resist medicines",
+      "Plan anaesthesia with cardiology: Before surgery"
+    ],
+    "references": [
+      "Patient.info. Lown-Ganong-Levine syndrome, 2023. https://patient.info/doctor/cardiovascular-disease/lown-ganong-levine-syndrome"
+    ],
+    "crossLinks": [
+      "wolff_parkinson_white_syndrome",
+      "paroxysmal_supraventricular_tachycardias"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Patient.info. Lown-Ganong-Levine syndrome, 2023",
+      "kind": "web",
+      "url": "https://patient.info/doctor/cardiovascular-disease/lown-ganong-levine-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lown_ganong_levine_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "12-lead ECG",
+          "cells": [
+            {
+              "text": "PR 120 ms or less, normal QRS, no delta wave"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG during an attack",
+          "cells": [
+            {
+              "text": "Supraventricular tachycardia, often about 200 a minute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Holter or week-long monitor",
+          "cells": [
+            {
+              "text": "Catches attacks; ask for a symptom diary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium, calcium, magnesium and thyroid tests",
+          "cells": [
+            {
+              "text": "Other triggers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram and electrophysiology study",
+          "cells": [
+            {
+              "text": "Underlying cause and risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lown_ganong_levine_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Wolff-Parkinson-White syndrome",
+          "cells": [
+            {
+              "text": "Delta wave"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Normal variant",
+          "cells": [
+            {
+              "text": "Short PR, no attacks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lown_ganong_levine_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cardiology referral",
+          "cells": [
+            {
+              "text": "To confirm the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Beta-blocker or verapamil, not both",
+          "cells": [
+            {
+              "text": "Slows conduction through the AV node"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Digoxin",
+          "cells": [
+            {
+              "text": "Has been used in pregnancy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Catheter ablation",
+          "cells": [
+            {
+              "text": "Attacks that resist medicines"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plan anaesthesia with cardiology",
+          "cells": [
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

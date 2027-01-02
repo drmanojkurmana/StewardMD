@@ -1,0 +1,209 @@
+{
+  "id": "progressive_osseous_heteroplasia",
+  "name": "Progressive osseous heteroplasia",
+  "hyTerms": [
+    "X-ray or CT",
+    "GNAS gene test",
+    "Calcium, phosphate, parathyroid and thyroid hormones",
+    "Biopsy",
+    "Fibrodysplasia ossificans progressiva",
+    "Osteoma cutis",
+    "Bone after injury, burns or surgery",
+    "Physiotherapy and skin care",
+    "Surgery",
+    "No medicine is proven"
+  ],
+  "aliases": [
+    "POH",
+    "bone forming in the skin and muscle of a child"
+  ],
+  "class": "non_infective",
+  "system": "Genetics / Musculoskeletal",
+  "specialty": "Medical Genetics / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pignolo RJ, et al. Progressive osseous heteroplasia: diagnosis, treatment, and prognosis. The Application of Clinical Genetics, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Hard bony spots in the skin of a baby that join up and grow inward to muscle",
+      "Most start before the age of 1",
+      "Often affects one side or one band of the body",
+      "Can lock joints and stunt the growth of the limb",
+      "Parathyroid hormone resistance does not occur, unlike in pseudohypoparathyroidism"
+    ],
+    "pathophysiology": "Most cases have a loss-of-function change in the GNAS gene, usually on the copy from the father. Cells in skin and fat then turn into bone.",
+    "additionalDifferentials": [
+      "Fibrodysplasia ossificans progressiva: Abnormal big toes, flare-ups and no bone in the skin",
+      "Albright hereditary osteodystrophy or pseudohypoparathyroidism: Several body features or hormone resistance",
+      "Osteoma cutis",
+      "Bone after injury, burns or surgery: History"
+    ],
+    "additionalInvestigations": [
+      "X-ray or CT: Web-like bone from the skin down to muscle",
+      "GNAS gene test: Supports it; absence does not exclude it",
+      "Calcium, phosphate, parathyroid and thyroid hormones: Looks for hormone resistance",
+      "Biopsy: Bone in skin, if the diagnosis is unclear"
+    ],
+    "redFlags": [
+      "Joint becoming fixed",
+      "Limb falling behind in growth",
+      "Bone breaking through the skin"
+    ],
+    "prognosis": "Cannot be predicted from the gene result. Disability depends on where and how far bone spreads.",
+    "pitfalls": [
+      "Removing diffuse lesions, which usually come back"
+    ],
+    "management": [
+      "Physiotherapy and skin care: Everyone",
+      "Surgery: Only for well-defined lesions or to place a joint in a useful position",
+      "No medicine is proven: Discuss with a specialist centre"
+    ],
+    "references": [
+      "Pignolo RJ, et al. Progressive osseous heteroplasia: diagnosis, treatment, and prognosis. The Application of Clinical Genetics, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4321643/"
+    ],
+    "crossLinks": [
+      "fibrodysplasia_ossificans_progressiva"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pignolo RJ, et al. Progressive osseous heteroplasia: diagnosis, treatment, and prognosis. The Application of Clinical Genetics, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321643/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "progressive_osseous_heteroplasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray or CT",
+          "cells": [
+            {
+              "text": "Web-like bone from the skin down to muscle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "GNAS gene test",
+          "cells": [
+            {
+              "text": "Supports it; absence does not exclude it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium, phosphate, parathyroid and thyroid hormones",
+          "cells": [
+            {
+              "text": "Looks for hormone resistance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Bone in skin, if the diagnosis is unclear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "progressive_osseous_heteroplasia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Fibrodysplasia ossificans progressiva",
+          "cells": [
+            {
+              "text": "Abnormal big toes, flare-ups and no bone in the skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Albright hereditary osteodystrophy or pseudohypoparathyroidism",
+          "cells": [
+            {
+              "text": "Several body features or hormone resistance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone after injury, burns or surgery",
+          "cells": [
+            {
+              "text": "History"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "progressive_osseous_heteroplasia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Physiotherapy and skin care",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Only for well-defined lesions or to place a joint in a useful position"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No medicine is proven",
+          "cells": [
+            {
+              "text": "Discuss with a specialist centre"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

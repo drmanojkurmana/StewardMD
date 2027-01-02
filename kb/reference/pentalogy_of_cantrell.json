@@ -1,0 +1,178 @@
+{
+  "id": "pentalogy_of_cantrell",
+  "name": "Pentalogy of Cantrell",
+  "hyTerms": [
+    "Antenatal ultrasound",
+    "Fetal MRI",
+    "Echocardiogram",
+    "Chest and abdominal imaging after birth",
+    "Isolated omphalocele",
+    "Isolated ectopia cordis",
+    "Gastroschisis",
+    "Team plan before birth",
+    "Repair of the abdominal wall and diaphragm",
+    "Heart surgery, corrective or palliative",
+    "Honest counselling of the parents"
+  ],
+  "aliases": [
+    "Cantrell syndrome",
+    "ectopia cordis with omphalocele"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Genetics",
+  "specialty": "Paediatric Surgery / Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "van Hoorn JHL, et al. Pentalogy of Cantrell: two patients and a review to determine prognostic factors for optimal approach. European Journal of Pediatrics, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Five defects together: upper abdominal wall, lower breastbone, front of the diaphragm, pericardium beneath the heart, and the heart itself",
+      "Typical picture: omphalocele with the heart partly or fully outside the chest",
+      "About 5.5 per million live births",
+      "Look for it in any fetus with an omphalocele",
+      "Many babies have only some of the five defects"
+    ],
+    "pathophysiology": "Part of the mesoderm is thought to fail to develop about 14 to 18 days after conception. The cause is not fully known.",
+    "additionalDifferentials": [
+      "Isolated omphalocele",
+      "Isolated ectopia cordis",
+      "Gastroschisis"
+    ],
+    "additionalInvestigations": [
+      "Antenatal ultrasound: Can show it in the first trimester; fluid around the heart is a clue",
+      "Fetal MRI: Clearer view",
+      "Echocardiogram: Ventricular septal defect is the most frequent; also atrial septal defect, tetralogy of Fallot and ventricular diverticulum",
+      "Chest and abdominal imaging after birth: Small defects of the diaphragm or pericardium"
+    ],
+    "redFlags": [
+      "Heart outside the chest",
+      "Breathing failure at birth"
+    ],
+    "prognosis": "In a review of 58 reported cases, 37 died within days of birth, counting ended pregnancies. Outlook is worse with all five defects, a displaced heart or other anomalies.",
+    "pitfalls": [
+      "Stopping at the omphalocele and not scanning the heart, sternum and diaphragm"
+    ],
+    "management": [
+      "Team plan before birth: Obstetrics, neonatology, cardiology, genetics and paediatric surgery",
+      "Repair of the abdominal wall and diaphragm: Timing depends on size",
+      "Heart surgery, corrective or palliative: By the defect found",
+      "Honest counselling of the parents: Outlook is often poor"
+    ],
+    "references": [
+      "van Hoorn JHL, et al. Pentalogy of Cantrell: two patients and a review to determine prognostic factors for optimal approach. European Journal of Pediatrics, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC2668557/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "van Hoorn JHL, et al. Pentalogy of Cantrell: two patients and a review to determine prognostic factors for optimal approach. European Journal of Pediatrics, 2008",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2668557/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pentalogy_of_cantrell-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Antenatal ultrasound",
+          "cells": [
+            {
+              "text": "Can show it in the first trimester; fluid around the heart is a clue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal MRI",
+          "cells": [
+            {
+              "text": "Clearer view"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Ventricular septal defect is the most frequent; also atrial septal defect, tetralogy of Fallot and ventricular diverticulum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest and abdominal imaging after birth",
+          "cells": [
+            {
+              "text": "Small defects of the diaphragm or pericardium"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pentalogy_of_cantrell-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Team plan before birth",
+          "cells": [
+            {
+              "text": "Obstetrics, neonatology, cardiology, genetics and paediatric surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repair of the abdominal wall and diaphragm",
+          "cells": [
+            {
+              "text": "Timing depends on size"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart surgery, corrective or palliative",
+          "cells": [
+            {
+              "text": "By the defect found"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Honest counselling of the parents",
+          "cells": [
+            {
+              "text": "Outlook is often poor"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

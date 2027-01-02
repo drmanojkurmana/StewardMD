@@ -1,0 +1,161 @@
+{
+  "id": "omsk_haemorrhagic_fever",
+  "name": "Omsk haemorrhagic fever",
+  "hyTerms": [
+    "Virus culture or PCR on blood",
+    "Antibody test",
+    "Travel, tick and animal history",
+    "Tick-borne encephalitis",
+    "Crimean-Congo haemorrhagic fever",
+    "Haemorrhagic fever with renal syndrome",
+    "Leptospirosis",
+    "Supportive care",
+    "Avoid tick bites and sick or dead rodents",
+    "Tick-borne encephalitis vaccine"
+  ],
+  "aliases": [
+    "Omsk hemorrhagic fever",
+    "OHF"
+  ],
+  "class": "infective",
+  "system": "Infection",
+  "specialty": "Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. About Omsk hemorrhagic fever, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tick-borne viral fever found only in western Siberia",
+      "Caught from tick bites or contact with infected muskrats and voles",
+      "Sudden fever, headache, severe body aches and vomiting, then bleeding from the nose, eyes or bowel at about 3 to 4 days",
+      "A second wave with fever and brain swelling can come in the third week",
+      "It does not spread from person to person"
+    ],
+    "pathophysiology": "The virus lives in ticks and rodents. Rarely, people catch it from contaminated water or from milk of infected goats or sheep.",
+    "additionalDifferentials": [
+      "Tick-borne encephalitis",
+      "Crimean-Congo haemorrhagic fever",
+      "Haemorrhagic fever with renal syndrome",
+      "Leptospirosis"
+    ],
+    "additionalInvestigations": [
+      "Virus culture or PCR on blood: Confirms current infection",
+      "Antibody test: Shows past infection",
+      "Travel, tick and animal history: Western Siberia, hunting or trapping"
+    ],
+    "redFlags": [
+      "Bleeding",
+      "Fever returning with headache or confusion"
+    ],
+    "prognosis": "Most recover in 1 to 2 weeks. About 5 to 30 in every 1,000 patients die. Hearing loss, hair loss and behaviour changes are rare after-effects.",
+    "pitfalls": [
+      "Calling it over when the first fever settles"
+    ],
+    "management": [
+      "Supportive care: No specific treatment",
+      "Avoid tick bites and sick or dead rodents: Prevention",
+      "Tick-borne encephalitis vaccine: May give some protection to high-risk groups; there is no vaccine for this virus"
+    ],
+    "references": [
+      "CDC. About Omsk hemorrhagic fever, 2024. https://www.cdc.gov/omsk-fever/about/index.html"
+    ],
+    "crossLinks": [
+      "tick_borne_encephalitis",
+      "crimean_congo_hemorrhagic_fever"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. About Omsk hemorrhagic fever, 2024",
+      "kind": "web",
+      "url": "https://www.cdc.gov/omsk-fever/about/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "omsk_haemorrhagic_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Virus culture or PCR on blood",
+          "cells": [
+            {
+              "text": "Confirms current infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibody test",
+          "cells": [
+            {
+              "text": "Shows past infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Travel, tick and animal history",
+          "cells": [
+            {
+              "text": "Western Siberia, hunting or trapping"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "omsk_haemorrhagic_fever-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "No specific treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid tick bites and sick or dead rodents",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tick-borne encephalitis vaccine",
+          "cells": [
+            {
+              "text": "May give some protection to high-risk groups; there is no vaccine for this virus"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
